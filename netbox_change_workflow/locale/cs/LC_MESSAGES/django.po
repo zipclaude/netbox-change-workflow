@@ -1,0 +1,1115 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
+"<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "Tabulka potřebuje seznam \"columns\"."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "Každý sloupec potřebuje jedinečné \"name\"."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "Sloupec {name}: typ musí být text, integer nebo select."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "Sloupec {name}: výběr potřebuje \"choices\" nebo \"list\"."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "Sloupec {name}: neznámý seznam {list}."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "Sloupec {name}: neplatný vzor."
+
+msgid "Add row"
+msgstr "Přidat řádek"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: „{column}“ je povinné."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: „{column}“ musí být kladné číslo."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: „{value}“ není platná volba pro „{column}“."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: „{column}“ vypadá jako přihlašovací údaj."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "Vyplňte alespoň první řádek ({label})."
+
+msgid "Answers must be an object {code: value}."
+msgstr "Odpovědi musí být objekt {code: value}."
+
+msgid "Unknown question."
+msgstr "Neznámá otázka."
+
+msgid "A table answer must be a list of rows."
+msgstr "Odpověď typu tabulka musí být seznam řádků."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "Z požadavku ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"Větev patří ke změně {change}, která je ve stavu „{status}“: lze ji sloučit "
+"pouze během realizace změny."
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Standard"
+msgstr "Standardní"
+
+msgid "Emergency"
+msgstr "Nouzová"
+
+msgid "Draft"
+msgstr "Koncept"
+
+msgid "Requested"
+msgstr "Požadováno"
+
+msgid "Approved"
+msgstr "Schváleno"
+
+msgid "Rejected"
+msgstr "Zamítnuto"
+
+msgid "Executing"
+msgstr "Probíhá realizace"
+
+msgid "Verifying"
+msgstr "Ověřování"
+
+msgid "Closed"
+msgstr "Uzavřeno"
+
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+msgid "Successful"
+msgstr "Úspěch"
+
+msgid "Failed (rolled back)"
+msgstr "Neúspěch (vráceno zpět)"
+
+msgid "Executor"
+msgstr "Realizátor"
+
+msgid "Verifier"
+msgstr "Ověřovatel"
+
+msgid "To do"
+msgstr "K provedení"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Not applicable"
+msgstr "Nevztahuje se"
+
+msgid "Failed"
+msgstr "Selhalo"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "Nízká"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "Střední"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "Vysoká"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "Nízký"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "Střední"
+
+msgctxt "impact"
+msgid "High"
+msgstr "Vysoký"
+
+msgid "Critical"
+msgstr "Kritická"
+
+msgid "High"
+msgstr "Vysoká"
+
+msgid "Medium"
+msgstr "Střední"
+
+msgid "Low"
+msgstr "Nízká"
+
+msgid "Planning"
+msgstr "K plánování"
+
+msgid "Created"
+msgstr "Vytvořen"
+
+msgid "Modified"
+msgstr "Upraven"
+
+msgid "Removed"
+msgstr "Odstraněn"
+
+msgid "Involved"
+msgstr "Dotčen"
+
+msgid "Short text"
+msgstr "Krátký text"
+
+msgid "Long text"
+msgstr "Dlouhý text"
+
+msgid "Number"
+msgstr "Číslo"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Selection"
+msgstr "Výběr"
+
+msgid "Multiple selection"
+msgstr "Vícenásobný výběr"
+
+msgid "Urgency"
+msgstr "Naléhavost"
+
+msgid "Tenant"
+msgstr "Tenant"
+
+msgid "Site"
+msgstr "Lokalita"
+
+msgid "Cluster"
+msgstr "Klastr"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "Předpona"
+
+msgid "User"
+msgstr "Uživatel"
+
+msgid "Table (repeated rows)"
+msgstr "Tabulka (opakované řádky)"
+
+msgid "Ticket"
+msgstr "Tiket"
+
+msgid "Impact"
+msgstr "Dopad"
+
+msgid "Disks of the VM (table)"
+msgstr "Disky VM (tabulka)"
+
+msgid "Change template"
+msgstr "Šablona změny"
+
+msgid "Default texts"
+msgstr "Výchozí texty"
+
+msgid "Template"
+msgstr "Šablona"
+
+msgid "Item"
+msgstr "Položka"
+
+msgid "Execution"
+msgstr "Realizace"
+
+msgid "Assignee"
+msgstr "Řešitel"
+
+msgid "Change"
+msgstr "Změna"
+
+msgid "Priority and schedule"
+msgstr "Priorita a harmonogram"
+
+msgid "Plans"
+msgstr "Plány"
+
+msgid "Left empty, the template text is used"
+msgstr "Pokud zůstane prázdné, použije se text šablony"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "Pokud zůstane prázdné, vygeneruje se z odpovědí"
+
+msgid "Attributes"
+msgstr "Atributy"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Requester"
+msgstr "Žadatel"
+
+msgid "Virtual machine"
+msgstr "Virtuální stroj"
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "IP address"
+msgstr "IP adresa"
+
+msgid "Object (choose one)"
+msgstr "Objekt (vyberte jeden)"
+
+msgid "Choose exactly one object."
+msgstr "Vyberte právě jeden objekt."
+
+msgid "Choice list"
+msgstr "Seznam voleb"
+
+msgid "Value"
+msgstr "Hodnota"
+
+msgid "Question"
+msgstr "Otázka"
+
+msgid "Answer"
+msgstr "Odpověď"
+
+msgid "name"
+msgstr "název"
+
+msgid "change type"
+msgstr "typ změny"
+
+msgid "description"
+msgstr "popis"
+
+msgid "active"
+msgstr "aktivní"
+
+msgid "title template"
+msgstr "šablona názvu"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"Název vygenerovaný z odpovědí, pokud zůstane prázdný, např. \"Nový VM – {A2} "
+"– {B3|short} ({C1|short})\"; \"|short\" ponechá text před \" – \""
+
+msgid "default impact analysis"
+msgstr "výchozí analýza dopadu"
+
+msgid "default implementation plan"
+msgstr "výchozí plán implementace"
+
+msgid "default rollback plan"
+msgstr "výchozí plán vrácení zpět"
+
+msgid "comments"
+msgstr "komentáře"
+
+msgid "change template"
+msgstr "šablona změny"
+
+msgid "change templates"
+msgstr "šablony změn"
+
+msgid "phase"
+msgstr "fáze"
+
+msgid "code"
+msgstr "kód"
+
+msgid "title"
+msgstr "název"
+
+msgid "instructions"
+msgstr "instrukce"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "Jak to provést, nebo odkaz (Markdown)"
+
+msgid "evidence required"
+msgstr "doklad vyžadován"
+
+msgid "expected evidence"
+msgstr "očekávaný doklad"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "Co má doklad prokázat (zobrazuje se jako nápověda)"
+
+msgid "evidence validator"
+msgstr "validátor dokladu"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "Název validátoru z konfigurace pluginu (např. \"hostname\")"
+
+msgid "not applicable when"
+msgstr "nevztahuje se, když"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr ""
+"Podmínka na odpovědi požadavku, při jejímž splnění se položka nevztahuje "
+"(např. \"E1 = No\")"
+
+msgid "performed by"
+msgstr "provádí"
+
+msgid "position"
+msgstr "pozice"
+
+msgid "template"
+msgstr "šablona"
+
+msgid "checklist template item"
+msgstr "položka šablony kontrolního seznamu"
+
+msgid "checklist template items"
+msgstr "položky šablony kontrolního seznamu"
+
+msgid "status"
+msgstr "stav"
+
+msgid "requester"
+msgstr "žadatel"
+
+msgid "assignee"
+msgstr "řešitel"
+
+msgid "tenant"
+msgstr "tenant"
+
+msgid "ticket"
+msgstr "tiket"
+
+msgid "urgency"
+msgstr "naléhavost"
+
+msgid "impact"
+msgstr "dopad"
+
+msgid "planned start"
+msgstr "plánovaný začátek"
+
+msgid "planned end"
+msgstr "plánovaný konec"
+
+msgid "impact analysis"
+msgstr "analýza dopadu"
+
+msgid "implementation plan"
+msgstr "plán implementace"
+
+msgid "rollback plan"
+msgstr "plán vrácení zpět"
+
+msgid "closure summary"
+msgstr "shrnutí uzavření"
+
+msgid "outcome"
+msgstr "výsledek"
+
+msgid "answers"
+msgstr "odpovědi"
+
+msgid "branch"
+msgstr "větev"
+
+msgid "branch name"
+msgstr "název větve"
+
+msgid "change"
+msgstr "změna"
+
+msgid "changes"
+msgstr "změny"
+
+msgid "A change in a final state cannot be modified."
+msgstr "Změnu v konečném stavu nelze upravit."
+
+msgid "The planned end precedes the planned start."
+msgstr "Plánovaný konec předchází plánovanému začátku."
+
+msgid "done by"
+msgstr "provedl"
+
+msgid "done at"
+msgstr "provedeno"
+
+msgid "evidence"
+msgstr "doklad"
+
+msgid "reason for N/A"
+msgstr "důvod pro N/A"
+
+msgid "automatic N/A"
+msgstr "automaticky N/A"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "Nastaveno jako nevztahující se podle podmínky na odpovědi"
+
+msgid "checklist item"
+msgstr "položka kontrolního seznamu"
+
+msgid "checklist items"
+msgstr "položky kontrolního seznamu"
+
+msgid "approver"
+msgstr "schvalovatel"
+
+msgid "decision"
+msgstr "rozhodnutí"
+
+msgid "comment"
+msgstr "komentář"
+
+msgid "approval"
+msgstr "schválení"
+
+msgid "approvals"
+msgstr "schválení"
+
+msgid "object type"
+msgstr "typ objektu"
+
+msgid "object ID"
+msgstr "ID objektu"
+
+msgid "object"
+msgstr "objekt"
+
+msgid "role"
+msgstr "role"
+
+msgid "change object"
+msgstr "objekt změny"
+
+msgid "change objects"
+msgstr "objekty změny"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "Ke změně v konečném stavu nelze připojit objekty."
+
+msgid "The object does not exist."
+msgstr "Objekt neexistuje."
+
+msgid "choice list"
+msgstr "seznam voleb"
+
+msgid "choice lists"
+msgstr "seznamy voleb"
+
+msgid "value"
+msgstr "hodnota"
+
+msgid "Where the value comes from, or notes"
+msgstr "Odkud hodnota pochází, nebo poznámky"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr ""
+"Neaktivní hodnoty se již nenabízejí; stávající odpovědi si je ponechají"
+
+msgid "choice list item"
+msgstr "položka seznamu voleb"
+
+msgid "choice list items"
+msgstr "položky seznamu voleb"
+
+msgid "section"
+msgstr "sekce"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr ""
+"Krátký identifikátor používaný v podmínkách a v šabloně názvu (např. \"B3\")"
+
+msgid "label"
+msgstr "popisek"
+
+msgid "help text"
+msgstr "text nápovědy"
+
+msgid "type"
+msgstr "typ"
+
+msgid "choices"
+msgstr "volby"
+
+msgid "One value per line, when no choice list is used"
+msgstr "Jedna hodnota na řádek, pokud se nepoužívá seznam voleb"
+
+msgid "table definition"
+msgstr "definice tabulky"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"Pro otázky typu \"table\": {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "povinné"
+
+msgid "default"
+msgstr "výchozí"
+
+msgid "shown only if"
+msgstr "zobrazit pouze pokud"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "Např. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\" (B5 není prázdné)"
+
+msgid "change field"
+msgstr "pole změny"
+
+msgid "Copy the answer into this field of the change"
+msgstr "Zkopírovat odpověď do tohoto pole změny"
+
+msgid "template question"
+msgstr "otázka šablony"
+
+msgid "template questions"
+msgstr "otázky šablony"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "Výběr potřebuje seznam voleb nebo přímo zadané volby."
+
+msgid "The disks of the VM come from a table question."
+msgstr "Disky VM pocházejí z otázky typu tabulka."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"Podmínce nelze porozumět: použijte \"CODE = value\", \"CODE ≠ value\", "
+"\"CODE empty\" (prázdné) nebo \"CODE not empty\" (není prázdné)."
+
+msgid "Changes"
+msgstr "Změny"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Linked objects"
+msgstr "Připojené objekty"
+
+msgid "Configuration"
+msgstr "Konfigurace"
+
+msgid "Change templates"
+msgstr "Šablony změn"
+
+msgid "Template questions"
+msgstr "Otázky šablon"
+
+msgid "Checklist template items"
+msgstr "Položky šablon kontrolních seznamů"
+
+msgid "Choice lists"
+msgstr "Seznamy voleb"
+
+msgid "Change awaiting approval"
+msgstr "Změna čeká na schválení"
+
+msgid "Change approved"
+msgstr "Změna schválena"
+
+msgid "Change rejected"
+msgstr "Změna zamítnuta"
+
+msgid "Change assigned to you"
+msgstr "Změna vám byla přidělena"
+
+msgid "Change awaiting verification"
+msgstr "Změna čeká na ověření"
+
+msgid "Change sent back"
+msgstr "Změna vrácena"
+
+msgid "Change closed"
+msgstr "Změna uzavřena"
+
+msgid "Change cancelled"
+msgstr "Změna zrušena"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"Tento text zřejmě obsahuje přihlašovací údaj: uveďte pouze odkaz na záznam v "
+"trezoru, nikdy samotné tajemství."
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Items"
+msgstr "Položky"
+
+msgid "Code"
+msgstr "Kód"
+
+msgid "Title"
+msgstr "Název"
+
+msgid "Performed by"
+msgstr "Provádí"
+
+msgid "Evidence"
+msgstr "Doklad"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "Outcome"
+msgstr "Výsledek"
+
+msgid "Object"
+msgstr "Objekt"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "deleted"
+msgstr "smazáno"
+
+msgid "Values"
+msgstr "Hodnoty"
+
+msgid "Label"
+msgstr "Popisek"
+
+msgid "Required"
+msgstr "Povinné"
+
+msgid "Shown only if"
+msgstr "Zobrazit pouze pokud"
+
+msgid "Change field"
+msgstr "Pole změny"
+
+msgid "Print"
+msgstr "Tisk"
+
+msgid "Workflow"
+msgstr "Pracovní postup"
+
+msgid "Comment"
+msgstr "Komentář"
+
+msgid "Required to reject, send back or cancel"
+msgstr "Povinné pro zamítnutí, vrácení nebo zrušení"
+
+msgid "Closure summary"
+msgstr "Shrnutí uzavření"
+
+msgid "Planned"
+msgstr "Plánováno"
+
+msgid "Branch"
+msgstr "Větev"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s změna dosud nesloučena"
+msgstr[1] "%(counter)s změny dosud nesloučeny"
+msgstr[2] "%(counter)s změny dosud nesloučeno"
+msgstr[3] "%(counter)s změn dosud nesloučeno"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "pro práci ve větvi ji aktivujte ve výběru větví"
+
+msgid "Merged"
+msgstr "Sloučeno"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "Lze ji sloučit pouze během realizace změny."
+
+msgid "None"
+msgstr "Žádná"
+
+msgid "Create branch"
+msgstr "Vytvořit větev"
+
+msgid "Link"
+msgstr "Připojit"
+
+msgid "Unlink"
+msgstr "Odpojit"
+
+msgid "Disks of the VM"
+msgstr "Disky VM"
+
+msgid "created in the branch"
+msgstr "vytvořen ve větvi"
+
+msgid "Create disks in the branch"
+msgstr "Vytvořit disky ve větvi"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "Již existující disky (se stejným názvem) zůstanou nedotčeny."
+
+msgid "Approvals"
+msgstr "Schválení"
+
+msgid "Objects"
+msgstr "Objekty"
+
+msgid "Link object"
+msgstr "Připojit objekt"
+
+msgid "Request"
+msgstr "Požadavek"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "Impact analysis"
+msgstr "Analýza dopadu"
+
+msgid "Implementation plan"
+msgstr "Plán implementace"
+
+msgid "Rollback plan"
+msgstr "Plán vrácení zpět"
+
+msgid "Checklist"
+msgstr "Kontrolní seznam"
+
+msgid "No checklist items"
+msgstr "Žádné položky kontrolního seznamu"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"Pro tisk nebo uložení do PDF použijte příkaz prohlížeče pro tisk (Ctrl+P)."
+
+msgid "Last updated"
+msgstr "Naposledy aktualizováno"
+
+msgid "Decision"
+msgstr "Rozhodnutí"
+
+msgid "Approver"
+msgstr "Schvalovatel"
+
+msgid "Evidence / reason"
+msgstr "Doklad / důvod"
+
+msgid "By"
+msgstr "Provedl"
+
+msgid "verifier"
+msgstr "ověřovatel"
+
+msgid "Journal"
+msgstr "Deník"
+
+msgid "Entry"
+msgstr "Záznam"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Vytištěno %(now)s uživatelem %(user)s"
+
+msgid "Title template"
+msgstr "Šablona názvu"
+
+msgid "Request form"
+msgstr "Formulář požadavku"
+
+msgid "Add question"
+msgstr "Přidat otázku"
+
+msgid "Add item"
+msgstr "Přidat položku"
+
+msgid "Checklist template item"
+msgstr "Položka šablony kontrolního seznamu"
+
+msgid "Phase"
+msgstr "Fáze"
+
+msgid "Evidence required"
+msgstr "Doklad vyžadován"
+
+msgid "Expected evidence"
+msgstr "Očekávaný doklad"
+
+msgid "Evidence validator"
+msgstr "Validátor dokladu"
+
+msgid "Not applicable when"
+msgstr "Nevztahuje se, když"
+
+msgid "Position"
+msgstr "Pozice"
+
+msgid "Instructions"
+msgstr "Instrukce"
+
+msgid "Used by"
+msgstr "Používá"
+
+msgid "Add value"
+msgstr "Přidat hodnotu"
+
+msgid "N/A when"
+msgstr "N/A, když"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "automatic"
+msgstr "automaticky"
+
+msgid "Reason for N/A"
+msgstr "Důvod pro N/A"
+
+msgid "Reset"
+msgstr "Obnovit"
+
+msgid "Link to a change"
+msgstr "Připojit ke změně"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "Posledních %(shown)s z %(total)s"
+
+msgid "all"
+msgstr "vše"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr "Neznámý validátor dokladu „{name}“: zkontrolujte konfiguraci pluginu."
+
+msgid "The evidence does not match the required format."
+msgstr "Doklad neodpovídá požadovanému formátu."
+
+msgid "Other answers"
+msgstr "Ostatní odpovědi"
+
+msgid "Only the requester groups may open a change."
+msgstr "Změnu mohou otevřít pouze skupiny žadatelů."
+
+msgid "Change updated."
+msgstr "Změna aktualizována."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr "Objekty změny v konečném stavu nelze odpojit."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "Vytvořené disky: {created}; již existující: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "Disky může vytvořit realizátor během realizace změny."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr "Změna potřebuje připravenou větev: disky se vytvářejí v ní."
+
+msgid "The request has no disks."
+msgstr "Požadavek neobsahuje žádné disky."
+
+msgid "Virtual machine not found in the branch."
+msgstr "Virtuální stroj nebyl ve větvi nalezen."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "Nemáte oprávnění vytvářet virtuální disky pro tento VM."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr "Disky vytvořené z požadavku ve větvi „{branch}“ pro {vm}: {disks}"
+
+msgid "My changes"
+msgstr "Moje změny"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "Změny ke schválení, přidělené mně, k ověření a uvízlé"
+
+msgid "Stalled after (days)"
+msgstr "Uvízlé po (dnech)"
+
+msgid "Items per group"
+msgstr "Položek na skupinu"
+
+msgid "To approve"
+msgstr "Ke schválení"
+
+msgid "Assigned to me"
+msgstr "Přidělené mně"
+
+msgid "To verify"
+msgstr "K ověření"
+
+msgid "Stalled"
+msgstr "Uvízlé"
+
+msgid "Submit"
+msgstr "Odeslat"
+
+msgid "Approve"
+msgstr "Schválit"
+
+msgid "Reject"
+msgstr "Zamítnout"
+
+msgid "Approve (retroactive)"
+msgstr "Schválit (zpětně)"
+
+msgid "Start"
+msgstr "Zahájit"
+
+msgid "Send to verification"
+msgstr "Odeslat k ověření"
+
+msgid "Send back"
+msgstr "Vrátit"
+
+msgid "Close"
+msgstr "Uzavřít"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "A title is required."
+msgstr "Název je povinný."
+
+msgid "This change has already been approved."
+msgstr "Tato změna již byla schválena."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "Nedokončené položky kontrolního seznamu (hotovo nebo N/A): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "Větev „{name}“ ještě nebyla sloučena."
+
+msgid "The verifier must be different from the executor."
+msgstr "Ověřovatel musí být jiná osoba než realizátor."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "Nedokončené ověřovací položky: {items}"
+
+msgid "An outcome is required."
+msgstr "Výsledek je povinný."
+
+msgid "A closure summary is required."
+msgstr "Shrnutí uzavření je povinné."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "Nouzová změna musí být před uzavřením schválena."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "Neznámý přechod: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "Nemáte oprávnění provést „{label}“ u této změny."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "„{label}“ není možné ve stavu „{state}“."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "Pro „{label}“ je vyžadován komentář."
+
+msgid "Invalid status."
+msgstr "Neplatný stav."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "Tuto položku kontrolního seznamu nyní nemůžete aktualizovat."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "K označení této položky jako hotové je vyžadován doklad."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "K označení této položky jako nevztahující se je vyžadován důvod."
+
+msgid "You cannot change the branch of this change now."
+msgstr "Větev této změny nyní nemůžete změnit."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "Sloučenou větev nelze odpojit."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "Větev odpojena: {name}"
+
+msgid "This change already has a branch."
+msgstr "Tato změna již má větev."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "Větev vytvořena: {name}"
+
+msgid "The branch has already been merged."
+msgstr "Větev již byla sloučena."
+
+msgid "The branch belongs to another change."
+msgstr "Větev patří k jiné změně."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "Větev připojena: {name}"
+
+msgid "Unknown branch action."
+msgstr "Neznámá akce větve."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "Větev „{name}“ sloučena: ke změně připojeno objektů: {count}."

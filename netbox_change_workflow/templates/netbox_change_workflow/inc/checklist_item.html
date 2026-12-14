@@ -1,0 +1,51 @@
+{% load helpers %}
+{% load i18n %}
+<div class="list-group-item" id="checklist-item-{{ item.pk }}">
+  <div class="row align-items-start">
+    <div class="col-md-5">
+      <span class="font-monospace me-1">{{ item.code }}</span>
+      <strong>{{ item.title }}</strong>
+      {% if item.performer == 'verifier' %}<span class="badge text-bg-purple ms-1">{% trans "Verifier" %}</span>{% endif %}
+      {% if item.evidence_required %}<span class="badge text-bg-yellow ms-1">{% trans "Evidence" %}</span>{% endif %}
+      {% if item.instructions %}
+        <div class="small text-muted mt-1">{{ item.instructions|markdown }}</div>
+      {% endif %}
+      {% if item.evidence_hint %}
+        <div class="small text-muted"><i class="mdi mdi-file-check-outline"></i> {{ item.evidence_hint }}</div>
+      {% endif %}
+      {% if item.na_when and item.status == 'todo' %}
+        <div class="small text-muted"><i class="mdi mdi-minus-circle-outline"></i> {% trans "N/A when" %}: {{ item.na_when }}</div>
+      {% endif %}
+    </div>
+    <div class="col-md-3 small">
+      {% badge item.get_status_display bg_color=item.get_status_color %}
+      {% if item.done_by %}<div>{{ item.done_by }} · {{ item.done_at|isodatetime }}</div>{% endif %}
+      {% if item.evidence %}<div>{% trans "Evidence" %}: {{ item.evidence }}</div>{% endif %}
+      {% if item.na_reason %}<div>{% trans "N/A" %}: {{ item.na_reason }}{% if item.auto_na %} <span class="badge text-bg-blue-lt">{% trans "automatic" %}</span>{% endif %}</div>{% endif %}
+      {% if error %}<div class="text-danger mt-1">{{ error }}</div>{% endif %}
+    </div>
+    <div class="col-md-4">
+      {% if item.can_update %}
+        <form hx-post="{% url 'plugins:netbox_change_workflow:checklistitem_update' pk=item.pk %}"
+              hx-target="#checklist-item-{{ item.pk }}" hx-swap="outerHTML">
+          {% csrf_token %}
+          <div class="input-group input-group-sm mb-1">
+            <input type="text" class="form-control" name="evidence" value="{{ item.evidence }}"
+                   placeholder="{{ item.evidence_hint|default:_("Evidence") }}">
+            <button type="submit" name="status" value="done" class="btn btn-green">{% trans "Done" %}</button>
+          </div>
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control" name="na_reason" value="{{ item.na_reason }}"
+                   placeholder="{% trans 'Reason for N/A' %}">
+            <button type="submit" name="status" value="na" class="btn btn-blue">{% trans "N/A" %}</button>
+            <button type="submit" name="status" value="failed" class="btn btn-red">{% trans "Failed" %}</button>
+            {% if item.status != 'todo' %}
+              <button type="submit" name="status" value="todo" class="btn btn-outline-secondary">{% trans "Reset" %}</button>
+            {% endif %}
+          </div>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% if oob_progress %}{% include 'netbox_change_workflow/inc/checklist_progress.html' %}{% endif %}

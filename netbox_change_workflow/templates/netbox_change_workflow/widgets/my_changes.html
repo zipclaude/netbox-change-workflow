@@ -1,0 +1,13 @@
+{% load helpers %}
+{% load i18n %}
+{% for title, changes, total in groups %}
+  <div class="fw-bold small mt-2">{{ title }} <span class="badge text-bg-secondary">{{ total }}</span></div>
+  {% for c in changes %}
+    <div class="small text-truncate">
+      <a href="{{ c.get_absolute_url }}">{{ c.number }}</a> {{ c.title }}
+      {% badge c.get_status_display bg_color=c.get_status_color %}
+    </div>
+  {% empty %}
+    <div class="small text-muted">{% trans "None" %}</div>
+  {% endfor %}
+{% endfor %}

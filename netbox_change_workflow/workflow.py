@@ -1,0 +1,372 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Flavio Visentin
+"""
+Change state machine.
+
+Every state change goes through transition(); checklist updates go through
+update_checklist_item(). Both check permissions (NetBox ObjectPermissions,
+constraints included), evaluate guards, write the change inside a transaction
+and record a journal entry, always against the main schema.
+"""
+import re
+from dataclasses import dataclass, field
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+
+from extras.choices import JournalEntryKindChoices
+from extras.models import JournalEntry
+
+from . import secret_filter, validators
+from .branching import BRANCH_MERGED, Branch, get_branch, main_schema
+from .choices import (
+    ApprovalDecisionChoices,
+    ChangeOutcomeChoices,
+    PerformerChoices,
+)
+from .choices import (
+    ChangeStatusChoices as S,
+)
+from .choices import (
+    ChangeTypeChoices as T,
+)
+from .choices import (
+    ChecklistItemStatusChoices as I,
+)
+from .constants import LINKABLE_MODELS
+from .models import Approval, Change, ChangeObject, ChecklistItem
+from .notifications import notify_transition
+from .roles import ACTION_ROLE, in_role
+
+APP = 'netbox_change_workflow'
+
+
+@dataclass(frozen=True)
+class Transition:
+    name: str
+    label: str
+    target: str | None          # None: no state change (e.g. late approval of an emergency)
+    permission: str             # action of the ObjectPermission on Change
+    sources: tuple = ()
+    color: str = 'primary'
+    comment_required: bool = False
+    types: tuple = (T.NORMAL, T.STANDARD, T.EMERGENCY)
+    extra_fields: tuple = field(default=())
+
+
+TRANSITIONS = {t.name: t for t in (
+    Transition('submit', _('Submit'), S.REQUESTED, 'change', (S.DRAFT,)),
+    Transition('approve', _('Approve'), S.APPROVED, 'approve', (S.REQUESTED,), 'green',
+               types=(T.NORMAL,)),
+    Transition('reject', _('Reject'), S.REJECTED, 'approve', (S.REQUESTED,), 'red',
+               comment_required=True, types=(T.NORMAL,)),
+    # Emergency changes start at once and are approved afterwards, before closure.
+    Transition('approve_late', _('Approve (retroactive)'), None, 'approve',
+               (S.REQUESTED, S.EXECUTING, S.VERIFYING), 'green', types=(T.EMERGENCY,)),
+    Transition('start', _('Start'), S.EXECUTING, 'execute', (S.APPROVED,), 'orange',
+               types=(T.NORMAL,)),
+    Transition('start_preauthorized', _('Start'), S.EXECUTING, 'execute', (S.REQUESTED,), 'orange',
+               types=(T.STANDARD, T.EMERGENCY)),
+    Transition('to_verification', _('Send to verification'), S.VERIFYING, 'execute', (S.EXECUTING,), 'purple'),
+    Transition('send_back', _('Send back'), S.EXECUTING, 'verify', (S.VERIFYING,), 'yellow',
+               comment_required=True),
+    Transition('close', _('Close'), S.CLOSED, 'verify', (S.VERIFYING,), 'green',
+               extra_fields=('outcome', 'closure_summary')),
+    Transition('cancel', _('Cancel'), S.CANCELLED, 'change', (S.DRAFT, S.REQUESTED, S.APPROVED), 'secondary',
+               comment_required=True),
+)}
+
+
+def has_action(user, action, change):
+    """ObjectPermission action on the change, plus membership of the role's groups (plugin config)."""
+    return user.has_perm(f'{APP}.{action}_change', obj=change) and in_role(user, ACTION_ROLE[action])
+
+
+def available_transitions(change, user):
+    """Transitions the user may attempt now (guards are evaluated on execution)."""
+    return [
+        t for t in TRANSITIONS.values()
+        if change.status in t.sources and change.change_type in t.types and has_action(user, t.permission, change)
+    ]
+
+
+# ---------------------------------------------------------------- guards
+
+def _guard_submit(change, user, data):
+    if not change.title.strip():
+        raise ValidationError(_('A title is required.'))
+
+
+def _guard_approve_late(change, user, data):
+    if change.approvals.filter(decision=ApprovalDecisionChoices.APPROVED).exists():
+        raise ValidationError(_('This change has already been approved.'))
+
+
+def _guard_to_verification(change, user, data):
+    problems = []
+    for item in change.checklist.filter(performer=PerformerChoices.EXECUTOR):
+        if not item.is_complete:
+            problems.append(f'{item.code} {item.title}')
+    if problems:
+        raise ValidationError(
+            _('Checklist items not completed (done or N/A): {items}').format(items='; '.join(problems))
+        )
+    if change.branch_pk:
+        branch = get_branch(change.branch_pk)
+        if branch is not None and branch.status not in BRANCH_MERGED:
+            raise ValidationError(_('The branch "{name}" has not been merged yet.').format(name=branch.name))
+    for item in change.checklist.filter(status=I.DONE).exclude(evidence_validator=''):
+        try:
+            validators.validate(item.evidence_validator, item.evidence)
+        except ValidationError as exc:
+            raise ValidationError(f'{item.code} {item.title}: {" ".join(exc.messages)}')
+
+
+def executors(change):
+    return set(
+        change.checklist.filter(performer=PerformerChoices.EXECUTOR, done_by__isnull=False)
+        .values_list('done_by_id', flat=True)
+    )
+
+
+def _guard_verifier(change, user, data):
+    # Four-eyes principle: whoever executed checklist items cannot verify the change.
+    if user.pk in executors(change):
+        raise ValidationError(_('The verifier must be different from the executor.'))
+
+
+def _guard_close(change, user, data):
+    _guard_verifier(change, user, data)
+    pending = [
+        f'{i.code} {i.title}' for i in change.checklist.filter(performer=PerformerChoices.VERIFIER)
+        if not i.is_complete
+    ]
+    if pending:
+        raise ValidationError(
+            _('Verification items not completed: {items}').format(items='; '.join(pending))
+        )
+    if data.get('outcome') not in ChangeOutcomeChoices.values():
+        raise ValidationError(_('An outcome is required.'))
+    if not (data.get('closure_summary') or '').strip():
+        raise ValidationError(_('A closure summary is required.'))
+    if change.change_type == T.EMERGENCY and not change.approvals.filter(
+        decision=ApprovalDecisionChoices.APPROVED
+    ).exists():
+        raise ValidationError(_('An emergency change must be approved before it can be closed.'))
+
+
+GUARDS = {
+    'submit': _guard_submit,
+    'approve_late': _guard_approve_late,
+    'to_verification': _guard_to_verification,
+    'send_back': _guard_verifier,
+    'close': _guard_close,
+}
+
+
+# ---------------------------------------------------------------- actions
+
+def _journal(change, user, text, kind=JournalEntryKindChoices.KIND_INFO):
+    entry = JournalEntry(assigned_object=change, created_by=user, kind=kind, comments=text)
+    entry.full_clean()
+    entry.save()
+
+
+def transition(change, name, user, comment='', **data):
+    """Apply a transition. Raises PermissionDenied or ValidationError."""
+    t = TRANSITIONS.get(name)
+    if t is None:
+        raise ValidationError(_('Unknown transition: {name}').format(name=name))
+
+    with main_schema(), transaction.atomic():
+        change = Change.objects.select_for_update().get(pk=change.pk)
+        if not has_action(user, t.permission, change):
+            raise PermissionDenied(_('You are not allowed to perform "{label}" on this change.').format(label=t.label))
+        if change.status not in t.sources or change.change_type not in t.types:
+            raise ValidationError(
+                _('"{label}" is not possible in state "{state}".').format(
+                    label=t.label, state=change.get_status_display()
+                )
+            )
+        comment = (comment or '').strip()
+        secret_filter.check(comment)
+        secret_filter.check(data.get('closure_summary') or '')
+        if t.comment_required and not comment:
+            raise ValidationError(_('A comment is required for "{label}".').format(label=t.label))
+        if guard := GUARDS.get(name):
+            guard(change, user, data)
+
+        change.snapshot()
+        old_status = change.get_status_display()
+
+        if name in ('approve', 'reject', 'approve_late'):
+            Approval.objects.create(
+                change=change,
+                approver=user,
+                decision=ApprovalDecisionChoices.REJECTED if name == 'reject' else ApprovalDecisionChoices.APPROVED,
+                comment=comment,
+            )
+        if name == 'close':
+            change.outcome = data['outcome']
+            change.closure_summary = data['closure_summary'].strip()
+        if t.target:
+            change.status = t.target
+        change.save()
+
+        if t.target:
+            text = f'**{t.label}**: {old_status} → {change.get_status_display()}'
+        else:
+            text = f'**{t.label}**'
+        if comment:
+            text += f'\n\n{comment}'
+        kind = {
+            'reject': JournalEntryKindChoices.KIND_DANGER,
+            'send_back': JournalEntryKindChoices.KIND_WARNING,
+            'cancel': JournalEntryKindChoices.KIND_WARNING,
+            'close': JournalEntryKindChoices.KIND_SUCCESS
+            if data.get('outcome') == ChangeOutcomeChoices.SUCCESS else JournalEntryKindChoices.KIND_DANGER,
+        }.get(name, JournalEntryKindChoices.KIND_INFO)
+        _journal(change, user, text, kind)
+        notify_transition(change, name, user, executors=executors(change), comment=comment)
+        return change
+
+
+def can_update_item(item, user):
+    change = item.change
+    if item.performer == PerformerChoices.EXECUTOR:
+        return change.status == S.EXECUTING and has_action(user, 'execute', change)
+    return change.status == S.VERIFYING and has_action(user, 'verify', change)
+
+
+def update_checklist_item(item, user, status, evidence='', na_reason=''):
+    """Set the state of a checklist item. Raises PermissionDenied or ValidationError."""
+    if status not in I.values():
+        raise ValidationError(_('Invalid status.'))
+    evidence = (evidence or '').strip()
+    na_reason = (na_reason or '').strip()
+
+    with main_schema(), transaction.atomic():
+        item = ChecklistItem.objects.select_for_update().select_related('change').get(pk=item.pk)
+        if not can_update_item(item, user):
+            raise PermissionDenied(_('This checklist item cannot be updated now by you.'))
+        if status == I.DONE and item.evidence_required and not evidence:
+            raise ValidationError(_('Evidence is required to mark this item as done.'))
+        if status == I.DONE:
+            validators.validate(item.evidence_validator, evidence)
+        secret_filter.check(evidence)
+        secret_filter.check(na_reason)
+        if status == I.NOT_APPLICABLE and not na_reason:
+            raise ValidationError(_('A reason is required to mark this item as not applicable.'))
+        if (
+            item.performer == PerformerChoices.VERIFIER
+            and status != I.TODO
+            and user.pk in executors(item.change)
+        ):
+            raise ValidationError(_('The verifier must be different from the executor.'))
+
+        item.snapshot()
+        item.status = status
+        item.evidence = evidence if status == I.DONE else item.evidence
+        item.na_reason = na_reason if status == I.NOT_APPLICABLE else ''
+        item.auto_na = False
+        if status == I.TODO:
+            item.done_by = None
+            item.done_at = None
+        else:
+            item.done_by = user
+            item.done_at = timezone.now()
+        item.full_clean()
+        item.save()
+        return item
+
+
+# ---------------------------------------------------------------- branch (netbox-branching)
+
+# A branch can be attached while the change is prepared, approved or executed; merging it is
+# allowed only while the change is executing (preaction check in branching.py).
+BRANCH_STATES = (S.DRAFT, S.REQUESTED, S.APPROVED, S.EXECUTING)
+
+
+def can_manage_branch(change, user):
+    if Branch is None or change.status not in BRANCH_STATES:
+        return False
+    action = 'change' if change.status in (S.DRAFT, S.REQUESTED) and not has_action(user, 'execute', change) \
+        else 'execute'
+    return has_action(user, action, change)
+
+
+def branch_slug(change):
+    words = re.sub(r'[^a-z0-9]+', '-', change.title.lower()).strip('-')
+    return f'chg-{change.pk:06d}-{words}'[:100].rstrip('-')
+
+
+def set_branch(change, user, action, branch=None):
+    """action: "create" (new branch named after the change), "link" (existing branch) or "unlink"."""
+    with main_schema(), transaction.atomic():
+        change = Change.objects.select_for_update().get(pk=change.pk)
+        if not can_manage_branch(change, user):
+            raise PermissionDenied(_('You cannot change the branch of this change now.'))
+        current = get_branch(change.branch_pk)
+        if action == 'unlink':
+            if current is not None and current.status in BRANCH_MERGED:
+                raise ValidationError(_('A merged branch cannot be unlinked.'))
+            name, change.branch_pk, change.branch_name = change.branch_name, None, ''
+            text = _('Branch unlinked: {name}').format(name=name)
+        else:
+            if current is not None:
+                raise ValidationError(_('This change already has a branch.'))
+            if action == 'create':
+                branch = Branch(name=branch_slug(change), owner=user,
+                                description=f'{change.number} {change.title}'[:200])
+                branch.full_clean()
+                branch.save()  # provisioning runs as a background job
+                text = _('Branch created: {name}').format(name=branch.name)
+            elif action == 'link' and branch is not None:
+                if branch.status in BRANCH_MERGED:
+                    raise ValidationError(_('The branch has already been merged.'))
+                if Change.objects.filter(branch_pk=branch.pk).exclude(pk=change.pk).exists():
+                    raise ValidationError(_('The branch belongs to another change.'))
+                text = _('Branch linked: {name}').format(name=branch.name)
+            else:
+                raise ValidationError(_('Unknown branch action.'))
+            change.branch_pk, change.branch_name = branch.pk, branch.name
+        change.snapshot()
+        change.save()
+        _journal(change, user, text)
+        return change
+
+
+def link_branch_objects(change, branch, user=None):
+    """After the merge: link to the change the objects created, modified or removed in its branch."""
+    from core.choices import ObjectChangeActionChoices as A
+
+    from .choices import ChangeObjectRoleChoices as R
+    linkable = set(LINKABLE_MODELS.values())
+    found = {}
+    for oc in branch.get_merged_changes().select_related('changed_object_type').order_by('time'):
+        ct = oc.changed_object_type
+        if (ct.app_label, ct.model) not in linkable:
+            continue
+        key = (ct.pk, oc.changed_object_id)
+        previous = found.get(key)
+        if oc.action == A.ACTION_CREATE:
+            found[key] = (R.CREATED, oc.object_repr)
+        elif oc.action == A.ACTION_DELETE:
+            found[key] = None if previous and previous[0] == R.CREATED else (R.REMOVED, oc.object_repr)
+        elif key not in found:
+            found[key] = (R.MODIFIED, oc.object_repr)
+    linked = 0
+    for (ct_id, obj_id), value in found.items():
+        if value is None:
+            continue  # created and deleted inside the branch
+        role, repr_ = value
+        link, created = ChangeObject.objects.get_or_create(
+            change=change, object_type_id=ct_id, object_id=obj_id,
+            defaults={'role': role, 'object_repr': (repr_ or '')[:200]},
+        )
+        linked += created
+    _journal(change, user, _('Branch "{name}" merged: {count} objects linked to the change.').format(
+        name=branch.name, count=linked), JournalEntryKindChoices.KIND_SUCCESS)
+    return linked

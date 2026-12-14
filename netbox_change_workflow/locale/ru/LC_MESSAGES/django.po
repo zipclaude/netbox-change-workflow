@@ -1,0 +1,1117 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "Для таблицы нужен список \"columns\"."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "У каждого столбца должно быть уникальное \"name\"."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "Столбец {name}: тип должен быть text, integer или select."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "Столбец {name}: для select нужен \"choices\" или \"list\"."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "Столбец {name}: неизвестный список {list}."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "Столбец {name}: недопустимый шаблон."
+
+msgid "Add row"
+msgstr "Добавить строку"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: поле «{column}» обязательно."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: «{column}» должно быть положительным числом."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: «{value}» — недопустимое значение для «{column}»."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: «{column}» похоже на учётные данные."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "Заполните хотя бы первую строку ({label})."
+
+msgid "Answers must be an object {code: value}."
+msgstr "Ответы должны быть объектом {code: value}."
+
+msgid "Unknown question."
+msgstr "Неизвестный вопрос."
+
+msgid "A table answer must be a list of rows."
+msgstr "Ответ в виде таблицы должен быть списком строк."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "Из запроса ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"Ветка принадлежит {change} в статусе «{status}»: её можно слить, только пока "
+"изменение выполняется."
+
+msgid "Normal"
+msgstr "Обычное"
+
+msgid "Standard"
+msgstr "Стандартное"
+
+msgid "Emergency"
+msgstr "Экстренное"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Requested"
+msgstr "Запрошено"
+
+msgid "Approved"
+msgstr "Утверждено"
+
+msgid "Rejected"
+msgstr "Отклонено"
+
+msgid "Executing"
+msgstr "Выполняется"
+
+msgid "Verifying"
+msgstr "Проверяется"
+
+msgid "Closed"
+msgstr "Закрыто"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+msgid "Successful"
+msgstr "Успешно"
+
+msgid "Failed (rolled back)"
+msgstr "Неудачно (выполнен откат)"
+
+msgid "Executor"
+msgstr "Исполнитель"
+
+msgid "Verifier"
+msgstr "Проверяющий"
+
+msgid "To do"
+msgstr "К выполнению"
+
+msgid "Done"
+msgstr "Выполнено"
+
+msgid "Not applicable"
+msgstr "Неприменимо"
+
+msgid "Failed"
+msgstr "Не выполнено"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "Низкая"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "Средняя"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "Высокая"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "Низкое"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "Среднее"
+
+msgctxt "impact"
+msgid "High"
+msgstr "Высокое"
+
+msgid "Critical"
+msgstr "Критический"
+
+msgid "High"
+msgstr "Высокий"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Low"
+msgstr "Низкий"
+
+msgid "Planning"
+msgstr "Плановый"
+
+msgid "Created"
+msgstr "Создан"
+
+msgid "Modified"
+msgstr "Изменён"
+
+msgid "Removed"
+msgstr "Удалён"
+
+msgid "Involved"
+msgstr "Затронут"
+
+msgid "Short text"
+msgstr "Короткий текст"
+
+msgid "Long text"
+msgstr "Длинный текст"
+
+msgid "Number"
+msgstr "Число"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Selection"
+msgstr "Выбор"
+
+msgid "Multiple selection"
+msgstr "Множественный выбор"
+
+msgid "Urgency"
+msgstr "Срочность"
+
+msgid "Tenant"
+msgstr "Арендатор"
+
+msgid "Site"
+msgstr "Площадка"
+
+msgid "Cluster"
+msgstr "Кластер"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "Префикс"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Table (repeated rows)"
+msgstr "Таблица (повторяющиеся строки)"
+
+msgid "Ticket"
+msgstr "Тикет"
+
+msgid "Impact"
+msgstr "Влияние"
+
+msgid "Disks of the VM (table)"
+msgstr "Диски ВМ (таблица)"
+
+msgid "Change template"
+msgstr "Шаблон изменения"
+
+msgid "Default texts"
+msgstr "Тексты по умолчанию"
+
+msgid "Template"
+msgstr "Шаблон"
+
+msgid "Item"
+msgstr "Пункт"
+
+msgid "Execution"
+msgstr "Выполнение"
+
+msgid "Assignee"
+msgstr "Ответственный"
+
+msgid "Change"
+msgstr "Изменение"
+
+msgid "Priority and schedule"
+msgstr "Приоритет и расписание"
+
+msgid "Plans"
+msgstr "Планы"
+
+msgid "Left empty, the template text is used"
+msgstr "Если пусто, используется текст шаблона"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "Если пусто, формируется из ответов"
+
+msgid "Attributes"
+msgstr "Атрибуты"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Requester"
+msgstr "Заявитель"
+
+msgid "Virtual machine"
+msgstr "Виртуальная машина"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "IP address"
+msgstr "IP-адрес"
+
+msgid "Object (choose one)"
+msgstr "Объект (выберите один)"
+
+msgid "Choose exactly one object."
+msgstr "Выберите ровно один объект."
+
+msgid "Choice list"
+msgstr "Список значений"
+
+msgid "Value"
+msgstr "Значение"
+
+msgid "Question"
+msgstr "Вопрос"
+
+msgid "Answer"
+msgstr "Ответ"
+
+msgid "name"
+msgstr "имя"
+
+msgid "change type"
+msgstr "тип изменения"
+
+msgid "description"
+msgstr "описание"
+
+msgid "active"
+msgstr "активно"
+
+msgid "title template"
+msgstr "шаблон заголовка"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"Заголовок, формируемый из ответов, если поле пустое, напр. «Новая ВМ – {A2} "
+"– {B3|short} ({C1|short})»; «|short» оставляет текст до « – »"
+
+msgid "default impact analysis"
+msgstr "анализ влияния по умолчанию"
+
+msgid "default implementation plan"
+msgstr "план внедрения по умолчанию"
+
+msgid "default rollback plan"
+msgstr "план отката по умолчанию"
+
+msgid "comments"
+msgstr "комментарии"
+
+msgid "change template"
+msgstr "шаблон изменения"
+
+msgid "change templates"
+msgstr "шаблоны изменений"
+
+msgid "phase"
+msgstr "фаза"
+
+msgid "code"
+msgstr "код"
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "instructions"
+msgstr "инструкции"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "Как это сделать, или ссылка (Markdown)"
+
+msgid "evidence required"
+msgstr "подтверждение обязательно"
+
+msgid "expected evidence"
+msgstr "ожидаемое подтверждение"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "Что должно показывать подтверждение (выводится как подсказка)"
+
+msgid "evidence validator"
+msgstr "валидатор подтверждения"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "Имя валидатора из конфигурации плагина (напр. «hostname»)"
+
+msgid "not applicable when"
+msgstr "неприменимо, если"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr ""
+"Условие по ответам запроса, при котором пункт неприменим (напр. «E1 = No»)"
+
+msgid "performed by"
+msgstr "выполняет"
+
+msgid "position"
+msgstr "позиция"
+
+msgid "template"
+msgstr "шаблон"
+
+msgid "checklist template item"
+msgstr "пункт шаблона чек-листа"
+
+msgid "checklist template items"
+msgstr "пункты шаблона чек-листа"
+
+msgid "status"
+msgstr "статус"
+
+msgid "requester"
+msgstr "заявитель"
+
+msgid "assignee"
+msgstr "ответственный"
+
+msgid "tenant"
+msgstr "арендатор"
+
+msgid "ticket"
+msgstr "тикет"
+
+msgid "urgency"
+msgstr "срочность"
+
+msgid "impact"
+msgstr "влияние"
+
+msgid "planned start"
+msgstr "плановое начало"
+
+msgid "planned end"
+msgstr "плановое окончание"
+
+msgid "impact analysis"
+msgstr "анализ влияния"
+
+msgid "implementation plan"
+msgstr "план внедрения"
+
+msgid "rollback plan"
+msgstr "план отката"
+
+msgid "closure summary"
+msgstr "итоги закрытия"
+
+msgid "outcome"
+msgstr "результат"
+
+msgid "answers"
+msgstr "ответы"
+
+msgid "branch"
+msgstr "ветка"
+
+msgid "branch name"
+msgstr "имя ветки"
+
+msgid "change"
+msgstr "изменение"
+
+msgid "changes"
+msgstr "изменения"
+
+msgid "A change in a final state cannot be modified."
+msgstr "Изменение в конечном статусе нельзя редактировать."
+
+msgid "The planned end precedes the planned start."
+msgstr "Плановое окончание раньше планового начала."
+
+msgid "done by"
+msgstr "выполнил"
+
+msgid "done at"
+msgstr "выполнено в"
+
+msgid "evidence"
+msgstr "подтверждение"
+
+msgid "reason for N/A"
+msgstr "причина неприменимости"
+
+msgid "automatic N/A"
+msgstr "автоматически неприменимо"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "Отмечен как неприменимый по своему условию на ответы"
+
+msgid "checklist item"
+msgstr "пункт чек-листа"
+
+msgid "checklist items"
+msgstr "пункты чек-листа"
+
+msgid "approver"
+msgstr "утверждающий"
+
+msgid "decision"
+msgstr "решение"
+
+msgid "comment"
+msgstr "комментарий"
+
+msgid "approval"
+msgstr "утверждение"
+
+msgid "approvals"
+msgstr "утверждения"
+
+msgid "object type"
+msgstr "тип объекта"
+
+msgid "object ID"
+msgstr "ID объекта"
+
+msgid "object"
+msgstr "объект"
+
+msgid "role"
+msgstr "роль"
+
+msgid "change object"
+msgstr "объект изменения"
+
+msgid "change objects"
+msgstr "объекты изменений"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "К изменению в конечном статусе нельзя привязывать объекты."
+
+msgid "The object does not exist."
+msgstr "Объект не существует."
+
+msgid "choice list"
+msgstr "список значений"
+
+msgid "choice lists"
+msgstr "списки значений"
+
+msgid "value"
+msgstr "значение"
+
+msgid "Where the value comes from, or notes"
+msgstr "Откуда берётся значение, или примечания"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr ""
+"Неактивные значения больше не предлагаются; в существующих ответах они "
+"сохраняются"
+
+msgid "choice list item"
+msgstr "значение списка"
+
+msgid "choice list items"
+msgstr "значения списков"
+
+msgid "section"
+msgstr "раздел"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr "Короткий идентификатор для условий и шаблона заголовка (напр. «B3»)"
+
+msgid "label"
+msgstr "лейбл"
+
+msgid "help text"
+msgstr "текст подсказки"
+
+msgid "type"
+msgstr "тип"
+
+msgid "choices"
+msgstr "варианты"
+
+msgid "One value per line, when no choice list is used"
+msgstr "По одному значению в строке, если список значений не используется"
+
+msgid "table definition"
+msgstr "определение таблицы"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"Для вопросов типа «table»: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" или \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "обязательно"
+
+msgid "default"
+msgstr "по умолчанию"
+
+msgid "shown only if"
+msgstr "показывать, только если"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "Напр. «E1 = Yes», «D7 ≠ None», «B5 not empty» (не пусто)"
+
+msgid "change field"
+msgstr "поле изменения"
+
+msgid "Copy the answer into this field of the change"
+msgstr "Скопировать ответ в это поле изменения"
+
+msgid "template question"
+msgstr "вопрос шаблона"
+
+msgid "template questions"
+msgstr "вопросы шаблонов"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "Для выбора нужен список значений или варианты, заданные на месте."
+
+msgid "The disks of the VM come from a table question."
+msgstr "Диски ВМ берутся из вопроса типа «таблица»."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"Условие не распознано: используйте «CODE = значение», «CODE ≠ значение», "
+"«CODE empty» (пусто) или «CODE not empty» (не пусто)."
+
+msgid "Changes"
+msgstr "Изменения"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Linked objects"
+msgstr "Связанные объекты"
+
+msgid "Configuration"
+msgstr "Конфигурация"
+
+msgid "Change templates"
+msgstr "Шаблоны изменений"
+
+msgid "Template questions"
+msgstr "Вопросы шаблонов"
+
+msgid "Checklist template items"
+msgstr "Пункты шаблонов чек-листов"
+
+msgid "Choice lists"
+msgstr "Списки значений"
+
+msgid "Change awaiting approval"
+msgstr "Изменение ожидает утверждения"
+
+msgid "Change approved"
+msgstr "Изменение утверждено"
+
+msgid "Change rejected"
+msgstr "Изменение отклонено"
+
+msgid "Change assigned to you"
+msgstr "Вам назначено изменение"
+
+msgid "Change awaiting verification"
+msgstr "Изменение ожидает проверки"
+
+msgid "Change sent back"
+msgstr "Изменение возвращено на доработку"
+
+msgid "Change closed"
+msgstr "Изменение закрыто"
+
+msgid "Change cancelled"
+msgstr "Изменение отменено"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"Похоже, этот текст содержит учётные данные: укажите только ссылку на запись "
+"в хранилище паролей, но никогда не сам секрет."
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Items"
+msgstr "Пункты"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "Performed by"
+msgstr "Выполняет"
+
+msgid "Evidence"
+msgstr "Подтверждение"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "Outcome"
+msgstr "Результат"
+
+msgid "Object"
+msgstr "Объект"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "deleted"
+msgstr "удалён"
+
+msgid "Values"
+msgstr "Значения"
+
+msgid "Label"
+msgstr "Лейбл"
+
+msgid "Required"
+msgstr "Обязательно"
+
+msgid "Shown only if"
+msgstr "Показывать, только если"
+
+msgid "Change field"
+msgstr "Поле изменения"
+
+msgid "Print"
+msgstr "Печать"
+
+msgid "Workflow"
+msgstr "Рабочий процесс"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Required to reject, send back or cancel"
+msgstr "Обязателен для отклонения, возврата или отмены"
+
+msgid "Closure summary"
+msgstr "Итоги закрытия"
+
+msgid "Planned"
+msgstr "Запланировано"
+
+msgid "Branch"
+msgstr "Ветка"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s изменение ещё не слито"
+msgstr[1] "%(counter)s изменения ещё не слиты"
+msgstr[2] "%(counter)s изменений ещё не слито"
+msgstr[3] "%(counter)s изменения ещё не слито"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "чтобы работать в ветке, активируйте её в селекторе веток"
+
+msgid "Merged"
+msgstr "Слита"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "Её можно слить, только пока изменение выполняется."
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Create branch"
+msgstr "Создать ветку"
+
+msgid "Link"
+msgstr "Привязать"
+
+msgid "Unlink"
+msgstr "Отвязать"
+
+msgid "Disks of the VM"
+msgstr "Диски ВМ"
+
+msgid "created in the branch"
+msgstr "создан в ветке"
+
+msgid "Create disks in the branch"
+msgstr "Создать диски в ветке"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "Уже существующие диски (с тем же именем) не затрагиваются."
+
+msgid "Approvals"
+msgstr "Утверждения"
+
+msgid "Objects"
+msgstr "Объекты"
+
+msgid "Link object"
+msgstr "Привязать объект"
+
+msgid "Request"
+msgstr "Запрос"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Impact analysis"
+msgstr "Анализ влияния"
+
+msgid "Implementation plan"
+msgstr "План внедрения"
+
+msgid "Rollback plan"
+msgstr "План отката"
+
+msgid "Checklist"
+msgstr "Чек-лист"
+
+msgid "No checklist items"
+msgstr "В чек-листе нет пунктов"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"Используйте команду печати браузера (Ctrl+P), чтобы распечатать или "
+"сохранить в PDF."
+
+msgid "Last updated"
+msgstr "Последнее обновление"
+
+msgid "Decision"
+msgstr "Решение"
+
+msgid "Approver"
+msgstr "Утверждающий"
+
+msgid "Evidence / reason"
+msgstr "Подтверждение / причина"
+
+msgid "By"
+msgstr "Кем"
+
+msgid "verifier"
+msgstr "проверяющий"
+
+msgid "Journal"
+msgstr "Журнал"
+
+msgid "Entry"
+msgstr "Запись"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Напечатано %(now)s пользователем %(user)s"
+
+msgid "Title template"
+msgstr "Шаблон заголовка"
+
+msgid "Request form"
+msgstr "Форма запроса"
+
+msgid "Add question"
+msgstr "Добавить вопрос"
+
+msgid "Add item"
+msgstr "Добавить пункт"
+
+msgid "Checklist template item"
+msgstr "Пункт шаблона чек-листа"
+
+msgid "Phase"
+msgstr "Фаза"
+
+msgid "Evidence required"
+msgstr "Подтверждение обязательно"
+
+msgid "Expected evidence"
+msgstr "Ожидаемое подтверждение"
+
+msgid "Evidence validator"
+msgstr "Валидатор подтверждения"
+
+msgid "Not applicable when"
+msgstr "Неприменимо, если"
+
+msgid "Position"
+msgstr "Позиция"
+
+msgid "Instructions"
+msgstr "Инструкции"
+
+msgid "Used by"
+msgstr "Используется в"
+
+msgid "Add value"
+msgstr "Добавить значение"
+
+msgid "N/A when"
+msgstr "Н/П, если"
+
+msgid "N/A"
+msgstr "Н/П"
+
+msgid "automatic"
+msgstr "автоматически"
+
+msgid "Reason for N/A"
+msgstr "Причина неприменимости"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Link to a change"
+msgstr "Привязать к изменению"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "Последние %(shown)s из %(total)s"
+
+msgid "all"
+msgstr "все"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr ""
+"Неизвестный валидатор подтверждения «{name}»: проверьте конфигурацию плагина."
+
+msgid "The evidence does not match the required format."
+msgstr "Подтверждение не соответствует требуемому формату."
+
+msgid "Other answers"
+msgstr "Другие ответы"
+
+msgid "Only the requester groups may open a change."
+msgstr "Открывать изменения могут только группы заявителей."
+
+msgid "Change updated."
+msgstr "Изменение обновлено."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr "Объекты изменения в конечном статусе нельзя отвязать."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "Создано дисков: {created}; уже существовало: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "Диски может создавать исполнитель, пока изменение выполняется."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr "Изменению нужна готовая ветка: диски создаются в ней."
+
+msgid "The request has no disks."
+msgstr "В запросе нет дисков."
+
+msgid "Virtual machine not found in the branch."
+msgstr "Виртуальная машина не найдена в ветке."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "У вас нет прав на создание виртуальных дисков для этой ВМ."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr "Диски созданы по запросу в ветке «{branch}» для {vm}: {disks}"
+
+msgid "My changes"
+msgstr "Мои изменения"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "Изменения на утверждение, назначенные мне, на проверку и зависшие"
+
+msgid "Stalled after (days)"
+msgstr "Считать зависшими через (дней)"
+
+msgid "Items per group"
+msgstr "Записей в группе"
+
+msgid "To approve"
+msgstr "На утверждение"
+
+msgid "Assigned to me"
+msgstr "Назначены мне"
+
+msgid "To verify"
+msgstr "На проверку"
+
+msgid "Stalled"
+msgstr "Зависшие"
+
+msgid "Submit"
+msgstr "Отправить"
+
+msgid "Approve"
+msgstr "Утвердить"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Approve (retroactive)"
+msgstr "Утвердить (задним числом)"
+
+msgid "Start"
+msgstr "Начать"
+
+msgid "Send to verification"
+msgstr "Отправить на проверку"
+
+msgid "Send back"
+msgstr "Вернуть на доработку"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "A title is required."
+msgstr "Требуется заголовок."
+
+msgid "This change has already been approved."
+msgstr "Это изменение уже утверждено."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "Не завершены пункты чек-листа (выполнено или Н/П): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "Ветка «{name}» ещё не слита."
+
+msgid "The verifier must be different from the executor."
+msgstr "Проверяющий должен отличаться от исполнителя."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "Не завершены пункты проверки: {items}"
+
+msgid "An outcome is required."
+msgstr "Требуется результат."
+
+msgid "A closure summary is required."
+msgstr "Требуются итоги закрытия."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "Экстренное изменение должно быть утверждено до закрытия."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "Неизвестный переход: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "У вас нет прав на действие «{label}» для этого изменения."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "Действие «{label}» невозможно в статусе «{state}»."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "Для действия «{label}» требуется комментарий."
+
+msgid "Invalid status."
+msgstr "Недопустимый статус."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "Сейчас вы не можете обновить этот пункт чек-листа."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "Чтобы отметить пункт как выполненный, нужно подтверждение."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "Чтобы отметить пункт как неприменимый, нужна причина."
+
+msgid "You cannot change the branch of this change now."
+msgstr "Сейчас вы не можете сменить ветку этого изменения."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "Слитую ветку нельзя отвязать."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "Ветка отвязана: {name}"
+
+msgid "This change already has a branch."
+msgstr "У этого изменения уже есть ветка."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "Ветка создана: {name}"
+
+msgid "The branch has already been merged."
+msgstr "Ветка уже слита."
+
+msgid "The branch belongs to another change."
+msgstr "Ветка принадлежит другому изменению."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "Ветка привязана: {name}"
+
+msgid "Unknown branch action."
+msgstr "Неизвестное действие с веткой."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "Ветка «{name}» слита: к изменению привязано объектов: {count}."

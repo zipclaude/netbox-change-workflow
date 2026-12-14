@@ -1,0 +1,61 @@
+{
+  "name": "New VM",
+  "change_type": "normal",
+  "description": "Request, approval, build and verification of a new virtual machine.",
+  "title_template": "New VM – {A1} – {B1|short}",
+  "default_impact_analysis": "New system: no impact on existing services.",
+  "default_implementation_plan": "Create the VM in the change branch, install the OS, apply the baseline, enable monitoring and backup.",
+  "default_rollback_plan": "Delete the VM and discard the branch.",
+  "lists": [
+    {"name": "Operating systems", "values": ["Debian 13", "Ubuntu 24.04 LTS", "Windows Server 2025"]},
+    {"name": "Environments", "values": ["Production", "Test", "Development"]},
+    {"name": "Disk types", "values": ["NVMe", "SSD", "HDD"]},
+    {"name": "Disk connections", "values": ["SCSI", "SATA", "VirtIO"]},
+    {"name": "Yes / No", "values": ["Yes", "No"]}
+  ],
+  "questions": [
+    {"code": "A1", "section": "A. Request", "label": "Tenant", "type": "tenant", "required": true, "target": "tenant"},
+    {"code": "A2", "section": "A. Request", "label": "Ticket", "type": "text", "target": "ticket",
+     "help_text": "Reference of the request in the service desk, if any"},
+    {"code": "A3", "section": "A. Request", "label": "Urgency", "type": "urgency", "required": true, "target": "urgency"},
+    {"code": "B1", "section": "B. System", "label": "Purpose", "type": "text", "required": true,
+     "help_text": "What the VM is for, in a few words"},
+    {"code": "B2", "section": "B. System", "label": "Operating system", "type": "select", "list": "Operating systems",
+     "required": true},
+    {"code": "B3", "section": "B. System", "label": "Environment", "type": "select", "list": "Environments",
+     "required": true, "default": "Production"},
+    {"code": "B4", "section": "B. System", "label": "Cluster", "type": "cluster"},
+    {"code": "C1", "section": "C. Sizing", "label": "vCPU", "type": "integer", "required": true, "default": "2"},
+    {"code": "C2", "section": "C. Sizing", "label": "Memory (GB)", "type": "integer", "required": true, "default": "4"},
+    {"code": "C3", "section": "C. Sizing", "label": "Disks", "type": "table", "required": true, "target": "virtual_disks",
+     "help_text": "One disk per row: the first row is the system disk",
+     "table": {
+       "columns": [
+         {"name": "type", "label": "Type", "type": "select", "list": "Disk types", "required": true},
+         {"name": "connection", "label": "Connection", "type": "select", "list": "Disk connections"},
+         {"name": "gb", "label": "Size (GB)", "type": "integer", "required": true, "suffix": "GB"},
+         {"name": "mount", "label": "Mount / letter / use", "type": "text"},
+         {"name": "description", "label": "Description", "type": "text"}
+       ],
+       "first_row": "System", "row_label": "Disk", "min_rows": 1, "max_rows": 16
+     }},
+    {"code": "D1", "section": "D. Operations", "label": "Backup required", "type": "select", "list": "Yes / No",
+     "required": true, "default": "Yes"},
+    {"code": "D2", "section": "D. Operations", "label": "Backup retention (days)", "type": "integer",
+     "condition": "D1 = Yes", "required": true, "default": "30"}
+  ],
+  "items": [
+    {"code": "1.1", "phase": "1. Build", "title": "Create the VM in the change branch", "performer": "executor",
+     "instructions": "Create the VM record and its interfaces and IP addresses in the branch linked to the change; create the disks from the request.",
+     "evidence_required": true, "evidence_hint": "VM name", "evidence_validator": "hostname"},
+    {"code": "1.2", "phase": "1. Build", "title": "Install the operating system and apply the baseline",
+     "performer": "executor", "evidence_required": false},
+    {"code": "2.1", "phase": "2. Operations", "title": "Enable the backup job", "performer": "executor",
+     "evidence_required": true, "evidence_hint": "Backup job name", "na_when": "D1 = No"},
+    {"code": "2.2", "phase": "2. Operations", "title": "Add the VM to monitoring", "performer": "executor",
+     "evidence_required": false},
+    {"code": "3.1", "phase": "3. Verification", "title": "Check that NetBox matches the hypervisor",
+     "performer": "verifier", "evidence_required": true,
+     "evidence_hint": "Name, vCPU, memory and disks compared with the hypervisor"}
+  ]
+}

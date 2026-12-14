@@ -1,0 +1,226 @@
+# NetBox Change Workflow
+
+A [NetBox](https://github.com/netbox-community/netbox) plugin for IT change management:
+change requests created from templates, with a request form, a checklist, approval,
+execution and four-eyes verification, all inside NetBox and linked to the objects
+they touch.
+
+Optional integration with [netbox-branching](https://github.com/netboxlabs/netbox-branching):
+a change can own a branch, the branch can be merged only while the change is being
+executed, and the objects created or modified in it are linked to the change at merge.
+
+## Features
+
+- **Change templates**: kinds of change (normal, standard, emergency) with a checklist,
+  default impact analysis, implementation and rollback plans, and a title template.
+- **Request form**: per-template questions grouped in sections (text, number, date,
+  selection from a choice list, NetBox objects such as tenant, site, cluster, VLAN,
+  prefix and user, and tables with repeated rows), with "shown only if" conditions.
+  The form re-renders through NetBox's own HTMX mechanism: no custom JavaScript.
+- **Checklist**: each change copies the checklist of its template. Items are done
+  (with evidence, optionally validated by a regular expression), not applicable
+  (with a reason, or automatically from the answers) or failed.
+- **Workflow**: `draft → requested → approved → executing → verifying → closed`,
+  plus `rejected` and `cancelled`. Emergency changes are approved retroactively.
+  Whoever executed checklist items cannot verify the change (four-eyes principle).
+- **Roles**: requester, approver, executor and verifier, mapped to NetBox groups in
+  the plugin configuration, on top of NetBox object permissions with the custom
+  actions `approve`, `execute` and `verify`.
+- **Linked objects**: VMs, devices, tenants, sites, clusters, prefixes, IP addresses
+  and VLANs created, modified, removed or involved in a change; a "Changes" panel on
+  their pages.
+- **Notifications**: NetBox in-app notifications with their own event types, and
+  optionally email.
+- **Secret filter**: free text that looks like a credential (passwords, private
+  keys, API tokens) is rejected; only references to a vault entry are accepted.
+- **Print view**: a self-contained record of the change (checklist with evidence,
+  approvals, objects, journal) for audits.
+- **Dashboard widget** "My changes": to approve, assigned to me, to verify, stalled.
+- **VM disks from the request**: a disk table in the request creates the virtual
+  disks of the VM inside the change's branch.
+- **REST API** for changes, workflow transitions, templates, questions and choice lists.
+- Translated into all the languages shipped with NetBox.
+
+## Compatibility
+
+| NetBox version | Plugin version |
+|----------------|----------------|
+| 4.7.x          | 0.3.x          |
+
+Python 3.12 or later. No dependencies beyond NetBox; netbox-branching (1.2 or later)
+is optional.
+
+## Installing
+
+The plugin is not published on PyPI yet: install it from this repository.
+
+```shell
+cd /opt/netbox
+sudo git clone https://github.com/zipclaude/netbox-change-workflow.git plugins-src/netbox-change-workflow
+sudo /opt/netbox/venv/bin/pip install /opt/netbox/plugins-src/netbox-change-workflow
+```
+
+So that NetBox's `upgrade.sh`, which rebuilds the virtual environment, reinstalls the
+plugin, add it to `local_requirements.txt`:
+
+```shell
+echo /opt/netbox/plugins-src/netbox-change-workflow | sudo tee -a /opt/netbox/local_requirements.txt
+```
+
+Enable the plugin in `configuration.py` (see [Configuration](#configuration)):
+
+```python
+PLUGINS = [
+    'netbox_change_workflow',
+]
+```
+
+Apply the migrations, collect the static files and restart NetBox:
+
+```shell
+cd /opt/netbox/netbox
+sudo /opt/netbox/venv/bin/python manage.py migrate netbox_change_workflow
+sudo /opt/netbox/venv/bin/python manage.py collectstatic --no-input
+sudo systemctl restart netbox netbox-rq
+```
+
+Then create the role permissions and import a template (see [Management commands](#management-commands)):
+
+```shell
+sudo /opt/netbox/venv/bin/python manage.py setup_workflow_permissions
+sudo /opt/netbox/venv/bin/python manage.py import_change_template /opt/netbox/plugins-src/netbox-change-workflow/examples/new-vm.json
+```
+
+## Configuration
+
+All settings are optional; the values below are the defaults unless noted.
+
+```python
+PLUGINS_CONFIG = {
+    'netbox_change_workflow': {
+        # Workflow roles -> NetBox groups. A role with groups restricts its permission
+        # action to their members (the object permission is still required) and receives
+        # the notifications of that role. A role without groups adds no restriction.
+        # requester = add/change, approver = approve, executor = execute, verifier = verify.
+        'role_groups': {},  # e.g. {'approver': ['Change managers'], 'executor': ['Operators'], ...}
+
+        # Named evidence validators, referenced by checklist items (evidence_validator).
+        # The evidence must match the pattern (full match, surrounding blanks ignored).
+        'evidence_validators': {},  # e.g. {'hostname': {'pattern': r'[a-z][a-z0-9-]{2,14}',
+                                    #                    'message': 'Not a valid host name'}}
+
+        # Extra regular expressions rejected as credentials (built-in ones in secret_filter.py).
+        'secret_patterns': [],
+        # Words that turn "password: <word> ..." into a reference instead of a secret;
+        # a trailing * matches any word starting with it.
+        'secret_reference_words': ['in', 'see', 'vault*', 'ref*'],
+
+        # Also send the notifications by email (NetBox EMAIL settings, the users' addresses).
+        'email_notifications': False,
+
+        # Custom fields of virtual disks filled when the disks are created from the request.
+        # Missing custom fields are skipped. Defaults:
+        'virtual_disk_fields': {'system': 'system_disk', 'type': 'disk_type',
+                                'connection': 'disk_connection', 'usage': 'disk_usage'},
+    },
+}
+```
+
+Users who pick an assignee or link objects need the `view` permission on users and on
+the linked object types: NetBox selectors only offer what the user can see.
+`setup_workflow_permissions` grants these to the role groups.
+
+## Usage
+
+### Request form and conditions
+
+A template can define questions, each with a code (`A1`, `B2`…), a section and a type.
+Choice lists are data (menu **Changes → Choice lists**): inactive values are no longer
+offered, existing answers keep them.
+
+Conditions decide whether a question is shown and whether a checklist item becomes
+not applicable automatically:
+
+| Condition      | Meaning                                       |
+|----------------|-----------------------------------------------|
+| `B10 = Yes`    | equal (for a multi-valued answer: contains)   |
+| `D7 ≠ None`    | different (`!=` is accepted as well)          |
+| `B5 empty`     | not answered (`vuoto` is accepted as well)    |
+| `B5 not empty` | answered (`non vuoto` is accepted as well)    |
+
+An unanswered or hidden question makes `=` and `≠` false. Conditions outside this
+grammar are kept as text and the item stays manual.
+
+Answers are stored in the change, validated by the API as well, and can fill change
+fields (tenant, ticket, urgency, impact) and the title (`title_template`, with `{A1}`
+or `{A1|short}`). They can be changed until the change is approved.
+
+### netbox-branching
+
+Plugin models are never branched: changes, checklists and their journal always live
+in main. A change can have one branch, created from the change page (named
+`chg-NNNNNN-<title>`) or linked while drafting, so the approver can review the exact
+changes. Then:
+
+- the branch can be **merged only while the change is executing** (the merge button
+  explains why it is refused otherwise);
+- the change cannot be sent to verification until its branch is merged;
+- at merge, the objects created, modified or removed in the branch are linked to
+  the change automatically, with a journal entry.
+
+### VM disks from the request
+
+A table question with the target "Disks of the VM" holds one row per disk, the first
+being the system disk. Columns, by name: `gb` (size in GB), `type`, `connection`,
+`mount` and `description`. While the change is executing, an executor picks the VM
+(those created in the change's branch come first) and the disks are created inside
+the branch as "Hard disk 1…N", with the custom fields of `virtual_disk_fields` (select
+values are matched by label). Existing disks are left untouched.
+
+### Management commands
+
+| Command | Purpose |
+|---------|---------|
+| `import_change_template FILE [--prune] [--dry-run]` | Create or update a template, its questions, choice lists and checklist from a JSON file. The format is documented in the command; see [examples/new-vm.json](examples/new-vm.json). |
+| `setup_workflow_permissions [--dry-run] [--no-lookups]` | Create or update the object permissions "Change workflow – <role>" for the groups in `role_groups`. |
+| `cleanup_before_uninstall [--dry-run]` | Delete the notifications, subscriptions, bookmarks, journal entries, tags and permissions that point to plugin objects. Run it before `migrate netbox_change_workflow zero` when uninstalling: otherwise NetBox pages listing those records fail. |
+
+### REST API
+
+Endpoints under `/api/plugins/change-workflow/`: changes, checklist items, approvals,
+change objects, templates, template items, questions, choice lists and choice list
+items. Workflow actions on a change:
+
+- `POST changes/{id}/transition/` `{"transition": "submit", "comment": "…"}`; transitions:
+  `submit`, `approve`, `reject`, `approve_late` (emergency), `start`, `start_preauthorized`
+  (standard and emergency), `to_verification`, `send_back`, `close` (with `outcome` and
+  `closure_summary`), `cancel`
+- `POST changes/{id}/branch/` `{"action": "create" | "link" | "unlink", "branch": <id>}`
+- `POST changes/{id}/create-disks/` `{"virtual_machine": <id in the branch>}`
+
+## Uninstalling
+
+```shell
+cd /opt/netbox/netbox
+sudo /opt/netbox/venv/bin/python manage.py cleanup_before_uninstall
+sudo /opt/netbox/venv/bin/python manage.py migrate netbox_change_workflow zero
+```
+
+Then remove the plugin from `PLUGINS`, `PLUGINS_CONFIG` and `local_requirements.txt`,
+run `pip uninstall netbox-change-workflow` and restart NetBox. The changelog of the
+plugin objects is kept.
+
+## Translations
+
+English is the source language. Translations ship for all the languages included in
+NetBox: Chinese, Czech, Danish, Dutch, French, German, Italian, Japanese, Korean,
+Latvian, Polish, Portuguese, Russian, Spanish, Turkish and Ukrainian. Corrections are
+welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for running the tests and updating the translations.
+
+## License
+
+Copyright 2026 Flavio Visentin. Licensed under the [Apache License 2.0](LICENSE).

@@ -1,0 +1,1116 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "Bir tablo için \"columns\" listesi gerekir."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "Her sütunun benzersiz bir \"name\" değeri olmalıdır."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "Sütun {name}: tür text, integer veya select olmalıdır."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "Sütun {name}: select için \"choices\" veya \"list\" gerekir."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "Sütun {name}: bilinmeyen liste {list}."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "Sütun {name}: geçersiz desen."
+
+msgid "Add row"
+msgstr "Satır ekle"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: \"{column}\" zorunludur."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: \"{column}\" pozitif bir sayı olmalıdır."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: \"{value}\", \"{column}\" için geçerli bir seçenek değil."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: \"{column}\" bir kimlik bilgisine benziyor."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "En az ilk satırı doldurun ({label})."
+
+msgid "Answers must be an object {code: value}."
+msgstr "Yanıtlar {code: value} biçiminde bir nesne olmalıdır."
+
+msgid "Unknown question."
+msgstr "Bilinmeyen soru."
+
+msgid "A table answer must be a list of rows."
+msgstr "Tablo yanıtı bir satır listesi olmalıdır."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "Talepten ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"Dal, durumu \"{status}\" olan {change} değişikliğine ait: yalnızca "
+"değişiklik uygulanırken birleştirilebilir."
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Standard"
+msgstr "Standart"
+
+msgid "Emergency"
+msgstr "Acil"
+
+msgid "Draft"
+msgstr "Taslak"
+
+msgid "Requested"
+msgstr "Talep edildi"
+
+msgid "Approved"
+msgstr "Onaylandı"
+
+msgid "Rejected"
+msgstr "Reddedildi"
+
+msgid "Executing"
+msgstr "Uygulanıyor"
+
+msgid "Verifying"
+msgstr "Doğrulanıyor"
+
+msgid "Closed"
+msgstr "Kapatıldı"
+
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+msgid "Successful"
+msgstr "Başarılı"
+
+msgid "Failed (rolled back)"
+msgstr "Başarısız (geri alındı)"
+
+msgid "Executor"
+msgstr "Uygulayıcı"
+
+msgid "Verifier"
+msgstr "Doğrulayıcı"
+
+msgid "To do"
+msgstr "Yapılacak"
+
+msgid "Done"
+msgstr "Yapıldı"
+
+msgid "Not applicable"
+msgstr "Uygulanamaz"
+
+msgid "Failed"
+msgstr "Başarısız"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "Düşük"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "Orta"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "Yüksek"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "Düşük"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "Orta"
+
+msgctxt "impact"
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Critical"
+msgstr "Kritik"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Medium"
+msgstr "Orta"
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "Planning"
+msgstr "Planlı"
+
+msgid "Created"
+msgstr "Oluşturuldu"
+
+msgid "Modified"
+msgstr "Değiştirildi"
+
+msgid "Removed"
+msgstr "Kaldırıldı"
+
+msgid "Involved"
+msgstr "Etkilenen"
+
+msgid "Short text"
+msgstr "Kısa metin"
+
+msgid "Long text"
+msgstr "Uzun metin"
+
+msgid "Number"
+msgstr "Sayı"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Selection"
+msgstr "Seçim"
+
+msgid "Multiple selection"
+msgstr "Çoklu seçim"
+
+msgid "Urgency"
+msgstr "Aciliyet"
+
+msgid "Tenant"
+msgstr "Kiracı"
+
+msgid "Site"
+msgstr "Site"
+
+msgid "Cluster"
+msgstr "Küme"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "Önek"
+
+msgid "User"
+msgstr "Kullanıcı"
+
+msgid "Table (repeated rows)"
+msgstr "Tablo (tekrarlanan satırlar)"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Impact"
+msgstr "Etki"
+
+msgid "Disks of the VM (table)"
+msgstr "VM diskleri (tablo)"
+
+msgid "Change template"
+msgstr "Değişiklik şablonu"
+
+msgid "Default texts"
+msgstr "Varsayılan metinler"
+
+msgid "Template"
+msgstr "Şablon"
+
+msgid "Item"
+msgstr "Madde"
+
+msgid "Execution"
+msgstr "Uygulama"
+
+msgid "Assignee"
+msgstr "Atanan kişi"
+
+msgid "Change"
+msgstr "Değişiklik"
+
+msgid "Priority and schedule"
+msgstr "Öncelik ve zamanlama"
+
+msgid "Plans"
+msgstr "Planlar"
+
+msgid "Left empty, the template text is used"
+msgstr "Boş bırakılırsa şablon metni kullanılır"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "Boş bırakılırsa yanıtlardan oluşturulur"
+
+msgid "Attributes"
+msgstr "Öznitelikler"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Requester"
+msgstr "Talep eden"
+
+msgid "Virtual machine"
+msgstr "Sanal makine"
+
+msgid "Device"
+msgstr "Cihaz"
+
+msgid "IP address"
+msgstr "IP adresi"
+
+msgid "Object (choose one)"
+msgstr "Nesne (birini seçin)"
+
+msgid "Choose exactly one object."
+msgstr "Tam olarak bir nesne seçin."
+
+msgid "Choice list"
+msgstr "Seçenek listesi"
+
+msgid "Value"
+msgstr "Değer"
+
+msgid "Question"
+msgstr "Soru"
+
+msgid "Answer"
+msgstr "Yanıt"
+
+msgid "name"
+msgstr "isim"
+
+msgid "change type"
+msgstr "değişiklik türü"
+
+msgid "description"
+msgstr "açıklama"
+
+msgid "active"
+msgstr "aktif"
+
+msgid "title template"
+msgstr "başlık şablonu"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"Boş bırakıldığında yanıtlardan oluşturulan başlık, örn. \"Yeni VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" \" – \" öncesindeki metni tutar"
+
+msgid "default impact analysis"
+msgstr "varsayılan etki analizi"
+
+msgid "default implementation plan"
+msgstr "varsayılan uygulama planı"
+
+msgid "default rollback plan"
+msgstr "varsayılan geri alma planı"
+
+msgid "comments"
+msgstr "yorumlar"
+
+msgid "change template"
+msgstr "değişiklik şablonu"
+
+msgid "change templates"
+msgstr "değişiklik şablonları"
+
+msgid "phase"
+msgstr "faz"
+
+msgid "code"
+msgstr "kod"
+
+msgid "title"
+msgstr "başlık"
+
+msgid "instructions"
+msgstr "talimatlar"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "Nasıl yapılacağı veya bir referans (Markdown)"
+
+msgid "evidence required"
+msgstr "kanıt zorunlu"
+
+msgid "expected evidence"
+msgstr "beklenen kanıt"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "Kanıtın neyi göstermesi gerektiği (ipucu olarak gösterilir)"
+
+msgid "evidence validator"
+msgstr "kanıt doğrulayıcısı"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "Eklenti yapılandırmasındaki bir doğrulayıcının adı (örn. \"hostname\")"
+
+msgid "not applicable when"
+msgstr "uygulanamaz koşulu"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr ""
+"Maddeyi uygulanamaz yapan, talep yanıtlarına ilişkin koşul (örn. \"E1 = No\")"
+
+msgid "performed by"
+msgstr "gerçekleştiren"
+
+msgid "position"
+msgstr "pozisyon"
+
+msgid "template"
+msgstr "şablon"
+
+msgid "checklist template item"
+msgstr "kontrol listesi şablonu maddesi"
+
+msgid "checklist template items"
+msgstr "kontrol listesi şablonu maddeleri"
+
+msgid "status"
+msgstr "durum"
+
+msgid "requester"
+msgstr "talep eden"
+
+msgid "assignee"
+msgstr "atanan kişi"
+
+msgid "tenant"
+msgstr "kiracı"
+
+msgid "ticket"
+msgstr "ticket"
+
+msgid "urgency"
+msgstr "aciliyet"
+
+msgid "impact"
+msgstr "etki"
+
+msgid "planned start"
+msgstr "planlanan başlangıç"
+
+msgid "planned end"
+msgstr "planlanan bitiş"
+
+msgid "impact analysis"
+msgstr "etki analizi"
+
+msgid "implementation plan"
+msgstr "uygulama planı"
+
+msgid "rollback plan"
+msgstr "geri alma planı"
+
+msgid "closure summary"
+msgstr "kapanış özeti"
+
+msgid "outcome"
+msgstr "sonuç"
+
+msgid "answers"
+msgstr "yanıtlar"
+
+msgid "branch"
+msgstr "dal"
+
+msgid "branch name"
+msgstr "dal adı"
+
+msgid "change"
+msgstr "değişiklik"
+
+msgid "changes"
+msgstr "değişiklikler"
+
+msgid "A change in a final state cannot be modified."
+msgstr "Son durumdaki bir değişiklik düzenlenemez."
+
+msgid "The planned end precedes the planned start."
+msgstr "Planlanan bitiş, planlanan başlangıçtan önce."
+
+msgid "done by"
+msgstr "yapan"
+
+msgid "done at"
+msgstr "yapılma zamanı"
+
+msgid "evidence"
+msgstr "kanıt"
+
+msgid "reason for N/A"
+msgstr "U/D nedeni"
+
+msgid "automatic N/A"
+msgstr "otomatik U/D"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "Yanıtlara ilişkin kendi koşuluyla uygulanamaz olarak işaretlendi"
+
+msgid "checklist item"
+msgstr "kontrol listesi maddesi"
+
+msgid "checklist items"
+msgstr "kontrol listesi maddeleri"
+
+msgid "approver"
+msgstr "onaylayan"
+
+msgid "decision"
+msgstr "karar"
+
+msgid "comment"
+msgstr "yorum"
+
+msgid "approval"
+msgstr "onay"
+
+msgid "approvals"
+msgstr "onaylar"
+
+msgid "object type"
+msgstr "nesne türü"
+
+msgid "object ID"
+msgstr "nesne kimliği"
+
+msgid "object"
+msgstr "nesne"
+
+msgid "role"
+msgstr "rol"
+
+msgid "change object"
+msgstr "değişiklik nesnesi"
+
+msgid "change objects"
+msgstr "değişiklik nesneleri"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "Son durumdaki bir değişikliğe nesne bağlanamaz."
+
+msgid "The object does not exist."
+msgstr "Nesne mevcut değil."
+
+msgid "choice list"
+msgstr "seçenek listesi"
+
+msgid "choice lists"
+msgstr "seçenek listeleri"
+
+msgid "value"
+msgstr "değer"
+
+msgid "Where the value comes from, or notes"
+msgstr "Değerin nereden geldiği veya notlar"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr "Aktif olmayan değerler artık sunulmaz; mevcut yanıtlar bunları korur"
+
+msgid "choice list item"
+msgstr "seçenek listesi değeri"
+
+msgid "choice list items"
+msgstr "seçenek listesi değerleri"
+
+msgid "section"
+msgstr "bölüm"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr ""
+"Koşullarda ve başlık şablonunda kullanılan kısa tanımlayıcı (örn. \"B3\")"
+
+msgid "label"
+msgstr "etiket"
+
+msgid "help text"
+msgstr "yardım metni"
+
+msgid "type"
+msgstr "tür"
+
+msgid "choices"
+msgstr "seçenekler"
+
+msgid "One value per line, when no choice list is used"
+msgstr "Seçenek listesi kullanılmadığında her satıra bir değer"
+
+msgid "table definition"
+msgstr "tablo tanımı"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"\"table\" soruları için: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" veya \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "zorunlu"
+
+msgid "default"
+msgstr "varsayılan"
+
+msgid "shown only if"
+msgstr "yalnızca şu durumda göster"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "Örn. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\" (boş değil)"
+
+msgid "change field"
+msgstr "değişiklik alanı"
+
+msgid "Copy the answer into this field of the change"
+msgstr "Yanıtı değişikliğin bu alanına kopyala"
+
+msgid "template question"
+msgstr "şablon sorusu"
+
+msgid "template questions"
+msgstr "şablon soruları"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "Bir seçim için seçenek listesi veya satır içi seçenekler gerekir."
+
+msgid "The disks of the VM come from a table question."
+msgstr "VM diskleri bir tablo sorusundan gelir."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"Koşul anlaşılamadı: \"CODE = değer\", \"CODE ≠ değer\", \"CODE empty\" (boş) "
+"veya \"CODE not empty\" (boş değil) kullanın."
+
+msgid "Changes"
+msgstr "Değişiklikler"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Linked objects"
+msgstr "Bağlı nesneler"
+
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+msgid "Change templates"
+msgstr "Değişiklik şablonları"
+
+msgid "Template questions"
+msgstr "Şablon soruları"
+
+msgid "Checklist template items"
+msgstr "Kontrol listesi şablonu maddeleri"
+
+msgid "Choice lists"
+msgstr "Seçenek listeleri"
+
+msgid "Change awaiting approval"
+msgstr "Onay bekleyen değişiklik"
+
+msgid "Change approved"
+msgstr "Değişiklik onaylandı"
+
+msgid "Change rejected"
+msgstr "Değişiklik reddedildi"
+
+msgid "Change assigned to you"
+msgstr "Size atanan değişiklik"
+
+msgid "Change awaiting verification"
+msgstr "Doğrulama bekleyen değişiklik"
+
+msgid "Change sent back"
+msgstr "Değişiklik geri gönderildi"
+
+msgid "Change closed"
+msgstr "Değişiklik kapatıldı"
+
+msgid "Change cancelled"
+msgstr "Değişiklik iptal edildi"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"Bu metin bir kimlik bilgisi içeriyor gibi görünüyor: yalnızca parola "
+"kasasındaki kayda bir referans yazın, sırrın kendisini asla yazmayın."
+
+msgid "Name"
+msgstr "İsim"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Items"
+msgstr "Maddeler"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "Performed by"
+msgstr "Gerçekleştiren"
+
+msgid "Evidence"
+msgstr "Kanıt"
+
+msgid "Priority"
+msgstr "Öncelik"
+
+msgid "Outcome"
+msgstr "Sonuç"
+
+msgid "Object"
+msgstr "Nesne"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "deleted"
+msgstr "silindi"
+
+msgid "Values"
+msgstr "Değerler"
+
+msgid "Label"
+msgstr "Etiket"
+
+msgid "Required"
+msgstr "Zorunlu"
+
+msgid "Shown only if"
+msgstr "Yalnızca şu durumda göster"
+
+msgid "Change field"
+msgstr "Değişiklik alanı"
+
+msgid "Print"
+msgstr "Yazdır"
+
+msgid "Workflow"
+msgstr "İş akışı"
+
+msgid "Comment"
+msgstr "Yorum"
+
+msgid "Required to reject, send back or cancel"
+msgstr "Reddetmek, geri göndermek veya iptal etmek için zorunlu"
+
+msgid "Closure summary"
+msgstr "Kapanış özeti"
+
+msgid "Planned"
+msgstr "Planlanan"
+
+msgid "Branch"
+msgstr "Dal"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s değişiklik henüz birleştirilmedi"
+msgstr[1] "%(counter)s değişiklik henüz birleştirilmedi"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "dalda çalışmak için dal seçiciden dalı etkinleştirin"
+
+msgid "Merged"
+msgstr "Birleştirildi"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "Yalnızca değişiklik uygulanırken birleştirilebilir."
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Create branch"
+msgstr "Dal oluştur"
+
+msgid "Link"
+msgstr "Bağla"
+
+msgid "Unlink"
+msgstr "Bağlantıyı kaldır"
+
+msgid "Disks of the VM"
+msgstr "VM diskleri"
+
+msgid "created in the branch"
+msgstr "dalda oluşturuldu"
+
+msgid "Create disks in the branch"
+msgstr "Diskleri dalda oluştur"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "Zaten mevcut olan diskler (aynı isimli) değiştirilmez."
+
+msgid "Approvals"
+msgstr "Onaylar"
+
+msgid "Objects"
+msgstr "Nesneler"
+
+msgid "Link object"
+msgstr "Nesne bağla"
+
+msgid "Request"
+msgstr "Talep"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "Impact analysis"
+msgstr "Etki analizi"
+
+msgid "Implementation plan"
+msgstr "Uygulama planı"
+
+msgid "Rollback plan"
+msgstr "Geri alma planı"
+
+msgid "Checklist"
+msgstr "Kontrol listesi"
+
+msgid "No checklist items"
+msgstr "Kontrol listesi maddesi yok"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"Yazdırmak veya PDF olarak kaydetmek için tarayıcının yazdırma komutunu "
+"(Ctrl+P) kullanın."
+
+msgid "Last updated"
+msgstr "Son güncelleme"
+
+msgid "Decision"
+msgstr "Karar"
+
+msgid "Approver"
+msgstr "Onaylayan"
+
+msgid "Evidence / reason"
+msgstr "Kanıt / neden"
+
+msgid "By"
+msgstr "Yapan"
+
+msgid "verifier"
+msgstr "doğrulayıcı"
+
+msgid "Journal"
+msgstr "Günlük"
+
+msgid "Entry"
+msgstr "Kayıt"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Yazdırılma: %(now)s, yazdıran: %(user)s"
+
+msgid "Title template"
+msgstr "Başlık şablonu"
+
+msgid "Request form"
+msgstr "Talep formu"
+
+msgid "Add question"
+msgstr "Soru ekle"
+
+msgid "Add item"
+msgstr "Madde ekle"
+
+msgid "Checklist template item"
+msgstr "Kontrol listesi şablonu maddesi"
+
+msgid "Phase"
+msgstr "Faz"
+
+msgid "Evidence required"
+msgstr "Kanıt zorunlu"
+
+msgid "Expected evidence"
+msgstr "Beklenen kanıt"
+
+msgid "Evidence validator"
+msgstr "Kanıt doğrulayıcısı"
+
+msgid "Not applicable when"
+msgstr "Uygulanamaz koşulu"
+
+msgid "Position"
+msgstr "Pozisyon"
+
+msgid "Instructions"
+msgstr "Talimatlar"
+
+msgid "Used by"
+msgstr "Kullanan"
+
+msgid "Add value"
+msgstr "Değer ekle"
+
+msgid "N/A when"
+msgstr "U/D koşulu"
+
+msgid "N/A"
+msgstr "U/D"
+
+msgid "automatic"
+msgstr "otomatik"
+
+msgid "Reason for N/A"
+msgstr "U/D nedeni"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Link to a change"
+msgstr "Bir değişikliğe bağla"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "Son %(shown)s / %(total)s"
+
+msgid "all"
+msgstr "tümü"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr ""
+"Bilinmeyen kanıt doğrulayıcısı \"{name}\": eklenti yapılandırmasını kontrol "
+"edin."
+
+msgid "The evidence does not match the required format."
+msgstr "Kanıt gerekli biçime uymuyor."
+
+msgid "Other answers"
+msgstr "Diğer yanıtlar"
+
+msgid "Only the requester groups may open a change."
+msgstr "Değişiklik yalnızca talep eden grupları tarafından açılabilir."
+
+msgid "Change updated."
+msgstr "Değişiklik güncellendi."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr "Son durumdaki bir değişikliğin nesnelerinin bağlantısı kaldırılamaz."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "Oluşturulan diskler: {created}; zaten mevcut: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr ""
+"Diskler, değişiklik uygulanırken bir uygulayıcı tarafından oluşturulabilir."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr ""
+"Değişikliğin hazır bir dala ihtiyacı var: diskler bu dalın içinde "
+"oluşturulur."
+
+msgid "The request has no disks."
+msgstr "Talepte disk yok."
+
+msgid "Virtual machine not found in the branch."
+msgstr "Sanal makine dalda bulunamadı."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "Bu VM için sanal disk oluşturma yetkiniz yok."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr "Talepten \"{branch}\" dalında {vm} için oluşturulan diskler: {disks}"
+
+msgid "My changes"
+msgstr "Değişikliklerim"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "Onaylanacak, bana atanan, doğrulanacak ve takılıp kalan değişiklikler"
+
+msgid "Stalled after (days)"
+msgstr "Takılmış sayılma süresi (gün)"
+
+msgid "Items per group"
+msgstr "Grup başına madde"
+
+msgid "To approve"
+msgstr "Onaylanacak"
+
+msgid "Assigned to me"
+msgstr "Bana atanan"
+
+msgid "To verify"
+msgstr "Doğrulanacak"
+
+msgid "Stalled"
+msgstr "Takılıp kalan"
+
+msgid "Submit"
+msgstr "Gönder"
+
+msgid "Approve"
+msgstr "Onayla"
+
+msgid "Reject"
+msgstr "Reddet"
+
+msgid "Approve (retroactive)"
+msgstr "Onayla (geriye dönük)"
+
+msgid "Start"
+msgstr "Başlat"
+
+msgid "Send to verification"
+msgstr "Doğrulamaya gönder"
+
+msgid "Send back"
+msgstr "Geri gönder"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "A title is required."
+msgstr "Başlık zorunludur."
+
+msgid "This change has already been approved."
+msgstr "Bu değişiklik zaten onaylandı."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "Tamamlanmamış kontrol listesi maddeleri (yapıldı veya U/D): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "\"{name}\" dalı henüz birleştirilmedi."
+
+msgid "The verifier must be different from the executor."
+msgstr "Doğrulayıcı, uygulayıcıdan farklı olmalıdır."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "Tamamlanmamış doğrulama maddeleri: {items}"
+
+msgid "An outcome is required."
+msgstr "Sonuç zorunludur."
+
+msgid "A closure summary is required."
+msgstr "Kapanış özeti zorunludur."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "Acil bir değişiklik kapatılmadan önce onaylanmalıdır."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "Bilinmeyen geçiş: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "Bu değişiklikte \"{label}\" işlemini yapma yetkiniz yok."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "\"{label}\" işlemi \"{state}\" durumunda mümkün değil."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "\"{label}\" işlemi için yorum zorunludur."
+
+msgid "Invalid status."
+msgstr "Geçersiz durum."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "Bu kontrol listesi maddesini şu anda güncelleyemezsiniz."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "Bu maddeyi yapıldı olarak işaretlemek için kanıt gerekir."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "Bu maddeyi uygulanamaz olarak işaretlemek için neden gerekir."
+
+msgid "You cannot change the branch of this change now."
+msgstr "Bu değişikliğin dalını şu anda değiştiremezsiniz."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "Birleştirilmiş bir dalın bağlantısı kaldırılamaz."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "Dal bağlantısı kaldırıldı: {name}"
+
+msgid "This change already has a branch."
+msgstr "Bu değişikliğin zaten bir dalı var."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "Dal oluşturuldu: {name}"
+
+msgid "The branch has already been merged."
+msgstr "Dal zaten birleştirildi."
+
+msgid "The branch belongs to another change."
+msgstr "Dal başka bir değişikliğe ait."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "Dal bağlandı: {name}"
+
+msgid "Unknown branch action."
+msgstr "Bilinmeyen dal işlemi."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "\"{name}\" dalı birleştirildi: değişikliğe {count} nesne bağlandı."

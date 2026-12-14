@@ -1,0 +1,1129 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "Een tabel heeft een lijst \"columns\" nodig."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "Elke kolom heeft een unieke \"name\" nodig."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "Kolom {name}: het type moet text, integer of select zijn."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "Kolom {name}: een select heeft \"choices\" of \"list\" nodig."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "Kolom {name}: onbekende lijst {list}."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "Kolom {name}: ongeldig patroon."
+
+msgid "Add row"
+msgstr "Rij toevoegen"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: \"{column}\" is verplicht."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: \"{column}\" moet een positief getal zijn."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: \"{value}\" is geen geldige keuze voor \"{column}\"."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: \"{column}\" lijkt een inloggegeven te bevatten."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "Vul ten minste de eerste rij in ({label})."
+
+msgid "Answers must be an object {code: value}."
+msgstr "Antwoorden moeten een object {code: waarde} zijn."
+
+msgid "Unknown question."
+msgstr "Onbekende vraag."
+
+msgid "A table answer must be a list of rows."
+msgstr "Een tabelantwoord moet een lijst met rijen zijn."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "Uit de aanvraag ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"De branch hoort bij {change}, die de status \"{status}\" heeft: deze kan "
+"alleen worden samengevoegd terwijl de change wordt uitgevoerd."
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Standard"
+msgstr "Standaard"
+
+msgid "Emergency"
+msgstr "Spoed"
+
+msgid "Draft"
+msgstr "Concept"
+
+msgid "Requested"
+msgstr "Aangevraagd"
+
+msgid "Approved"
+msgstr "Goedgekeurd"
+
+msgid "Rejected"
+msgstr "Afgewezen"
+
+msgid "Executing"
+msgstr "In uitvoering"
+
+msgid "Verifying"
+msgstr "In verificatie"
+
+msgid "Closed"
+msgstr "Gesloten"
+
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+msgid "Successful"
+msgstr "Geslaagd"
+
+msgid "Failed (rolled back)"
+msgstr "Mislukt (teruggedraaid)"
+
+msgid "Executor"
+msgstr "Uitvoerder"
+
+msgid "Verifier"
+msgstr "Controleur"
+
+msgid "To do"
+msgstr "Te doen"
+
+msgid "Done"
+msgstr "Gedaan"
+
+msgid "Not applicable"
+msgstr "Niet van toepassing"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "Laag"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "Hoog"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "Laag"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgctxt "impact"
+msgid "High"
+msgstr "Hoog"
+
+msgid "Critical"
+msgstr "Kritiek"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Planning"
+msgstr "Planning"
+
+msgid "Created"
+msgstr "Aangemaakt"
+
+msgid "Modified"
+msgstr "Gewijzigd"
+
+msgid "Removed"
+msgstr "Verwijderd"
+
+msgid "Involved"
+msgstr "Betrokken"
+
+msgid "Short text"
+msgstr "Korte tekst"
+
+msgid "Long text"
+msgstr "Lange tekst"
+
+msgid "Number"
+msgstr "Getal"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Selection"
+msgstr "Keuze"
+
+msgid "Multiple selection"
+msgstr "Meervoudige keuze"
+
+msgid "Urgency"
+msgstr "Urgentie"
+
+msgid "Tenant"
+msgstr "Tenant"
+
+msgid "Site"
+msgstr "Site"
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "Prefix"
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "Table (repeated rows)"
+msgstr "Tabel (herhaalde rijen)"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Impact"
+msgstr "Impact"
+
+msgid "Disks of the VM (table)"
+msgstr "Schijven van de VM (tabel)"
+
+msgid "Change template"
+msgstr "Changesjabloon"
+
+msgid "Default texts"
+msgstr "Standaardteksten"
+
+msgid "Template"
+msgstr "Sjabloon"
+
+msgid "Item"
+msgstr "Item"
+
+msgid "Execution"
+msgstr "Uitvoering"
+
+msgid "Assignee"
+msgstr "Behandelaar"
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Priority and schedule"
+msgstr "Prioriteit en planning"
+
+msgid "Plans"
+msgstr "Plannen"
+
+msgid "Left empty, the template text is used"
+msgstr "Indien leeg wordt de sjabloontekst gebruikt"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "Indien leeg wordt deze gegenereerd uit de antwoorden"
+
+msgid "Attributes"
+msgstr "Kenmerken"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Requester"
+msgstr "Aanvrager"
+
+msgid "Virtual machine"
+msgstr "Virtuele machine"
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "IP address"
+msgstr "IP-adres"
+
+msgid "Object (choose one)"
+msgstr "Object (kies er één)"
+
+msgid "Choose exactly one object."
+msgstr "Kies precies één object."
+
+msgid "Choice list"
+msgstr "Keuzelijst"
+
+msgid "Value"
+msgstr "Waarde"
+
+msgid "Question"
+msgstr "Vraag"
+
+msgid "Answer"
+msgstr "Antwoord"
+
+msgid "name"
+msgstr "naam"
+
+msgid "change type"
+msgstr "changetype"
+
+msgid "description"
+msgstr "omschrijving"
+
+msgid "active"
+msgstr "actief"
+
+msgid "title template"
+msgstr "titelsjabloon"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"Titel die uit de antwoorden wordt gegenereerd als het veld leeg is, bijv. "
+"\"Nieuwe VM – {A2} – {B3|short} ({C1|short})\"; \"|short\" behoudt de tekst "
+"vóór \" – \""
+
+msgid "default impact analysis"
+msgstr "standaard impactanalyse"
+
+msgid "default implementation plan"
+msgstr "standaard implementatieplan"
+
+msgid "default rollback plan"
+msgstr "standaard rollbackplan"
+
+msgid "comments"
+msgstr "opmerkingen"
+
+msgid "change template"
+msgstr "changesjabloon"
+
+msgid "change templates"
+msgstr "changesjablonen"
+
+msgid "phase"
+msgstr "fase"
+
+msgid "code"
+msgstr "code"
+
+msgid "title"
+msgstr "titel"
+
+msgid "instructions"
+msgstr "instructies"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "Hoe het moet, of een verwijzing (Markdown)"
+
+msgid "evidence required"
+msgstr "bewijs verplicht"
+
+msgid "expected evidence"
+msgstr "verwacht bewijs"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "Wat het bewijs moet aantonen (getoond als hint)"
+
+msgid "evidence validator"
+msgstr "bewijsvalidator"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "Naam van een validator uit de pluginconfiguratie (bijv. \"hostname\")"
+
+msgid "not applicable when"
+msgstr "niet van toepassing als"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr ""
+"Voorwaarde op de antwoorden van de aanvraag die het item niet van toepassing "
+"maakt (bijv. \"E1 = Nee\")"
+
+msgid "performed by"
+msgstr "uitgevoerd door"
+
+msgid "position"
+msgstr "positie"
+
+msgid "template"
+msgstr "sjabloon"
+
+msgid "checklist template item"
+msgstr "checklistsjabloonitem"
+
+msgid "checklist template items"
+msgstr "checklistsjabloonitems"
+
+msgid "status"
+msgstr "status"
+
+msgid "requester"
+msgstr "aanvrager"
+
+msgid "assignee"
+msgstr "behandelaar"
+
+msgid "tenant"
+msgstr "tenant"
+
+msgid "ticket"
+msgstr "ticket"
+
+msgid "urgency"
+msgstr "urgentie"
+
+msgid "impact"
+msgstr "impact"
+
+msgid "planned start"
+msgstr "geplande start"
+
+msgid "planned end"
+msgstr "gepland einde"
+
+msgid "impact analysis"
+msgstr "impactanalyse"
+
+msgid "implementation plan"
+msgstr "implementatieplan"
+
+msgid "rollback plan"
+msgstr "rollbackplan"
+
+msgid "closure summary"
+msgstr "afsluitende samenvatting"
+
+msgid "outcome"
+msgstr "resultaat"
+
+msgid "answers"
+msgstr "antwoorden"
+
+msgid "branch"
+msgstr "branch"
+
+msgid "branch name"
+msgstr "branchnaam"
+
+msgid "change"
+msgstr "change"
+
+msgid "changes"
+msgstr "changes"
+
+msgid "A change in a final state cannot be modified."
+msgstr "Een change in een eindstatus kan niet worden gewijzigd."
+
+msgid "The planned end precedes the planned start."
+msgstr "Het geplande einde ligt vóór de geplande start."
+
+msgid "done by"
+msgstr "gedaan door"
+
+msgid "done at"
+msgstr "gedaan op"
+
+msgid "evidence"
+msgstr "bewijs"
+
+msgid "reason for N/A"
+msgstr "reden voor n.v.t."
+
+msgid "automatic N/A"
+msgstr "automatisch n.v.t."
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "Niet van toepassing gemaakt door de voorwaarde op de antwoorden"
+
+msgid "checklist item"
+msgstr "checklistitem"
+
+msgid "checklist items"
+msgstr "checklistitems"
+
+msgid "approver"
+msgstr "goedkeurder"
+
+msgid "decision"
+msgstr "besluit"
+
+msgid "comment"
+msgstr "opmerking"
+
+msgid "approval"
+msgstr "goedkeuring"
+
+msgid "approvals"
+msgstr "goedkeuringen"
+
+msgid "object type"
+msgstr "soort object"
+
+msgid "object ID"
+msgstr "object-ID"
+
+msgid "object"
+msgstr "object"
+
+msgid "role"
+msgstr "rol"
+
+msgid "change object"
+msgstr "changeobject"
+
+msgid "change objects"
+msgstr "changeobjecten"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr ""
+"Objecten kunnen niet worden gekoppeld aan een change in een eindstatus."
+
+msgid "The object does not exist."
+msgstr "Het object bestaat niet."
+
+msgid "choice list"
+msgstr "keuzelijst"
+
+msgid "choice lists"
+msgstr "keuzelijsten"
+
+msgid "value"
+msgstr "waarde"
+
+msgid "Where the value comes from, or notes"
+msgstr "Waar de waarde vandaan komt, of opmerkingen"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr ""
+"Inactieve waarden worden niet meer aangeboden; bestaande antwoorden behouden "
+"ze"
+
+msgid "choice list item"
+msgstr "keuzelijstitem"
+
+msgid "choice list items"
+msgstr "keuzelijstitems"
+
+msgid "section"
+msgstr "sectie"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr ""
+"Korte identificatie die wordt gebruikt in voorwaarden en in het "
+"titelsjabloon (bijv. \"B3\")"
+
+msgid "label"
+msgstr "label"
+
+msgid "help text"
+msgstr "helptekst"
+
+msgid "type"
+msgstr "type"
+
+msgid "choices"
+msgstr "keuzes"
+
+msgid "One value per line, when no choice list is used"
+msgstr "Eén waarde per regel, als er geen keuzelijst wordt gebruikt"
+
+msgid "table definition"
+msgstr "tabeldefinitie"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"Voor \"tabel\"-vragen: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" of \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "verplicht"
+
+msgid "default"
+msgstr "standaard"
+
+msgid "shown only if"
+msgstr "alleen getoond als"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "Bijv. \"E1 = Ja\", \"D7 ≠ Geen\", \"B5 not empty\" (niet leeg)"
+
+msgid "change field"
+msgstr "changeveld"
+
+msgid "Copy the answer into this field of the change"
+msgstr "Kopieer het antwoord naar dit veld van de change"
+
+msgid "template question"
+msgstr "sjabloonvraag"
+
+msgid "template questions"
+msgstr "sjabloonvragen"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "Een keuze heeft een keuzelijst of inline keuzes nodig."
+
+msgid "The disks of the VM come from a table question."
+msgstr "De schijven van de VM komen uit een tabelvraag."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"Voorwaarde niet begrepen: gebruik \"CODE = waarde\", \"CODE ≠ waarde\", "
+"\"CODE empty\" (leeg) of \"CODE not empty\" (niet leeg)."
+
+msgid "Changes"
+msgstr "Changes"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Linked objects"
+msgstr "Gekoppelde objecten"
+
+msgid "Configuration"
+msgstr "Configuratie"
+
+msgid "Change templates"
+msgstr "Changesjablonen"
+
+msgid "Template questions"
+msgstr "Sjabloonvragen"
+
+msgid "Checklist template items"
+msgstr "Checklistsjabloonitems"
+
+msgid "Choice lists"
+msgstr "Keuzelijsten"
+
+msgid "Change awaiting approval"
+msgstr "Change wacht op goedkeuring"
+
+msgid "Change approved"
+msgstr "Change goedgekeurd"
+
+msgid "Change rejected"
+msgstr "Change afgewezen"
+
+msgid "Change assigned to you"
+msgstr "Change aan jou toegewezen"
+
+msgid "Change awaiting verification"
+msgstr "Change wacht op verificatie"
+
+msgid "Change sent back"
+msgstr "Change teruggestuurd"
+
+msgid "Change closed"
+msgstr "Change gesloten"
+
+msgid "Change cancelled"
+msgstr "Change geannuleerd"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"Deze tekst lijkt een inloggegeven te bevatten: noteer alleen een verwijzing "
+"naar het item in de wachtwoordkluis, nooit het geheim zelf."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Items"
+msgstr "Items"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Performed by"
+msgstr "Uitgevoerd door"
+
+msgid "Evidence"
+msgstr "Bewijs"
+
+msgid "Priority"
+msgstr "Prioriteit"
+
+msgid "Outcome"
+msgstr "Resultaat"
+
+msgid "Object"
+msgstr "Object"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "deleted"
+msgstr "verwijderd"
+
+msgid "Values"
+msgstr "Waarden"
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Required"
+msgstr "Verplicht"
+
+msgid "Shown only if"
+msgstr "Alleen getoond als"
+
+msgid "Change field"
+msgstr "Changeveld"
+
+msgid "Print"
+msgstr "Afdrukken"
+
+msgid "Workflow"
+msgstr "Workflow"
+
+msgid "Comment"
+msgstr "Opmerking"
+
+msgid "Required to reject, send back or cancel"
+msgstr "Verplicht om af te wijzen, terug te sturen of te annuleren"
+
+msgid "Closure summary"
+msgstr "Afsluitende samenvatting"
+
+msgid "Planned"
+msgstr "Gepland"
+
+msgid "Branch"
+msgstr "Branch"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s wijziging nog niet samengevoegd"
+msgstr[1] "%(counter)s wijzigingen nog niet samengevoegd"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "activeer de branch via de branchkiezer om erin te werken"
+
+msgid "Merged"
+msgstr "Samengevoegd"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "Kan alleen worden samengevoegd terwijl de change wordt uitgevoerd."
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Create branch"
+msgstr "Branch aanmaken"
+
+msgid "Link"
+msgstr "Koppelen"
+
+msgid "Unlink"
+msgstr "Ontkoppelen"
+
+msgid "Disks of the VM"
+msgstr "Schijven van de VM"
+
+msgid "created in the branch"
+msgstr "aangemaakt in de branch"
+
+msgid "Create disks in the branch"
+msgstr "Schijven aanmaken in de branch"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "Schijven die al bestaan (zelfde naam) blijven ongewijzigd."
+
+msgid "Approvals"
+msgstr "Goedkeuringen"
+
+msgid "Objects"
+msgstr "Objecten"
+
+msgid "Link object"
+msgstr "Object koppelen"
+
+msgid "Request"
+msgstr "Aanvraag"
+
+msgid "Description"
+msgstr "Omschrijving"
+
+msgid "Impact analysis"
+msgstr "Impactanalyse"
+
+msgid "Implementation plan"
+msgstr "Implementatieplan"
+
+msgid "Rollback plan"
+msgstr "Rollbackplan"
+
+msgid "Checklist"
+msgstr "Checklist"
+
+msgid "No checklist items"
+msgstr "Geen checklistitems"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"Gebruik de afdrukopdracht van de browser (Ctrl+P) om af te drukken of als "
+"PDF op te slaan."
+
+msgid "Last updated"
+msgstr "Laatst bijgewerkt"
+
+msgid "Decision"
+msgstr "Besluit"
+
+msgid "Approver"
+msgstr "Goedkeurder"
+
+msgid "Evidence / reason"
+msgstr "Bewijs / reden"
+
+msgid "By"
+msgstr "Door"
+
+msgid "verifier"
+msgstr "controleur"
+
+msgid "Journal"
+msgstr "Journaal"
+
+msgid "Entry"
+msgstr "Journaalpost"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Afgedrukt op %(now)s door %(user)s"
+
+msgid "Title template"
+msgstr "Titelsjabloon"
+
+msgid "Request form"
+msgstr "Aanvraagformulier"
+
+msgid "Add question"
+msgstr "Vraag toevoegen"
+
+msgid "Add item"
+msgstr "Item toevoegen"
+
+msgid "Checklist template item"
+msgstr "Checklistsjabloonitem"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Evidence required"
+msgstr "Bewijs verplicht"
+
+msgid "Expected evidence"
+msgstr "Verwacht bewijs"
+
+msgid "Evidence validator"
+msgstr "Bewijsvalidator"
+
+msgid "Not applicable when"
+msgstr "Niet van toepassing als"
+
+msgid "Position"
+msgstr "Positie"
+
+msgid "Instructions"
+msgstr "Instructies"
+
+msgid "Used by"
+msgstr "Gebruikt door"
+
+msgid "Add value"
+msgstr "Waarde toevoegen"
+
+msgid "N/A when"
+msgstr "N.v.t. als"
+
+msgid "N/A"
+msgstr "N.v.t."
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "Reason for N/A"
+msgstr "Reden voor n.v.t."
+
+msgid "Reset"
+msgstr "Heropenen"
+
+msgid "Link to a change"
+msgstr "Aan een change koppelen"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "Laatste %(shown)s van %(total)s"
+
+msgid "all"
+msgstr "alle"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr ""
+"Onbekende bewijsvalidator \"{name}\": controleer de pluginconfiguratie."
+
+msgid "The evidence does not match the required format."
+msgstr "Het bewijs heeft niet het vereiste formaat."
+
+msgid "Other answers"
+msgstr "Overige antwoorden"
+
+msgid "Only the requester groups may open a change."
+msgstr "Alleen de aanvragersgroepen mogen een change openen."
+
+msgid "Change updated."
+msgstr "Change bijgewerkt."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr ""
+"Objecten van een change in een eindstatus kunnen niet worden ontkoppeld."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "Schijven aangemaakt: {created}; al aanwezig: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr ""
+"Schijven kunnen door een uitvoerder worden aangemaakt terwijl de change "
+"wordt uitgevoerd."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr ""
+"De change heeft een gereedstaande branch nodig: de schijven worden daarin "
+"aangemaakt."
+
+msgid "The request has no disks."
+msgstr "De aanvraag bevat geen schijven."
+
+msgid "Virtual machine not found in the branch."
+msgstr "Virtuele machine niet gevonden in de branch."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr ""
+"Je hebt geen toestemming om virtuele schijven voor deze VM aan te maken."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr ""
+"Schijven aangemaakt uit de aanvraag in branch \"{branch}\" voor {vm}: {disks}"
+
+msgid "My changes"
+msgstr "Mijn changes"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr ""
+"Changes om goed te keuren, aan mij toegewezen, te verifiëren en vastgelopen"
+
+msgid "Stalled after (days)"
+msgstr "Vastgelopen na (dagen)"
+
+msgid "Items per group"
+msgstr "Items per groep"
+
+msgid "To approve"
+msgstr "Goed te keuren"
+
+msgid "Assigned to me"
+msgstr "Aan mij toegewezen"
+
+msgid "To verify"
+msgstr "Te verifiëren"
+
+msgid "Stalled"
+msgstr "Vastgelopen"
+
+msgid "Submit"
+msgstr "Indienen"
+
+msgid "Approve"
+msgstr "Goedkeuren"
+
+msgid "Reject"
+msgstr "Afwijzen"
+
+msgid "Approve (retroactive)"
+msgstr "Goedkeuren (achteraf)"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Send to verification"
+msgstr "Ter verificatie sturen"
+
+msgid "Send back"
+msgstr "Terugsturen"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "A title is required."
+msgstr "Een titel is verplicht."
+
+msgid "This change has already been approved."
+msgstr "Deze change is al goedgekeurd."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "Checklistitems niet afgerond (gedaan of n.v.t.): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "De branch \"{name}\" is nog niet samengevoegd."
+
+msgid "The verifier must be different from the executor."
+msgstr "De controleur moet een ander persoon zijn dan de uitvoerder."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "Verificatie-items niet afgerond: {items}"
+
+msgid "An outcome is required."
+msgstr "Een resultaat is verplicht."
+
+msgid "A closure summary is required."
+msgstr "Een afsluitende samenvatting is verplicht."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr ""
+"Een spoedchange moet worden goedgekeurd voordat deze kan worden gesloten."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "Onbekende overgang: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "Je mag \"{label}\" niet uitvoeren op deze change."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "\"{label}\" is niet mogelijk in status \"{state}\"."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "Voor \"{label}\" is een opmerking verplicht."
+
+msgid "Invalid status."
+msgstr "Ongeldige status."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "Je kunt dit checklistitem op dit moment niet bijwerken."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "Bewijs is verplicht om dit item als gedaan te markeren."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr ""
+"Een reden is verplicht om dit item als niet van toepassing te markeren."
+
+msgid "You cannot change the branch of this change now."
+msgstr "Je kunt de branch van deze change op dit moment niet wijzigen."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "Een samengevoegde branch kan niet worden ontkoppeld."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "Branch ontkoppeld: {name}"
+
+msgid "This change already has a branch."
+msgstr "Deze change heeft al een branch."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "Branch aangemaakt: {name}"
+
+msgid "The branch has already been merged."
+msgstr "De branch is al samengevoegd."
+
+msgid "The branch belongs to another change."
+msgstr "De branch hoort bij een andere change."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "Branch gekoppeld: {name}"
+
+msgid "Unknown branch action."
+msgstr "Onbekende branchactie."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr ""
+"Branch \"{name}\" samengevoegd: {count} objecten aan de change gekoppeld."

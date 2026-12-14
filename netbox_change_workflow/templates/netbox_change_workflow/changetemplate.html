@@ -1,0 +1,69 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load plugins %}
+{% load render_table from django_tables2 %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row mb-3">
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Change template" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Name" %}</th><td>{{ object.name }}</td></tr>
+          <tr><th scope="row">{% trans "Type" %}</th>
+            <td>{% badge object.get_change_type_display bg_color=object.get_change_type_color %}</td></tr>
+          <tr><th scope="row">{% trans "Description" %}</th><td>{{ object.description|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Title template" %}</th><td>{{ object.title_template|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Active" %}</th><td>{% checkmark object.is_active %}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/tags.html' %}
+      {% plugin_left_page object %}
+    </div>
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Default texts" %}</h2>
+        <table class="table attr-table">
+          <tr><th scope="row">{% trans "Impact analysis" %}</th><td>{{ object.default_impact_analysis|markdown|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Implementation plan" %}</th><td>{{ object.default_implementation_plan|markdown|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Rollback plan" %}</th><td>{{ object.default_rollback_plan|markdown|placeholder }}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/comments.html' %}
+      {% plugin_right_page object %}
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col col-12">
+      <div class="card">
+        <h2 class="card-header">
+          {% trans "Request form" %}
+          {% if perms.netbox_change_workflow.add_templatequestion %}
+            <div class="card-actions">
+              <a href="{% url 'plugins:netbox_change_workflow:templatequestion_add' %}?template={{ object.pk }}&return_url={{ object.get_absolute_url }}"
+                 class="btn btn-ghost-primary btn-sm"><i class="mdi mdi-plus-thick"></i> {% trans "Add question" %}</a>
+            </div>
+          {% endif %}
+        </h2>
+        {% render_table questions_table 'inc/table.html' %}
+      </div>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col col-12">
+      <div class="card">
+        <h2 class="card-header">
+          {% trans "Checklist" %}
+          {% if perms.netbox_change_workflow.add_checklisttemplateitem %}
+            <div class="card-actions">
+              <a href="{% url 'plugins:netbox_change_workflow:checklisttemplateitem_add' %}?template={{ object.pk }}&return_url={{ object.get_absolute_url }}"
+                 class="btn btn-ghost-primary btn-sm"><i class="mdi mdi-plus-thick"></i> {% trans "Add item" %}</a>
+            </div>
+          {% endif %}
+        </h2>
+        {% render_table items_table 'inc/table.html' %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

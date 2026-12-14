@@ -1,0 +1,1115 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "En tabel skal have en liste over \"columns\"."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "Hver kolonne skal have et unikt \"name\"."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "Kolonne {name}: typen skal være text, integer eller select."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "Kolonne {name}: et select skal have \"choices\" eller \"list\"."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "Kolonne {name}: ukendt liste {list}."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "Kolonne {name}: ugyldigt mønster."
+
+msgid "Add row"
+msgstr "Tilføj række"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: \"{column}\" er påkrævet."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: \"{column}\" skal være et positivt tal."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: \"{value}\" er ikke et gyldigt valg for \"{column}\"."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: \"{column}\" ligner en adgangsoplysning."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "Udfyld mindst den første række ({label})."
+
+msgid "Answers must be an object {code: value}."
+msgstr "Svar skal være et objekt {kode: værdi}."
+
+msgid "Unknown question."
+msgstr "Ukendt spørgsmål."
+
+msgid "A table answer must be a list of rows."
+msgstr "Et tabelsvar skal være en liste af rækker."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "Fra anmodningen ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"Branchen tilhører {change}, som har status \"{status}\": den kan kun "
+"flettes, mens ændringen udføres."
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Emergency"
+msgstr "Akut"
+
+msgid "Draft"
+msgstr "Kladde"
+
+msgid "Requested"
+msgstr "Anmodet"
+
+msgid "Approved"
+msgstr "Godkendt"
+
+msgid "Rejected"
+msgstr "Afvist"
+
+msgid "Executing"
+msgstr "Udføres"
+
+msgid "Verifying"
+msgstr "Verificeres"
+
+msgid "Closed"
+msgstr "Lukket"
+
+msgid "Cancelled"
+msgstr "Annulleret"
+
+msgid "Successful"
+msgstr "Gennemført"
+
+msgid "Failed (rolled back)"
+msgstr "Mislykket (rullet tilbage)"
+
+msgid "Executor"
+msgstr "Udfører"
+
+msgid "Verifier"
+msgstr "Kontrollant"
+
+msgid "To do"
+msgstr "Skal gøres"
+
+msgid "Done"
+msgstr "Udført"
+
+msgid "Not applicable"
+msgstr "Ikke relevant"
+
+msgid "Failed"
+msgstr "Mislykket"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "Lav"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "Middel"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "Høj"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "Lav"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "Middel"
+
+msgctxt "impact"
+msgid "High"
+msgstr "Høj"
+
+msgid "Critical"
+msgstr "Kritisk"
+
+msgid "High"
+msgstr "Høj"
+
+msgid "Medium"
+msgstr "Middel"
+
+msgid "Low"
+msgstr "Lav"
+
+msgid "Planning"
+msgstr "Planlægning"
+
+msgid "Created"
+msgstr "Oprettet"
+
+msgid "Modified"
+msgstr "Ændret"
+
+msgid "Removed"
+msgstr "Fjernet"
+
+msgid "Involved"
+msgstr "Involveret"
+
+msgid "Short text"
+msgstr "Kort tekst"
+
+msgid "Long text"
+msgstr "Lang tekst"
+
+msgid "Number"
+msgstr "Tal"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Selection"
+msgstr "Valg"
+
+msgid "Multiple selection"
+msgstr "Flere valg"
+
+msgid "Urgency"
+msgstr "Hastegrad"
+
+msgid "Tenant"
+msgstr "Lejer"
+
+msgid "Site"
+msgstr "Område"
+
+msgid "Cluster"
+msgstr "Klynge"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "Præfiks"
+
+msgid "User"
+msgstr "Bruger"
+
+msgid "Table (repeated rows)"
+msgstr "Tabel (gentagne rækker)"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Impact"
+msgstr "Påvirkning"
+
+msgid "Disks of the VM (table)"
+msgstr "VM'ens diske (tabel)"
+
+msgid "Change template"
+msgstr "Ændringsskabelon"
+
+msgid "Default texts"
+msgstr "Standardtekster"
+
+msgid "Template"
+msgstr "Skabelon"
+
+msgid "Item"
+msgstr "Punkt"
+
+msgid "Execution"
+msgstr "Udførelse"
+
+msgid "Assignee"
+msgstr "Ansvarlig"
+
+msgid "Change"
+msgstr "Ændring"
+
+msgid "Priority and schedule"
+msgstr "Prioritet og tidsplan"
+
+msgid "Plans"
+msgstr "Planer"
+
+msgid "Left empty, the template text is used"
+msgstr "Hvis tom, bruges skabelonens tekst"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "Hvis tom, genereres den ud fra svarene"
+
+msgid "Attributes"
+msgstr "Attributter"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Requester"
+msgstr "Anmoder"
+
+msgid "Virtual machine"
+msgstr "Virtuel maskine"
+
+msgid "Device"
+msgstr "Enhed"
+
+msgid "IP address"
+msgstr "IP-adresse"
+
+msgid "Object (choose one)"
+msgstr "Objekt (vælg ét)"
+
+msgid "Choose exactly one object."
+msgstr "Vælg præcis ét objekt."
+
+msgid "Choice list"
+msgstr "Valgliste"
+
+msgid "Value"
+msgstr "Værdi"
+
+msgid "Question"
+msgstr "Spørgsmål"
+
+msgid "Answer"
+msgstr "Svar"
+
+msgid "name"
+msgstr "navn"
+
+msgid "change type"
+msgstr "ændringstype"
+
+msgid "description"
+msgstr "beskrivelse"
+
+msgid "active"
+msgstr "aktiv"
+
+msgid "title template"
+msgstr "titelskabelon"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"Titel, der genereres ud fra svarene, hvis feltet er tomt, f.eks. \"Ny VM – "
+"{A2} – {B3|short} ({C1|short})\"; \"|short\" beholder teksten før \" – \""
+
+msgid "default impact analysis"
+msgstr "standard konsekvensanalyse"
+
+msgid "default implementation plan"
+msgstr "standard implementeringsplan"
+
+msgid "default rollback plan"
+msgstr "standard tilbagerulningsplan"
+
+msgid "comments"
+msgstr "bemærkninger"
+
+msgid "change template"
+msgstr "ændringsskabelon"
+
+msgid "change templates"
+msgstr "ændringsskabeloner"
+
+msgid "phase"
+msgstr "fase"
+
+msgid "code"
+msgstr "kode"
+
+msgid "title"
+msgstr "titel"
+
+msgid "instructions"
+msgstr "instruktioner"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "Hvordan det gøres, eller en reference (Markdown)"
+
+msgid "evidence required"
+msgstr "bevis påkrævet"
+
+msgid "expected evidence"
+msgstr "forventet bevis"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "Hvad beviset skal vise (vises som et tip)"
+
+msgid "evidence validator"
+msgstr "bevisvalidator"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "Navn på en validator fra pluginkonfigurationen (f.eks. \"hostname\")"
+
+msgid "not applicable when"
+msgstr "ikke relevant når"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr ""
+"Betingelse på anmodningens svar, der gør punktet ikke relevant (f.eks. \"E1 "
+"= Nej\")"
+
+msgid "performed by"
+msgstr "udføres af"
+
+msgid "position"
+msgstr "position"
+
+msgid "template"
+msgstr "skabelon"
+
+msgid "checklist template item"
+msgstr "tjeklisteskabelonpunkt"
+
+msgid "checklist template items"
+msgstr "tjeklisteskabelonpunkter"
+
+msgid "status"
+msgstr "status"
+
+msgid "requester"
+msgstr "anmoder"
+
+msgid "assignee"
+msgstr "ansvarlig"
+
+msgid "tenant"
+msgstr "lejer"
+
+msgid "ticket"
+msgstr "ticket"
+
+msgid "urgency"
+msgstr "hastegrad"
+
+msgid "impact"
+msgstr "påvirkning"
+
+msgid "planned start"
+msgstr "planlagt start"
+
+msgid "planned end"
+msgstr "planlagt slut"
+
+msgid "impact analysis"
+msgstr "konsekvensanalyse"
+
+msgid "implementation plan"
+msgstr "implementeringsplan"
+
+msgid "rollback plan"
+msgstr "tilbagerulningsplan"
+
+msgid "closure summary"
+msgstr "afsluttende resumé"
+
+msgid "outcome"
+msgstr "resultat"
+
+msgid "answers"
+msgstr "svar"
+
+msgid "branch"
+msgstr "branch"
+
+msgid "branch name"
+msgstr "branchnavn"
+
+msgid "change"
+msgstr "ændring"
+
+msgid "changes"
+msgstr "ændringer"
+
+msgid "A change in a final state cannot be modified."
+msgstr "En ændring med endelig status kan ikke redigeres."
+
+msgid "The planned end precedes the planned start."
+msgstr "Den planlagte slut ligger før den planlagte start."
+
+msgid "done by"
+msgstr "udført af"
+
+msgid "done at"
+msgstr "udført den"
+
+msgid "evidence"
+msgstr "bevis"
+
+msgid "reason for N/A"
+msgstr "årsag til N/A"
+
+msgid "automatic N/A"
+msgstr "automatisk N/A"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "Sat til ikke relevant af sin betingelse på svarene"
+
+msgid "checklist item"
+msgstr "tjeklistepunkt"
+
+msgid "checklist items"
+msgstr "tjeklistepunkter"
+
+msgid "approver"
+msgstr "godkender"
+
+msgid "decision"
+msgstr "beslutning"
+
+msgid "comment"
+msgstr "kommentar"
+
+msgid "approval"
+msgstr "godkendelse"
+
+msgid "approvals"
+msgstr "godkendelser"
+
+msgid "object type"
+msgstr "objekttype"
+
+msgid "object ID"
+msgstr "objekt-ID"
+
+msgid "object"
+msgstr "objekt"
+
+msgid "role"
+msgstr "rolle"
+
+msgid "change object"
+msgstr "ændringsobjekt"
+
+msgid "change objects"
+msgstr "ændringsobjekter"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "Objekter kan ikke knyttes til en ændring med endelig status."
+
+msgid "The object does not exist."
+msgstr "Objektet findes ikke."
+
+msgid "choice list"
+msgstr "valgliste"
+
+msgid "choice lists"
+msgstr "valglister"
+
+msgid "value"
+msgstr "værdi"
+
+msgid "Where the value comes from, or notes"
+msgstr "Hvor værdien kommer fra, eller noter"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr "Inaktive værdier tilbydes ikke længere; eksisterende svar beholder dem"
+
+msgid "choice list item"
+msgstr "valglistepunkt"
+
+msgid "choice list items"
+msgstr "valglistepunkter"
+
+msgid "section"
+msgstr "sektion"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr ""
+"Kort identifikator, der bruges i betingelser og i titelskabelonen (f.eks. "
+"\"B3\")"
+
+msgid "label"
+msgstr "mærke"
+
+msgid "help text"
+msgstr "hjælpetekst"
+
+msgid "type"
+msgstr "type"
+
+msgid "choices"
+msgstr "valg"
+
+msgid "One value per line, when no choice list is used"
+msgstr "Én værdi pr. linje, når der ikke bruges en valgliste"
+
+msgid "table definition"
+msgstr "tabeldefinition"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"For \"tabel\"-spørgsmål: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" eller \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "påkrævet"
+
+msgid "default"
+msgstr "standard"
+
+msgid "shown only if"
+msgstr "vises kun hvis"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "F.eks. \"E1 = Ja\", \"D7 ≠ Ingen\", \"B5 not empty\" (ikke tom)"
+
+msgid "change field"
+msgstr "ændringsfelt"
+
+msgid "Copy the answer into this field of the change"
+msgstr "Kopiér svaret til dette felt i ændringen"
+
+msgid "template question"
+msgstr "skabelonspørgsmål"
+
+msgid "template questions"
+msgstr "skabelonspørgsmål"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "Et valg kræver en valgliste eller direkte angivne valg."
+
+msgid "The disks of the VM come from a table question."
+msgstr "VM'ens diske kommer fra et tabelspørgsmål."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"Betingelsen blev ikke forstået: brug \"CODE = værdi\", \"CODE ≠ værdi\", "
+"\"CODE empty\" (tom) eller \"CODE not empty\" (ikke tom)."
+
+msgid "Changes"
+msgstr "Ændringer"
+
+msgid "Add"
+msgstr "Tilføj"
+
+msgid "Linked objects"
+msgstr "Tilknyttede objekter"
+
+msgid "Configuration"
+msgstr "Konfiguration"
+
+msgid "Change templates"
+msgstr "Ændringsskabeloner"
+
+msgid "Template questions"
+msgstr "Skabelonspørgsmål"
+
+msgid "Checklist template items"
+msgstr "Tjeklisteskabelonpunkter"
+
+msgid "Choice lists"
+msgstr "Valglister"
+
+msgid "Change awaiting approval"
+msgstr "Ændring afventer godkendelse"
+
+msgid "Change approved"
+msgstr "Ændring godkendt"
+
+msgid "Change rejected"
+msgstr "Ændring afvist"
+
+msgid "Change assigned to you"
+msgstr "Ændring tildelt dig"
+
+msgid "Change awaiting verification"
+msgstr "Ændring afventer verifikation"
+
+msgid "Change sent back"
+msgstr "Ændring sendt tilbage"
+
+msgid "Change closed"
+msgstr "Ændring lukket"
+
+msgid "Change cancelled"
+msgstr "Ændring annulleret"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"Denne tekst ser ud til at indeholde en adgangsoplysning: skriv kun en "
+"henvisning til posten i adgangskodeboksen, aldrig selve hemmeligheden."
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Items"
+msgstr "Punkter"
+
+msgid "Code"
+msgstr "Kode"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Performed by"
+msgstr "Udføres af"
+
+msgid "Evidence"
+msgstr "Bevis"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "Outcome"
+msgstr "Resultat"
+
+msgid "Object"
+msgstr "Objekt"
+
+msgid "Role"
+msgstr "Rolle"
+
+msgid "deleted"
+msgstr "slettet"
+
+msgid "Values"
+msgstr "Værdier"
+
+msgid "Label"
+msgstr "Mærke"
+
+msgid "Required"
+msgstr "Påkrævet"
+
+msgid "Shown only if"
+msgstr "Vises kun hvis"
+
+msgid "Change field"
+msgstr "Ændringsfelt"
+
+msgid "Print"
+msgstr "Udskriv"
+
+msgid "Workflow"
+msgstr "Workflow"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "Required to reject, send back or cancel"
+msgstr "Påkrævet for at afvise, sende tilbage eller annullere"
+
+msgid "Closure summary"
+msgstr "Afsluttende resumé"
+
+msgid "Planned"
+msgstr "Planlagt"
+
+msgid "Branch"
+msgstr "Branch"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s ændring er endnu ikke flettet"
+msgstr[1] "%(counter)s ændringer er endnu ikke flettet"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "aktivér branchen i branchvælgeren for at arbejde i den"
+
+msgid "Merged"
+msgstr "Flettet"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "Den kan kun flettes, mens ændringen udføres."
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Create branch"
+msgstr "Opret branch"
+
+msgid "Link"
+msgstr "Tilknyt"
+
+msgid "Unlink"
+msgstr "Fjern tilknytning"
+
+msgid "Disks of the VM"
+msgstr "VM'ens diske"
+
+msgid "created in the branch"
+msgstr "oprettet i branchen"
+
+msgid "Create disks in the branch"
+msgstr "Opret diskene i branchen"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "Diske, der allerede findes (samme navn), forbliver uændrede."
+
+msgid "Approvals"
+msgstr "Godkendelser"
+
+msgid "Objects"
+msgstr "Objekter"
+
+msgid "Link object"
+msgstr "Tilknyt objekt"
+
+msgid "Request"
+msgstr "Anmodning"
+
+msgid "Description"
+msgstr "Beskrivelse"
+
+msgid "Impact analysis"
+msgstr "Konsekvensanalyse"
+
+msgid "Implementation plan"
+msgstr "Implementeringsplan"
+
+msgid "Rollback plan"
+msgstr "Tilbagerulningsplan"
+
+msgid "Checklist"
+msgstr "Tjekliste"
+
+msgid "No checklist items"
+msgstr "Ingen tjeklistepunkter"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"Brug browserens udskriftskommando (Ctrl+P) til at udskrive eller gemme som "
+"PDF."
+
+msgid "Last updated"
+msgstr "Senest opdateret"
+
+msgid "Decision"
+msgstr "Beslutning"
+
+msgid "Approver"
+msgstr "Godkender"
+
+msgid "Evidence / reason"
+msgstr "Bevis / årsag"
+
+msgid "By"
+msgstr "Af"
+
+msgid "verifier"
+msgstr "kontrollant"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "Entry"
+msgstr "Post"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Udskrevet %(now)s af %(user)s"
+
+msgid "Title template"
+msgstr "Titelskabelon"
+
+msgid "Request form"
+msgstr "Anmodningsformular"
+
+msgid "Add question"
+msgstr "Tilføj spørgsmål"
+
+msgid "Add item"
+msgstr "Tilføj punkt"
+
+msgid "Checklist template item"
+msgstr "Tjeklisteskabelonpunkt"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Evidence required"
+msgstr "Bevis påkrævet"
+
+msgid "Expected evidence"
+msgstr "Forventet bevis"
+
+msgid "Evidence validator"
+msgstr "Bevisvalidator"
+
+msgid "Not applicable when"
+msgstr "Ikke relevant når"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Instructions"
+msgstr "Instruktioner"
+
+msgid "Used by"
+msgstr "Bruges af"
+
+msgid "Add value"
+msgstr "Tilføj værdi"
+
+msgid "N/A when"
+msgstr "N/A når"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "automatic"
+msgstr "automatisk"
+
+msgid "Reason for N/A"
+msgstr "Årsag til N/A"
+
+msgid "Reset"
+msgstr "Genåbn"
+
+msgid "Link to a change"
+msgstr "Knyt til en ændring"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "Seneste %(shown)s af %(total)s"
+
+msgid "all"
+msgstr "alle"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr "Ukendt bevisvalidator \"{name}\": kontrollér pluginkonfigurationen."
+
+msgid "The evidence does not match the required format."
+msgstr "Beviset har ikke det krævede format."
+
+msgid "Other answers"
+msgstr "Andre svar"
+
+msgid "Only the requester groups may open a change."
+msgstr "Kun anmodergrupperne kan oprette en ændring."
+
+msgid "Change updated."
+msgstr "Ændring opdateret."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr ""
+"Tilknytningen af objekter til en ændring med endelig status kan ikke fjernes."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "Diske oprettet: {created}; findes allerede: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "Diske kan oprettes af en udfører, mens ændringen udføres."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr "Ændringen skal have en klar branch: diskene oprettes i den."
+
+msgid "The request has no disks."
+msgstr "Anmodningen indeholder ingen diske."
+
+msgid "Virtual machine not found in the branch."
+msgstr "Virtuel maskine blev ikke fundet i branchen."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "Du har ikke tilladelse til at oprette virtuelle diske til denne VM."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr ""
+"Diske oprettet ud fra anmodningen i branch \"{branch}\" til {vm}: {disks}"
+
+msgid "My changes"
+msgstr "Mine ændringer"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "Ændringer til godkendelse, tildelt mig, til verifikation og gået i stå"
+
+msgid "Stalled after (days)"
+msgstr "Gået i stå efter (dage)"
+
+msgid "Items per group"
+msgstr "Punkter pr. gruppe"
+
+msgid "To approve"
+msgstr "Til godkendelse"
+
+msgid "Assigned to me"
+msgstr "Tildelt mig"
+
+msgid "To verify"
+msgstr "Til verifikation"
+
+msgid "Stalled"
+msgstr "Gået i stå"
+
+msgid "Submit"
+msgstr "Indsend"
+
+msgid "Approve"
+msgstr "Godkend"
+
+msgid "Reject"
+msgstr "Afvis"
+
+msgid "Approve (retroactive)"
+msgstr "Godkend (med tilbagevirkende kraft)"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Send to verification"
+msgstr "Send til verifikation"
+
+msgid "Send back"
+msgstr "Send tilbage"
+
+msgid "Close"
+msgstr "Luk"
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "A title is required."
+msgstr "En titel er påkrævet."
+
+msgid "This change has already been approved."
+msgstr "Denne ændring er allerede godkendt."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "Tjeklistepunkter ikke fuldført (udført eller N/A): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "Branchen \"{name}\" er endnu ikke flettet."
+
+msgid "The verifier must be different from the executor."
+msgstr "Kontrollanten skal være en anden end udføreren."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "Verifikationspunkter ikke fuldført: {items}"
+
+msgid "An outcome is required."
+msgstr "Et resultat er påkrævet."
+
+msgid "A closure summary is required."
+msgstr "Et afsluttende resumé er påkrævet."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "En akut ændring skal godkendes, før den kan lukkes."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "Ukendt overgang: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "Du har ikke tilladelse til at udføre \"{label}\" på denne ændring."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "\"{label}\" er ikke muligt i status \"{state}\"."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "En kommentar er påkrævet for \"{label}\"."
+
+msgid "Invalid status."
+msgstr "Ugyldig status."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "Du kan ikke opdatere dette tjeklistepunkt lige nu."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "Bevis er påkrævet for at markere dette punkt som udført."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "En årsag er påkrævet for at markere dette punkt som ikke relevant."
+
+msgid "You cannot change the branch of this change now."
+msgstr "Du kan ikke ændre branchen for denne ændring lige nu."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "Tilknytningen til en flettet branch kan ikke fjernes."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "Branch ikke længere tilknyttet: {name}"
+
+msgid "This change already has a branch."
+msgstr "Denne ændring har allerede en branch."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "Branch oprettet: {name}"
+
+msgid "The branch has already been merged."
+msgstr "Branchen er allerede flettet."
+
+msgid "The branch belongs to another change."
+msgstr "Branchen tilhører en anden ændring."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "Branch tilknyttet: {name}"
+
+msgid "Unknown branch action."
+msgstr "Ukendt branchhandling."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "Branch \"{name}\" flettet: {count} objekter knyttet til ændringen."

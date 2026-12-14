@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a new feature or a change in behaviour
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What do you need to do, and why is it not possible today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed functionality
+    validations:
+      required: true

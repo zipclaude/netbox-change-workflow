@@ -1,0 +1,1118 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "Una tabella richiede un elenco di «columns»."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "Ogni colonna richiede un «name» univoco."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "Colonna {name}: il tipo deve essere text, integer o select."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "Colonna {name}: una scelta richiede «choices» o «list»."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "Colonna {name}: elenco {list} sconosciuto."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "Colonna {name}: espressione regolare non valida."
+
+msgid "Add row"
+msgstr "Aggiungi riga"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: «{column}» è obbligatorio."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: «{column}» deve essere un numero positivo."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: «{value}» non è una scelta valida per «{column}»."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: «{column}» sembra contenere una credenziale."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "Compilare almeno la prima riga ({label})."
+
+msgid "Answers must be an object {code: value}."
+msgstr "Le risposte devono essere un oggetto {codice: valore}."
+
+msgid "Unknown question."
+msgstr "Domanda sconosciuta."
+
+msgid "A table answer must be a list of rows."
+msgstr "La risposta a una tabella deve essere un elenco di righe."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "Dalla richiesta ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"Il branch appartiene a {change}, che è «{status}»: si può unire solo mentre "
+"il change è in esecuzione."
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Emergency"
+msgstr "Emergenza"
+
+msgid "Draft"
+msgstr "Bozza"
+
+msgid "Requested"
+msgstr "Richiesto"
+
+msgid "Approved"
+msgstr "Approvato"
+
+msgid "Rejected"
+msgstr "Respinto"
+
+msgid "Executing"
+msgstr "In esecuzione"
+
+msgid "Verifying"
+msgstr "In verifica"
+
+msgid "Closed"
+msgstr "Chiuso"
+
+msgid "Cancelled"
+msgstr "Annullato"
+
+msgid "Successful"
+msgstr "Riuscito"
+
+msgid "Failed (rolled back)"
+msgstr "Fallito (rollback eseguito)"
+
+msgid "Executor"
+msgstr "Esecutore"
+
+msgid "Verifier"
+msgstr "Verificatore"
+
+msgid "To do"
+msgstr "Da fare"
+
+msgid "Done"
+msgstr "Fatta"
+
+msgid "Not applicable"
+msgstr "Non applicabile"
+
+msgid "Failed"
+msgstr "Fallita"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "Bassa"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "Media"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "Alta"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "Basso"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "Medio"
+
+msgctxt "impact"
+msgid "High"
+msgstr "Alto"
+
+msgid "Critical"
+msgstr "Critica"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "Low"
+msgstr "Bassa"
+
+msgid "Planning"
+msgstr "Pianificabile"
+
+msgid "Created"
+msgstr "Creato"
+
+msgid "Modified"
+msgstr "Modificato"
+
+msgid "Removed"
+msgstr "Rimosso"
+
+msgid "Involved"
+msgstr "Coinvolto"
+
+msgid "Short text"
+msgstr "Testo breve"
+
+msgid "Long text"
+msgstr "Testo lungo"
+
+msgid "Number"
+msgstr "Numero"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Selection"
+msgstr "Scelta"
+
+msgid "Multiple selection"
+msgstr "Scelta multipla"
+
+msgid "Urgency"
+msgstr "Urgenza"
+
+msgid "Tenant"
+msgstr "Tenant"
+
+msgid "Site"
+msgstr "Sito"
+
+msgid "Cluster"
+msgstr "Cluster"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "Prefisso"
+
+msgid "User"
+msgstr "Utente"
+
+msgid "Table (repeated rows)"
+msgstr "Tabella (righe ripetute)"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Impact"
+msgstr "Impatto"
+
+msgid "Disks of the VM (table)"
+msgstr "Dischi della VM (tabella)"
+
+msgid "Change template"
+msgstr "Modello di change"
+
+msgid "Default texts"
+msgstr "Testi predefiniti"
+
+msgid "Template"
+msgstr "Modello"
+
+msgid "Item"
+msgstr "Voce"
+
+msgid "Execution"
+msgstr "Esecuzione"
+
+msgid "Assignee"
+msgstr "Assegnatario"
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Priority and schedule"
+msgstr "Priorità e pianificazione"
+
+msgid "Plans"
+msgstr "Piani"
+
+msgid "Left empty, the template text is used"
+msgstr "Se vuoto, si usa il testo del modello"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "Se vuoto, viene generato dalle risposte"
+
+msgid "Attributes"
+msgstr "Attributi"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Requester"
+msgstr "Richiedente"
+
+msgid "Virtual machine"
+msgstr "Macchina virtuale"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "IP address"
+msgstr "Indirizzo IP"
+
+msgid "Object (choose one)"
+msgstr "Oggetto (sceglierne uno)"
+
+msgid "Choose exactly one object."
+msgstr "Scegliere un solo oggetto."
+
+msgid "Choice list"
+msgstr "Elenco"
+
+msgid "Value"
+msgstr "Valore"
+
+msgid "Question"
+msgstr "Domanda"
+
+msgid "Answer"
+msgstr "Risposta"
+
+msgid "name"
+msgstr "nome"
+
+msgid "change type"
+msgstr "tipo di change"
+
+msgid "description"
+msgstr "descrizione"
+
+msgid "active"
+msgstr "attivo"
+
+msgid "title template"
+msgstr "modello del titolo"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"Titolo generato dalle risposte se lasciato vuoto, es. «Nuova VM – {A2} – {B3|"
+"short} ({C1|short})»; «|short» tiene il testo prima di « – »"
+
+msgid "default impact analysis"
+msgstr "analisi d'impatto predefinita"
+
+msgid "default implementation plan"
+msgstr "piano di attuazione predefinito"
+
+msgid "default rollback plan"
+msgstr "piano di rollback predefinito"
+
+msgid "comments"
+msgstr "commenti"
+
+msgid "change template"
+msgstr "modello di change"
+
+msgid "change templates"
+msgstr "modelli di change"
+
+msgid "phase"
+msgstr "fase"
+
+msgid "code"
+msgstr "codice"
+
+msgid "title"
+msgstr "titolo"
+
+msgid "instructions"
+msgstr "istruzioni"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "Come farlo, oppure un riferimento (Markdown)"
+
+msgid "evidence required"
+msgstr "evidenza obbligatoria"
+
+msgid "expected evidence"
+msgstr "evidenza attesa"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "Cosa deve mostrare l'evidenza (mostrato come suggerimento)"
+
+msgid "evidence validator"
+msgstr "validatore dell'evidenza"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "Nome di un validatore della configurazione del plugin (es. «hostname»)"
+
+msgid "not applicable when"
+msgstr "non applicabile se"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr ""
+"Condizione sulle risposte della richiesta che rende la voce non applicabile "
+"(es. «E1 = No»)"
+
+msgid "performed by"
+msgstr "eseguita da"
+
+msgid "position"
+msgstr "posizione"
+
+msgid "template"
+msgstr "modello"
+
+msgid "checklist template item"
+msgstr "voce del modello di checklist"
+
+msgid "checklist template items"
+msgstr "voci del modello di checklist"
+
+msgid "status"
+msgstr "stato"
+
+msgid "requester"
+msgstr "richiedente"
+
+msgid "assignee"
+msgstr "assegnatario"
+
+msgid "tenant"
+msgstr "tenant"
+
+msgid "ticket"
+msgstr "ticket"
+
+msgid "urgency"
+msgstr "urgenza"
+
+msgid "impact"
+msgstr "impatto"
+
+msgid "planned start"
+msgstr "inizio previsto"
+
+msgid "planned end"
+msgstr "fine prevista"
+
+msgid "impact analysis"
+msgstr "analisi d'impatto"
+
+msgid "implementation plan"
+msgstr "piano di attuazione"
+
+msgid "rollback plan"
+msgstr "piano di rollback"
+
+msgid "closure summary"
+msgstr "riepilogo di chiusura"
+
+msgid "outcome"
+msgstr "esito"
+
+msgid "answers"
+msgstr "risposte"
+
+msgid "branch"
+msgstr "branch"
+
+msgid "branch name"
+msgstr "nome del branch"
+
+msgid "change"
+msgstr "change"
+
+msgid "changes"
+msgstr "change"
+
+msgid "A change in a final state cannot be modified."
+msgstr "Un change in stato finale non può essere modificato."
+
+msgid "The planned end precedes the planned start."
+msgstr "La fine prevista precede l'inizio previsto."
+
+msgid "done by"
+msgstr "eseguita da"
+
+msgid "done at"
+msgstr "eseguita il"
+
+msgid "evidence"
+msgstr "evidenza"
+
+msgid "reason for N/A"
+msgstr "motivo N/A"
+
+msgid "automatic N/A"
+msgstr "N/A automatico"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "Resa non applicabile dalla sua condizione sulle risposte"
+
+msgid "checklist item"
+msgstr "voce di checklist"
+
+msgid "checklist items"
+msgstr "voci di checklist"
+
+msgid "approver"
+msgstr "approvatore"
+
+msgid "decision"
+msgstr "decisione"
+
+msgid "comment"
+msgstr "commento"
+
+msgid "approval"
+msgstr "approvazione"
+
+msgid "approvals"
+msgstr "approvazioni"
+
+msgid "object type"
+msgstr "tipo di oggetto"
+
+msgid "object ID"
+msgstr "ID oggetto"
+
+msgid "object"
+msgstr "oggetto"
+
+msgid "role"
+msgstr "ruolo"
+
+msgid "change object"
+msgstr "oggetto del change"
+
+msgid "change objects"
+msgstr "oggetti dei change"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "Non si possono collegare oggetti a un change in stato finale."
+
+msgid "The object does not exist."
+msgstr "L'oggetto non esiste."
+
+msgid "choice list"
+msgstr "elenco"
+
+msgid "choice lists"
+msgstr "elenchi"
+
+msgid "value"
+msgstr "valore"
+
+msgid "Where the value comes from, or notes"
+msgstr "Da dove viene il valore, o note"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr ""
+"I valori non attivi non sono più proposti; le risposte esistenti li "
+"conservano"
+
+msgid "choice list item"
+msgstr "valore dell'elenco"
+
+msgid "choice list items"
+msgstr "valori degli elenchi"
+
+msgid "section"
+msgstr "sezione"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr ""
+"Identificativo breve usato nelle condizioni e nel modello del titolo (es. "
+"«B3»)"
+
+msgid "label"
+msgstr "etichetta"
+
+msgid "help text"
+msgstr "testo di aiuto"
+
+msgid "type"
+msgstr "tipo"
+
+msgid "choices"
+msgstr "scelte"
+
+msgid "One value per line, when no choice list is used"
+msgstr "Un valore per riga, se non si usa un elenco"
+
+msgid "table definition"
+msgstr "definizione della tabella"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"Per le domande «tabella»: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" o \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "obbligatoria"
+
+msgid "default"
+msgstr "predefinito"
+
+msgid "shown only if"
+msgstr "mostrata solo se"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "Es. «E1 = Sì», «D7 ≠ Nessuno», «B5 non vuoto» (anche «B5 not empty»)"
+
+msgid "change field"
+msgstr "campo del change"
+
+msgid "Copy the answer into this field of the change"
+msgstr "Copia la risposta in questo campo del change"
+
+msgid "template question"
+msgstr "domanda del modello"
+
+msgid "template questions"
+msgstr "domande dei modelli"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "Una scelta richiede un elenco o dei valori."
+
+msgid "The disks of the VM come from a table question."
+msgstr "I dischi della VM vengono da una domanda a tabella."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"Condizione non riconosciuta: usare «CODICE = valore», «CODICE ≠ valore», "
+"«CODICE vuoto» o «CODICE non vuoto»."
+
+msgid "Changes"
+msgstr "Change"
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "Linked objects"
+msgstr "Oggetti collegati"
+
+msgid "Configuration"
+msgstr "Configurazione"
+
+msgid "Change templates"
+msgstr "Modelli di change"
+
+msgid "Template questions"
+msgstr "Domande dei modelli"
+
+msgid "Checklist template items"
+msgstr "Voci dei modelli"
+
+msgid "Choice lists"
+msgstr "Elenchi"
+
+msgid "Change awaiting approval"
+msgstr "Change da approvare"
+
+msgid "Change approved"
+msgstr "Change approvato"
+
+msgid "Change rejected"
+msgstr "Change respinto"
+
+msgid "Change assigned to you"
+msgstr "Change assegnato a te"
+
+msgid "Change awaiting verification"
+msgstr "Change da verificare"
+
+msgid "Change sent back"
+msgstr "Change rimandato in esecuzione"
+
+msgid "Change closed"
+msgstr "Change chiuso"
+
+msgid "Change cancelled"
+msgstr "Change annullato"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"Questo testo sembra contenere una credenziale: scrivere solo il riferimento "
+"alla voce della cassaforte delle password, mai il segreto."
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Active"
+msgstr "Attivo"
+
+msgid "Items"
+msgstr "Voci"
+
+msgid "Code"
+msgstr "Codice"
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "Performed by"
+msgstr "Eseguita da"
+
+msgid "Evidence"
+msgstr "Evidenza"
+
+msgid "Priority"
+msgstr "Priorità"
+
+msgid "Outcome"
+msgstr "Esito"
+
+msgid "Object"
+msgstr "Oggetto"
+
+msgid "Role"
+msgstr "Ruolo"
+
+msgid "deleted"
+msgstr "eliminato"
+
+msgid "Values"
+msgstr "Valori"
+
+msgid "Label"
+msgstr "Etichetta"
+
+msgid "Required"
+msgstr "Obbligatoria"
+
+msgid "Shown only if"
+msgstr "Mostrata solo se"
+
+msgid "Change field"
+msgstr "Campo del change"
+
+msgid "Print"
+msgstr "Stampa"
+
+msgid "Workflow"
+msgstr "Workflow"
+
+msgid "Comment"
+msgstr "Commento"
+
+msgid "Required to reject, send back or cancel"
+msgstr "Obbligatorio per respingere, rimandare o annullare"
+
+msgid "Closure summary"
+msgstr "Riepilogo di chiusura"
+
+msgid "Planned"
+msgstr "Pianificato"
+
+msgid "Branch"
+msgstr "Branch"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s modifica non ancora unita"
+msgstr[1] "%(counter)s modifiche non ancora unite"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "per lavorarci attiva il branch dal selettore dei branch"
+
+msgid "Merged"
+msgstr "Unito"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "Si può unire solo mentre il change è in esecuzione."
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "Create branch"
+msgstr "Crea branch"
+
+msgid "Link"
+msgstr "Collega"
+
+msgid "Unlink"
+msgstr "Scollega"
+
+msgid "Disks of the VM"
+msgstr "Dischi della VM"
+
+msgid "created in the branch"
+msgstr "creata nel branch"
+
+msgid "Create disks in the branch"
+msgstr "Crea i dischi nel branch"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "I dischi già presenti (stesso nome) non vengono toccati."
+
+msgid "Approvals"
+msgstr "Approvazioni"
+
+msgid "Objects"
+msgstr "Oggetti"
+
+msgid "Link object"
+msgstr "Collega oggetto"
+
+msgid "Request"
+msgstr "Richiesta"
+
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Impact analysis"
+msgstr "Analisi d'impatto"
+
+msgid "Implementation plan"
+msgstr "Piano di attuazione"
+
+msgid "Rollback plan"
+msgstr "Piano di rollback"
+
+msgid "Checklist"
+msgstr "Checklist"
+
+msgid "No checklist items"
+msgstr "Nessuna voce di checklist"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"Usa il comando di stampa del browser (Ctrl+P) per stampare o salvare in PDF."
+
+msgid "Last updated"
+msgstr "Ultimo aggiornamento"
+
+msgid "Decision"
+msgstr "Decisione"
+
+msgid "Approver"
+msgstr "Approvatore"
+
+msgid "Evidence / reason"
+msgstr "Evidenza / motivo"
+
+msgid "By"
+msgstr "Da"
+
+msgid "verifier"
+msgstr "verificatore"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "Entry"
+msgstr "Voce"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Stampato il %(now)s da %(user)s"
+
+msgid "Title template"
+msgstr "Modello del titolo"
+
+msgid "Request form"
+msgstr "Modulo di richiesta"
+
+msgid "Add question"
+msgstr "Aggiungi domanda"
+
+msgid "Add item"
+msgstr "Aggiungi voce"
+
+msgid "Checklist template item"
+msgstr "Voce del modello di checklist"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Evidence required"
+msgstr "Evidenza obbligatoria"
+
+msgid "Expected evidence"
+msgstr "Evidenza attesa"
+
+msgid "Evidence validator"
+msgstr "Validatore dell'evidenza"
+
+msgid "Not applicable when"
+msgstr "Non applicabile se"
+
+msgid "Position"
+msgstr "Posizione"
+
+msgid "Instructions"
+msgstr "Istruzioni"
+
+msgid "Used by"
+msgstr "Usato da"
+
+msgid "Add value"
+msgstr "Aggiungi valore"
+
+msgid "N/A when"
+msgstr "N/A se"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "automatic"
+msgstr "automatico"
+
+msgid "Reason for N/A"
+msgstr "Motivo N/A"
+
+msgid "Reset"
+msgstr "Riapri"
+
+msgid "Link to a change"
+msgstr "Collega a un change"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "Ultimi %(shown)s di %(total)s"
+
+msgid "all"
+msgstr "tutti"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr ""
+"Validatore dell'evidenza «{name}» sconosciuto: controllare la configurazione "
+"del plugin."
+
+msgid "The evidence does not match the required format."
+msgstr "L'evidenza non ha il formato richiesto."
+
+msgid "Other answers"
+msgstr "Altre risposte"
+
+msgid "Only the requester groups may open a change."
+msgstr "Solo i gruppi dei richiedenti possono aprire un change."
+
+msgid "Change updated."
+msgstr "Change aggiornato."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr ""
+"Gli oggetti di un change in stato finale non possono essere scollegati."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "Dischi creati: {created}; già presenti: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "I dischi li crea un esecutore mentre il change è in esecuzione."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr ""
+"Serve un branch pronto collegato al change: i dischi vengono creati lì."
+
+msgid "The request has no disks."
+msgstr "La richiesta non contiene dischi."
+
+msgid "Virtual machine not found in the branch."
+msgstr "Macchina virtuale non trovata nel branch."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "Non sei autorizzato a creare dischi per questa VM."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr "Dischi creati dalla richiesta nel branch «{branch}» per {vm}: {disks}"
+
+msgid "My changes"
+msgstr "I miei change"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "Change da approvare, assegnati a me, da verificare e fermi"
+
+msgid "Stalled after (days)"
+msgstr "Fermi dopo (giorni)"
+
+msgid "Items per group"
+msgstr "Voci per gruppo"
+
+msgid "To approve"
+msgstr "Da approvare"
+
+msgid "Assigned to me"
+msgstr "Assegnati a me"
+
+msgid "To verify"
+msgstr "Da verificare"
+
+msgid "Stalled"
+msgstr "Fermi"
+
+msgid "Submit"
+msgstr "Invia"
+
+msgid "Approve"
+msgstr "Approva"
+
+msgid "Reject"
+msgstr "Respingi"
+
+msgid "Approve (retroactive)"
+msgstr "Approva (a posteriori)"
+
+msgid "Start"
+msgstr "Avvia"
+
+msgid "Send to verification"
+msgstr "Invia a verifica"
+
+msgid "Send back"
+msgstr "Rimanda"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "A title is required."
+msgstr "Il titolo è obbligatorio."
+
+msgid "This change has already been approved."
+msgstr "Questo change è già stato approvato."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "Voci della checklist non completate (fatte o N/A): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "Il branch «{name}» non è ancora stato unito."
+
+msgid "The verifier must be different from the executor."
+msgstr "Il verificatore deve essere diverso dall'esecutore."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "Voci di verifica non completate: {items}"
+
+msgid "An outcome is required."
+msgstr "L'esito è obbligatorio."
+
+msgid "A closure summary is required."
+msgstr "Il riepilogo di chiusura è obbligatorio."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "Un change di emergenza deve essere approvato prima della chiusura."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "Transizione sconosciuta: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "Non sei autorizzato a eseguire «{label}» su questo change."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "«{label}» non è possibile nello stato «{state}»."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "Per «{label}» serve un commento."
+
+msgid "Invalid status."
+msgstr "Stato non valido."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "In questo momento non puoi aggiornare questa voce."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "Per segnare la voce come fatta serve l'evidenza."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "Per segnare la voce come non applicabile serve il motivo."
+
+msgid "You cannot change the branch of this change now."
+msgstr "In questo momento non puoi cambiare il branch di questo change."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "Un branch già unito non si può scollegare."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "Branch scollegato: {name}"
+
+msgid "This change already has a branch."
+msgstr "Questo change ha già un branch."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "Branch creato: {name}"
+
+msgid "The branch has already been merged."
+msgstr "Il branch è già stato unito."
+
+msgid "The branch belongs to another change."
+msgstr "Il branch appartiene a un altro change."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "Branch collegato: {name}"
+
+msgid "Unknown branch action."
+msgstr "Azione sul branch sconosciuta."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "Branch «{name}» unito: {count} oggetti collegati al change."

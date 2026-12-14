@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-change-workflow"
+version = "0.3.0.dev0"
+authors = [
+  { name = "Flavio Visentin" },
+]
+description = "Change requests with checklists, approvals and four-eyes verification for NetBox"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# No runtime dependencies beyond NetBox itself; netbox-branching is optional.
+dependencies = []
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Django",
+    "Intended Audience :: System Administrators",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Systems Administration",
+]
+keywords = ["netbox", "netbox-plugin", "change-management", "itsm", "checklist"]
+
+[project.urls]
+Homepage = "https://github.com/zipclaude/netbox-change-workflow"
+Source = "https://github.com/zipclaude/netbox-change-workflow"
+"Bug Tracker" = "https://github.com/zipclaude/netbox-change-workflow/issues"
+Changelog = "https://github.com/zipclaude/netbox-change-workflow/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["netbox_change_workflow*"]
+
+[tool.setuptools.package-data]
+netbox_change_workflow = [
+    "templates/**/*.html",
+    "templates/**/*.txt",
+    "locale/*/LC_MESSAGES/*.po",
+    "locale/*/LC_MESSAGES/*.mo",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [
+    "netbox_change_workflow/migrations",
+]
+
+[tool.ruff.lint]
+extend-select = ["E4", "E7", "E9", "F", "W", "C4", "I"]
+ignore = ["F403", "F405"]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["netbox_change_workflow"]
+known-first-party = [
+    "netbox",
+    "core",
+    "dcim",
+    "extras",
+    "ipam",
+    "tenancy",
+    "users",
+    "utilities",
+    "virtualization",
+    "netbox_branching",
+]
+
+[tool.ruff.format]
+quote-style = "single"

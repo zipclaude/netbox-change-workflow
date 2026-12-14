@@ -1,0 +1,1108 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "테이블에는 \"columns\" 목록이 필요합니다."
+
+msgid "Every column needs a unique \"name\"."
+msgstr "모든 열에는 고유한 \"name\"이 필요합니다."
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "열 {name}: 유형은 text, integer 또는 select여야 합니다."
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "열 {name}: select에는 \"choices\" 또는 \"list\"가 필요합니다."
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "열 {name}: 알 수 없는 목록 {list}."
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "열 {name}: 잘못된 패턴입니다."
+
+msgid "Add row"
+msgstr "행 추가"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: \"{column}\"은(는) 필수입니다."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: \"{column}\"은(는) 양수여야 합니다."
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: \"{value}\"은(는) \"{column}\"에 유효한 선택지가 아닙니다."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: \"{column}\"에 자격 증명이 포함된 것 같습니다."
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "최소한 첫 번째 행({label})을 입력하세요."
+
+msgid "Answers must be an object {code: value}."
+msgstr "답변은 {code: value} 형식의 객체여야 합니다."
+
+msgid "Unknown question."
+msgstr "알 수 없는 질문입니다."
+
+msgid "A table answer must be a list of rows."
+msgstr "테이블 답변은 행 목록이어야 합니다."
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "요청에서 ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"이 브랜치는 {change}(\"{status}\")에 속해 있습니다. 변경이 실행 중일 때만 병"
+"합할 수 있습니다."
+
+msgid "Normal"
+msgstr "일반"
+
+msgid "Standard"
+msgstr "표준"
+
+msgid "Emergency"
+msgstr "긴급"
+
+msgid "Draft"
+msgstr "초안"
+
+msgid "Requested"
+msgstr "요청됨"
+
+msgid "Approved"
+msgstr "승인됨"
+
+msgid "Rejected"
+msgstr "거부됨"
+
+msgid "Executing"
+msgstr "실행 중"
+
+msgid "Verifying"
+msgstr "검증 중"
+
+msgid "Closed"
+msgstr "종료됨"
+
+msgid "Cancelled"
+msgstr "취소됨"
+
+msgid "Successful"
+msgstr "성공"
+
+msgid "Failed (rolled back)"
+msgstr "실패 (롤백됨)"
+
+msgid "Executor"
+msgstr "실행자"
+
+msgid "Verifier"
+msgstr "검증자"
+
+msgid "To do"
+msgstr "할 일"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Not applicable"
+msgstr "해당 없음"
+
+msgid "Failed"
+msgstr "실패"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "낮음"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "보통"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "높음"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "낮음"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "보통"
+
+msgctxt "impact"
+msgid "High"
+msgstr "높음"
+
+msgid "Critical"
+msgstr "심각"
+
+msgid "High"
+msgstr "높음"
+
+msgid "Medium"
+msgstr "보통"
+
+msgid "Low"
+msgstr "낮음"
+
+msgid "Planning"
+msgstr "계획"
+
+msgid "Created"
+msgstr "생성됨"
+
+msgid "Modified"
+msgstr "수정됨"
+
+msgid "Removed"
+msgstr "삭제됨"
+
+msgid "Involved"
+msgstr "관련됨"
+
+msgid "Short text"
+msgstr "짧은 텍스트"
+
+msgid "Long text"
+msgstr "긴 텍스트"
+
+msgid "Number"
+msgstr "숫자"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Selection"
+msgstr "선택"
+
+msgid "Multiple selection"
+msgstr "다중 선택"
+
+msgid "Urgency"
+msgstr "긴급도"
+
+msgid "Tenant"
+msgstr "테넌트"
+
+msgid "Site"
+msgstr "사이트"
+
+msgid "Cluster"
+msgstr "클러스터"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "프리픽스"
+
+msgid "User"
+msgstr "사용자"
+
+msgid "Table (repeated rows)"
+msgstr "테이블 (반복 행)"
+
+msgid "Ticket"
+msgstr "티켓"
+
+msgid "Impact"
+msgstr "영향도"
+
+msgid "Disks of the VM (table)"
+msgstr "VM 디스크 (테이블)"
+
+msgid "Change template"
+msgstr "변경 템플릿"
+
+msgid "Default texts"
+msgstr "기본 텍스트"
+
+msgid "Template"
+msgstr "템플릿"
+
+msgid "Item"
+msgstr "항목"
+
+msgid "Execution"
+msgstr "실행"
+
+msgid "Assignee"
+msgstr "담당자"
+
+msgid "Change"
+msgstr "변경"
+
+msgid "Priority and schedule"
+msgstr "우선순위 및 일정"
+
+msgid "Plans"
+msgstr "계획"
+
+msgid "Left empty, the template text is used"
+msgstr "비워 두면 템플릿 텍스트가 사용됩니다"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "비워 두면 답변에서 생성됩니다"
+
+msgid "Attributes"
+msgstr "속성"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Requester"
+msgstr "요청자"
+
+msgid "Virtual machine"
+msgstr "가상 머신"
+
+msgid "Device"
+msgstr "장비"
+
+msgid "IP address"
+msgstr "IP 주소"
+
+msgid "Object (choose one)"
+msgstr "객체 (하나 선택)"
+
+msgid "Choose exactly one object."
+msgstr "객체를 정확히 하나만 선택하세요."
+
+msgid "Choice list"
+msgstr "선택 목록"
+
+msgid "Value"
+msgstr "값"
+
+msgid "Question"
+msgstr "질문"
+
+msgid "Answer"
+msgstr "답변"
+
+msgid "name"
+msgstr "이름"
+
+msgid "change type"
+msgstr "변경 유형"
+
+msgid "description"
+msgstr "설명"
+
+msgid "active"
+msgstr "활성"
+
+msgid "title template"
+msgstr "제목 템플릿"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"비워 두면 답변에서 생성되는 제목입니다. 예: \"새 VM – {A2} – {B3|short} ({C1|"
+"short})\"; \"|short\"는 \" – \" 앞의 텍스트만 유지합니다"
+
+msgid "default impact analysis"
+msgstr "기본 영향 분석"
+
+msgid "default implementation plan"
+msgstr "기본 실행 계획"
+
+msgid "default rollback plan"
+msgstr "기본 롤백 계획"
+
+msgid "comments"
+msgstr "코멘트"
+
+msgid "change template"
+msgstr "변경 템플릿"
+
+msgid "change templates"
+msgstr "변경 템플릿"
+
+msgid "phase"
+msgstr "단계"
+
+msgid "code"
+msgstr "코드"
+
+msgid "title"
+msgstr "제목"
+
+msgid "instructions"
+msgstr "지침"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "수행 방법 또는 참조 (Markdown)"
+
+msgid "evidence required"
+msgstr "증적 필수"
+
+msgid "expected evidence"
+msgstr "예상 증적"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "증적이 보여야 하는 내용 (힌트로 표시됨)"
+
+msgid "evidence validator"
+msgstr "증적 검증기"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "플러그인 설정에 정의된 검증기 이름 (예: \"hostname\")"
+
+msgid "not applicable when"
+msgstr "해당 없음 조건"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr "항목을 해당 없음으로 만드는 요청 답변에 대한 조건 (예: \"E1 = No\")"
+
+msgid "performed by"
+msgstr "수행자"
+
+msgid "position"
+msgstr "위치"
+
+msgid "template"
+msgstr "템플릿"
+
+msgid "checklist template item"
+msgstr "체크리스트 템플릿 항목"
+
+msgid "checklist template items"
+msgstr "체크리스트 템플릿 항목"
+
+msgid "status"
+msgstr "상태"
+
+msgid "requester"
+msgstr "요청자"
+
+msgid "assignee"
+msgstr "담당자"
+
+msgid "tenant"
+msgstr "테넌트"
+
+msgid "ticket"
+msgstr "티켓"
+
+msgid "urgency"
+msgstr "긴급도"
+
+msgid "impact"
+msgstr "영향도"
+
+msgid "planned start"
+msgstr "계획된 시작"
+
+msgid "planned end"
+msgstr "계획된 종료"
+
+msgid "impact analysis"
+msgstr "영향 분석"
+
+msgid "implementation plan"
+msgstr "실행 계획"
+
+msgid "rollback plan"
+msgstr "롤백 계획"
+
+msgid "closure summary"
+msgstr "종료 요약"
+
+msgid "outcome"
+msgstr "결과"
+
+msgid "answers"
+msgstr "답변"
+
+msgid "branch"
+msgstr "브랜치"
+
+msgid "branch name"
+msgstr "브랜치 이름"
+
+msgid "change"
+msgstr "변경"
+
+msgid "changes"
+msgstr "변경"
+
+msgid "A change in a final state cannot be modified."
+msgstr "최종 상태의 변경은 수정할 수 없습니다."
+
+msgid "The planned end precedes the planned start."
+msgstr "계획된 종료가 계획된 시작보다 앞섭니다."
+
+msgid "done by"
+msgstr "수행자"
+
+msgid "done at"
+msgstr "수행 시각"
+
+msgid "evidence"
+msgstr "증적"
+
+msgid "reason for N/A"
+msgstr "해당 없음 사유"
+
+msgid "automatic N/A"
+msgstr "자동 해당 없음"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "답변에 대한 조건에 의해 해당 없음으로 설정됨"
+
+msgid "checklist item"
+msgstr "체크리스트 항목"
+
+msgid "checklist items"
+msgstr "체크리스트 항목"
+
+msgid "approver"
+msgstr "승인자"
+
+msgid "decision"
+msgstr "결정"
+
+msgid "comment"
+msgstr "코멘트"
+
+msgid "approval"
+msgstr "승인"
+
+msgid "approvals"
+msgstr "승인"
+
+msgid "object type"
+msgstr "객체 유형"
+
+msgid "object ID"
+msgstr "객체 ID"
+
+msgid "object"
+msgstr "객체"
+
+msgid "role"
+msgstr "역할"
+
+msgid "change object"
+msgstr "변경 객체"
+
+msgid "change objects"
+msgstr "변경 객체"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "최종 상태의 변경에는 객체를 연결할 수 없습니다."
+
+msgid "The object does not exist."
+msgstr "객체가 존재하지 않습니다."
+
+msgid "choice list"
+msgstr "선택 목록"
+
+msgid "choice lists"
+msgstr "선택 목록"
+
+msgid "value"
+msgstr "값"
+
+msgid "Where the value comes from, or notes"
+msgstr "값의 출처 또는 메모"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr "비활성 값은 더 이상 제공되지 않지만, 기존 답변에는 유지됩니다"
+
+msgid "choice list item"
+msgstr "선택 목록 항목"
+
+msgid "choice list items"
+msgstr "선택 목록 항목"
+
+msgid "section"
+msgstr "섹션"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr "조건과 제목 템플릿에서 사용하는 짧은 식별자 (예: \"B3\")"
+
+msgid "label"
+msgstr "레이블"
+
+msgid "help text"
+msgstr "도움말 텍스트"
+
+msgid "type"
+msgstr "유형"
+
+msgid "choices"
+msgstr "선택지"
+
+msgid "One value per line, when no choice list is used"
+msgstr "선택 목록을 사용하지 않는 경우 한 줄에 하나의 값"
+
+msgid "table definition"
+msgstr "테이블 정의"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"\"table\" 질문의 경우: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" 또는 \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "필수"
+
+msgid "default"
+msgstr "기본값"
+
+msgid "shown only if"
+msgstr "표시 조건"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "예: \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\"(비어 있지 않음)"
+
+msgid "change field"
+msgstr "변경 필드"
+
+msgid "Copy the answer into this field of the change"
+msgstr "답변을 변경의 이 필드에 복사합니다"
+
+msgid "template question"
+msgstr "템플릿 질문"
+
+msgid "template questions"
+msgstr "템플릿 질문"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "선택 질문에는 선택 목록 또는 인라인 선택지가 필요합니다."
+
+msgid "The disks of the VM come from a table question."
+msgstr "VM 디스크는 테이블 질문에서 가져옵니다."
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"조건을 이해할 수 없습니다. \"CODE = 값\", \"CODE ≠ 값\", \"CODE empty\"(비어 "
+"있음) 또는 \"CODE not empty\"(비어 있지 않음)를 사용하세요."
+
+msgid "Changes"
+msgstr "변경"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "Linked objects"
+msgstr "연결된 객체"
+
+msgid "Configuration"
+msgstr "설정"
+
+msgid "Change templates"
+msgstr "변경 템플릿"
+
+msgid "Template questions"
+msgstr "템플릿 질문"
+
+msgid "Checklist template items"
+msgstr "체크리스트 템플릿 항목"
+
+msgid "Choice lists"
+msgstr "선택 목록"
+
+msgid "Change awaiting approval"
+msgstr "승인 대기 중인 변경"
+
+msgid "Change approved"
+msgstr "변경 승인됨"
+
+msgid "Change rejected"
+msgstr "변경 거부됨"
+
+msgid "Change assigned to you"
+msgstr "나에게 할당된 변경"
+
+msgid "Change awaiting verification"
+msgstr "검증 대기 중인 변경"
+
+msgid "Change sent back"
+msgstr "변경 반려됨"
+
+msgid "Change closed"
+msgstr "변경 종료됨"
+
+msgid "Change cancelled"
+msgstr "변경 취소됨"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정보 자체가 아니라 비밀번호 "
+"보관소 항목에 대한 참조만 작성하세요."
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Active"
+msgstr "활성"
+
+msgid "Items"
+msgstr "항목"
+
+msgid "Code"
+msgstr "코드"
+
+msgid "Title"
+msgstr "제목"
+
+msgid "Performed by"
+msgstr "수행자"
+
+msgid "Evidence"
+msgstr "증적"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "Outcome"
+msgstr "결과"
+
+msgid "Object"
+msgstr "객체"
+
+msgid "Role"
+msgstr "역할"
+
+msgid "deleted"
+msgstr "삭제됨"
+
+msgid "Values"
+msgstr "값"
+
+msgid "Label"
+msgstr "레이블"
+
+msgid "Required"
+msgstr "필수"
+
+msgid "Shown only if"
+msgstr "표시 조건"
+
+msgid "Change field"
+msgstr "변경 필드"
+
+msgid "Print"
+msgstr "인쇄"
+
+msgid "Workflow"
+msgstr "워크플로"
+
+msgid "Comment"
+msgstr "코멘트"
+
+msgid "Required to reject, send back or cancel"
+msgstr "거부, 반려 또는 취소 시 필수"
+
+msgid "Closure summary"
+msgstr "종료 요약"
+
+msgid "Planned"
+msgstr "계획"
+
+msgid "Branch"
+msgstr "브랜치"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "아직 병합되지 않은 변경 사항 %(counter)s개"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "브랜치에서 작업하려면 브랜치 선택기에서 브랜치를 활성화하세요"
+
+msgid "Merged"
+msgstr "병합됨"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "변경이 실행 중일 때만 병합할 수 있습니다."
+
+msgid "None"
+msgstr "없음"
+
+msgid "Create branch"
+msgstr "브랜치 생성"
+
+msgid "Link"
+msgstr "연결"
+
+msgid "Unlink"
+msgstr "연결 해제"
+
+msgid "Disks of the VM"
+msgstr "VM 디스크"
+
+msgid "created in the branch"
+msgstr "브랜치에서 생성됨"
+
+msgid "Create disks in the branch"
+msgstr "브랜치에 디스크 생성"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "이미 존재하는 디스크(같은 이름)는 변경되지 않습니다."
+
+msgid "Approvals"
+msgstr "승인"
+
+msgid "Objects"
+msgstr "객체"
+
+msgid "Link object"
+msgstr "객체 연결"
+
+msgid "Request"
+msgstr "요청"
+
+msgid "Description"
+msgstr "설명"
+
+msgid "Impact analysis"
+msgstr "영향 분석"
+
+msgid "Implementation plan"
+msgstr "실행 계획"
+
+msgid "Rollback plan"
+msgstr "롤백 계획"
+
+msgid "Checklist"
+msgstr "체크리스트"
+
+msgid "No checklist items"
+msgstr "체크리스트 항목 없음"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr "브라우저의 인쇄 명령(Ctrl+P)을 사용하여 인쇄하거나 PDF로 저장하세요."
+
+msgid "Last updated"
+msgstr "최종 수정"
+
+msgid "Decision"
+msgstr "결정"
+
+msgid "Approver"
+msgstr "승인자"
+
+msgid "Evidence / reason"
+msgstr "증적 / 사유"
+
+msgid "By"
+msgstr "수행자"
+
+msgid "verifier"
+msgstr "검증자"
+
+msgid "Journal"
+msgstr "저널"
+
+msgid "Entry"
+msgstr "항목"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "%(now)s에 %(user)s이(가) 인쇄함"
+
+msgid "Title template"
+msgstr "제목 템플릿"
+
+msgid "Request form"
+msgstr "요청 양식"
+
+msgid "Add question"
+msgstr "질문 추가"
+
+msgid "Add item"
+msgstr "항목 추가"
+
+msgid "Checklist template item"
+msgstr "체크리스트 템플릿 항목"
+
+msgid "Phase"
+msgstr "단계"
+
+msgid "Evidence required"
+msgstr "증적 필수"
+
+msgid "Expected evidence"
+msgstr "예상 증적"
+
+msgid "Evidence validator"
+msgstr "증적 검증기"
+
+msgid "Not applicable when"
+msgstr "해당 없음 조건"
+
+msgid "Position"
+msgstr "위치"
+
+msgid "Instructions"
+msgstr "지침"
+
+msgid "Used by"
+msgstr "사용처"
+
+msgid "Add value"
+msgstr "값 추가"
+
+msgid "N/A when"
+msgstr "해당 없음 조건"
+
+msgid "N/A"
+msgstr "해당 없음"
+
+msgid "automatic"
+msgstr "자동"
+
+msgid "Reason for N/A"
+msgstr "해당 없음 사유"
+
+msgid "Reset"
+msgstr "다시 열기"
+
+msgid "Link to a change"
+msgstr "변경에 연결"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "전체 %(total)s개 중 최근 %(shown)s개"
+
+msgid "all"
+msgstr "전체"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr "알 수 없는 증적 검증기 \"{name}\": 플러그인 설정을 확인하세요."
+
+msgid "The evidence does not match the required format."
+msgstr "증적이 요구되는 형식과 일치하지 않습니다."
+
+msgid "Other answers"
+msgstr "기타 답변"
+
+msgid "Only the requester groups may open a change."
+msgstr "요청자 그룹만 변경을 생성할 수 있습니다."
+
+msgid "Change updated."
+msgstr "변경이 업데이트되었습니다."
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr "최종 상태인 변경의 객체는 연결 해제할 수 없습니다."
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "생성된 디스크: {created}, 이미 존재: {skipped}."
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "디스크는 변경이 실행 중일 때 실행자가 생성할 수 있습니다."
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr ""
+"변경에 준비된 브랜치가 필요합니다. 디스크는 해당 브랜치 안에 생성됩니다."
+
+msgid "The request has no disks."
+msgstr "요청에 디스크가 없습니다."
+
+msgid "Virtual machine not found in the branch."
+msgstr "브랜치에서 가상 머신을 찾을 수 없습니다."
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "이 VM의 가상 디스크를 생성할 권한이 없습니다."
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr ""
+"브랜치 \"{branch}\"에서 요청을 바탕으로 {vm}의 디스크를 생성함: {disks}"
+
+msgid "My changes"
+msgstr "내 변경"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "승인 대기, 나에게 할당됨, 검증 대기 및 정체된 변경"
+
+msgid "Stalled after (days)"
+msgstr "정체 기준 (일)"
+
+msgid "Items per group"
+msgstr "그룹당 항목 수"
+
+msgid "To approve"
+msgstr "승인 대기"
+
+msgid "Assigned to me"
+msgstr "나에게 할당됨"
+
+msgid "To verify"
+msgstr "검증 대기"
+
+msgid "Stalled"
+msgstr "정체됨"
+
+msgid "Submit"
+msgstr "제출"
+
+msgid "Approve"
+msgstr "승인"
+
+msgid "Reject"
+msgstr "거부"
+
+msgid "Approve (retroactive)"
+msgstr "승인 (사후)"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Send to verification"
+msgstr "검증 요청"
+
+msgid "Send back"
+msgstr "반려"
+
+msgid "Close"
+msgstr "종료"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "A title is required."
+msgstr "제목은 필수입니다."
+
+msgid "This change has already been approved."
+msgstr "이 변경은 이미 승인되었습니다."
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "완료되지 않은 체크리스트 항목(완료 또는 해당 없음): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "브랜치 \"{name}\"이(가) 아직 병합되지 않았습니다."
+
+msgid "The verifier must be different from the executor."
+msgstr "검증자는 실행자와 달라야 합니다."
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "완료되지 않은 검증 항목: {items}"
+
+msgid "An outcome is required."
+msgstr "결과는 필수입니다."
+
+msgid "A closure summary is required."
+msgstr "종료 요약은 필수입니다."
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "긴급 변경은 종료하기 전에 승인되어야 합니다."
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "알 수 없는 전환: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "이 변경에 대해 \"{label}\"을(를) 수행할 권한이 없습니다."
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "상태 \"{state}\"에서는 \"{label}\"을(를) 수행할 수 없습니다."
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "\"{label}\"에는 코멘트가 필요합니다."
+
+msgid "Invalid status."
+msgstr "잘못된 상태입니다."
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "지금은 이 체크리스트 항목을 업데이트할 수 없습니다."
+
+msgid "Evidence is required to mark this item as done."
+msgstr "이 항목을 완료로 표시하려면 증적이 필요합니다."
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "이 항목을 해당 없음으로 표시하려면 사유가 필요합니다."
+
+msgid "You cannot change the branch of this change now."
+msgstr "지금은 이 변경의 브랜치를 바꿀 수 없습니다."
+
+msgid "A merged branch cannot be unlinked."
+msgstr "병합된 브랜치는 연결 해제할 수 없습니다."
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "브랜치 연결 해제됨: {name}"
+
+msgid "This change already has a branch."
+msgstr "이 변경에는 이미 브랜치가 있습니다."
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "브랜치 생성됨: {name}"
+
+msgid "The branch has already been merged."
+msgstr "이 브랜치는 이미 병합되었습니다."
+
+msgid "The branch belongs to another change."
+msgstr "이 브랜치는 다른 변경에 속해 있습니다."
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "브랜치 연결됨: {name}"
+
+msgid "Unknown branch action."
+msgstr "알 수 없는 브랜치 작업입니다."
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "브랜치 \"{name}\" 병합됨: 객체 {count}개가 변경에 연결되었습니다."

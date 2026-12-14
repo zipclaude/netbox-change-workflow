@@ -1,0 +1,1114 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "テーブルには「columns」のリストが必要です。"
+
+msgid "Every column needs a unique \"name\"."
+msgstr "各列には一意の「name」が必要です。"
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr ""
+"列 {name}: タイプは text、integer、select のいずれかである必要があります。"
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "列 {name}: select には「choices」または「list」が必要です。"
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "列 {name}: 不明なリスト {list}。"
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "列 {name}: 無効なパターンです。"
+
+msgid "Add row"
+msgstr "行を追加"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}: 「{column}」は必須です。"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}: 「{column}」は正の数である必要があります。"
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}: 「{value}」は「{column}」の有効な選択肢ではありません。"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}: 「{column}」に認証情報が含まれているようです。"
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "少なくとも最初の行 ({label}) を入力してください。"
+
+msgid "Answers must be an object {code: value}."
+msgstr "回答はオブジェクト {code: value} である必要があります。"
+
+msgid "Unknown question."
+msgstr "不明な質問です。"
+
+msgid "A table answer must be a list of rows."
+msgstr "テーブルの回答は行のリストである必要があります。"
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "申請より ({condition})"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr ""
+"このブランチは {change} (「{status}」) に属しています。マージできるのは変更の"
+"実施中のみです。"
+
+msgid "Normal"
+msgstr "通常"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Emergency"
+msgstr "緊急"
+
+msgid "Draft"
+msgstr "下書き"
+
+msgid "Requested"
+msgstr "申請済み"
+
+msgid "Approved"
+msgstr "承認済み"
+
+msgid "Rejected"
+msgstr "却下"
+
+msgid "Executing"
+msgstr "実施中"
+
+msgid "Verifying"
+msgstr "検証中"
+
+msgid "Closed"
+msgstr "クローズ"
+
+msgid "Cancelled"
+msgstr "キャンセル"
+
+msgid "Successful"
+msgstr "成功"
+
+msgid "Failed (rolled back)"
+msgstr "失敗 (ロールバック済み)"
+
+msgid "Executor"
+msgstr "実施者"
+
+msgid "Verifier"
+msgstr "検証者"
+
+msgid "To do"
+msgstr "未実施"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Not applicable"
+msgstr "該当なし"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "低"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "高"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "低"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "impact"
+msgid "High"
+msgstr "高"
+
+msgid "Critical"
+msgstr "最重要"
+
+msgid "High"
+msgstr "高"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Planning"
+msgstr "計画"
+
+msgid "Created"
+msgstr "作成"
+
+msgid "Modified"
+msgstr "更新"
+
+msgid "Removed"
+msgstr "削除"
+
+msgid "Involved"
+msgstr "関連"
+
+msgid "Short text"
+msgstr "短いテキスト"
+
+msgid "Long text"
+msgstr "長いテキスト"
+
+msgid "Number"
+msgstr "数値"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Selection"
+msgstr "選択"
+
+msgid "Multiple selection"
+msgstr "複数選択"
+
+msgid "Urgency"
+msgstr "緊急度"
+
+msgid "Tenant"
+msgstr "テナント"
+
+msgid "Site"
+msgstr "サイト"
+
+msgid "Cluster"
+msgstr "クラスタ"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "プレフィックス"
+
+msgid "User"
+msgstr "ユーザ"
+
+msgid "Table (repeated rows)"
+msgstr "テーブル (繰り返し行)"
+
+msgid "Ticket"
+msgstr "チケット"
+
+msgid "Impact"
+msgstr "影響度"
+
+msgid "Disks of the VM (table)"
+msgstr "VM のディスク (テーブル)"
+
+msgid "Change template"
+msgstr "変更テンプレート"
+
+msgid "Default texts"
+msgstr "デフォルトテキスト"
+
+msgid "Template"
+msgstr "テンプレート"
+
+msgid "Item"
+msgstr "項目"
+
+msgid "Execution"
+msgstr "実施"
+
+msgid "Assignee"
+msgstr "担当者"
+
+msgid "Change"
+msgstr "変更"
+
+msgid "Priority and schedule"
+msgstr "優先度とスケジュール"
+
+msgid "Plans"
+msgstr "計画"
+
+msgid "Left empty, the template text is used"
+msgstr "空欄の場合はテンプレートのテキストを使用します"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "空欄の場合は回答から生成されます"
+
+msgid "Attributes"
+msgstr "属性"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Requester"
+msgstr "申請者"
+
+msgid "Virtual machine"
+msgstr "仮想マシン"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "IP address"
+msgstr "IP アドレス"
+
+msgid "Object (choose one)"
+msgstr "オブジェクト (いずれか 1 つを選択)"
+
+msgid "Choose exactly one object."
+msgstr "オブジェクトを 1 つだけ選択してください。"
+
+msgid "Choice list"
+msgstr "選択肢リスト"
+
+msgid "Value"
+msgstr "値"
+
+msgid "Question"
+msgstr "質問"
+
+msgid "Answer"
+msgstr "回答"
+
+msgid "name"
+msgstr "名前"
+
+msgid "change type"
+msgstr "変更タイプ"
+
+msgid "description"
+msgstr "説明"
+
+msgid "active"
+msgstr "有効"
+
+msgid "title template"
+msgstr "タイトルテンプレート"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"空欄の場合に回答から生成されるタイトル。例: 「新規 VM – {A2} – {B3|short} "
+"({C1|short})」。「|short」は「 – 」より前のテキストを残します"
+
+msgid "default impact analysis"
+msgstr "デフォルトの影響分析"
+
+msgid "default implementation plan"
+msgstr "デフォルトの実施計画"
+
+msgid "default rollback plan"
+msgstr "デフォルトのロールバック計画"
+
+msgid "comments"
+msgstr "コメント"
+
+msgid "change template"
+msgstr "変更テンプレート"
+
+msgid "change templates"
+msgstr "変更テンプレート"
+
+msgid "phase"
+msgstr "フェーズ"
+
+msgid "code"
+msgstr "コード"
+
+msgid "title"
+msgstr "タイトル"
+
+msgid "instructions"
+msgstr "手順"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "実施方法、または参照先 (Markdown)"
+
+msgid "evidence required"
+msgstr "エビデンス必須"
+
+msgid "expected evidence"
+msgstr "期待されるエビデンス"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "エビデンスで示すべき内容 (ヒントとして表示)"
+
+msgid "evidence validator"
+msgstr "エビデンスバリデータ"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "プラグイン設定のバリデータ名 (例: 「hostname」)"
+
+msgid "not applicable when"
+msgstr "該当なしとする条件"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr "この項目を該当なしにする、申請の回答に対する条件 (例: 「E1 = No」)"
+
+msgid "performed by"
+msgstr "実施担当"
+
+msgid "position"
+msgstr "ポジション"
+
+msgid "template"
+msgstr "テンプレート"
+
+msgid "checklist template item"
+msgstr "チェックリストテンプレート項目"
+
+msgid "checklist template items"
+msgstr "チェックリストテンプレート項目"
+
+msgid "status"
+msgstr "ステータス"
+
+msgid "requester"
+msgstr "申請者"
+
+msgid "assignee"
+msgstr "担当者"
+
+msgid "tenant"
+msgstr "テナント"
+
+msgid "ticket"
+msgstr "チケット"
+
+msgid "urgency"
+msgstr "緊急度"
+
+msgid "impact"
+msgstr "影響度"
+
+msgid "planned start"
+msgstr "予定開始"
+
+msgid "planned end"
+msgstr "予定終了"
+
+msgid "impact analysis"
+msgstr "影響分析"
+
+msgid "implementation plan"
+msgstr "実施計画"
+
+msgid "rollback plan"
+msgstr "ロールバック計画"
+
+msgid "closure summary"
+msgstr "完了サマリー"
+
+msgid "outcome"
+msgstr "結果"
+
+msgid "answers"
+msgstr "回答"
+
+msgid "branch"
+msgstr "ブランチ"
+
+msgid "branch name"
+msgstr "ブランチ名"
+
+msgid "change"
+msgstr "変更"
+
+msgid "changes"
+msgstr "変更"
+
+msgid "A change in a final state cannot be modified."
+msgstr "最終状態の変更は修正できません。"
+
+msgid "The planned end precedes the planned start."
+msgstr "予定終了が予定開始より前です。"
+
+msgid "done by"
+msgstr "実施者"
+
+msgid "done at"
+msgstr "実施日時"
+
+msgid "evidence"
+msgstr "エビデンス"
+
+msgid "reason for N/A"
+msgstr "該当なしの理由"
+
+msgid "automatic N/A"
+msgstr "自動で該当なし"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "回答に対する条件により該当なしに設定されました"
+
+msgid "checklist item"
+msgstr "チェックリスト項目"
+
+msgid "checklist items"
+msgstr "チェックリスト項目"
+
+msgid "approver"
+msgstr "承認者"
+
+msgid "decision"
+msgstr "判断"
+
+msgid "comment"
+msgstr "コメント"
+
+msgid "approval"
+msgstr "承認"
+
+msgid "approvals"
+msgstr "承認"
+
+msgid "object type"
+msgstr "オブジェクトタイプ"
+
+msgid "object ID"
+msgstr "オブジェクト ID"
+
+msgid "object"
+msgstr "オブジェクト"
+
+msgid "role"
+msgstr "ロール"
+
+msgid "change object"
+msgstr "変更オブジェクト"
+
+msgid "change objects"
+msgstr "変更オブジェクト"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "最終状態の変更にはオブジェクトをリンクできません。"
+
+msgid "The object does not exist."
+msgstr "オブジェクトが存在しません。"
+
+msgid "choice list"
+msgstr "選択肢リスト"
+
+msgid "choice lists"
+msgstr "選択肢リスト"
+
+msgid "value"
+msgstr "値"
+
+msgid "Where the value comes from, or notes"
+msgstr "値の出所、または備考"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr "無効な値は選択肢に表示されなくなりますが、既存の回答には残ります"
+
+msgid "choice list item"
+msgstr "選択肢リスト項目"
+
+msgid "choice list items"
+msgstr "選択肢リスト項目"
+
+msgid "section"
+msgstr "セクション"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr "条件およびタイトルテンプレートで使用する短い識別子 (例: 「B3」)"
+
+msgid "label"
+msgstr "ラベル"
+
+msgid "help text"
+msgstr "ヘルプテキスト"
+
+msgid "type"
+msgstr "タイプ"
+
+msgid "choices"
+msgstr "選択肢"
+
+msgid "One value per line, when no choice list is used"
+msgstr "選択肢リストを使用しない場合、1 行に 1 つの値"
+
+msgid "table definition"
+msgstr "テーブル定義"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"「table」タイプの質問用: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" または \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "必須"
+
+msgid "default"
+msgstr "デフォルト"
+
+msgid "shown only if"
+msgstr "表示条件"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "例: 「E1 = Yes」、「D7 ≠ None」、「B5 not empty」(空でない)"
+
+msgid "change field"
+msgstr "変更フィールド"
+
+msgid "Copy the answer into this field of the change"
+msgstr "回答を変更のこのフィールドにコピーします"
+
+msgid "template question"
+msgstr "テンプレート質問"
+
+msgid "template questions"
+msgstr "テンプレート質問"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "選択には選択肢リストまたはインラインの選択肢が必要です。"
+
+msgid "The disks of the VM come from a table question."
+msgstr "VM のディスクはテーブル型の質問から取得されます。"
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"条件を解釈できません: 「CODE = 値」、「CODE ≠ 値」、「CODE empty」(空) または"
+"「CODE not empty」(空でない) を使用してください。"
+
+msgid "Changes"
+msgstr "変更"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Linked objects"
+msgstr "リンクされたオブジェクト"
+
+msgid "Configuration"
+msgstr "設定"
+
+msgid "Change templates"
+msgstr "変更テンプレート"
+
+msgid "Template questions"
+msgstr "テンプレート質問"
+
+msgid "Checklist template items"
+msgstr "チェックリストテンプレート項目"
+
+msgid "Choice lists"
+msgstr "選択肢リスト"
+
+msgid "Change awaiting approval"
+msgstr "承認待ちの変更"
+
+msgid "Change approved"
+msgstr "変更が承認されました"
+
+msgid "Change rejected"
+msgstr "変更が却下されました"
+
+msgid "Change assigned to you"
+msgstr "あなたに割り当てられた変更"
+
+msgid "Change awaiting verification"
+msgstr "検証待ちの変更"
+
+msgid "Change sent back"
+msgstr "変更が差し戻されました"
+
+msgid "Change closed"
+msgstr "変更がクローズされました"
+
+msgid "Change cancelled"
+msgstr "変更がキャンセルされました"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"このテキストには認証情報が含まれているようです。シークレットそのものではな"
+"く、パスワード保管庫のエントリへの参照のみを記入してください。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Items"
+msgstr "項目"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Performed by"
+msgstr "実施担当"
+
+msgid "Evidence"
+msgstr "エビデンス"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "Outcome"
+msgstr "結果"
+
+msgid "Object"
+msgstr "オブジェクト"
+
+msgid "Role"
+msgstr "ロール"
+
+msgid "deleted"
+msgstr "削除済み"
+
+msgid "Values"
+msgstr "値"
+
+msgid "Label"
+msgstr "ラベル"
+
+msgid "Required"
+msgstr "必須"
+
+msgid "Shown only if"
+msgstr "表示条件"
+
+msgid "Change field"
+msgstr "変更フィールド"
+
+msgid "Print"
+msgstr "印刷"
+
+msgid "Workflow"
+msgstr "ワークフロー"
+
+msgid "Comment"
+msgstr "コメント"
+
+msgid "Required to reject, send back or cancel"
+msgstr "却下、差し戻し、キャンセルの場合は必須"
+
+msgid "Closure summary"
+msgstr "完了サマリー"
+
+msgid "Planned"
+msgstr "予定"
+
+msgid "Branch"
+msgstr "ブランチ"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "未マージの変更点が %(counter)s 件あります"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr ""
+"ブランチで作業するには、ブランチセレクタからブランチを有効にしてください"
+
+msgid "Merged"
+msgstr "マージ済み"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "マージできるのは変更の実施中のみです。"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Create branch"
+msgstr "ブランチを作成"
+
+msgid "Link"
+msgstr "リンク"
+
+msgid "Unlink"
+msgstr "リンク解除"
+
+msgid "Disks of the VM"
+msgstr "VM のディスク"
+
+msgid "created in the branch"
+msgstr "ブランチで作成済み"
+
+msgid "Create disks in the branch"
+msgstr "ブランチにディスクを作成"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "既に存在するディスク (同じ名前) は変更されません。"
+
+msgid "Approvals"
+msgstr "承認"
+
+msgid "Objects"
+msgstr "オブジェクト"
+
+msgid "Link object"
+msgstr "オブジェクトをリンク"
+
+msgid "Request"
+msgstr "申請"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Impact analysis"
+msgstr "影響分析"
+
+msgid "Implementation plan"
+msgstr "実施計画"
+
+msgid "Rollback plan"
+msgstr "ロールバック計画"
+
+msgid "Checklist"
+msgstr "チェックリスト"
+
+msgid "No checklist items"
+msgstr "チェックリスト項目はありません"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr ""
+"ブラウザの印刷コマンド (Ctrl+P) を使用して、印刷または PDF として保存してくだ"
+"さい。"
+
+msgid "Last updated"
+msgstr "最終更新"
+
+msgid "Decision"
+msgstr "判断"
+
+msgid "Approver"
+msgstr "承認者"
+
+msgid "Evidence / reason"
+msgstr "エビデンス / 理由"
+
+msgid "By"
+msgstr "実施者"
+
+msgid "verifier"
+msgstr "検証者"
+
+msgid "Journal"
+msgstr "ジャーナル"
+
+msgid "Entry"
+msgstr "エントリ"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "%(now)s に %(user)s が印刷"
+
+msgid "Title template"
+msgstr "タイトルテンプレート"
+
+msgid "Request form"
+msgstr "申請フォーム"
+
+msgid "Add question"
+msgstr "質問を追加"
+
+msgid "Add item"
+msgstr "項目を追加"
+
+msgid "Checklist template item"
+msgstr "チェックリストテンプレート項目"
+
+msgid "Phase"
+msgstr "フェーズ"
+
+msgid "Evidence required"
+msgstr "エビデンス必須"
+
+msgid "Expected evidence"
+msgstr "期待されるエビデンス"
+
+msgid "Evidence validator"
+msgstr "エビデンスバリデータ"
+
+msgid "Not applicable when"
+msgstr "該当なしとする条件"
+
+msgid "Position"
+msgstr "ポジション"
+
+msgid "Instructions"
+msgstr "手順"
+
+msgid "Used by"
+msgstr "使用箇所"
+
+msgid "Add value"
+msgstr "値を追加"
+
+msgid "N/A when"
+msgstr "該当なし条件"
+
+msgid "N/A"
+msgstr "該当なし"
+
+msgid "automatic"
+msgstr "自動"
+
+msgid "Reason for N/A"
+msgstr "該当なしの理由"
+
+msgid "Reset"
+msgstr "再オープン"
+
+msgid "Link to a change"
+msgstr "変更にリンク"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "最新 %(shown)s 件 / 全 %(total)s 件"
+
+msgid "all"
+msgstr "すべて"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr ""
+"不明なエビデンスバリデータ「{name}」です。プラグイン設定を確認してください。"
+
+msgid "The evidence does not match the required format."
+msgstr "エビデンスが必要な形式と一致しません。"
+
+msgid "Other answers"
+msgstr "その他の回答"
+
+msgid "Only the requester groups may open a change."
+msgstr "変更を作成できるのは申請者グループのみです。"
+
+msgid "Change updated."
+msgstr "変更を更新しました。"
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr "最終状態の変更のオブジェクトはリンク解除できません。"
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "作成したディスク: {created}、既存: {skipped}。"
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "ディスクは、変更の実施中に実施者が作成できます。"
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr ""
+"準備完了のブランチが変更に必要です。ディスクはそのブランチ内に作成されます。"
+
+msgid "The request has no disks."
+msgstr "申請にディスクがありません。"
+
+msgid "Virtual machine not found in the branch."
+msgstr "ブランチ内に仮想マシンが見つかりません。"
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "この VM の仮想ディスクを作成する権限がありません。"
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr "ブランチ「{branch}」で申請から {vm} のディスクを作成しました: {disks}"
+
+msgid "My changes"
+msgstr "自分の変更"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "承認待ち、自分に割り当て済み、検証待ち、停滞中の変更"
+
+msgid "Stalled after (days)"
+msgstr "停滞とみなす日数"
+
+msgid "Items per group"
+msgstr "グループあたりの項目数"
+
+msgid "To approve"
+msgstr "承認待ち"
+
+msgid "Assigned to me"
+msgstr "自分に割り当て済み"
+
+msgid "To verify"
+msgstr "検証待ち"
+
+msgid "Stalled"
+msgstr "停滞中"
+
+msgid "Submit"
+msgstr "申請"
+
+msgid "Approve"
+msgstr "承認"
+
+msgid "Reject"
+msgstr "却下"
+
+msgid "Approve (retroactive)"
+msgstr "承認 (事後)"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Send to verification"
+msgstr "検証へ送る"
+
+msgid "Send back"
+msgstr "差し戻し"
+
+msgid "Close"
+msgstr "クローズ"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "A title is required."
+msgstr "タイトルは必須です。"
+
+msgid "This change has already been approved."
+msgstr "この変更は既に承認されています。"
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "完了していないチェックリスト項目 (完了または該当なし): {items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "ブランチ「{name}」はまだマージされていません。"
+
+msgid "The verifier must be different from the executor."
+msgstr "検証者は実施者と異なる必要があります。"
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "完了していない検証項目: {items}"
+
+msgid "An outcome is required."
+msgstr "結果は必須です。"
+
+msgid "A closure summary is required."
+msgstr "完了サマリーは必須です。"
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "緊急変更はクローズする前に承認されている必要があります。"
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "不明な遷移: {name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "この変更に対して「{label}」を実行する権限がありません。"
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "ステータス「{state}」では「{label}」を実行できません。"
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "「{label}」にはコメントが必要です。"
+
+msgid "Invalid status."
+msgstr "無効なステータスです。"
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "現在、このチェックリスト項目を更新することはできません。"
+
+msgid "Evidence is required to mark this item as done."
+msgstr "この項目を完了にするにはエビデンスが必要です。"
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "この項目を該当なしにするには理由が必要です。"
+
+msgid "You cannot change the branch of this change now."
+msgstr "現在、この変更のブランチを変更することはできません。"
+
+msgid "A merged branch cannot be unlinked."
+msgstr "マージ済みのブランチはリンク解除できません。"
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "ブランチのリンクを解除しました: {name}"
+
+msgid "This change already has a branch."
+msgstr "この変更には既にブランチがあります。"
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "ブランチを作成しました: {name}"
+
+msgid "The branch has already been merged."
+msgstr "このブランチは既にマージされています。"
+
+msgid "The branch belongs to another change."
+msgstr "このブランチは別の変更に属しています。"
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "ブランチをリンクしました: {name}"
+
+msgid "Unknown branch action."
+msgstr "不明なブランチ操作です。"
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr ""
+"ブランチ「{name}」をマージしました: {count} 個のオブジェクトを変更にリンクし"
+"ました。"

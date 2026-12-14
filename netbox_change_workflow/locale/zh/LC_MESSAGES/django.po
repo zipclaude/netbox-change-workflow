@@ -1,0 +1,1102 @@
+# Translations of netbox-change-workflow.
+# Copyright (C) 2026 Flavio Visentin
+# This file is distributed under the same license as the netbox-change-workflow package (Apache-2.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: netbox-change-workflow\n"
+"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
+"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"PO-Revision-Date: 2026-12-14 12:00+0000\n"
+"Last-Translator: netbox-change-workflow contributors\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A table needs a list of \"columns\"."
+msgstr "表格需要一个“columns”列表。"
+
+msgid "Every column needs a unique \"name\"."
+msgstr "每一列都需要一个唯一的“name”。"
+
+#, python-brace-format
+msgid "Column {name}: type must be text, integer or select."
+msgstr "列 {name}：类型必须是 text、integer 或 select。"
+
+#, python-brace-format
+msgid "Column {name}: a select needs \"choices\" or \"list\"."
+msgstr "列 {name}：select 需要“choices”或“list”。"
+
+#, python-brace-format
+msgid "Column {name}: unknown list {list}."
+msgstr "列 {name}：未知列表 {list}。"
+
+#, python-brace-format
+msgid "Column {name}: invalid pattern."
+msgstr "列 {name}：无效的模式。"
+
+msgid "Add row"
+msgstr "添加行"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" is required."
+msgstr "{row}：“{column}”为必填项。"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be a positive number."
+msgstr "{row}：“{column}”必须是正数。"
+
+#, python-brace-format
+msgid "{row}: \"{value}\" is not a valid choice for \"{column}\"."
+msgstr "{row}：“{value}”不是“{column}”的有效选项。"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" looks like a credential."
+msgstr "{row}：“{column}”似乎包含凭据。"
+
+#, python-brace-format
+msgid "Fill in at least the first row ({label})."
+msgstr "请至少填写第一行（{label}）。"
+
+msgid "Answers must be an object {code: value}."
+msgstr "答案必须是一个对象 {code: value}。"
+
+msgid "Unknown question."
+msgstr "未知问题。"
+
+msgid "A table answer must be a list of rows."
+msgstr "表格答案必须是行的列表。"
+
+#, python-brace-format
+msgid "From the request ({condition})"
+msgstr "来自申请（{condition}）"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed."
+msgstr "该分支属于 {change}，其状态为“{status}”：只有在变更执行期间才能合并。"
+
+msgid "Normal"
+msgstr "常规"
+
+msgid "Standard"
+msgstr "标准"
+
+msgid "Emergency"
+msgstr "紧急"
+
+msgid "Draft"
+msgstr "草稿"
+
+msgid "Requested"
+msgstr "已申请"
+
+msgid "Approved"
+msgstr "已批准"
+
+msgid "Rejected"
+msgstr "已驳回"
+
+msgid "Executing"
+msgstr "执行中"
+
+msgid "Verifying"
+msgstr "验证中"
+
+msgid "Closed"
+msgstr "已关闭"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Successful"
+msgstr "成功"
+
+msgid "Failed (rolled back)"
+msgstr "失败（已回滚）"
+
+msgid "Executor"
+msgstr "执行人"
+
+msgid "Verifier"
+msgstr "验证人"
+
+msgid "To do"
+msgstr "待办"
+
+msgid "Done"
+msgstr "已完成"
+
+msgid "Not applicable"
+msgstr "不适用"
+
+msgid "Failed"
+msgstr "失败"
+
+msgctxt "urgency"
+msgid "Low"
+msgstr "低"
+
+msgctxt "urgency"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "urgency"
+msgid "High"
+msgstr "高"
+
+msgctxt "impact"
+msgid "Low"
+msgstr "低"
+
+msgctxt "impact"
+msgid "Medium"
+msgstr "中"
+
+msgctxt "impact"
+msgid "High"
+msgstr "高"
+
+msgid "Critical"
+msgstr "严重"
+
+msgid "High"
+msgstr "高"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Planning"
+msgstr "计划"
+
+msgid "Created"
+msgstr "已创建"
+
+msgid "Modified"
+msgstr "已修改"
+
+msgid "Removed"
+msgstr "已删除"
+
+msgid "Involved"
+msgstr "涉及"
+
+msgid "Short text"
+msgstr "短文本"
+
+msgid "Long text"
+msgstr "长文本"
+
+msgid "Number"
+msgstr "数字"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Selection"
+msgstr "单选"
+
+msgid "Multiple selection"
+msgstr "多选"
+
+msgid "Urgency"
+msgstr "紧急程度"
+
+msgid "Tenant"
+msgstr "租户"
+
+msgid "Site"
+msgstr "站点"
+
+msgid "Cluster"
+msgstr "集群"
+
+msgid "VLAN"
+msgstr "VLAN"
+
+msgid "Prefix"
+msgstr "IP前缀"
+
+msgid "User"
+msgstr "用户"
+
+msgid "Table (repeated rows)"
+msgstr "表格（重复行）"
+
+msgid "Ticket"
+msgstr "工单"
+
+msgid "Impact"
+msgstr "影响程度"
+
+msgid "Disks of the VM (table)"
+msgstr "虚拟机磁盘（表格）"
+
+msgid "Change template"
+msgstr "变更模板"
+
+msgid "Default texts"
+msgstr "默认文本"
+
+msgid "Template"
+msgstr "模板"
+
+msgid "Item"
+msgstr "条目"
+
+msgid "Execution"
+msgstr "执行"
+
+msgid "Assignee"
+msgstr "负责人"
+
+msgid "Change"
+msgstr "变更"
+
+msgid "Priority and schedule"
+msgstr "优先级与计划"
+
+msgid "Plans"
+msgstr "计划"
+
+msgid "Left empty, the template text is used"
+msgstr "留空则使用模板文本"
+
+msgid "Left empty, it is generated from the answers"
+msgstr "留空则根据答案生成"
+
+msgid "Attributes"
+msgstr "属性"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Requester"
+msgstr "申请人"
+
+msgid "Virtual machine"
+msgstr "虚拟机"
+
+msgid "Device"
+msgstr "设备"
+
+msgid "IP address"
+msgstr "IP 地址"
+
+msgid "Object (choose one)"
+msgstr "对象（选择一个）"
+
+msgid "Choose exactly one object."
+msgstr "请只选择一个对象。"
+
+msgid "Choice list"
+msgstr "选项列表"
+
+msgid "Value"
+msgstr "值"
+
+msgid "Question"
+msgstr "问题"
+
+msgid "Answer"
+msgstr "答案"
+
+msgid "name"
+msgstr "名称"
+
+msgid "change type"
+msgstr "变更类型"
+
+msgid "description"
+msgstr "描述"
+
+msgid "active"
+msgstr "启用"
+
+msgid "title template"
+msgstr "标题模板"
+
+msgid ""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+msgstr ""
+"留空时根据答案生成的标题，例如“新虚拟机 – {A2} – {B3|short} ({C1|short})”；“|"
+"short”保留“ – ”之前的文本"
+
+msgid "default impact analysis"
+msgstr "默认影响分析"
+
+msgid "default implementation plan"
+msgstr "默认实施计划"
+
+msgid "default rollback plan"
+msgstr "默认回滚计划"
+
+msgid "comments"
+msgstr "评论"
+
+msgid "change template"
+msgstr "变更模板"
+
+msgid "change templates"
+msgstr "变更模板"
+
+msgid "phase"
+msgstr "阶段"
+
+msgid "code"
+msgstr "代码"
+
+msgid "title"
+msgstr "标题"
+
+msgid "instructions"
+msgstr "说明"
+
+msgid "How to do it, or a reference (Markdown)"
+msgstr "操作方法或参考资料（Markdown）"
+
+msgid "evidence required"
+msgstr "需要证据"
+
+msgid "expected evidence"
+msgstr "预期证据"
+
+msgid "What the evidence should show (shown as a hint)"
+msgstr "证据应当展示的内容（作为提示显示）"
+
+msgid "evidence validator"
+msgstr "证据验证器"
+
+msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
+msgstr "插件配置中的验证器名称（例如“hostname”）"
+
+msgid "not applicable when"
+msgstr "不适用条件"
+
+msgid ""
+"Condition on the request answers that makes the item not applicable (e.g. "
+"\"E1 = No\")"
+msgstr "基于申请答案、使该条目不适用的条件（例如“E1 = No”）"
+
+msgid "performed by"
+msgstr "执行方"
+
+msgid "position"
+msgstr "位置"
+
+msgid "template"
+msgstr "模板"
+
+msgid "checklist template item"
+msgstr "检查清单模板条目"
+
+msgid "checklist template items"
+msgstr "检查清单模板条目"
+
+msgid "status"
+msgstr "状态"
+
+msgid "requester"
+msgstr "申请人"
+
+msgid "assignee"
+msgstr "负责人"
+
+msgid "tenant"
+msgstr "租户"
+
+msgid "ticket"
+msgstr "工单"
+
+msgid "urgency"
+msgstr "紧急程度"
+
+msgid "impact"
+msgstr "影响程度"
+
+msgid "planned start"
+msgstr "计划开始"
+
+msgid "planned end"
+msgstr "计划结束"
+
+msgid "impact analysis"
+msgstr "影响分析"
+
+msgid "implementation plan"
+msgstr "实施计划"
+
+msgid "rollback plan"
+msgstr "回滚计划"
+
+msgid "closure summary"
+msgstr "关闭总结"
+
+msgid "outcome"
+msgstr "结果"
+
+msgid "answers"
+msgstr "答案"
+
+msgid "branch"
+msgstr "分支"
+
+msgid "branch name"
+msgstr "分支名称"
+
+msgid "change"
+msgstr "变更"
+
+msgid "changes"
+msgstr "变更"
+
+msgid "A change in a final state cannot be modified."
+msgstr "处于最终状态的变更无法修改。"
+
+msgid "The planned end precedes the planned start."
+msgstr "计划结束时间早于计划开始时间。"
+
+msgid "done by"
+msgstr "完成人"
+
+msgid "done at"
+msgstr "完成时间"
+
+msgid "evidence"
+msgstr "证据"
+
+msgid "reason for N/A"
+msgstr "不适用原因"
+
+msgid "automatic N/A"
+msgstr "自动不适用"
+
+msgid "Set not applicable by its condition on the answers"
+msgstr "因其基于答案的条件而被设为不适用"
+
+msgid "checklist item"
+msgstr "检查清单条目"
+
+msgid "checklist items"
+msgstr "检查清单条目"
+
+msgid "approver"
+msgstr "审批人"
+
+msgid "decision"
+msgstr "决定"
+
+msgid "comment"
+msgstr "评论"
+
+msgid "approval"
+msgstr "审批"
+
+msgid "approvals"
+msgstr "审批"
+
+msgid "object type"
+msgstr "对象类型"
+
+msgid "object ID"
+msgstr "对象 ID"
+
+msgid "object"
+msgstr "对象"
+
+msgid "role"
+msgstr "角色"
+
+msgid "change object"
+msgstr "变更对象"
+
+msgid "change objects"
+msgstr "变更对象"
+
+msgid "Objects cannot be linked to a change in a final state."
+msgstr "无法将对象关联到处于最终状态的变更。"
+
+msgid "The object does not exist."
+msgstr "该对象不存在。"
+
+msgid "choice list"
+msgstr "选项列表"
+
+msgid "choice lists"
+msgstr "选项列表"
+
+msgid "value"
+msgstr "值"
+
+msgid "Where the value comes from, or notes"
+msgstr "值的来源或备注"
+
+msgid "Inactive values are no longer offered; existing answers keep them"
+msgstr "停用的值不再提供选择；已有答案中仍保留"
+
+msgid "choice list item"
+msgstr "选项列表条目"
+
+msgid "choice list items"
+msgstr "选项列表条目"
+
+msgid "section"
+msgstr "部分"
+
+msgid ""
+"Short identifier used in conditions and in the title template (e.g. \"B3\")"
+msgstr "在条件和标题模板中使用的简短标识符（例如“B3”）"
+
+msgid "label"
+msgstr "标签"
+
+msgid "help text"
+msgstr "帮助文本"
+
+msgid "type"
+msgstr "类型"
+
+msgid "choices"
+msgstr "选项"
+
+msgid "One value per line, when no choice list is used"
+msgstr "未使用选项列表时，每行一个值"
+
+msgid "table definition"
+msgstr "表格定义"
+
+msgid ""
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+msgstr ""
+"用于“table”类型的问题：{\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" 或 \"choices\", \"required\", \"suffix\", "
+"\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
+"\"min_rows\", \"max_rows\"}"
+
+msgid "required"
+msgstr "必填"
+
+msgid "default"
+msgstr "默认"
+
+msgid "shown only if"
+msgstr "显示条件"
+
+msgid "E.g. \"E1 = Yes\", \"D7 ≠ None\", \"B5 not empty\""
+msgstr "例如“E1 = Yes”、“D7 ≠ None”、“B5 not empty”（非空）"
+
+msgid "change field"
+msgstr "变更字段"
+
+msgid "Copy the answer into this field of the change"
+msgstr "将答案复制到变更的此字段"
+
+msgid "template question"
+msgstr "模板问题"
+
+msgid "template questions"
+msgstr "模板问题"
+
+msgid "A selection needs a choice list or inline choices."
+msgstr "单选题需要选项列表或内联选项。"
+
+msgid "The disks of the VM come from a table question."
+msgstr "虚拟机的磁盘来自表格类问题。"
+
+msgid ""
+"Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
+"empty\" or \"CODE not empty\"."
+msgstr ""
+"无法识别条件：请使用“CODE = 值”、“CODE ≠ 值”、“CODE empty”（为空）或“CODE "
+"not empty”（非空）。"
+
+msgid "Changes"
+msgstr "变更"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Linked objects"
+msgstr "关联的对象"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Change templates"
+msgstr "变更模板"
+
+msgid "Template questions"
+msgstr "模板问题"
+
+msgid "Checklist template items"
+msgstr "检查清单模板条目"
+
+msgid "Choice lists"
+msgstr "选项列表"
+
+msgid "Change awaiting approval"
+msgstr "变更待审批"
+
+msgid "Change approved"
+msgstr "变更已批准"
+
+msgid "Change rejected"
+msgstr "变更已驳回"
+
+msgid "Change assigned to you"
+msgstr "分配给你的变更"
+
+msgid "Change awaiting verification"
+msgstr "变更待验证"
+
+msgid "Change sent back"
+msgstr "变更已退回"
+
+msgid "Change closed"
+msgstr "变更已关闭"
+
+msgid "Change cancelled"
+msgstr "变更已取消"
+
+msgid ""
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr "此文本似乎包含凭据：只填写密码库条目的引用，切勿填写密钥本身。"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Active"
+msgstr "启用"
+
+msgid "Items"
+msgstr "条目"
+
+msgid "Code"
+msgstr "代码"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Performed by"
+msgstr "执行方"
+
+msgid "Evidence"
+msgstr "证据"
+
+msgid "Priority"
+msgstr "优先级"
+
+msgid "Outcome"
+msgstr "结果"
+
+msgid "Object"
+msgstr "对象"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "deleted"
+msgstr "已删除"
+
+msgid "Values"
+msgstr "值"
+
+msgid "Label"
+msgstr "标签"
+
+msgid "Required"
+msgstr "必填"
+
+msgid "Shown only if"
+msgstr "显示条件"
+
+msgid "Change field"
+msgstr "变更字段"
+
+msgid "Print"
+msgstr "打印"
+
+msgid "Workflow"
+msgstr "工作流"
+
+msgid "Comment"
+msgstr "评论"
+
+msgid "Required to reject, send back or cancel"
+msgstr "驳回、退回或取消时必填"
+
+msgid "Closure summary"
+msgstr "关闭总结"
+
+msgid "Planned"
+msgstr "计划"
+
+msgid "Branch"
+msgstr "分支"
+
+#, python-format
+msgid "%(counter)s change not merged yet"
+msgid_plural "%(counter)s changes not merged yet"
+msgstr[0] "%(counter)s 项更改尚未合并"
+
+msgid "activate the branch from the branch selector to work in it"
+msgstr "要在分支中工作，请从分支选择器中激活该分支"
+
+msgid "Merged"
+msgstr "已合并"
+
+msgid "It can be merged only while the change is being executed."
+msgstr "只有在变更执行期间才能合并。"
+
+msgid "None"
+msgstr "无"
+
+msgid "Create branch"
+msgstr "创建分支"
+
+msgid "Link"
+msgstr "关联"
+
+msgid "Unlink"
+msgstr "取消关联"
+
+msgid "Disks of the VM"
+msgstr "虚拟机磁盘"
+
+msgid "created in the branch"
+msgstr "已在分支中创建"
+
+msgid "Create disks in the branch"
+msgstr "在分支中创建磁盘"
+
+msgid "Disks already present (same name) are left untouched."
+msgstr "已存在的磁盘（同名）保持不变。"
+
+msgid "Approvals"
+msgstr "审批"
+
+msgid "Objects"
+msgstr "对象"
+
+msgid "Link object"
+msgstr "关联对象"
+
+msgid "Request"
+msgstr "申请"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Impact analysis"
+msgstr "影响分析"
+
+msgid "Implementation plan"
+msgstr "实施计划"
+
+msgid "Rollback plan"
+msgstr "回滚计划"
+
+msgid "Checklist"
+msgstr "检查清单"
+
+msgid "No checklist items"
+msgstr "没有检查清单条目"
+
+msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
+msgstr "使用浏览器的打印命令（Ctrl+P）打印或保存为 PDF。"
+
+msgid "Last updated"
+msgstr "最后更新"
+
+msgid "Decision"
+msgstr "决定"
+
+msgid "Approver"
+msgstr "审批人"
+
+msgid "Evidence / reason"
+msgstr "证据 / 原因"
+
+msgid "By"
+msgstr "操作人"
+
+msgid "verifier"
+msgstr "验证人"
+
+msgid "Journal"
+msgstr "日志"
+
+msgid "Entry"
+msgstr "条目"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "由 %(user)s 于 %(now)s 打印"
+
+msgid "Title template"
+msgstr "标题模板"
+
+msgid "Request form"
+msgstr "申请表单"
+
+msgid "Add question"
+msgstr "添加问题"
+
+msgid "Add item"
+msgstr "添加条目"
+
+msgid "Checklist template item"
+msgstr "检查清单模板条目"
+
+msgid "Phase"
+msgstr "阶段"
+
+msgid "Evidence required"
+msgstr "需要证据"
+
+msgid "Expected evidence"
+msgstr "预期证据"
+
+msgid "Evidence validator"
+msgstr "证据验证器"
+
+msgid "Not applicable when"
+msgstr "不适用条件"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Instructions"
+msgstr "说明"
+
+msgid "Used by"
+msgstr "使用者"
+
+msgid "Add value"
+msgstr "添加值"
+
+msgid "N/A when"
+msgstr "不适用条件"
+
+msgid "N/A"
+msgstr "不适用"
+
+msgid "automatic"
+msgstr "自动"
+
+msgid "Reason for N/A"
+msgstr "不适用原因"
+
+msgid "Reset"
+msgstr "重新打开"
+
+msgid "Link to a change"
+msgstr "关联到变更"
+
+#, python-format
+msgid "Latest %(shown)s of %(total)s"
+msgstr "最近 %(shown)s 条，共 %(total)s 条"
+
+msgid "all"
+msgstr "全部"
+
+#, python-brace-format
+msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
+msgstr "未知的证据验证器“{name}”：请检查插件配置。"
+
+msgid "The evidence does not match the required format."
+msgstr "证据不符合要求的格式。"
+
+msgid "Other answers"
+msgstr "其他答案"
+
+msgid "Only the requester groups may open a change."
+msgstr "只有申请人组才能创建变更。"
+
+msgid "Change updated."
+msgstr "变更已更新。"
+
+msgid "Objects of a change in a final state cannot be unlinked."
+msgstr "无法取消关联处于最终状态的变更的对象。"
+
+#, python-brace-format
+msgid "Disks created: {created}; already present: {skipped}."
+msgstr "已创建磁盘：{created}；已存在：{skipped}。"
+
+msgid "Disks can be created by an executor while the change is being executed."
+msgstr "磁盘可由执行人在变更执行期间创建。"
+
+msgid ""
+"The change needs a branch that is ready: the disks are created inside it."
+msgstr "变更需要一个已就绪的分支：磁盘将在其中创建。"
+
+msgid "The request has no disks."
+msgstr "申请中没有磁盘。"
+
+msgid "Virtual machine not found in the branch."
+msgstr "在分支中未找到虚拟机。"
+
+msgid "You are not allowed to create virtual disks for this VM."
+msgstr "你无权为此虚拟机创建虚拟磁盘。"
+
+#, python-brace-format
+msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
+msgstr "在分支“{branch}”中根据申请为 {vm} 创建的磁盘：{disks}"
+
+msgid "My changes"
+msgstr "我的变更"
+
+msgid "Changes to approve, assigned to me, to verify, and stalled ones"
+msgstr "待审批、分配给我、待验证以及停滞的变更"
+
+msgid "Stalled after (days)"
+msgstr "停滞判定（天）"
+
+msgid "Items per group"
+msgstr "每组条目数"
+
+msgid "To approve"
+msgstr "待审批"
+
+msgid "Assigned to me"
+msgstr "分配给我"
+
+msgid "To verify"
+msgstr "待验证"
+
+msgid "Stalled"
+msgstr "停滞"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "Approve"
+msgstr "批准"
+
+msgid "Reject"
+msgstr "驳回"
+
+msgid "Approve (retroactive)"
+msgstr "批准（追溯）"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Send to verification"
+msgstr "提交验证"
+
+msgid "Send back"
+msgstr "退回"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "A title is required."
+msgstr "标题为必填项。"
+
+msgid "This change has already been approved."
+msgstr "此变更已被批准。"
+
+#, python-brace-format
+msgid "Checklist items not completed (done or N/A): {items}"
+msgstr "检查清单条目未完成（已完成或不适用）：{items}"
+
+#, python-brace-format
+msgid "The branch \"{name}\" has not been merged yet."
+msgstr "分支“{name}”尚未合并。"
+
+msgid "The verifier must be different from the executor."
+msgstr "验证人必须与执行人不同。"
+
+#, python-brace-format
+msgid "Verification items not completed: {items}"
+msgstr "验证条目未完成：{items}"
+
+msgid "An outcome is required."
+msgstr "结果为必填项。"
+
+msgid "A closure summary is required."
+msgstr "关闭总结为必填项。"
+
+msgid "An emergency change must be approved before it can be closed."
+msgstr "紧急变更必须先获批准才能关闭。"
+
+#, python-brace-format
+msgid "Unknown transition: {name}"
+msgstr "未知的状态转换：{name}"
+
+#, python-brace-format
+msgid "You are not allowed to perform \"{label}\" on this change."
+msgstr "你无权对此变更执行“{label}”。"
+
+#, python-brace-format
+msgid "\"{label}\" is not possible in state \"{state}\"."
+msgstr "在状态“{state}”下无法执行“{label}”。"
+
+#, python-brace-format
+msgid "A comment is required for \"{label}\"."
+msgstr "“{label}”需要填写评论。"
+
+msgid "Invalid status."
+msgstr "无效的状态。"
+
+msgid "This checklist item cannot be updated now by you."
+msgstr "你目前无法更新此检查清单条目。"
+
+msgid "Evidence is required to mark this item as done."
+msgstr "将此条目标记为已完成需要提供证据。"
+
+msgid "A reason is required to mark this item as not applicable."
+msgstr "将此条目标记为不适用需要提供原因。"
+
+msgid "You cannot change the branch of this change now."
+msgstr "你目前无法更改此变更的分支。"
+
+msgid "A merged branch cannot be unlinked."
+msgstr "已合并的分支无法取消关联。"
+
+#, python-brace-format
+msgid "Branch unlinked: {name}"
+msgstr "已取消关联分支：{name}"
+
+msgid "This change already has a branch."
+msgstr "此变更已有分支。"
+
+#, python-brace-format
+msgid "Branch created: {name}"
+msgstr "已创建分支：{name}"
+
+msgid "The branch has already been merged."
+msgstr "该分支已合并。"
+
+msgid "The branch belongs to another change."
+msgstr "该分支属于另一个变更。"
+
+#, python-brace-format
+msgid "Branch linked: {name}"
+msgstr "已关联分支：{name}"
+
+msgid "Unknown branch action."
+msgstr "未知的分支操作。"
+
+#, python-brace-format
+msgid "Branch \"{name}\" merged: {count} objects linked to the change."
+msgstr "分支“{name}”已合并：{count} 个对象已关联到变更。"

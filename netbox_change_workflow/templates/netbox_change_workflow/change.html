@@ -1,0 +1,263 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load plugins %}
+{% load i18n %}
+{% load render_table from django_tables2 %}
+
+{% block subtitle %}
+  {{ block.super }}
+  <div class="mt-1">
+    {% badge object.get_change_type_display bg_color=object.get_change_type_color %}
+    {% badge object.get_status_display bg_color=object.get_status_color %}
+    {% if object.outcome %}{% badge object.get_outcome_display bg_color=object.get_outcome_color %}{% endif %}
+  </div>
+{% endblock subtitle %}
+
+{% block extra_controls %}
+  <a href="{% url 'plugins:netbox_change_workflow:change_print' pk=object.pk %}" class="btn btn-outline-secondary"
+     target="_blank" rel="noopener">
+    <i class="mdi mdi-printer"></i> {% trans "Print" %}
+  </a>
+{% endblock extra_controls %}
+
+{% block content %}
+  {% if transitions %}
+    <div class="row mb-3">
+      <div class="col col-12">
+        <div class="card">
+          <h2 class="card-header">{% trans "Workflow" %}</h2>
+          <div class="card-body">
+            <form method="post" action="{% url 'plugins:netbox_change_workflow:change_transition' pk=object.pk %}">
+              {% csrf_token %}
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label class="form-label" for="wf-comment">{% trans "Comment" %}</label>
+                  <textarea class="form-control" id="wf-comment" name="comment" rows="2"
+                            placeholder="{% trans 'Required to reject, send back or cancel' %}"></textarea>
+                </div>
+                {% for t in transitions %}{% if t.name == 'close' %}
+                  <div class="col-md-2">
+                    <label class="form-label" for="wf-outcome">{% trans "Outcome" %}</label>
+                    <select class="form-select" id="wf-outcome" name="outcome">
+                      <option value="">---------</option>
+                      {% for value, label in outcome_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label" for="wf-summary">{% trans "Closure summary" %}</label>
+                    <textarea class="form-control" id="wf-summary" name="closure_summary" rows="2"></textarea>
+                  </div>
+                {% endif %}{% endfor %}
+              </div>
+              <div class="mt-3">
+                {% for t in transitions %}
+                  <button type="submit" name="transition" value="{{ t.name }}" class="btn btn-{{ t.color }}">
+                    {{ t.label }}
+                  </button>
+                {% endfor %}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="row mb-3">
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Change" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Number" %}</th><td>{{ object.number }}</td></tr>
+          <tr><th scope="row">{% trans "Template" %}</th><td>{{ object.template|linkify }}</td></tr>
+          <tr><th scope="row">{% trans "Tenant" %}</th><td>{{ object.tenant|linkify|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Ticket" %}</th><td>{{ object.ticket|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Priority" %}</th>
+            <td>
+              {% badge object.get_priority_display bg_color=object.get_priority_color %}
+              <span class="text-muted small ms-1">
+                {% trans "urgency" %} {{ object.get_urgency_display|lower }} · {% trans "impact" %} {{ object.get_impact_display|lower }}
+              </span>
+            </td></tr>
+          <tr><th scope="row">{% trans "Requester" %}</th><td>{{ object.requester }}</td></tr>
+          <tr><th scope="row">{% trans "Assignee" %}</th><td>{{ object.assignee|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Planned" %}</th>
+            <td>{{ object.planned_start|isodatetime|placeholder }} → {{ object.planned_end|isodatetime|placeholder }}</td></tr>
+        </table>
+      </div>
+      {% if branching %}
+        <div class="card">
+          <h2 class="card-header">{% trans "Branch" %}</h2>
+          <div class="card-body">
+            {% if branch %}
+              <a href="{{ branch.get_absolute_url }}" class="fw-bold">{{ branch.name }}</a>
+              {% badge branch.get_status_display bg_color=branch.get_status_color %}
+              {% if branch_pending is not None %}
+                <div class="small text-muted mt-1">
+                  {% blocktrans count counter=branch_pending %}{{ counter }} change not merged yet{% plural %}{{ counter }} changes not merged yet{% endblocktrans %}
+                  · {% trans "activate the branch from the branch selector to work in it" %}
+                </div>
+              {% endif %}
+              {% if branch_merged %}
+                <div class="small text-muted mt-1">{% trans "Merged" %} {{ branch.merged_time|isodatetime }}{% if branch.merged_by %} · {{ branch.merged_by }}{% endif %}</div>
+              {% elif object.status != 'executing' %}
+                <div class="small text-muted mt-1">{% trans "It can be merged only while the change is being executed." %}</div>
+              {% endif %}
+            {% elif object.branch_name %}
+              {{ object.branch_name }} <span class="text-muted">({% trans "deleted" %})</span>
+            {% else %}
+              <span class="text-muted">{% trans "None" %}</span>
+            {% endif %}
+            {% if can_manage_branch %}
+              <form method="post" action="{% url 'plugins:netbox_change_workflow:change_branch' pk=object.pk %}" class="mt-2">
+                {% csrf_token %}
+                {% if not branch %}
+                  <div class="input-group input-group-sm">
+                    <button type="submit" name="action" value="create" class="btn btn-primary">
+                      <i class="mdi mdi-source-branch-plus"></i> {% trans "Create branch" %}
+                    </button>
+                    {% if available_branches %}
+                      <select name="branch" class="form-select form-select-sm">
+                        {% for b in available_branches %}<option value="{{ b.pk }}">{{ b.name }}</option>{% endfor %}
+                      </select>
+                      <button type="submit" name="action" value="link" class="btn btn-outline-primary">{% trans "Link" %}</button>
+                    {% endif %}
+                  </div>
+                {% elif not branch_merged %}
+                  <button type="submit" name="action" value="unlink" class="btn btn-sm btn-outline-danger">
+                    <i class="mdi mdi-link-off"></i> {% trans "Unlink" %}
+                  </button>
+                {% endif %}
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+      {% if disk_lines %}
+        <div class="card">
+          <h2 class="card-header">{% trans "Disks of the VM" %}</h2>
+          <div class="card-body">
+            <div class="small">{% for line in disk_lines %}{{ line }}<br>{% endfor %}</div>
+            {% if disk_problem %}
+              <div class="small text-muted mt-2">{{ disk_problem }}</div>
+            {% else %}
+              <form method="post" action="{% url 'plugins:netbox_change_workflow:change_disks' pk=object.pk %}" class="mt-2">
+                {% csrf_token %}
+                <div class="input-group input-group-sm">
+                  <select name="virtual_machine" class="form-select form-select-sm">
+                    {% for vm in disk_vms %}
+                      <option value="{{ vm.pk }}">{{ vm.name }}{% if vm.pk in disk_vms_created %} ({% trans "created in the branch" %}){% endif %}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-primary"{% if not disk_vms %} disabled{% endif %}>
+                    <i class="mdi mdi-harddisk-plus"></i> {% trans "Create disks in the branch" %}
+                  </button>
+                </div>
+                <div class="small text-muted mt-1">{% trans "Disks already present (same name) are left untouched." %}</div>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+      <div class="card">
+        <h2 class="card-header">{% trans "Approvals" %}</h2>
+        <table class="table table-hover">
+          {% for a in approvals %}
+            <tr>
+              <td>{% badge a.get_decision_display bg_color=a.get_decision_color %}</td>
+              <td>{{ a.approver }}</td>
+              <td>{{ a.created|isodatetime }}</td>
+              <td>{{ a.comment|markdown }}</td>
+            </tr>
+          {% empty %}
+            <tr><td class="text-muted">{% trans "None" %}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+      <div class="card">
+        <h2 class="card-header">
+          {% trans "Objects" %}
+          {% if not object.is_final and perms.netbox_change_workflow.add_changeobject %}
+            <div class="card-actions">
+              <a href="{% url 'plugins:netbox_change_workflow:changeobject_add' %}?change={{ object.pk }}&return_url={{ object.get_absolute_url }}"
+                 class="btn btn-ghost-primary btn-sm"><i class="mdi mdi-link-plus"></i> {% trans "Link object" %}</a>
+            </div>
+          {% endif %}
+        </h2>
+        {% if objects_table.rows %}
+          {% render_table objects_table 'inc/table.html' %}
+        {% else %}
+          <div class="card-body text-muted">{% trans "None" %}</div>
+        {% endif %}
+      </div>
+      {% include 'inc/panels/tags.html' %}
+      {% plugin_left_page object %}
+    </div>
+    <div class="col col-md-6">
+      {% if answer_sections %}
+        <div class="card">
+          <h2 class="card-header">{% trans "Request" %}</h2>
+          <table class="table table-hover attr-table">
+            {% for section, rows in answer_sections %}
+              <tr><th colspan="2" class="bg-body-tertiary">{{ section }}</th></tr>
+              {% for code, label, value in rows %}
+                <tr><th scope="row"><span class="text-muted small font-monospace me-1">{{ code }}</span>{{ label }}</th>
+                  <td>{{ value|linebreaksbr }}</td></tr>
+              {% endfor %}
+            {% endfor %}
+          </table>
+        </div>
+      {% endif %}
+      <div class="card">
+        <h2 class="card-header">{% trans "Description" %}</h2>
+        <div class="card-body">{{ object.description|markdown|placeholder }}</div>
+      </div>
+      <div class="card">
+        <h2 class="card-header">{% trans "Impact analysis" %}</h2>
+        <div class="card-body">{{ object.impact_analysis|markdown|placeholder }}</div>
+      </div>
+      <div class="card">
+        <h2 class="card-header">{% trans "Implementation plan" %}</h2>
+        <div class="card-body">{{ object.implementation_plan|markdown|placeholder }}</div>
+      </div>
+      <div class="card">
+        <h2 class="card-header">{% trans "Rollback plan" %}</h2>
+        <div class="card-body">{{ object.rollback_plan|markdown|placeholder }}</div>
+      </div>
+      {% if object.closure_summary %}
+        <div class="card">
+          <h2 class="card-header">{% trans "Closure summary" %}</h2>
+          <div class="card-body">{{ object.closure_summary|markdown }}</div>
+        </div>
+      {% endif %}
+      {% include 'inc/panels/comments.html' %}
+      {% plugin_right_page object %}
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col col-12">
+      <div class="card">
+        <h2 class="card-header">
+          {% trans "Checklist" %}
+          {% include 'netbox_change_workflow/inc/checklist_progress.html' %}
+        </h2>
+        {% for phase, items in phases.items %}
+          <div class="card-body pb-0"><h3 class="h5 mb-2">{{ phase }}</h3></div>
+          <div class="list-group list-group-flush">
+            {% for item in items %}
+              {% include 'netbox_change_workflow/inc/checklist_item.html' %}
+            {% endfor %}
+          </div>
+        {% empty %}
+          <div class="card-body text-muted">{% trans "No checklist items" %}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col col-md-12">
+      {% plugin_full_width_page object %}
+    </div>
+  </div>
+{% endblock %}

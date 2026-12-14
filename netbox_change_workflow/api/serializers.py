@@ -1,0 +1,224 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 Flavio Visentin
+
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework import serializers
+
+from core.models import ObjectType
+from netbox.api.fields import ChoiceField, ContentTypeField
+from netbox.api.gfk_fields import GFKSerializerField
+from netbox.api.serializers import NetBoxModelSerializer
+from tenancy.api.serializers import TenantSerializer
+from tenancy.models import Tenant
+from users.api.serializers_.users import UserSerializer
+
+from .. import answers as answer_logic
+from ..choices import (
+    ApprovalDecisionChoices,
+    ChangeObjectRoleChoices,
+    ChangeOutcomeChoices,
+    ChangeStatusChoices,
+    ChangeTypeChoices,
+    ChecklistItemStatusChoices,
+    ImpactChoices,
+    LevelChoices,
+    PerformerChoices,
+    QuestionTargetChoices,
+    QuestionTypeChoices,
+)
+from ..constants import LINKABLE_MODELS
+from ..models import (
+    Approval,
+    Change,
+    ChangeObject,
+    ChangeTemplate,
+    ChecklistItem,
+    ChecklistTemplateItem,
+    ChoiceList,
+    ChoiceListItem,
+    TemplateQuestion,
+)
+
+
+class ChangeTemplateSerializer(NetBoxModelSerializer):
+    change_type = ChoiceField(choices=ChangeTypeChoices, required=False)
+
+    class Meta:
+        model = ChangeTemplate
+        fields = ('id', 'url', 'display_url', 'display', 'name', 'change_type', 'description', 'title_template',
+                  'is_active', 'default_impact_analysis', 'default_implementation_plan',
+                  'default_rollback_plan', 'comments', 'tags', 'custom_fields', 'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'name', 'change_type')
+
+
+class ChecklistTemplateItemSerializer(NetBoxModelSerializer):
+    template = ChangeTemplateSerializer(nested=True)
+    performer = ChoiceField(choices=PerformerChoices, required=False)
+
+    class Meta:
+        model = ChecklistTemplateItem
+        fields = ('id', 'url', 'display_url', 'display', 'template', 'phase', 'code', 'title', 'instructions',
+                  'evidence_required', 'evidence_hint', 'evidence_validator', 'na_when', 'performer', 'position', 'tags',
+                  'custom_fields',
+                  'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'code', 'title')
+
+
+class ChangeSerializer(NetBoxModelSerializer):
+    number = serializers.CharField(read_only=True)
+    title = serializers.CharField(max_length=200, required=False, allow_blank=True,
+                                  help_text='Generated from the answers when empty and the template has a title template')
+    template = ChangeTemplateSerializer(nested=True)
+    change_type = ChoiceField(choices=ChangeTypeChoices, read_only=True)
+    status = ChoiceField(choices=ChangeStatusChoices, read_only=True)
+    outcome = ChoiceField(choices=ChangeOutcomeChoices, read_only=True)
+    urgency = ChoiceField(choices=LevelChoices, required=False)
+    impact = ChoiceField(choices=ImpactChoices, required=False)
+    priority = serializers.IntegerField(read_only=True)
+    requester = UserSerializer(nested=True, read_only=True)
+    assignee = UserSerializer(nested=True, required=False, allow_null=True)
+    tenant = TenantSerializer(nested=True, required=False, allow_null=True)
+
+    class Meta:
+        model = Change
+        fields = ('id', 'url', 'display_url', 'display', 'number', 'template', 'change_type', 'title', 'status',
+                  'requester', 'assignee', 'tenant', 'ticket', 'urgency', 'impact', 'priority', 'planned_start',
+                  'planned_end', 'answers', 'branch_pk', 'branch_name', 'description', 'impact_analysis', 'implementation_plan', 'rollback_plan', 'closure_summary', 'outcome', 'comments', 'tags',
+                  'custom_fields', 'created', 'last_updated')
+        read_only_fields = ('closure_summary', 'branch_pk', 'branch_name')
+        brief_fields = ('id', 'url', 'display', 'number', 'title', 'status')
+
+    def validate(self, data):
+        if self.instance is None:
+            data['requester'] = self.context['request'].user
+            data['change_type'] = data['template'].change_type
+        elif 'template' in data and data['template'] != self.instance.template:
+            raise serializers.ValidationError({'template': 'The template cannot be changed.'})
+        template = data.get('template') or self.instance.template
+        if 'answers' in data:
+            if self.instance is not None and self.instance.status not in Change.ANSWERS_EDITABLE:
+                raise serializers.ValidationError({'answers': 'Answers can be changed only until approval.'})
+            try:
+                data['answers'] = answer_logic.validate(
+                    template, data['answers'], stored=self.instance.answers if self.instance else None)
+            except DjangoValidationError as exc:
+                raise serializers.ValidationError({'answers': exc.message_dict if hasattr(exc, 'error_dict')
+                                                   else exc.messages})
+            for q in template.questions.filter(target__in=QuestionTargetChoices.CHANGE_FIELDS):
+                value = data['answers'].get(q.code)
+                if q.target == QuestionTargetChoices.TENANT:
+                    data['tenant'] = Tenant.objects.filter(pk=value['id']).first() if value else None
+                elif value is not None:
+                    data[q.target] = str(value)[:50] if q.target == QuestionTargetChoices.TICKET else value
+        if not (data.get('title') or (self.instance and self.instance.title)) and template.title_template:
+            data['title'] = answer_logic.render_title(template, data.get('answers') or {})
+        if self.instance is None and not (data.get('title') or '').strip():
+            raise serializers.ValidationError({'title': 'A title is required.'})
+        return super().validate(data)
+
+
+class ChecklistItemSerializer(NetBoxModelSerializer):
+    change = ChangeSerializer(nested=True, read_only=True)
+    performer = ChoiceField(choices=PerformerChoices, read_only=True)
+    status = ChoiceField(choices=ChecklistItemStatusChoices, read_only=True)
+    done_by = UserSerializer(nested=True, read_only=True)
+
+    class Meta:
+        model = ChecklistItem
+        fields = ('id', 'url', 'display', 'change', 'phase', 'code', 'title', 'instructions', 'evidence_required',
+                  'evidence_hint', 'evidence_validator', 'na_when', 'auto_na', 'performer', 'position', 'status', 'done_by', 'done_at', 'evidence', 'na_reason', 'created',
+                  'last_updated')
+        read_only_fields = fields
+        brief_fields = ('id', 'url', 'display', 'code', 'title', 'status')
+
+
+class ApprovalSerializer(NetBoxModelSerializer):
+    change = ChangeSerializer(nested=True, read_only=True)
+    approver = UserSerializer(nested=True, read_only=True)
+    decision = ChoiceField(choices=ApprovalDecisionChoices, read_only=True)
+
+    class Meta:
+        model = Approval
+        fields = ('id', 'url', 'display', 'change', 'approver', 'decision', 'comment', 'created')
+        read_only_fields = fields
+        brief_fields = ('id', 'url', 'display', 'decision')
+
+
+class ChangeObjectSerializer(NetBoxModelSerializer):
+    change = ChangeSerializer(nested=True)
+    object_type = ContentTypeField(
+        queryset=ObjectType.objects.filter(
+            app_label__in={a for a, _m in LINKABLE_MODELS.values()},
+            model__in={m for _a, m in LINKABLE_MODELS.values()},
+        )
+    )
+    object = GFKSerializerField(read_only=True)
+    object_repr = serializers.CharField(read_only=True)
+    role = ChoiceField(choices=ChangeObjectRoleChoices, required=False)
+
+    class Meta:
+        model = ChangeObject
+        fields = ('id', 'url', 'display', 'change', 'object_type', 'object_id', 'object', 'object_repr', 'role',
+                  'tags', 'custom_fields', 'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'object_type', 'object_id', 'role')
+
+    def validate(self, data):
+        data = super().validate(data)
+        ot = data.get('object_type') or self.instance.object_type
+        if (ot.app_label, ot.model) not in LINKABLE_MODELS.values():
+            raise serializers.ValidationError({'object_type': 'This object type cannot be linked to a change.'})
+        return data
+
+
+class TransitionSerializer(serializers.Serializer):
+    transition = serializers.CharField()
+    comment = serializers.CharField(required=False, allow_blank=True, default='')
+    outcome = serializers.CharField(required=False, allow_blank=True, default='')
+    closure_summary = serializers.CharField(required=False, allow_blank=True, default='')
+
+
+class BranchActionSerializer(serializers.Serializer):
+    action = serializers.ChoiceField(choices=('create', 'link', 'unlink'))
+    branch = serializers.IntegerField(required=False, help_text='Branch ID, for "link"')
+
+
+class CreateDisksSerializer(serializers.Serializer):
+    virtual_machine = serializers.IntegerField(help_text='VM ID inside the change branch')
+
+
+class ChecklistItemUpdateSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=ChecklistItemStatusChoices.values())
+    evidence = serializers.CharField(required=False, allow_blank=True, default='')
+    na_reason = serializers.CharField(required=False, allow_blank=True, default='')
+
+
+class ChoiceListSerializer(NetBoxModelSerializer):
+    class Meta:
+        model = ChoiceList
+        fields = ('id', 'url', 'display_url', 'display', 'name', 'description', 'tags', 'custom_fields', 'created',
+                  'last_updated')
+        brief_fields = ('id', 'url', 'display', 'name')
+
+
+class ChoiceListItemSerializer(NetBoxModelSerializer):
+    choice_list = ChoiceListSerializer(nested=True)
+
+    class Meta:
+        model = ChoiceListItem
+        fields = ('id', 'url', 'display', 'choice_list', 'value', 'comment', 'is_active', 'position', 'tags',
+                  'custom_fields', 'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'value')
+
+
+class TemplateQuestionSerializer(NetBoxModelSerializer):
+    template = ChangeTemplateSerializer(nested=True)
+    type = ChoiceField(choices=QuestionTypeChoices)
+    choice_list = ChoiceListSerializer(nested=True, required=False, allow_null=True)
+    target = ChoiceField(choices=QuestionTargetChoices, required=False, allow_blank=True)
+
+    class Meta:
+        model = TemplateQuestion
+        fields = ('id', 'url', 'display', 'template', 'section', 'code', 'label', 'help_text', 'type', 'choice_list',
+                  'choices', 'table', 'required', 'default', 'condition', 'target', 'position', 'tags', 'custom_fields',
+                  'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'code', 'label')

@@ -1,0 +1,32 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row mb-3">
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Checklist template item" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Template" %}</th><td>{{ object.template|linkify }}</td></tr>
+          <tr><th scope="row">{% trans "Phase" %}</th><td>{{ object.phase }}</td></tr>
+          <tr><th scope="row">{% trans "Code" %}</th><td>{{ object.code }}</td></tr>
+          <tr><th scope="row">{% trans "Title" %}</th><td>{{ object.title }}</td></tr>
+          <tr><th scope="row">{% trans "Performed by" %}</th><td>{{ object.get_performer_display }}</td></tr>
+          <tr><th scope="row">{% trans "Evidence required" %}</th><td>{% checkmark object.evidence_required %}</td></tr>
+          <tr><th scope="row">{% trans "Expected evidence" %}</th><td>{{ object.evidence_hint|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Evidence validator" %}</th><td>{{ object.evidence_validator|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Not applicable when" %}</th><td>{{ object.na_when|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Position" %}</th><td>{{ object.position }}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/tags.html' %}
+    </div>
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Instructions" %}</h2>
+        <div class="card-body">{{ object.instructions|markdown|placeholder }}</div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

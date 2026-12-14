@@ -1,0 +1,124 @@
+{% load helpers %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ object.number }} – {{ object.title }}</title>
+  <style>
+    body { font: 10pt/1.4 "DejaVu Sans", Arial, sans-serif; color: #000; margin: 1.5cm; }
+    h1 { font-size: 15pt; margin: 0 0 .2em; }
+    h2 { font-size: 12pt; border-bottom: 1px solid #888; margin: 1.2em 0 .4em; padding-bottom: .1em; }
+    h3 { font-size: 10.5pt; margin: .8em 0 .2em; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #bbb; padding: 3px 5px; text-align: left; vertical-align: top; }
+    th { background: #eee; }
+    table.attrs th { width: 22%; }
+    .muted { color: #555; }
+    .small { font-size: 8.5pt; }
+    .st-done { font-weight: bold; }
+    .st-failed, .st-todo { color: #a00; font-weight: bold; }
+    .noprint { margin-bottom: 1em; }
+    @media print { .noprint { display: none; } body { margin: 0; } tr { page-break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <p class="noprint muted small">{% trans "Use the browser's print command (Ctrl+P) to print or save as PDF." %}</p>
+
+  <h1>{{ object.number }} – {{ object.title }}</h1>
+  <div class="muted">
+    {{ object.template }} · {{ object.get_change_type_display }} · {{ object.get_status_display }}
+    {% if object.outcome %}· {{ object.get_outcome_display }}{% endif %}
+  </div>
+
+  <h2>{% trans "Change" %}</h2>
+  <table class="attrs">
+    <tr><th>{% trans "Tenant" %}</th><td>{{ object.tenant|placeholder }}</td></tr>
+    <tr><th>{% trans "Ticket" %}</th><td>{{ object.ticket|placeholder }}</td></tr>
+    <tr><th>{% trans "Branch" %}</th><td>{{ object.branch_name|placeholder }}</td></tr>
+    <tr><th>{% trans "Priority" %}</th><td>{{ object.get_priority_display }} ({% trans "urgency" %} {{ object.get_urgency_display|lower }}, {% trans "impact" %} {{ object.get_impact_display|lower }})</td></tr>
+    <tr><th>{% trans "Requester" %}</th><td>{{ object.requester }}</td></tr>
+    <tr><th>{% trans "Assignee" %}</th><td>{{ object.assignee|placeholder }}</td></tr>
+    <tr><th>{% trans "Planned" %}</th><td>{{ object.planned_start|isodatetime|placeholder }} → {{ object.planned_end|isodatetime|placeholder }}</td></tr>
+    <tr><th>{% trans "Created" %}</th><td>{{ object.created|isodatetime }}</td></tr>
+    <tr><th>{% trans "Last updated" %}</th><td>{{ object.last_updated|isodatetime }}</td></tr>
+  </table>
+
+  {% if answer_sections %}
+    <h2>{% trans "Request" %}</h2>
+    <table class="attrs">
+      {% for section, rows in answer_sections %}
+        <tr><th colspan="2">{{ section }}</th></tr>
+        {% for code, label, value in rows %}
+          <tr><td>{{ code }} {{ label }}</td><td>{{ value|linebreaksbr }}</td></tr>
+        {% endfor %}
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  <h2>{% trans "Description" %}</h2>
+  {{ object.description|markdown|placeholder }}
+  <h3>{% trans "Impact analysis" %}</h3>
+  {{ object.impact_analysis|markdown|placeholder }}
+  <h3>{% trans "Implementation plan" %}</h3>
+  {{ object.implementation_plan|markdown|placeholder }}
+  <h3>{% trans "Rollback plan" %}</h3>
+  {{ object.rollback_plan|markdown|placeholder }}
+
+  <h2>{% trans "Approvals" %}</h2>
+  <table>
+    <tr><th>{% trans "Decision" %}</th><th>{% trans "Approver" %}</th><th>{% trans "Date" %}</th><th>{% trans "Comment" %}</th></tr>
+    {% for a in approvals %}
+      <tr><td>{{ a.get_decision_display }}</td><td>{{ a.approver }}</td><td>{{ a.created|isodatetime }}</td><td>{{ a.comment|placeholder }}</td></tr>
+    {% empty %}
+      <tr><td colspan="4" class="muted">{% trans "None" %}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>{% trans "Checklist" %} ({{ checklist_complete }}/{{ checklist_total }})</h2>
+  {% for phase, items in phases.items %}
+    <h3>{{ phase }}</h3>
+    <table>
+      <tr><th style="width:6%">{% trans "Code" %}</th><th style="width:30%">{% trans "Item" %}</th><th style="width:12%">{% trans "Status" %}</th><th>{% trans "Evidence / reason" %}</th><th style="width:20%">{% trans "By" %}</th></tr>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.code }}</td>
+          <td>{{ item.title }}{% if item.performer == 'verifier' %} <span class="muted small">({% trans "verifier" %})</span>{% endif %}</td>
+          <td class="st-{{ item.status }}">{{ item.get_status_display }}</td>
+          <td>{% if item.status == 'na' %}{{ item.na_reason }}{% else %}{{ item.evidence|placeholder }}{% endif %}</td>
+          <td class="small">{% if item.done_by %}{{ item.done_by }}<br>{{ item.done_at|isodatetime }}{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% empty %}
+    <p class="muted">{% trans "No checklist items" %}</p>
+  {% endfor %}
+
+  <h2>{% trans "Objects" %}</h2>
+  <table>
+    <tr><th>{% trans "Type" %}</th><th>{% trans "Object" %}</th><th>{% trans "Role" %}</th></tr>
+    {% for link in linked_objects %}
+      <tr><td>{{ link.object_type.name }}</td><td>{{ link.object_repr }}</td><td>{{ link.get_role_display }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3" class="muted">{% trans "None" %}</td></tr>
+    {% endfor %}
+  </table>
+
+  {% if object.closure_summary %}
+    <h2>{% trans "Closure summary" %}</h2>
+    {{ object.closure_summary|markdown }}
+  {% endif %}
+
+  <h2>{% trans "Journal" %}</h2>
+  <table>
+    <tr><th style="width:18%">{% trans "Date" %}</th><th style="width:15%">{% trans "User" %}</th><th>{% trans "Entry" %}</th></tr>
+    {% for j in journal %}
+      <tr><td>{{ j.created|isodatetime }}</td><td>{{ j.created_by|placeholder }}</td><td>{{ j.comments|markdown }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3" class="muted">{% trans "None" %}</td></tr>
+    {% endfor %}
+  </table>
+
+  <p class="muted small">{% blocktrans with now=now|isodatetime user=request.user %}Printed on {{ now }} by {{ user }}{% endblocktrans %}</p>
+</body>
+</html>

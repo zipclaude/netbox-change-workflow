@@ -1,0 +1,47 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load render_table from django_tables2 %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row mb-3">
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Choice list" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Name" %}</th><td>{{ object.name }}</td></tr>
+          <tr><th scope="row">{% trans "Description" %}</th><td>{{ object.description|placeholder }}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/tags.html' %}
+    </div>
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Used by" %}</h2>
+        <table class="table table-hover">
+          {% for q in questions %}
+            <tr><td><a href="{{ q.template.get_absolute_url }}">{{ q.template }}</a></td><td>{{ q.code }} {{ q.label }}</td></tr>
+          {% empty %}
+            <tr><td class="text-muted">{% trans "None" %}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col col-12">
+      <div class="card">
+        <h2 class="card-header">
+          {% trans "Values" %}
+          {% if perms.netbox_change_workflow.add_choicelistitem %}
+            <div class="card-actions">
+              <a href="{% url 'plugins:netbox_change_workflow:choicelistitem_add' %}?choice_list={{ object.pk }}&return_url={{ object.get_absolute_url }}"
+                 class="btn btn-ghost-primary btn-sm"><i class="mdi mdi-plus-thick"></i> {% trans "Add value" %}</a>
+            </div>
+          {% endif %}
+        </h2>
+        {% render_table items_table 'inc/table.html' %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

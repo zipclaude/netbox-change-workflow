@@ -1,0 +1,14 @@
+{% load i18n %}{% autoescape off %}{{ event }}: {{ change.number }} {{ change.title }}
+
+{% trans "Status" %}: {{ change.get_status_display }}
+{% trans "Template" %}: {{ change.template }}
+{% if change.tenant %}{% trans "Tenant" %}: {{ change.tenant }}
+{% endif %}{% trans "Requester" %}: {{ change.requester }}
+{% if change.assignee %}{% trans "Assignee" %}: {{ change.assignee }}
+{% endif %}{% if actor %}{% trans "By" %}: {{ actor }}
+{% endif %}{% if comment %}
+{% trans "Comment" %}:
+{{ comment }}
+{% endif %}
+{{ url }}
+{% endautoescape %}
