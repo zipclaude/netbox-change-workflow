@@ -25,6 +25,14 @@ cd netbox/netbox
 ../../venv/bin/python manage.py test netbox_change_workflow.tests --keepdb
 ```
 
+The API and view tests use NetBox's `utilities.testing` test cases, which also check
+the number of database queries against `netbox_change_workflow/tests/query_counts.json`.
+After a change that legitimately alters a query count, record the new baseline (serially):
+
+```shell
+UPDATE_QUERY_COUNTS=1 ../../venv/bin/python manage.py test netbox_change_workflow.tests --keepdb
+```
+
 ## Code style
 
 [Ruff](https://docs.astral.sh/ruff/) with the configuration in `pyproject.toml`:

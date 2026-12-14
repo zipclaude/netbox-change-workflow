@@ -1,3 +1,4 @@
 include LICENSE README.md CHANGELOG.md
 recursive-include netbox_change_workflow/templates *.html *.txt
 recursive-include netbox_change_workflow/locale *.po *.mo
+include netbox_change_workflow/tests/query_counts.json

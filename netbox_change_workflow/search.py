@@ -3,7 +3,7 @@
 
 from netbox.search import SearchIndex
 
-from .models import Change, ChangeTemplate
+from .models import Change, ChangeTemplate, ChecklistTemplateItem, ChoiceList, TemplateQuestion
 
 
 class ChangeIndex(SearchIndex):
@@ -26,4 +26,32 @@ class ChangeTemplateIndex(SearchIndex):
     )
 
 
-indexes = [ChangeIndex, ChangeTemplateIndex]
+class ChecklistTemplateItemIndex(SearchIndex):
+    model = ChecklistTemplateItem
+    fields = (
+        ('title', 100),
+        ('code', 300),
+        ('instructions', 500),
+    )
+    display_attrs = ('template', 'phase', 'performer')
+
+
+class TemplateQuestionIndex(SearchIndex):
+    model = TemplateQuestion
+    fields = (
+        ('label', 100),
+        ('code', 300),
+        ('help_text', 500),
+    )
+    display_attrs = ('template', 'section', 'type')
+
+
+class ChoiceListIndex(SearchIndex):
+    model = ChoiceList
+    fields = (
+        ('name', 100),
+        ('description', 500),
+    )
+
+
+indexes = [ChangeIndex, ChangeTemplateIndex, ChecklistTemplateItemIndex, TemplateQuestionIndex, ChoiceListIndex]

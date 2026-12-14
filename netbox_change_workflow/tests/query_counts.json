@@ -1,0 +1,7 @@
+{
+  "changetemplate:api_list_objects": 12,
+  "changetemplate:list_objects_with_permission": 22,
+  "choicelist:api_list_objects": 12,
+  "choicelist:list_objects_with_permission": 21,
+  "choicelistitem:api_list_objects": 12
+}

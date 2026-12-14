@@ -24,4 +24,8 @@ First public release, for NetBox 4.7.
 - Virtual disks of a VM created inside the change's branch from the request.
 - Management commands `import_change_template`, `setup_workflow_permissions`,
   `cleanup_before_uninstall`.
+- GraphQL API for all the plugin models, with filters.
+- Filter forms on every list view; filter sets registered with NetBox; global search for
+  changes, templates, template items, questions and choice lists.
 - Translations for all the languages shipped with NetBox.
+- Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.

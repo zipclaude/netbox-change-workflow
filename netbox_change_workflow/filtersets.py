@@ -7,6 +7,7 @@ from django.db.models import Q
 
 from netbox.filtersets import NetBoxModelFilterSet
 from tenancy.models import Tenant
+from utilities.filtersets import register_filterset
 
 from .choices import (
     ChangeObjectRoleChoices,
@@ -29,6 +30,7 @@ from .models import (
 )
 
 
+@register_filterset
 class ChangeTemplateFilterSet(NetBoxModelFilterSet):
     change_type = django_filters.MultipleChoiceFilter(choices=ChangeTypeChoices)
 
@@ -42,6 +44,7 @@ class ChangeTemplateFilterSet(NetBoxModelFilterSet):
         return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value))
 
 
+@register_filterset
 class ChecklistTemplateItemFilterSet(NetBoxModelFilterSet):
     template_id = django_filters.ModelMultipleChoiceFilter(queryset=ChangeTemplate.objects.all())
 
@@ -55,6 +58,7 @@ class ChecklistTemplateItemFilterSet(NetBoxModelFilterSet):
         return queryset.filter(Q(title__icontains=value) | Q(code__icontains=value) | Q(phase__icontains=value))
 
 
+@register_filterset
 class ChangeFilterSet(NetBoxModelFilterSet):
     status = django_filters.MultipleChoiceFilter(choices=ChangeStatusChoices)
     change_type = django_filters.MultipleChoiceFilter(choices=ChangeTypeChoices)
@@ -80,6 +84,7 @@ class ChangeFilterSet(NetBoxModelFilterSet):
         return queryset.filter(q)
 
 
+@register_filterset
 class ChecklistItemFilterSet(NetBoxModelFilterSet):
     change_id = django_filters.ModelMultipleChoiceFilter(queryset=Change.objects.all())
     status = django_filters.MultipleChoiceFilter(choices=ChecklistItemStatusChoices)
@@ -94,6 +99,7 @@ class ChecklistItemFilterSet(NetBoxModelFilterSet):
         return queryset.filter(Q(title__icontains=value) | Q(code__icontains=value))
 
 
+@register_filterset
 class ApprovalFilterSet(NetBoxModelFilterSet):
     change_id = django_filters.ModelMultipleChoiceFilter(queryset=Change.objects.all())
 
@@ -105,6 +111,7 @@ class ApprovalFilterSet(NetBoxModelFilterSet):
         return queryset.filter(comment__icontains=value) if value.strip() else queryset
 
 
+@register_filterset
 class ChangeObjectFilterSet(NetBoxModelFilterSet):
     change_id = django_filters.ModelMultipleChoiceFilter(queryset=Change.objects.all())
     role = django_filters.MultipleChoiceFilter(choices=ChangeObjectRoleChoices)
@@ -117,6 +124,7 @@ class ChangeObjectFilterSet(NetBoxModelFilterSet):
         return queryset.filter(object_repr__icontains=value) if value.strip() else queryset
 
 
+@register_filterset
 class ChoiceListFilterSet(NetBoxModelFilterSet):
     class Meta:
         model = ChoiceList
@@ -128,6 +136,7 @@ class ChoiceListFilterSet(NetBoxModelFilterSet):
         return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value))
 
 
+@register_filterset
 class ChoiceListItemFilterSet(NetBoxModelFilterSet):
     choice_list_id = django_filters.ModelMultipleChoiceFilter(queryset=ChoiceList.objects.all())
 
@@ -141,6 +150,7 @@ class ChoiceListItemFilterSet(NetBoxModelFilterSet):
         return queryset.filter(Q(value__icontains=value) | Q(comment__icontains=value))
 
 
+@register_filterset
 class TemplateQuestionFilterSet(NetBoxModelFilterSet):
     template_id = django_filters.ModelMultipleChoiceFilter(queryset=ChangeTemplate.objects.all())
     choice_list_id = django_filters.ModelMultipleChoiceFilter(queryset=ChoiceList.objects.all())

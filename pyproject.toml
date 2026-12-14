@@ -47,6 +47,7 @@ netbox_change_workflow = [
     "templates/**/*.txt",
     "locale/*/LC_MESSAGES/*.po",
     "locale/*/LC_MESSAGES/*.mo",
+    "tests/query_counts.json",
 ]
 
 [tool.ruff]

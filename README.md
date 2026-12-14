@@ -38,7 +38,8 @@ executed, and the objects created or modified in it are linked to the change at 
 - **Dashboard widget** "My changes": to approve, assigned to me, to verify, stalled.
 - **VM disks from the request**: a disk table in the request creates the virtual
   disks of the VM inside the change's branch.
-- **REST API** for changes, workflow transitions, templates, questions and choice lists.
+- **REST and GraphQL APIs** for changes, checklists, approvals, linked objects, templates, questions
+  and choice lists; workflow transitions through the REST API.
 - Translated into all the languages shipped with NetBox.
 
 ## Compatibility
@@ -197,6 +198,29 @@ items. Workflow actions on a change:
   `closure_summary`), `cancel`
 - `POST changes/{id}/branch/` `{"action": "create" | "link" | "unlink", "branch": <id>}`
 - `POST changes/{id}/create-disks/` `{"virtual_machine": <id in the branch>}`
+
+### GraphQL API
+
+All plugin models are available in NetBox's GraphQL API (`/graphql/`), with filters,
+subject to the user's object permissions: `change`, `change_list`, `change_template`,
+`change_template_list`, `checklist_item`, `approval`, `change_object`, `choice_list`,
+`template_question` and their `_list` variants. A change also exposes `number` and
+`priority`. Example:
+
+```graphql
+{
+  change_list(filters: {status: {exact: STATUS_EXECUTING}}) {
+    number
+    title
+    priority
+    tenant { name }
+    checklist { code title status }
+    linked_objects { object_type { model } object_id role }
+  }
+}
+```
+
+Workflow transitions are not available through GraphQL: use the REST API.
 
 ## Uninstalling
 

@@ -84,6 +84,7 @@ class ChecklistTemplateItemListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChecklistTemplateItem.objects.select_related('template')
     table = tables.ChecklistTemplateItemTable
     filterset = filtersets.ChecklistTemplateItemFilterSet
+    filterset_form = forms.ChecklistTemplateItemFilterForm
 
 
 @register_model_view(ChecklistTemplateItem)
@@ -316,6 +317,7 @@ class ChangeObjectListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChangeObject.objects.select_related('change', 'object_type')
     table = tables.ChangeObjectTable
     filterset = filtersets.ChangeObjectFilterSet
+    filterset_form = forms.ChangeObjectFilterForm
 
 
 @register_model_view(ChangeObject, 'add', detail=False)
@@ -346,6 +348,7 @@ class ChoiceListListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChoiceList.objects.all()
     table = tables.ChoiceListTable
     filterset = filtersets.ChoiceListFilterSet
+    filterset_form = forms.ChoiceListFilterForm
 
 
 @register_model_view(ChoiceList)
@@ -391,6 +394,7 @@ class TemplateQuestionListView(MainSchemaMixin, generic.ObjectListView):
     queryset = TemplateQuestion.objects.select_related('template', 'choice_list')
     table = tables.TemplateQuestionTable
     filterset = filtersets.TemplateQuestionFilterSet
+    filterset_form = forms.TemplateQuestionFilterForm
 
 
 @register_model_view(TemplateQuestion, 'add', detail=False)

@@ -10,6 +10,7 @@ from dcim.models import Device, Site
 from ipam.models import VLAN, IPAddress, Prefix
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from tenancy.models import Tenant
+from utilities.forms import BOOLEAN_WITH_BLANK_CHOICES
 from utilities.forms.fields import (
     CommentField,
     DynamicModelChoiceField,
@@ -24,10 +25,12 @@ from virtualization.models import Cluster, VirtualMachine
 from . import answers, secret_filter
 from .answers import TENANT_CONTEXT
 from .choices import (
+    ChangeObjectRoleChoices,
     ChangeStatusChoices,
     ChangeTypeChoices,
     ImpactChoices,
     LevelChoices,
+    PerformerChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
 )
@@ -254,6 +257,61 @@ class ChangeFilterForm(NetBoxModelFilterSetForm):
 class ChangeTemplateFilterForm(NetBoxModelFilterSetForm):
     model = ChangeTemplate
     change_type = forms.MultipleChoiceField(label=_('Type'), choices=ChangeTypeChoices, required=False)
+    tag = TagFilterField(model)
+
+
+class ChecklistTemplateItemFilterForm(NetBoxModelFilterSetForm):
+    model = ChecklistTemplateItem
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+        FieldSet('template_id', 'performer', 'evidence_required', name=_('Attributes')),
+    )
+    template_id = DynamicModelMultipleChoiceField(
+        label=_('Template'), queryset=ChangeTemplate.objects.all(), required=False
+    )
+    performer = forms.MultipleChoiceField(label=_('Performer'), choices=PerformerChoices, required=False)
+    evidence_required = forms.NullBooleanField(
+        label=_('Evidence required'), required=False, widget=forms.Select(choices=BOOLEAN_WITH_BLANK_CHOICES)
+    )
+    tag = TagFilterField(model)
+
+
+class ChangeObjectFilterForm(NetBoxModelFilterSetForm):
+    model = ChangeObject
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+        FieldSet('change_id', 'role', name=_('Attributes')),
+    )
+    change_id = DynamicModelMultipleChoiceField(label=_('Change'), queryset=Change.objects.all(), required=False)
+    role = forms.MultipleChoiceField(label=_('Role'), choices=ChangeObjectRoleChoices, required=False)
+    tag = TagFilterField(model)
+
+
+class ChoiceListFilterForm(NetBoxModelFilterSetForm):
+    model = ChoiceList
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+    )
+    tag = TagFilterField(model)
+
+
+class TemplateQuestionFilterForm(NetBoxModelFilterSetForm):
+    model = TemplateQuestion
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+        FieldSet('template_id', 'type', 'target', 'choice_list_id', 'required', name=_('Attributes')),
+    )
+    template_id = DynamicModelMultipleChoiceField(
+        label=_('Template'), queryset=ChangeTemplate.objects.all(), required=False
+    )
+    type = forms.MultipleChoiceField(label=_('Type'), choices=QuestionTypeChoices, required=False)
+    target = forms.MultipleChoiceField(label=_('Change field'), choices=QuestionTargetChoices, required=False)
+    choice_list_id = DynamicModelMultipleChoiceField(
+        label=_('Choice list'), queryset=ChoiceList.objects.all(), required=False
+    )
+    required = forms.NullBooleanField(
+        label=_('Required'), required=False, widget=forms.Select(choices=BOOLEAN_WITH_BLANK_CHOICES)
+    )
     tag = TagFilterField(model)
 
 
