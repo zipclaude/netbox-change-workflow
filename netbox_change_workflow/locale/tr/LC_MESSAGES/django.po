@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -286,6 +286,27 @@ msgstr "Tür"
 msgid "Requester"
 msgstr "Talep eden"
 
+msgid "Performer"
+msgstr "Uygulayıcı"
+
+msgid "Evidence required"
+msgstr "Kanıt zorunlu"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Choice list"
+msgstr "Seçenek listesi"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Change field"
+msgstr "Değişiklik alanı"
+
+msgid "Required"
+msgstr "Zorunlu"
+
 msgid "Virtual machine"
 msgstr "Sanal makine"
 
@@ -301,9 +322,6 @@ msgstr "Nesne (birini seçin)"
 msgid "Choose exactly one object."
 msgstr "Tam olarak bir nesne seçin."
 
-msgid "Choice list"
-msgstr "Seçenek listesi"
-
 msgid "Value"
 msgstr "Değer"
 
@@ -312,6 +330,39 @@ msgstr "Soru"
 
 msgid "Answer"
 msgstr "Yanıt"
+
+msgid "Position"
+msgstr "Pozisyon"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "Phase"
+msgstr "Faz"
+
+msgid "Comment"
+msgstr "Yorum"
+
+msgid "Section"
+msgstr "Bölüm"
+
+msgid "Template file (JSON)"
+msgstr "Şablon dosyası (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "Ya da JSON’u yapıştırın"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Dosyada olmayan soruları ve maddeleri sil"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Deneme (yalnızca denetle, hiçbir şey kaydetme)"
+
+msgid "The file is not UTF-8 text."
+msgstr "Dosya UTF-8 metni değil."
+
+msgid "Upload a file or paste its content."
+msgstr "Bir dosya yükleyin veya içeriğini yapıştırın."
 
 msgid "name"
 msgstr "isim"
@@ -686,9 +737,6 @@ msgstr ""
 msgid "Name"
 msgstr "İsim"
 
-msgid "Active"
-msgstr "Aktif"
-
 msgid "Items"
 msgstr "Maddeler"
 
@@ -713,9 +761,6 @@ msgstr "Sonuç"
 msgid "Object"
 msgstr "Nesne"
 
-msgid "Role"
-msgstr "Rol"
-
 msgid "deleted"
 msgstr "silindi"
 
@@ -725,23 +770,14 @@ msgstr "Değerler"
 msgid "Label"
 msgstr "Etiket"
 
-msgid "Required"
-msgstr "Zorunlu"
-
 msgid "Shown only if"
 msgstr "Yalnızca şu durumda göster"
-
-msgid "Change field"
-msgstr "Değişiklik alanı"
 
 msgid "Print"
 msgstr "Yazdır"
 
 msgid "Workflow"
 msgstr "İş akışı"
-
-msgid "Comment"
-msgstr "Yorum"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Reddetmek, geri göndermek veya iptal etmek için zorunlu"
@@ -806,9 +842,6 @@ msgstr "Nesne bağla"
 msgid "Request"
 msgstr "Talep"
 
-msgid "Description"
-msgstr "Açıklama"
-
 msgid "Impact analysis"
 msgstr "Etki analizi"
 
@@ -869,14 +902,31 @@ msgstr "Soru ekle"
 msgid "Add item"
 msgstr "Madde ekle"
 
+msgid "Import a change template"
+msgstr "Değişiklik şablonu içe aktar"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Bir JSON belirtiminden (<code>import_change_template</code> komutunun "
+"biçimi) talep soruları, seçenek listeleri ve kontrol listesiyle birlikte bir "
+"şablon oluşturur veya günceller. Sorular ve maddeler koda göre eşleştirilir; "
+"mevcut değişiklikler kendi kopyalarını korur ve etkilenmez."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Import"
+msgstr "İçe aktar"
+
+msgid "Result"
+msgstr "Sonuç"
+
 msgid "Checklist template item"
 msgstr "Kontrol listesi şablonu maddesi"
-
-msgid "Phase"
-msgstr "Faz"
-
-msgid "Evidence required"
-msgstr "Kanıt zorunlu"
 
 msgid "Expected evidence"
 msgstr "Beklenen kanıt"
@@ -886,9 +936,6 @@ msgstr "Kanıt doğrulayıcısı"
 
 msgid "Not applicable when"
 msgstr "Uygulanamaz koşulu"
-
-msgid "Position"
-msgstr "Pozisyon"
 
 msgid "Instructions"
 msgstr "Talimatlar"
@@ -932,6 +979,20 @@ msgstr ""
 
 msgid "The evidence does not match the required format."
 msgstr "Kanıt gerekli biçime uymuyor."
+
+msgid "Import from file"
+msgstr "Dosyadan içe aktar"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Şablon içe aktarmak için şablonları, maddelerini ve sorularını, seçenek "
+"listelerini ve değerlerini ekleme ve değiştirme izni gerekir."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "\"{name}\" şablonu içe aktarıldı."
 
 msgid "Other answers"
 msgstr "Diğer yanıtlar"
@@ -1019,9 +1080,6 @@ msgstr "Geri gönder"
 
 msgid "Close"
 msgstr "Kapat"
-
-msgid "Cancel"
-msgstr "İptal"
 
 msgid "A title is required."
 msgstr "Başlık zorunludur."

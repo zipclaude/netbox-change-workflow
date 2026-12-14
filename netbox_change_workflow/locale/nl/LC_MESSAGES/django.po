@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -286,6 +286,27 @@ msgstr "Type"
 msgid "Requester"
 msgstr "Aanvrager"
 
+msgid "Performer"
+msgstr "Uitvoerder"
+
+msgid "Evidence required"
+msgstr "Bewijs verplicht"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Choice list"
+msgstr "Keuzelijst"
+
+msgid "Active"
+msgstr "Actief"
+
+msgid "Change field"
+msgstr "Changeveld"
+
+msgid "Required"
+msgstr "Verplicht"
+
 msgid "Virtual machine"
 msgstr "Virtuele machine"
 
@@ -301,9 +322,6 @@ msgstr "Object (kies er één)"
 msgid "Choose exactly one object."
 msgstr "Kies precies één object."
 
-msgid "Choice list"
-msgstr "Keuzelijst"
-
 msgid "Value"
 msgstr "Waarde"
 
@@ -312,6 +330,39 @@ msgstr "Vraag"
 
 msgid "Answer"
 msgstr "Antwoord"
+
+msgid "Position"
+msgstr "Positie"
+
+msgid "Description"
+msgstr "Omschrijving"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Comment"
+msgstr "Opmerking"
+
+msgid "Section"
+msgstr "Sectie"
+
+msgid "Template file (JSON)"
+msgstr "Sjabloonbestand (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "Of plak de JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Vragen en items verwijderen die niet in het bestand staan"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Proefrun (alleen controleren, niets opslaan)"
+
+msgid "The file is not UTF-8 text."
+msgstr "Het bestand is geen UTF-8-tekst."
+
+msgid "Upload a file or paste its content."
+msgstr "Upload een bestand of plak de inhoud."
 
 msgid "name"
 msgstr "naam"
@@ -692,9 +743,6 @@ msgstr ""
 msgid "Name"
 msgstr "Naam"
 
-msgid "Active"
-msgstr "Actief"
-
 msgid "Items"
 msgstr "Items"
 
@@ -719,9 +767,6 @@ msgstr "Resultaat"
 msgid "Object"
 msgstr "Object"
 
-msgid "Role"
-msgstr "Rol"
-
 msgid "deleted"
 msgstr "verwijderd"
 
@@ -731,23 +776,14 @@ msgstr "Waarden"
 msgid "Label"
 msgstr "Label"
 
-msgid "Required"
-msgstr "Verplicht"
-
 msgid "Shown only if"
 msgstr "Alleen getoond als"
-
-msgid "Change field"
-msgstr "Changeveld"
 
 msgid "Print"
 msgstr "Afdrukken"
 
 msgid "Workflow"
 msgstr "Workflow"
-
-msgid "Comment"
-msgstr "Opmerking"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Verplicht om af te wijzen, terug te sturen of te annuleren"
@@ -812,9 +848,6 @@ msgstr "Object koppelen"
 msgid "Request"
 msgstr "Aanvraag"
 
-msgid "Description"
-msgstr "Omschrijving"
-
 msgid "Impact analysis"
 msgstr "Impactanalyse"
 
@@ -875,14 +908,31 @@ msgstr "Vraag toevoegen"
 msgid "Add item"
 msgstr "Item toevoegen"
 
+msgid "Import a change template"
+msgstr "Een changesjabloon importeren"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Maakt of werkt een sjabloon bij met de aanvraagvragen, keuzelijsten en "
+"checklist uit een JSON-specificatie (het formaat van de opdracht "
+"<code>import_change_template</code>). Vragen en items worden op code "
+"gekoppeld; bestaande changes houden hun eigen kopie en worden niet gewijzigd."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Import"
+msgstr "Importeren"
+
+msgid "Result"
+msgstr "Resultaat"
+
 msgid "Checklist template item"
 msgstr "Checklistsjabloonitem"
-
-msgid "Phase"
-msgstr "Fase"
-
-msgid "Evidence required"
-msgstr "Bewijs verplicht"
 
 msgid "Expected evidence"
 msgstr "Verwacht bewijs"
@@ -892,9 +942,6 @@ msgstr "Bewijsvalidator"
 
 msgid "Not applicable when"
 msgstr "Niet van toepassing als"
-
-msgid "Position"
-msgstr "Positie"
 
 msgid "Instructions"
 msgstr "Instructies"
@@ -937,6 +984,20 @@ msgstr ""
 
 msgid "The evidence does not match the required format."
 msgstr "Het bewijs heeft niet het vereiste formaat."
+
+msgid "Import from file"
+msgstr "Importeren uit bestand"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Voor het importeren van een sjabloon zijn rechten nodig om sjablonen, hun "
+"items en vragen, keuzelijsten en hun waarden toe te voegen en te wijzigen."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "Sjabloon \"{name}\" geïmporteerd."
 
 msgid "Other answers"
 msgstr "Overige antwoorden"
@@ -1029,9 +1090,6 @@ msgstr "Terugsturen"
 
 msgid "Close"
 msgstr "Sluiten"
-
-msgid "Cancel"
-msgstr "Annuleren"
 
 msgid "A title is required."
 msgstr "Een titel is verplicht."

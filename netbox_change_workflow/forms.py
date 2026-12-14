@@ -8,18 +8,25 @@ from django.utils.translation import gettext_lazy as _
 
 from dcim.models import Device, Site
 from ipam.models import VLAN, IPAddress, Prefix
-from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
+from netbox.forms import (
+    NetBoxModelBulkEditForm,
+    NetBoxModelFilterSetForm,
+    NetBoxModelForm,
+    NetBoxModelImportForm,
+)
 from tenancy.models import Tenant
-from utilities.forms import BOOLEAN_WITH_BLANK_CHOICES
+from utilities.forms import BOOLEAN_WITH_BLANK_CHOICES, add_blank_choice
 from utilities.forms.fields import (
     CommentField,
+    CSVChoiceField,
+    CSVModelChoiceField,
     DynamicModelChoiceField,
     DynamicModelMultipleChoiceField,
     TagFilterField,
 )
 from utilities.forms.rendering import FieldSet
 from utilities.forms.utils import get_field_value
-from utilities.forms.widgets import DateTimePicker
+from utilities.forms.widgets import BulkEditNullBooleanSelect, DateTimePicker
 from virtualization.models import Cluster, VirtualMachine
 
 from . import answers, secret_filter
@@ -295,6 +302,21 @@ class ChoiceListFilterForm(NetBoxModelFilterSetForm):
     tag = TagFilterField(model)
 
 
+class ChoiceListItemFilterForm(NetBoxModelFilterSetForm):
+    model = ChoiceListItem
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+        FieldSet('choice_list_id', 'is_active', name=_('Attributes')),
+    )
+    choice_list_id = DynamicModelMultipleChoiceField(
+        label=_('Choice list'), queryset=ChoiceList.objects.all(), required=False
+    )
+    is_active = forms.NullBooleanField(
+        label=_('Active'), required=False, widget=forms.Select(choices=BOOLEAN_WITH_BLANK_CHOICES)
+    )
+    tag = TagFilterField(model)
+
+
 class TemplateQuestionFilterForm(NetBoxModelFilterSetForm):
     model = TemplateQuestion
     fieldsets = (
@@ -395,3 +417,139 @@ class TemplateQuestionForm(NetBoxModelForm):
         model = TemplateQuestion
         fields = ('template', 'section', 'code', 'label', 'help_text', 'position', 'type', 'choice_list', 'choices',
                   'table', 'required', 'default', 'condition', 'target', 'tags')
+
+
+#
+# Bulk import (CSV / JSON / YAML) and bulk edit
+#
+
+class PositionImportMixin(forms.Form):
+    """The position column is optional in an import: rows without it get the model default."""
+    position = forms.IntegerField(label=_('Position'), required=False, min_value=0)
+
+    def clean_position(self):
+        position = self.cleaned_data.get('position')
+        return self._meta.model._meta.get_field('position').get_default() if position is None else position
+
+
+class ChangeTemplateImportForm(NetBoxModelImportForm):
+    change_type = CSVChoiceField(label=_('Type'), choices=ChangeTypeChoices, required=False)
+
+    class Meta:
+        model = ChangeTemplate
+        fields = ('name', 'change_type', 'description', 'title_template', 'is_active', 'default_impact_analysis',
+                  'default_implementation_plan', 'default_rollback_plan', 'comments', 'tags')
+
+
+class ChangeTemplateBulkEditForm(NetBoxModelBulkEditForm):
+    model = ChangeTemplate
+    change_type = forms.ChoiceField(label=_('Type'), choices=add_blank_choice(ChangeTypeChoices), required=False)
+    description = forms.CharField(label=_('Description'), max_length=200, required=False)
+    is_active = forms.NullBooleanField(label=_('Active'), required=False, widget=BulkEditNullBooleanSelect)
+    fieldsets = (FieldSet('change_type', 'description', 'is_active'),)
+    nullable_fields = ('description', 'title_template')
+
+
+class ChecklistTemplateItemImportForm(PositionImportMixin, NetBoxModelImportForm):
+    template = CSVModelChoiceField(label=_('Template'), queryset=ChangeTemplate.objects.all(), to_field_name='name')
+    performer = CSVChoiceField(label=_('Performer'), choices=PerformerChoices, required=False)
+
+    class Meta:
+        model = ChecklistTemplateItem
+        fields = ('template', 'position', 'phase', 'code', 'title', 'instructions', 'performer', 'evidence_required',
+                  'evidence_hint', 'evidence_validator', 'na_when', 'tags')
+
+
+class ChecklistTemplateItemBulkEditForm(NetBoxModelBulkEditForm):
+    model = ChecklistTemplateItem
+    phase = forms.CharField(label=_('Phase'), max_length=100, required=False)
+    performer = forms.ChoiceField(label=_('Performer'), choices=add_blank_choice(PerformerChoices), required=False)
+    evidence_required = forms.NullBooleanField(
+        label=_('Evidence required'), required=False, widget=BulkEditNullBooleanSelect
+    )
+    fieldsets = (FieldSet('phase', 'performer', 'evidence_required'),)
+    nullable_fields = ('evidence_hint', 'evidence_validator', 'na_when')
+
+
+class ChangeObjectBulkEditForm(NetBoxModelBulkEditForm):
+    model = ChangeObject
+    role = forms.ChoiceField(label=_('Role'), choices=add_blank_choice(ChangeObjectRoleChoices), required=False)
+    fieldsets = (FieldSet('role'),)
+
+
+class ChoiceListImportForm(NetBoxModelImportForm):
+
+    class Meta:
+        model = ChoiceList
+        fields = ('name', 'description', 'tags')
+
+
+class ChoiceListBulkEditForm(NetBoxModelBulkEditForm):
+    model = ChoiceList
+    description = forms.CharField(label=_('Description'), max_length=200, required=False)
+    fieldsets = (FieldSet('description'),)
+    nullable_fields = ('description',)
+
+
+class ChoiceListItemImportForm(PositionImportMixin, NetBoxModelImportForm):
+    choice_list = CSVModelChoiceField(label=_('Choice list'), queryset=ChoiceList.objects.all(), to_field_name='name')
+
+    class Meta:
+        model = ChoiceListItem
+        fields = ('choice_list', 'value', 'comment', 'is_active', 'position', 'tags')
+
+
+class ChoiceListItemBulkEditForm(NetBoxModelBulkEditForm):
+    model = ChoiceListItem
+    comment = forms.CharField(label=_('Comment'), max_length=200, required=False)
+    is_active = forms.NullBooleanField(label=_('Active'), required=False, widget=BulkEditNullBooleanSelect)
+    fieldsets = (FieldSet('comment', 'is_active'),)
+    nullable_fields = ('comment',)
+
+
+class TemplateQuestionImportForm(PositionImportMixin, NetBoxModelImportForm):
+    template = CSVModelChoiceField(label=_('Template'), queryset=ChangeTemplate.objects.all(), to_field_name='name')
+    type = CSVChoiceField(label=_('Type'), choices=QuestionTypeChoices)
+    choice_list = CSVModelChoiceField(
+        label=_('Choice list'), queryset=ChoiceList.objects.all(), to_field_name='name', required=False
+    )
+    target = CSVChoiceField(label=_('Change field'), choices=QuestionTargetChoices, required=False)
+
+    class Meta:
+        model = TemplateQuestion
+        fields = ('template', 'position', 'section', 'code', 'label', 'help_text', 'type', 'choice_list', 'choices',
+                  'table', 'required', 'default', 'condition', 'target', 'tags')
+
+
+class TemplateQuestionBulkEditForm(NetBoxModelBulkEditForm):
+    model = TemplateQuestion
+    section = forms.CharField(label=_('Section'), max_length=100, required=False)
+    required = forms.NullBooleanField(label=_('Required'), required=False, widget=BulkEditNullBooleanSelect)
+    fieldsets = (FieldSet('section', 'required'),)
+    nullable_fields = ('help_text', 'default', 'condition')
+
+
+class ChangeTemplateFileImportForm(forms.Form):
+    """Full template specification (questions, choice lists, checklist) as in import_change_template."""
+    file = forms.FileField(label=_('Template file (JSON)'), required=False)
+    data = forms.CharField(
+        label=_('Or paste the JSON'), required=False, widget=forms.Textarea(attrs={'rows': 12, 'class': 'font-monospace'})
+    )
+    prune = forms.BooleanField(
+        label=_('Delete questions and items missing from the file'), required=False
+    )
+    dry_run = forms.BooleanField(label=_('Dry run (check only, save nothing)'), required=False, initial=True)
+
+    def clean(self):
+        data = super().clean()
+        upload = data.get('file')
+        if upload:
+            try:
+                data['text'] = upload.read().decode('utf-8')
+            except UnicodeDecodeError:
+                raise forms.ValidationError(_('The file is not UTF-8 text.'))
+        elif data.get('data', '').strip():
+            data['text'] = data['data']
+        else:
+            raise forms.ValidationError(_('Upload a file or paste its content.'))
+        return data

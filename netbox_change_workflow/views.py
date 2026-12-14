@@ -7,11 +7,13 @@ from django.contrib import messages
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import View
 
 from extras.models import JournalEntry
+from netbox.object_actions import AddObject, BulkDelete, BulkEdit, BulkExport, BulkImport, ObjectAction
 from netbox.views import generic
 from utilities.views import register_model_view
 
@@ -29,6 +31,18 @@ from .models import (
     TemplateQuestion,
 )
 from .roles import REQUESTER, in_role
+from .template_import import TemplateImporter, TemplateImportError
+
+
+class ImportTemplateFile(ObjectAction):
+    """Import a whole template (questions, choice lists, checklist) from its JSON specification."""
+    name = 'import_file'
+    label = _('Import from file')
+    permissions_required = {'add'}
+    template_name = 'buttons/import.html'
+
+
+CONFIG_ACTIONS = (AddObject, BulkImport, BulkExport, BulkEdit, BulkDelete)
 
 
 def _error_text(exc):
@@ -44,6 +58,7 @@ def _error_text(exc):
 @register_model_view(ChangeTemplate, 'list', path='', detail=False)
 class ChangeTemplateListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChangeTemplate.objects.prefetch_related('tags')
+    actions = (AddObject, ImportTemplateFile, BulkImport, BulkExport, BulkEdit, BulkDelete)
     table = tables.ChangeTemplateTable
     filterset = filtersets.ChangeTemplateFilterSet
     filterset_form = forms.ChangeTemplateFilterForm
@@ -75,6 +90,66 @@ class ChangeTemplateDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
     queryset = ChangeTemplate.objects.all()
 
 
+@register_model_view(ChangeTemplate, 'bulk_import', path='import', detail=False)
+class ChangeTemplateBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = ChangeTemplate.objects.all()
+    model_form = forms.ChangeTemplateImportForm
+
+
+@register_model_view(ChangeTemplate, 'bulk_edit', path='edit', detail=False)
+class ChangeTemplateBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = ChangeTemplate.objects.all()
+    filterset = filtersets.ChangeTemplateFilterSet
+    table = tables.ChangeTemplateTable
+    form = forms.ChangeTemplateBulkEditForm
+
+
+@register_model_view(ChangeTemplate, 'bulk_delete', path='delete', detail=False)
+class ChangeTemplateBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = ChangeTemplate.objects.all()
+    filterset = filtersets.ChangeTemplateFilterSet
+    table = tables.ChangeTemplateTable
+
+
+@register_model_view(ChangeTemplate, 'import_file', path='import-file', detail=False)
+class ChangeTemplateFileImportView(MainSchemaMixin, View):
+    """Import a template from its JSON specification, as the import_change_template command does."""
+    template_name = 'netbox_change_workflow/changetemplate_import.html'
+    MODELS = ('changetemplate', 'checklisttemplateitem', 'templatequestion', 'choicelist', 'choicelistitem')
+
+    def check_permissions(self, request):
+        perms = [f'netbox_change_workflow.{action}_{model}' for model in self.MODELS for action in ('add', 'change')]
+        if not request.user.has_perms(perms):
+            raise PermissionDenied(_('Importing a template requires permission to add and change templates, their '
+                                     'items and questions, choice lists and their values.'))
+
+    def render(self, request, form, report=None):
+        return render(request, self.template_name, {
+            'form': form, 'report': report, 'return_url': reverse('plugins:netbox_change_workflow:changetemplate_list'),
+        })
+
+    def get(self, request):
+        self.check_permissions(request)
+        return self.render(request, forms.ChangeTemplateFileImportForm())
+
+    def post(self, request):
+        self.check_permissions(request)
+        form = forms.ChangeTemplateFileImportForm(request.POST, request.FILES)
+        if not form.is_valid():
+            return self.render(request, form)
+        importer = TemplateImporter()
+        try:
+            template = importer.run(importer.load(form.cleaned_data['text']), prune=form.cleaned_data['prune'],
+                                    dry_run=form.cleaned_data['dry_run'])
+        except (TemplateImportError, ValidationError) as exc:
+            messages.error(request, _error_text(exc))
+            return self.render(request, form, importer.messages)
+        if template is None:  # dry run: show the report and keep the form filled in
+            return self.render(request, form, importer.messages)
+        messages.success(request, _('Template "{name}" imported.').format(name=template.name))
+        return redirect(template.get_absolute_url())
+
+
 #
 # Checklist template items
 #
@@ -82,6 +157,7 @@ class ChangeTemplateDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
 @register_model_view(ChecklistTemplateItem, 'list', path='', detail=False)
 class ChecklistTemplateItemListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChecklistTemplateItem.objects.select_related('template')
+    actions = CONFIG_ACTIONS
     table = tables.ChecklistTemplateItemTable
     filterset = filtersets.ChecklistTemplateItemFilterSet
     filterset_form = forms.ChecklistTemplateItemFilterForm
@@ -104,6 +180,27 @@ class ChecklistTemplateItemDeleteView(MainSchemaMixin, generic.ObjectDeleteView)
     queryset = ChecklistTemplateItem.objects.all()
 
 
+@register_model_view(ChecklistTemplateItem, 'bulk_import', path='import', detail=False)
+class ChecklistTemplateItemBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = ChecklistTemplateItem.objects.all()
+    model_form = forms.ChecklistTemplateItemImportForm
+
+
+@register_model_view(ChecklistTemplateItem, 'bulk_edit', path='edit', detail=False)
+class ChecklistTemplateItemBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = ChecklistTemplateItem.objects.all()
+    filterset = filtersets.ChecklistTemplateItemFilterSet
+    table = tables.ChecklistTemplateItemTable
+    form = forms.ChecklistTemplateItemBulkEditForm
+
+
+@register_model_view(ChecklistTemplateItem, 'bulk_delete', path='delete', detail=False)
+class ChecklistTemplateItemBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = ChecklistTemplateItem.objects.all()
+    filterset = filtersets.ChecklistTemplateItemFilterSet
+    table = tables.ChecklistTemplateItemTable
+
+
 #
 # Changes
 #
@@ -111,6 +208,7 @@ class ChecklistTemplateItemDeleteView(MainSchemaMixin, generic.ObjectDeleteView)
 @register_model_view(Change, 'list', path='', detail=False)
 class ChangeListView(MainSchemaMixin, generic.ObjectListView):
     queryset = Change.objects.select_related('template', 'tenant', 'requester', 'assignee').prefetch_related('tags')
+    actions = (AddObject, BulkExport)  # changes move only through the workflow
     table = tables.ChangeTable
     filterset = filtersets.ChangeFilterSet
     filterset_form = forms.ChangeFilterForm
@@ -315,6 +413,7 @@ class ChecklistItemUpdateView(MainSchemaMixin, View):
 @register_model_view(ChangeObject, 'list', path='', detail=False)
 class ChangeObjectListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChangeObject.objects.select_related('change', 'object_type')
+    actions = (AddObject, BulkExport, BulkEdit, BulkDelete)
     table = tables.ChangeObjectTable
     filterset = filtersets.ChangeObjectFilterSet
     filterset_form = forms.ChangeObjectFilterForm
@@ -339,6 +438,21 @@ class ChangeObjectDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
         return super().post(request, *args, **kwargs)
 
 
+@register_model_view(ChangeObject, 'bulk_edit', path='edit', detail=False)
+class ChangeObjectBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = ChangeObject.objects.all()
+    filterset = filtersets.ChangeObjectFilterSet
+    table = tables.ChangeObjectTable
+    form = forms.ChangeObjectBulkEditForm
+
+
+@register_model_view(ChangeObject, 'bulk_delete', path='delete', detail=False)
+class ChangeObjectBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = ChangeObject.objects.all()
+    filterset = filtersets.ChangeObjectFilterSet
+    table = tables.ChangeObjectTable
+
+
 #
 # Choice lists
 #
@@ -346,6 +460,7 @@ class ChangeObjectDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
 @register_model_view(ChoiceList, 'list', path='', detail=False)
 class ChoiceListListView(MainSchemaMixin, generic.ObjectListView):
     queryset = ChoiceList.objects.all()
+    actions = CONFIG_ACTIONS
     table = tables.ChoiceListTable
     filterset = filtersets.ChoiceListFilterSet
     filterset_form = forms.ChoiceListFilterForm
@@ -373,6 +488,27 @@ class ChoiceListDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
     queryset = ChoiceList.objects.all()
 
 
+@register_model_view(ChoiceList, 'bulk_import', path='import', detail=False)
+class ChoiceListBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = ChoiceList.objects.all()
+    model_form = forms.ChoiceListImportForm
+
+
+@register_model_view(ChoiceList, 'bulk_edit', path='edit', detail=False)
+class ChoiceListBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = ChoiceList.objects.all()
+    filterset = filtersets.ChoiceListFilterSet
+    table = tables.ChoiceListTable
+    form = forms.ChoiceListBulkEditForm
+
+
+@register_model_view(ChoiceList, 'bulk_delete', path='delete', detail=False)
+class ChoiceListBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = ChoiceList.objects.all()
+    filterset = filtersets.ChoiceListFilterSet
+    table = tables.ChoiceListTable
+
+
 @register_model_view(ChoiceListItem, 'add', detail=False)
 @register_model_view(ChoiceListItem, 'edit')
 class ChoiceListItemEditView(MainSchemaMixin, generic.ObjectEditView):
@@ -385,6 +521,36 @@ class ChoiceListItemDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
     queryset = ChoiceListItem.objects.all()
 
 
+@register_model_view(ChoiceListItem, 'list', path='', detail=False)
+class ChoiceListItemListView(MainSchemaMixin, generic.ObjectListView):
+    queryset = ChoiceListItem.objects.select_related('choice_list')
+    table = tables.ChoiceListItemTable
+    filterset = filtersets.ChoiceListItemFilterSet
+    filterset_form = forms.ChoiceListItemFilterForm
+    actions = CONFIG_ACTIONS
+
+
+@register_model_view(ChoiceListItem, 'bulk_import', path='import', detail=False)
+class ChoiceListItemBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = ChoiceListItem.objects.all()
+    model_form = forms.ChoiceListItemImportForm
+
+
+@register_model_view(ChoiceListItem, 'bulk_edit', path='edit', detail=False)
+class ChoiceListItemBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = ChoiceListItem.objects.all()
+    filterset = filtersets.ChoiceListItemFilterSet
+    table = tables.ChoiceListItemTable
+    form = forms.ChoiceListItemBulkEditForm
+
+
+@register_model_view(ChoiceListItem, 'bulk_delete', path='delete', detail=False)
+class ChoiceListItemBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = ChoiceListItem.objects.all()
+    filterset = filtersets.ChoiceListItemFilterSet
+    table = tables.ChoiceListItemTable
+
+
 #
 # Template questions
 #
@@ -392,6 +558,7 @@ class ChoiceListItemDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
 @register_model_view(TemplateQuestion, 'list', path='', detail=False)
 class TemplateQuestionListView(MainSchemaMixin, generic.ObjectListView):
     queryset = TemplateQuestion.objects.select_related('template', 'choice_list')
+    actions = CONFIG_ACTIONS
     table = tables.TemplateQuestionTable
     filterset = filtersets.TemplateQuestionFilterSet
     filterset_form = forms.TemplateQuestionFilterForm
@@ -407,6 +574,27 @@ class TemplateQuestionEditView(MainSchemaMixin, generic.ObjectEditView):
 @register_model_view(TemplateQuestion, 'delete')
 class TemplateQuestionDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
     queryset = TemplateQuestion.objects.all()
+
+
+@register_model_view(TemplateQuestion, 'bulk_import', path='import', detail=False)
+class TemplateQuestionBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = TemplateQuestion.objects.all()
+    model_form = forms.TemplateQuestionImportForm
+
+
+@register_model_view(TemplateQuestion, 'bulk_edit', path='edit', detail=False)
+class TemplateQuestionBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = TemplateQuestion.objects.all()
+    filterset = filtersets.TemplateQuestionFilterSet
+    table = tables.TemplateQuestionTable
+    form = forms.TemplateQuestionBulkEditForm
+
+
+@register_model_view(TemplateQuestion, 'bulk_delete', path='delete', detail=False)
+class TemplateQuestionBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = TemplateQuestion.objects.all()
+    filterset = filtersets.TemplateQuestionFilterSet
+    table = tables.TemplateQuestionTable
 
 
 @register_model_view(Change, 'branch', path='branch')

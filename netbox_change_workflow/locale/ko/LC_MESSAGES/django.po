@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -286,6 +286,27 @@ msgstr "유형"
 msgid "Requester"
 msgstr "요청자"
 
+msgid "Performer"
+msgstr "실행자"
+
+msgid "Evidence required"
+msgstr "증적 필수"
+
+msgid "Role"
+msgstr "역할"
+
+msgid "Choice list"
+msgstr "선택 목록"
+
+msgid "Active"
+msgstr "활성"
+
+msgid "Change field"
+msgstr "변경 필드"
+
+msgid "Required"
+msgstr "필수"
+
 msgid "Virtual machine"
 msgstr "가상 머신"
 
@@ -301,9 +322,6 @@ msgstr "객체 (하나 선택)"
 msgid "Choose exactly one object."
 msgstr "객체를 정확히 하나만 선택하세요."
 
-msgid "Choice list"
-msgstr "선택 목록"
-
 msgid "Value"
 msgstr "값"
 
@@ -312,6 +330,39 @@ msgstr "질문"
 
 msgid "Answer"
 msgstr "답변"
+
+msgid "Position"
+msgstr "위치"
+
+msgid "Description"
+msgstr "설명"
+
+msgid "Phase"
+msgstr "단계"
+
+msgid "Comment"
+msgstr "코멘트"
+
+msgid "Section"
+msgstr "섹션"
+
+msgid "Template file (JSON)"
+msgstr "템플릿 파일 (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "또는 JSON 붙여넣기"
+
+msgid "Delete questions and items missing from the file"
+msgstr "파일에 없는 질문과 항목 삭제"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "시험 실행 (확인만 하고 저장하지 않음)"
+
+msgid "The file is not UTF-8 text."
+msgstr "파일이 UTF-8 텍스트가 아닙니다."
+
+msgid "Upload a file or paste its content."
+msgstr "파일을 업로드하거나 내용을 붙여넣으세요."
 
 msgid "name"
 msgstr "이름"
@@ -684,9 +735,6 @@ msgstr ""
 msgid "Name"
 msgstr "이름"
 
-msgid "Active"
-msgstr "활성"
-
 msgid "Items"
 msgstr "항목"
 
@@ -711,9 +759,6 @@ msgstr "결과"
 msgid "Object"
 msgstr "객체"
 
-msgid "Role"
-msgstr "역할"
-
 msgid "deleted"
 msgstr "삭제됨"
 
@@ -723,23 +768,14 @@ msgstr "값"
 msgid "Label"
 msgstr "레이블"
 
-msgid "Required"
-msgstr "필수"
-
 msgid "Shown only if"
 msgstr "표시 조건"
-
-msgid "Change field"
-msgstr "변경 필드"
 
 msgid "Print"
 msgstr "인쇄"
 
 msgid "Workflow"
 msgstr "워크플로"
-
-msgid "Comment"
-msgstr "코멘트"
 
 msgid "Required to reject, send back or cancel"
 msgstr "거부, 반려 또는 취소 시 필수"
@@ -803,9 +839,6 @@ msgstr "객체 연결"
 msgid "Request"
 msgstr "요청"
 
-msgid "Description"
-msgstr "설명"
-
 msgid "Impact analysis"
 msgstr "영향 분석"
 
@@ -864,14 +897,30 @@ msgstr "질문 추가"
 msgid "Add item"
 msgstr "항목 추가"
 
+msgid "Import a change template"
+msgstr "변경 템플릿 가져오기"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"JSON 명세(<code>import_change_template</code> 명령의 형식)에서 요청 질문, 선"
+"택 목록, 체크리스트를 포함한 템플릿을 생성하거나 업데이트합니다. 질문과 항목"
+"은 코드로 일치시키며, 기존 변경은 자체 사본을 유지하고 영향을 받지 않습니다."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Import"
+msgstr "가져오기"
+
+msgid "Result"
+msgstr "결과"
+
 msgid "Checklist template item"
 msgstr "체크리스트 템플릿 항목"
-
-msgid "Phase"
-msgstr "단계"
-
-msgid "Evidence required"
-msgstr "증적 필수"
 
 msgid "Expected evidence"
 msgstr "예상 증적"
@@ -881,9 +930,6 @@ msgstr "증적 검증기"
 
 msgid "Not applicable when"
 msgstr "해당 없음 조건"
-
-msgid "Position"
-msgstr "위치"
 
 msgid "Instructions"
 msgstr "지침"
@@ -925,6 +971,20 @@ msgstr "알 수 없는 증적 검증기 \"{name}\": 플러그인 설정을 확�
 
 msgid "The evidence does not match the required format."
 msgstr "증적이 요구되는 형식과 일치하지 않습니다."
+
+msgid "Import from file"
+msgstr "파일에서 가져오기"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"템플릿을 가져오려면 템플릿, 그 항목과 질문, 선택 목록과 그 값에 대한 추가 및 "
+"변경 권한이 필요합니다."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "템플릿 \"{name}\"을(를) 가져왔습니다."
 
 msgid "Other answers"
 msgstr "기타 답변"
@@ -1011,9 +1071,6 @@ msgstr "반려"
 
 msgid "Close"
 msgstr "종료"
-
-msgid "Cancel"
-msgstr "취소"
 
 msgid "A title is required."
 msgstr "제목은 필수입니다."

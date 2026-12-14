@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Russian\n"
@@ -288,6 +288,27 @@ msgstr "Тип"
 msgid "Requester"
 msgstr "Заявитель"
 
+msgid "Performer"
+msgstr "Исполнитель"
+
+msgid "Evidence required"
+msgstr "Подтверждение обязательно"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Choice list"
+msgstr "Список значений"
+
+msgid "Active"
+msgstr "Активно"
+
+msgid "Change field"
+msgstr "Поле изменения"
+
+msgid "Required"
+msgstr "Обязательно"
+
 msgid "Virtual machine"
 msgstr "Виртуальная машина"
 
@@ -303,9 +324,6 @@ msgstr "Объект (выберите один)"
 msgid "Choose exactly one object."
 msgstr "Выберите ровно один объект."
 
-msgid "Choice list"
-msgstr "Список значений"
-
 msgid "Value"
 msgstr "Значение"
 
@@ -314,6 +332,39 @@ msgstr "Вопрос"
 
 msgid "Answer"
 msgstr "Ответ"
+
+msgid "Position"
+msgstr "Позиция"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Phase"
+msgstr "Фаза"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Section"
+msgstr "Раздел"
+
+msgid "Template file (JSON)"
+msgstr "Файл шаблона (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "Или вставьте JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Удалить вопросы и пункты, отсутствующие в файле"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Пробный запуск (только проверка, ничего не сохраняется)"
+
+msgid "The file is not UTF-8 text."
+msgstr "Файл не является текстом в кодировке UTF-8."
+
+msgid "Upload a file or paste its content."
+msgstr "Загрузите файл или вставьте его содержимое."
 
 msgid "name"
 msgstr "имя"
@@ -689,9 +740,6 @@ msgstr ""
 msgid "Name"
 msgstr "Имя"
 
-msgid "Active"
-msgstr "Активно"
-
 msgid "Items"
 msgstr "Пункты"
 
@@ -716,9 +764,6 @@ msgstr "Результат"
 msgid "Object"
 msgstr "Объект"
 
-msgid "Role"
-msgstr "Роль"
-
 msgid "deleted"
 msgstr "удалён"
 
@@ -728,23 +773,14 @@ msgstr "Значения"
 msgid "Label"
 msgstr "Лейбл"
 
-msgid "Required"
-msgstr "Обязательно"
-
 msgid "Shown only if"
 msgstr "Показывать, только если"
-
-msgid "Change field"
-msgstr "Поле изменения"
 
 msgid "Print"
 msgstr "Печать"
 
 msgid "Workflow"
 msgstr "Рабочий процесс"
-
-msgid "Comment"
-msgstr "Комментарий"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Обязателен для отклонения, возврата или отмены"
@@ -811,9 +847,6 @@ msgstr "Привязать объект"
 msgid "Request"
 msgstr "Запрос"
 
-msgid "Description"
-msgstr "Описание"
-
 msgid "Impact analysis"
 msgstr "Анализ влияния"
 
@@ -874,14 +907,31 @@ msgstr "Добавить вопрос"
 msgid "Add item"
 msgstr "Добавить пункт"
 
+msgid "Import a change template"
+msgstr "Импорт шаблона изменения"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Создаёт или обновляет шаблон с вопросами заявки, списками значений и чек-"
+"листом по спецификации JSON (формат команды <code>import_change_template</"
+"code>). Вопросы и пункты сопоставляются по коду; существующие изменения "
+"сохраняют собственную копию и не затрагиваются."
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "Import"
+msgstr "Импортировать"
+
+msgid "Result"
+msgstr "Результат"
+
 msgid "Checklist template item"
 msgstr "Пункт шаблона чек-листа"
-
-msgid "Phase"
-msgstr "Фаза"
-
-msgid "Evidence required"
-msgstr "Подтверждение обязательно"
 
 msgid "Expected evidence"
 msgstr "Ожидаемое подтверждение"
@@ -891,9 +941,6 @@ msgstr "Валидатор подтверждения"
 
 msgid "Not applicable when"
 msgstr "Неприменимо, если"
-
-msgid "Position"
-msgstr "Позиция"
 
 msgid "Instructions"
 msgstr "Инструкции"
@@ -936,6 +983,20 @@ msgstr ""
 
 msgid "The evidence does not match the required format."
 msgstr "Подтверждение не соответствует требуемому формату."
+
+msgid "Import from file"
+msgstr "Импорт из файла"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Для импорта шаблона нужны права на добавление и изменение шаблонов, их "
+"пунктов и вопросов, списков значений и их элементов."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "Шаблон «{name}» импортирован."
 
 msgid "Other answers"
 msgstr "Другие ответы"
@@ -1020,9 +1081,6 @@ msgstr "Вернуть на доработку"
 
 msgid "Close"
 msgstr "Закрыть"
-
-msgid "Cancel"
-msgstr "Отменить"
 
 msgid "A title is required."
 msgstr "Требуется заголовок."

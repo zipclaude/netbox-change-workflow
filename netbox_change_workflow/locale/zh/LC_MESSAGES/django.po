@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -284,6 +284,27 @@ msgstr "类型"
 msgid "Requester"
 msgstr "申请人"
 
+msgid "Performer"
+msgstr "执行人"
+
+msgid "Evidence required"
+msgstr "需要证据"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Choice list"
+msgstr "选项列表"
+
+msgid "Active"
+msgstr "启用"
+
+msgid "Change field"
+msgstr "变更字段"
+
+msgid "Required"
+msgstr "必填"
+
 msgid "Virtual machine"
 msgstr "虚拟机"
 
@@ -299,9 +320,6 @@ msgstr "对象（选择一个）"
 msgid "Choose exactly one object."
 msgstr "请只选择一个对象。"
 
-msgid "Choice list"
-msgstr "选项列表"
-
 msgid "Value"
 msgstr "值"
 
@@ -310,6 +328,39 @@ msgstr "问题"
 
 msgid "Answer"
 msgstr "答案"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Phase"
+msgstr "阶段"
+
+msgid "Comment"
+msgstr "评论"
+
+msgid "Section"
+msgstr "部分"
+
+msgid "Template file (JSON)"
+msgstr "模板文件 (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "或粘贴 JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "删除文件中没有的问题和条目"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "试运行（仅检查，不保存任何内容）"
+
+msgid "The file is not UTF-8 text."
+msgstr "文件不是 UTF-8 文本。"
+
+msgid "Upload a file or paste its content."
+msgstr "请上传文件或粘贴其内容。"
 
 msgid "name"
 msgstr "名称"
@@ -680,9 +731,6 @@ msgstr "此文本似乎包含凭据：只填写密码库条目的引用，切勿
 msgid "Name"
 msgstr "名称"
 
-msgid "Active"
-msgstr "启用"
-
 msgid "Items"
 msgstr "条目"
 
@@ -707,9 +755,6 @@ msgstr "结果"
 msgid "Object"
 msgstr "对象"
 
-msgid "Role"
-msgstr "角色"
-
 msgid "deleted"
 msgstr "已删除"
 
@@ -719,23 +764,14 @@ msgstr "值"
 msgid "Label"
 msgstr "标签"
 
-msgid "Required"
-msgstr "必填"
-
 msgid "Shown only if"
 msgstr "显示条件"
-
-msgid "Change field"
-msgstr "变更字段"
 
 msgid "Print"
 msgstr "打印"
 
 msgid "Workflow"
 msgstr "工作流"
-
-msgid "Comment"
-msgstr "评论"
 
 msgid "Required to reject, send back or cancel"
 msgstr "驳回、退回或取消时必填"
@@ -799,9 +835,6 @@ msgstr "关联对象"
 msgid "Request"
 msgstr "申请"
 
-msgid "Description"
-msgstr "描述"
-
 msgid "Impact analysis"
 msgstr "影响分析"
 
@@ -860,14 +893,30 @@ msgstr "添加问题"
 msgid "Add item"
 msgstr "添加条目"
 
+msgid "Import a change template"
+msgstr "导入变更模板"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"根据 JSON 规范（<code>import_change_template</code> 命令的格式）创建或更新模"
+"板及其申请问题、选项列表和检查清单。问题和条目按代码匹配；现有变更保留各自的"
+"副本，不受影响。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Result"
+msgstr "结果"
+
 msgid "Checklist template item"
 msgstr "检查清单模板条目"
-
-msgid "Phase"
-msgstr "阶段"
-
-msgid "Evidence required"
-msgstr "需要证据"
 
 msgid "Expected evidence"
 msgstr "预期证据"
@@ -877,9 +926,6 @@ msgstr "证据验证器"
 
 msgid "Not applicable when"
 msgstr "不适用条件"
-
-msgid "Position"
-msgstr "位置"
 
 msgid "Instructions"
 msgstr "说明"
@@ -921,6 +967,18 @@ msgstr "未知的证据验证器“{name}”：请检查插件配置。"
 
 msgid "The evidence does not match the required format."
 msgstr "证据不符合要求的格式。"
+
+msgid "Import from file"
+msgstr "从文件导入"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr "导入模板需要对模板、其条目和问题、选项列表及其值的添加和修改权限。"
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "已导入模板“{name}”。"
 
 msgid "Other answers"
 msgstr "其他答案"
@@ -1005,9 +1063,6 @@ msgstr "退回"
 
 msgid "Close"
 msgstr "关闭"
-
-msgid "Cancel"
-msgstr "取消"
 
 msgid "A title is required."
 msgstr "标题为必填项。"

@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -286,6 +286,27 @@ msgstr "Type"
 msgid "Requester"
 msgstr "Anmoder"
 
+msgid "Performer"
+msgstr "Udfører"
+
+msgid "Evidence required"
+msgstr "Bevis påkrævet"
+
+msgid "Role"
+msgstr "Rolle"
+
+msgid "Choice list"
+msgstr "Valgliste"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Change field"
+msgstr "Ændringsfelt"
+
+msgid "Required"
+msgstr "Påkrævet"
+
 msgid "Virtual machine"
 msgstr "Virtuel maskine"
 
@@ -301,9 +322,6 @@ msgstr "Objekt (vælg ét)"
 msgid "Choose exactly one object."
 msgstr "Vælg præcis ét objekt."
 
-msgid "Choice list"
-msgstr "Valgliste"
-
 msgid "Value"
 msgstr "Værdi"
 
@@ -312,6 +330,39 @@ msgstr "Spørgsmål"
 
 msgid "Answer"
 msgstr "Svar"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Description"
+msgstr "Beskrivelse"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "Section"
+msgstr "Sektion"
+
+msgid "Template file (JSON)"
+msgstr "Skabelonfil (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "Eller indsæt JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Slet spørgsmål og punkter, der ikke er i filen"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Prøvekørsel (kun kontrol, intet gemmes)"
+
+msgid "The file is not UTF-8 text."
+msgstr "Filen er ikke UTF-8-tekst."
+
+msgid "Upload a file or paste its content."
+msgstr "Upload en fil, eller indsæt dens indhold."
 
 msgid "name"
 msgstr "navn"
@@ -688,9 +739,6 @@ msgstr ""
 msgid "Name"
 msgstr "Navn"
 
-msgid "Active"
-msgstr "Aktiv"
-
 msgid "Items"
 msgstr "Punkter"
 
@@ -715,9 +763,6 @@ msgstr "Resultat"
 msgid "Object"
 msgstr "Objekt"
 
-msgid "Role"
-msgstr "Rolle"
-
 msgid "deleted"
 msgstr "slettet"
 
@@ -727,23 +772,14 @@ msgstr "Værdier"
 msgid "Label"
 msgstr "Mærke"
 
-msgid "Required"
-msgstr "Påkrævet"
-
 msgid "Shown only if"
 msgstr "Vises kun hvis"
-
-msgid "Change field"
-msgstr "Ændringsfelt"
 
 msgid "Print"
 msgstr "Udskriv"
 
 msgid "Workflow"
 msgstr "Workflow"
-
-msgid "Comment"
-msgstr "Kommentar"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Påkrævet for at afvise, sende tilbage eller annullere"
@@ -808,9 +844,6 @@ msgstr "Tilknyt objekt"
 msgid "Request"
 msgstr "Anmodning"
 
-msgid "Description"
-msgstr "Beskrivelse"
-
 msgid "Impact analysis"
 msgstr "Konsekvensanalyse"
 
@@ -871,14 +904,32 @@ msgstr "Tilføj spørgsmål"
 msgid "Add item"
 msgstr "Tilføj punkt"
 
+msgid "Import a change template"
+msgstr "Importér en ændringsskabelon"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Opretter eller opdaterer en skabelon med dens anmodningsspørgsmål, "
+"valglister og tjekliste ud fra en JSON-specifikation (formatet for "
+"kommandoen <code>import_change_template</code>). Spørgsmål og punkter "
+"matches på kode; eksisterende ændringer beholder deres egen kopi og ændres "
+"ikke."
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Import"
+msgstr "Importér"
+
+msgid "Result"
+msgstr "Resultat"
+
 msgid "Checklist template item"
 msgstr "Tjeklisteskabelonpunkt"
-
-msgid "Phase"
-msgstr "Fase"
-
-msgid "Evidence required"
-msgstr "Bevis påkrævet"
 
 msgid "Expected evidence"
 msgstr "Forventet bevis"
@@ -888,9 +939,6 @@ msgstr "Bevisvalidator"
 
 msgid "Not applicable when"
 msgstr "Ikke relevant når"
-
-msgid "Position"
-msgstr "Position"
 
 msgid "Instructions"
 msgstr "Instruktioner"
@@ -932,6 +980,20 @@ msgstr "Ukendt bevisvalidator \"{name}\": kontrollér pluginkonfigurationen."
 
 msgid "The evidence does not match the required format."
 msgstr "Beviset har ikke det krævede format."
+
+msgid "Import from file"
+msgstr "Importér fra fil"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Import af en skabelon kræver tilladelse til at tilføje og ændre skabeloner, "
+"deres punkter og spørgsmål, valglister og deres værdier."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "Skabelonen \"{name}\" er importeret."
 
 msgid "Other answers"
 msgstr "Andre svar"
@@ -1018,9 +1080,6 @@ msgstr "Send tilbage"
 
 msgid "Close"
 msgstr "Luk"
-
-msgid "Cancel"
-msgstr "Annuller"
 
 msgid "A title is required."
 msgstr "En titel er påkrævet."

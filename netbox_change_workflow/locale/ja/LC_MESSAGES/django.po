@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -287,6 +287,27 @@ msgstr "タイプ"
 msgid "Requester"
 msgstr "申請者"
 
+msgid "Performer"
+msgstr "実施者"
+
+msgid "Evidence required"
+msgstr "エビデンス必須"
+
+msgid "Role"
+msgstr "ロール"
+
+msgid "Choice list"
+msgstr "選択肢リスト"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Change field"
+msgstr "変更フィールド"
+
+msgid "Required"
+msgstr "必須"
+
 msgid "Virtual machine"
 msgstr "仮想マシン"
 
@@ -302,9 +323,6 @@ msgstr "オブジェクト (いずれか 1 つを選択)"
 msgid "Choose exactly one object."
 msgstr "オブジェクトを 1 つだけ選択してください。"
 
-msgid "Choice list"
-msgstr "選択肢リスト"
-
 msgid "Value"
 msgstr "値"
 
@@ -313,6 +331,39 @@ msgstr "質問"
 
 msgid "Answer"
 msgstr "回答"
+
+msgid "Position"
+msgstr "ポジション"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Phase"
+msgstr "フェーズ"
+
+msgid "Comment"
+msgstr "コメント"
+
+msgid "Section"
+msgstr "セクション"
+
+msgid "Template file (JSON)"
+msgstr "テンプレートファイル (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "または JSON を貼り付け"
+
+msgid "Delete questions and items missing from the file"
+msgstr "ファイルにない質問と項目を削除"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "ドライラン (確認のみ、何も保存しない)"
+
+msgid "The file is not UTF-8 text."
+msgstr "ファイルが UTF-8 テキストではありません。"
+
+msgid "Upload a file or paste its content."
+msgstr "ファイルをアップロードするか、内容を貼り付けてください。"
 
 msgid "name"
 msgstr "名前"
@@ -685,9 +736,6 @@ msgstr ""
 msgid "Name"
 msgstr "名前"
 
-msgid "Active"
-msgstr "有効"
-
 msgid "Items"
 msgstr "項目"
 
@@ -712,9 +760,6 @@ msgstr "結果"
 msgid "Object"
 msgstr "オブジェクト"
 
-msgid "Role"
-msgstr "ロール"
-
 msgid "deleted"
 msgstr "削除済み"
 
@@ -724,23 +769,14 @@ msgstr "値"
 msgid "Label"
 msgstr "ラベル"
 
-msgid "Required"
-msgstr "必須"
-
 msgid "Shown only if"
 msgstr "表示条件"
-
-msgid "Change field"
-msgstr "変更フィールド"
 
 msgid "Print"
 msgstr "印刷"
 
 msgid "Workflow"
 msgstr "ワークフロー"
-
-msgid "Comment"
-msgstr "コメント"
 
 msgid "Required to reject, send back or cancel"
 msgstr "却下、差し戻し、キャンセルの場合は必須"
@@ -805,9 +841,6 @@ msgstr "オブジェクトをリンク"
 msgid "Request"
 msgstr "申請"
 
-msgid "Description"
-msgstr "説明"
-
 msgid "Impact analysis"
 msgstr "影響分析"
 
@@ -868,14 +901,31 @@ msgstr "質問を追加"
 msgid "Add item"
 msgstr "項目を追加"
 
+msgid "Import a change template"
+msgstr "変更テンプレートのインポート"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"JSON 仕様 (<code>import_change_template</code> コマンドの形式) から、申請の質"
+"問、選択肢リスト、チェックリストを含むテンプレートを作成または更新します。質"
+"問と項目はコードで照合されます。既存の変更は独自のコピーを保持し、影響を受け"
+"ません。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Result"
+msgstr "結果"
+
 msgid "Checklist template item"
 msgstr "チェックリストテンプレート項目"
-
-msgid "Phase"
-msgstr "フェーズ"
-
-msgid "Evidence required"
-msgstr "エビデンス必須"
 
 msgid "Expected evidence"
 msgstr "期待されるエビデンス"
@@ -885,9 +935,6 @@ msgstr "エビデンスバリデータ"
 
 msgid "Not applicable when"
 msgstr "該当なしとする条件"
-
-msgid "Position"
-msgstr "ポジション"
 
 msgid "Instructions"
 msgstr "手順"
@@ -930,6 +977,20 @@ msgstr ""
 
 msgid "The evidence does not match the required format."
 msgstr "エビデンスが必要な形式と一致しません。"
+
+msgid "Import from file"
+msgstr "ファイルからインポート"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"テンプレートのインポートには、テンプレート、その項目と質問、選択肢リストとそ"
+"の値に対する追加と変更の権限が必要です。"
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "テンプレート「{name}」をインポートしました。"
 
 msgid "Other answers"
 msgstr "その他の回答"
@@ -1015,9 +1076,6 @@ msgstr "差し戻し"
 
 msgid "Close"
 msgstr "クローズ"
-
-msgid "Cancel"
-msgstr "キャンセル"
 
 msgid "A title is required."
 msgstr "タイトルは必須です。"

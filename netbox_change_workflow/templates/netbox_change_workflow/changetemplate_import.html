@@ -1,0 +1,42 @@
+{% extends 'generic/_base.html' %}
+{% load form_helpers %}
+{% load i18n %}
+
+{% block title %}{% trans "Import a change template" %}{% endblock %}
+
+{% block content %}
+  <div class="col col-md-12 col-lg-10 offset-lg-1">
+    <p class="text-muted">
+      {% blocktrans trimmed %}
+        Creates or updates a template with its request questions, choice lists and checklist from a JSON
+        specification (the format of the <code>import_change_template</code> command). Questions and items are
+        matched by code; existing changes keep their own copy and are not affected.
+      {% endblocktrans %}
+    </p>
+    <form action="" method="post" enctype="multipart/form-data" class="form">
+      {% csrf_token %}
+      {% render_field form.file %}
+      {% render_field form.data %}
+      {% render_field form.prune %}
+      {% render_field form.dry_run %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="text-end">
+        <a href="{{ return_url }}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
+        <button type="submit" class="btn btn-primary">{% trans "Import" %}</button>
+      </div>
+    </form>
+
+    {% if report %}
+      <div class="card mt-3">
+        <h2 class="card-header">{% trans "Result" %}</h2>
+        <ul class="list-group list-group-flush">
+          {% for level, text in report %}
+            <li class="list-group-item{% if level == 'warning' %} text-warning{% elif level == 'success' %} text-success{% endif %}">{{ text }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+{% endblock content %}

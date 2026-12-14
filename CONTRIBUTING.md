@@ -58,7 +58,7 @@ Django writes into the plugin's `locale/` and not into NetBox's own translations
 ```shell
 cd netbox_change_workflow
 PYTHONPATH=/path/to/netbox/netbox DJANGO_SETTINGS_MODULE=netbox.settings \
-  python -m django makemessages -l cs -l da -l de -l es -l fr -l it -l ja -l ko -l lv \
+  python -P -m django makemessages -l cs -l da -l de -l es -l fr -l it -l ja -l ko -l lv \
   -l nl -l pl -l pt -l ru -l tr -l uk -l zh -e html,txt,py --no-obsolete --no-location
 ```
 

@@ -121,7 +121,7 @@ class ChoiceListItemTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = ChoiceListItem
         fields = ('pk', 'id', 'choice_list', 'position', 'value', 'comment', 'is_active')
-        default_columns = ('value', 'comment', 'is_active')
+        default_columns = ('choice_list', 'value', 'comment', 'is_active')
 
 
 class TemplateQuestionTable(NetBoxTable):

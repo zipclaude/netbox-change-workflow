@@ -178,11 +178,25 @@ being the system disk. Columns, by name: `gb` (size in GB), `type`, `connection`
 the branch as "Hard disk 1…N", with the custom fields of `virtual_disk_fields` (select
 values are matched by label). Existing disks are left untouched.
 
+### Bulk operations
+
+Templates, template items, questions, choice lists and their values support NetBox's bulk
+import (CSV, JSON or YAML), bulk edit and bulk delete. In imports, templates and choice lists
+are referenced by name, e.g. for choice list values:
+
+```csv
+choice_list,value,comment
+Operating systems,Debian 13,
+Operating systems,Windows Server 2025,Datacenter edition
+```
+
+Changes cannot be imported or bulk edited: they move only through the workflow.
+
 ### Management commands
 
 | Command | Purpose |
 |---------|---------|
-| `import_change_template FILE [--prune] [--dry-run]` | Create or update a template, its questions, choice lists and checklist from a JSON file. The format is documented in the command; see [examples/new-vm.json](examples/new-vm.json). |
+| `import_change_template FILE [--prune] [--dry-run]` | Create or update a template, its questions, choice lists and checklist from a JSON file. The format is documented in the command; see [examples/new-vm.json](examples/new-vm.json). The same import is available in the UI: **Changes → Change templates → Import from file**. |
 | `setup_workflow_permissions [--dry-run] [--no-lookups]` | Create or update the object permissions "Change workflow – <role>" for the groups in `role_groups`. |
 | `cleanup_before_uninstall [--dry-run]` | Delete the notifications, subscriptions, bookmarks, journal entries, tags and permissions that point to plugin objects. Run it before `migrate netbox_change_workflow zero` when uninstalling: otherwise NetBox pages listing those records fail. |
 

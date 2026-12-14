@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-14
+
+### Fixed
+
+- The list pages showed NetBox's default Import, Bulk edit and Bulk delete buttons without
+  the views behind them: the buttons led to a missing page (`…/None`). Every list now declares
+  its actions explicitly and a test checks that no button points to a missing view.
+
+### Added
+
+- **Import from file** on the change templates page: the JSON specification of
+  `import_change_template` (questions, choice lists, checklist) uploaded or pasted in the UI,
+  with dry run and prune options; same code as the management command.
+- Bulk import (CSV, JSON, YAML), bulk edit and bulk delete for change templates, template items,
+  template questions, choice lists and their values; bulk edit and delete for linked objects.
+  Changes keep add and export only: they move through the workflow.
+- List page of the choice list values.
+
 ## [0.3.0] - 2026-12-14
 
 First public release, for NetBox 4.7.
@@ -32,5 +50,6 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/zipclaude/netbox-change-workflow/releases/tag/v0.3.0

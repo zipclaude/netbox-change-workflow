@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Spanish\n"
@@ -287,6 +287,27 @@ msgstr "Tipo"
 msgid "Requester"
 msgstr "Solicitante"
 
+msgid "Performer"
+msgstr "Ejecutor"
+
+msgid "Evidence required"
+msgstr "Evidencia obligatoria"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Choice list"
+msgstr "Lista de opciones"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "Change field"
+msgstr "Campo del cambio"
+
+msgid "Required"
+msgstr "Obligatoria"
+
 msgid "Virtual machine"
 msgstr "Máquina virtual"
 
@@ -302,9 +323,6 @@ msgstr "Objeto (elija uno)"
 msgid "Choose exactly one object."
 msgstr "Elija exactamente un objeto."
 
-msgid "Choice list"
-msgstr "Lista de opciones"
-
 msgid "Value"
 msgstr "Valor"
 
@@ -313,6 +331,39 @@ msgstr "Pregunta"
 
 msgid "Answer"
 msgstr "Respuesta"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Comment"
+msgstr "Comentario"
+
+msgid "Section"
+msgstr "Sección"
+
+msgid "Template file (JSON)"
+msgstr "Archivo de la plantilla (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "O pegue el JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Eliminar las preguntas y elementos que no estén en el archivo"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Prueba (solo comprobar, no guardar nada)"
+
+msgid "The file is not UTF-8 text."
+msgstr "El archivo no es texto UTF-8."
+
+msgid "Upload a file or paste its content."
+msgstr "Suba un archivo o pegue su contenido."
 
 msgid "name"
 msgstr "nombre"
@@ -695,9 +746,6 @@ msgstr ""
 msgid "Name"
 msgstr "Nombre"
 
-msgid "Active"
-msgstr "Activo"
-
 msgid "Items"
 msgstr "Elementos"
 
@@ -722,9 +770,6 @@ msgstr "Resultado"
 msgid "Object"
 msgstr "Objeto"
 
-msgid "Role"
-msgstr "Rol"
-
 msgid "deleted"
 msgstr "eliminado"
 
@@ -734,23 +779,14 @@ msgstr "Valores"
 msgid "Label"
 msgstr "Etiqueta"
 
-msgid "Required"
-msgstr "Obligatoria"
-
 msgid "Shown only if"
 msgstr "Mostrada solo si"
-
-msgid "Change field"
-msgstr "Campo del cambio"
 
 msgid "Print"
 msgstr "Imprimir"
 
 msgid "Workflow"
 msgstr "Flujo de trabajo"
-
-msgid "Comment"
-msgstr "Comentario"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Obligatorio para rechazar, devolver o cancelar"
@@ -816,9 +852,6 @@ msgstr "Vincular objeto"
 msgid "Request"
 msgstr "Solicitud"
 
-msgid "Description"
-msgstr "Descripción"
-
 msgid "Impact analysis"
 msgstr "Análisis de impacto"
 
@@ -879,14 +912,32 @@ msgstr "Añadir pregunta"
 msgid "Add item"
 msgstr "Añadir elemento"
 
+msgid "Import a change template"
+msgstr "Importar una plantilla de cambio"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Crea o actualiza una plantilla con sus preguntas de solicitud, listas de "
+"opciones y lista de control a partir de una especificación JSON (el formato "
+"del comando <code>import_change_template</code>). Las preguntas y los "
+"elementos se asocian por código; los cambios existentes conservan su propia "
+"copia y no se modifican."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Result"
+msgstr "Resultado"
+
 msgid "Checklist template item"
 msgstr "Elemento de plantilla de lista de control"
-
-msgid "Phase"
-msgstr "Fase"
-
-msgid "Evidence required"
-msgstr "Evidencia obligatoria"
 
 msgid "Expected evidence"
 msgstr "Evidencia esperada"
@@ -896,9 +947,6 @@ msgstr "Validador de evidencia"
 
 msgid "Not applicable when"
 msgstr "No aplicable si"
-
-msgid "Position"
-msgstr "Posición"
 
 msgid "Instructions"
 msgstr "Instrucciones"
@@ -942,6 +990,20 @@ msgstr ""
 
 msgid "The evidence does not match the required format."
 msgstr "La evidencia no tiene el formato requerido."
+
+msgid "Import from file"
+msgstr "Importar desde archivo"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Para importar una plantilla se necesitan permisos para añadir y modificar "
+"plantillas, sus elementos y preguntas, las listas de opciones y sus valores."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "Plantilla «{name}» importada."
 
 msgid "Other answers"
 msgstr "Otras respuestas"
@@ -1029,9 +1091,6 @@ msgstr "Devolver"
 
 msgid "Close"
 msgstr "Cerrar"
-
-msgid "Cancel"
-msgstr "Cancelar"
 
 msgid "A title is required."
 msgstr "El título es obligatorio."

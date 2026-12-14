@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -287,6 +287,27 @@ msgstr "Typ"
 msgid "Requester"
 msgstr "Žadatel"
 
+msgid "Performer"
+msgstr "Realizátor"
+
+msgid "Evidence required"
+msgstr "Doklad vyžadován"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Choice list"
+msgstr "Seznam voleb"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Change field"
+msgstr "Pole změny"
+
+msgid "Required"
+msgstr "Povinné"
+
 msgid "Virtual machine"
 msgstr "Virtuální stroj"
 
@@ -302,9 +323,6 @@ msgstr "Objekt (vyberte jeden)"
 msgid "Choose exactly one object."
 msgstr "Vyberte právě jeden objekt."
 
-msgid "Choice list"
-msgstr "Seznam voleb"
-
 msgid "Value"
 msgstr "Hodnota"
 
@@ -313,6 +331,39 @@ msgstr "Otázka"
 
 msgid "Answer"
 msgstr "Odpověď"
+
+msgid "Position"
+msgstr "Pozice"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "Phase"
+msgstr "Fáze"
+
+msgid "Comment"
+msgstr "Komentář"
+
+msgid "Section"
+msgstr "Sekce"
+
+msgid "Template file (JSON)"
+msgstr "Soubor šablony (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "Nebo vložte JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Odstranit otázky a položky, které v souboru nejsou"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Zkušební běh (jen kontrola, nic se neuloží)"
+
+msgid "The file is not UTF-8 text."
+msgstr "Soubor není text v UTF-8."
+
+msgid "Upload a file or paste its content."
+msgstr "Nahrajte soubor nebo vložte jeho obsah."
 
 msgid "name"
 msgstr "název"
@@ -689,9 +740,6 @@ msgstr ""
 msgid "Name"
 msgstr "Název"
 
-msgid "Active"
-msgstr "Aktivní"
-
 msgid "Items"
 msgstr "Položky"
 
@@ -716,9 +764,6 @@ msgstr "Výsledek"
 msgid "Object"
 msgstr "Objekt"
 
-msgid "Role"
-msgstr "Role"
-
 msgid "deleted"
 msgstr "smazáno"
 
@@ -728,23 +773,14 @@ msgstr "Hodnoty"
 msgid "Label"
 msgstr "Popisek"
 
-msgid "Required"
-msgstr "Povinné"
-
 msgid "Shown only if"
 msgstr "Zobrazit pouze pokud"
-
-msgid "Change field"
-msgstr "Pole změny"
 
 msgid "Print"
 msgstr "Tisk"
 
 msgid "Workflow"
 msgstr "Pracovní postup"
-
-msgid "Comment"
-msgstr "Komentář"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Povinné pro zamítnutí, vrácení nebo zrušení"
@@ -811,9 +847,6 @@ msgstr "Připojit objekt"
 msgid "Request"
 msgstr "Požadavek"
 
-msgid "Description"
-msgstr "Popis"
-
 msgid "Impact analysis"
 msgstr "Analýza dopadu"
 
@@ -873,14 +906,31 @@ msgstr "Přidat otázku"
 msgid "Add item"
 msgstr "Přidat položku"
 
+msgid "Import a change template"
+msgstr "Importovat šablonu změny"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Vytvoří nebo aktualizuje šablonu s otázkami požadavku, seznamy voleb a "
+"kontrolním seznamem podle specifikace JSON (formát příkazu "
+"<code>import_change_template</code>). Otázky a položky se párují podle kódu; "
+"existující změny si ponechávají vlastní kopii a nemění se."
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Import"
+msgstr "Importovat"
+
+msgid "Result"
+msgstr "Výsledek"
+
 msgid "Checklist template item"
 msgstr "Položka šablony kontrolního seznamu"
-
-msgid "Phase"
-msgstr "Fáze"
-
-msgid "Evidence required"
-msgstr "Doklad vyžadován"
 
 msgid "Expected evidence"
 msgstr "Očekávaný doklad"
@@ -890,9 +940,6 @@ msgstr "Validátor dokladu"
 
 msgid "Not applicable when"
 msgstr "Nevztahuje se, když"
-
-msgid "Position"
-msgstr "Pozice"
 
 msgid "Instructions"
 msgstr "Instrukce"
@@ -934,6 +981,20 @@ msgstr "Neznámý validátor dokladu „{name}“: zkontrolujte konfiguraci plug
 
 msgid "The evidence does not match the required format."
 msgstr "Doklad neodpovídá požadovanému formátu."
+
+msgid "Import from file"
+msgstr "Importovat ze souboru"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Import šablony vyžaduje oprávnění přidávat a měnit šablony, jejich položky a "
+"otázky, seznamy voleb a jejich hodnoty."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "Šablona „{name}“ byla importována."
 
 msgid "Other answers"
 msgstr "Ostatní odpovědi"
@@ -1018,9 +1079,6 @@ msgstr "Vrátit"
 
 msgid "Close"
 msgstr "Uzavřít"
-
-msgid "Cancel"
-msgstr "Zrušit"
 
 msgid "A title is required."
 msgstr "Název je povinný."

@@ -5,8 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
-"Report-Msgid-Bugs-To: https://github.com/zipclaude/netbox-change-workflow/issues\n"
-"POT-Creation-Date: 2026-12-14 10:05+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 12:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -287,6 +287,27 @@ msgstr "Veids"
 msgid "Requester"
 msgstr "Pieprasītājs"
 
+msgid "Performer"
+msgstr "Izpildītājs"
+
+msgid "Evidence required"
+msgstr "Nepieciešams pierādījums"
+
+msgid "Role"
+msgstr "Loma"
+
+msgid "Choice list"
+msgstr "Izvēļu saraksts"
+
+msgid "Active"
+msgstr "Aktīvs"
+
+msgid "Change field"
+msgstr "Izmaiņu pieprasījuma lauks"
+
+msgid "Required"
+msgstr "Obligāts"
+
 msgid "Virtual machine"
 msgstr "Virtuālā mašīna"
 
@@ -302,9 +323,6 @@ msgstr "Objekts (izvēlieties vienu)"
 msgid "Choose exactly one object."
 msgstr "Izvēlieties tieši vienu objektu."
 
-msgid "Choice list"
-msgstr "Izvēļu saraksts"
-
 msgid "Value"
 msgstr "Vērtība"
 
@@ -313,6 +331,39 @@ msgstr "Jautājums"
 
 msgid "Answer"
 msgstr "Atbilde"
+
+msgid "Position"
+msgstr "Pozīcija"
+
+msgid "Description"
+msgstr "Apraksts"
+
+msgid "Phase"
+msgstr "Fāze"
+
+msgid "Comment"
+msgstr "Komentārs"
+
+msgid "Section"
+msgstr "Sadaļa"
+
+msgid "Template file (JSON)"
+msgstr "Veidnes fails (JSON)"
+
+msgid "Or paste the JSON"
+msgstr "Vai ielīmējiet JSON"
+
+msgid "Delete questions and items missing from the file"
+msgstr "Dzēst jautājumus un vienumus, kuru failā nav"
+
+msgid "Dry run (check only, save nothing)"
+msgstr "Izmēģinājums (tikai pārbaude, nekas netiek saglabāts)"
+
+msgid "The file is not UTF-8 text."
+msgstr "Fails nav UTF-8 teksts."
+
+msgid "Upload a file or paste its content."
+msgstr "Augšupielādējiet failu vai ielīmējiet tā saturu."
 
 msgid "name"
 msgstr "nosaukums"
@@ -691,9 +742,6 @@ msgstr ""
 msgid "Name"
 msgstr "Nosaukums"
 
-msgid "Active"
-msgstr "Aktīvs"
-
 msgid "Items"
 msgstr "Vienumi"
 
@@ -718,9 +766,6 @@ msgstr "Rezultāts"
 msgid "Object"
 msgstr "Objekts"
 
-msgid "Role"
-msgstr "Loma"
-
 msgid "deleted"
 msgstr "dzēsts"
 
@@ -730,23 +775,14 @@ msgstr "Vērtības"
 msgid "Label"
 msgstr "Etiķete"
 
-msgid "Required"
-msgstr "Obligāts"
-
 msgid "Shown only if"
 msgstr "Rādīt tikai, ja"
-
-msgid "Change field"
-msgstr "Izmaiņu pieprasījuma lauks"
 
 msgid "Print"
 msgstr "Drukāt"
 
 msgid "Workflow"
 msgstr "Darbplūsma"
-
-msgid "Comment"
-msgstr "Komentārs"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Nepieciešams, lai noraidītu, atgrieztu vai atceltu"
@@ -812,9 +848,6 @@ msgstr "Piesaistīt objektu"
 msgid "Request"
 msgstr "Pieprasījums"
 
-msgid "Description"
-msgstr "Apraksts"
-
 msgid "Impact analysis"
 msgstr "Ietekmes analīze"
 
@@ -875,14 +908,32 @@ msgstr "Pievienot jautājumu"
 msgid "Add item"
 msgstr "Pievienot vienumu"
 
+msgid "Import a change template"
+msgstr "Importēt izmaiņu pieprasījuma veidni"
+
+msgid ""
+"Creates or updates a template with its request questions, choice lists and "
+"checklist from a JSON specification (the format of the "
+"<code>import_change_template</code> command). Questions and items are "
+"matched by code; existing changes keep their own copy and are not affected."
+msgstr ""
+"Izveido vai atjaunina veidni ar tās pieprasījuma jautājumiem, izvēļu "
+"sarakstiem un kontrolsarakstu no JSON specifikācijas (komandas "
+"<code>import_change_template</code> formāts). Jautājumi un vienumi tiek "
+"sasaistīti pēc koda; esošie izmaiņu pieprasījumi saglabā savu kopiju un "
+"netiek mainīti."
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Import"
+msgstr "Importēt"
+
+msgid "Result"
+msgstr "Rezultāts"
+
 msgid "Checklist template item"
 msgstr "Kontrolsaraksta veidnes vienums"
-
-msgid "Phase"
-msgstr "Fāze"
-
-msgid "Evidence required"
-msgstr "Nepieciešams pierādījums"
 
 msgid "Expected evidence"
 msgstr "Sagaidāmais pierādījums"
@@ -892,9 +943,6 @@ msgstr "Pierādījuma validators"
 
 msgid "Not applicable when"
 msgstr "Nav attiecināms, ja"
-
-msgid "Position"
-msgstr "Pozīcija"
 
 msgid "Instructions"
 msgstr "Instrukcijas"
@@ -938,6 +986,20 @@ msgstr ""
 
 msgid "The evidence does not match the required format."
 msgstr "Pierādījums neatbilst nepieciešamajam formātam."
+
+msgid "Import from file"
+msgstr "Importēt no faila"
+
+msgid ""
+"Importing a template requires permission to add and change templates, their "
+"items and questions, choice lists and their values."
+msgstr ""
+"Veidnes importēšanai nepieciešamas atļaujas pievienot un mainīt veidnes, to "
+"vienumus un jautājumus, izvēļu sarakstus un to vērtības."
+
+#, python-brace-format
+msgid "Template \"{name}\" imported."
+msgstr "Veidne \"{name}\" importēta."
 
 msgid "Other answers"
 msgstr "Citas atbildes"
@@ -1026,9 +1088,6 @@ msgstr "Atgriezt"
 
 msgid "Close"
 msgstr "Slēgt"
-
-msgid "Cancel"
-msgstr "Atcelt"
 
 msgid "A title is required."
 msgstr "Nosaukums ir obligāts."
