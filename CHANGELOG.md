@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 First public release, for NetBox 4.7.
 
 ### Added
@@ -29,3 +31,6 @@ First public release, for NetBox 4.7.
   changes, templates, template items, questions and choice lists.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
+
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/zipclaude/netbox-change-workflow/releases/tag/v0.3.0
