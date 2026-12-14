@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Flavio Visentin
 """UI views of the configuration models, with NetBox's standard view test cases."""
 import json
+import unittest
 from pathlib import Path
 
 from django.test import override_settings
@@ -12,7 +13,23 @@ from utilities.testing import TestCase, ViewTestCases
 
 from netbox_change_workflow.models import ChangeTemplate, ChoiceList, ChoiceListItem
 
+# Repository example; absent when the package is installed normally (e.g. in CI), then its test is skipped
 EXAMPLE = Path(__file__).resolve().parents[2] / 'examples' / 'new-vm.json'
+SPEC = {
+    'name': 'Firewall rule',
+    'change_type': 'standard',
+    'title_template': 'Firewall rule – {A1}',
+    'lists': [{'name': 'Protocols', 'values': ['TCP', 'UDP', {'value': 'ICMP', 'comment': 'ping only'}]}],
+    'questions': [
+        {'code': 'A1', 'section': 'A. Rule', 'label': 'Purpose', 'type': 'text', 'required': True},
+        {'code': 'A2', 'section': 'A. Rule', 'label': 'Protocol', 'type': 'select', 'list': 'Protocols'},
+    ],
+    'items': [
+        {'code': '1.1', 'phase': '1. Apply', 'title': 'Add the rule', 'performer': 'executor'},
+        {'code': '2.1', 'phase': '2. Verify', 'title': 'Test the flow', 'performer': 'verifier',
+         'evidence_required': True},
+    ],
+}
 
 
 class PluginURLMixin:
@@ -129,18 +146,28 @@ class TemplateFileImportViewTest(TestCase):
 
     def test_dry_run_saves_nothing(self):
         self.grant()
-        response = self.client.post(reverse(self.url), {'data': EXAMPLE.read_text(), 'dry_run': 'on'})
+        response = self.client.post(reverse(self.url), {'data': json.dumps(SPEC), 'dry_run': 'on'})
         self.assertHttpStatus(response, 200)
         self.assertContains(response, 'Dry run')
         self.assertFalse(ChangeTemplate.objects.exists())
 
     def test_import(self):
         self.grant()
-        response = self.client.post(reverse(self.url), {'data': EXAMPLE.read_text()})
-        template = ChangeTemplate.objects.get(name=json.loads(EXAMPLE.read_text())['name'])
+        response = self.client.post(reverse(self.url), {'data': json.dumps(SPEC)})
+        template = ChangeTemplate.objects.get(name=SPEC['name'])
         self.assertRedirects(response, template.get_absolute_url(), fetch_redirect_response=False)
-        self.assertEqual(template.questions.count(), 12)
-        self.assertEqual(template.items.count(), 5)
+        self.assertEqual(template.questions.count(), 2)
+        self.assertEqual(template.items.count(), 2)
+        self.assertEqual(ChoiceList.objects.get(name='Protocols').items.count(), 3)
+
+    @unittest.skipUnless(EXAMPLE.exists(), 'examples/ is only in the repository')
+    def test_import_example(self):
+        self.grant()
+        spec = json.loads(EXAMPLE.read_text())
+        self.client.post(reverse(self.url), {'data': json.dumps(spec)})
+        template = ChangeTemplate.objects.get(name=spec['name'])
+        self.assertEqual(template.questions.count(), len(spec['questions']))
+        self.assertEqual(template.items.count(), len(spec['items']))
 
     def test_invalid_specification(self):
         self.grant()
