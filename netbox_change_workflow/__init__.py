@@ -3,7 +3,7 @@
 
 from netbox.plugins import PluginConfig
 
-__version__ = '0.4.0'
+__version__ = '0.4.1'
 
 
 class ChangeWorkflowConfig(PluginConfig):
@@ -11,6 +11,11 @@ class ChangeWorkflowConfig(PluginConfig):
     verbose_name = 'Change Workflow'
     description = 'Change requests with checklists, approvals and verification'
     version = __version__
+    author = 'Flavio Visentin'
+    # Not read by NetBox for locally installed plugins (the plugin page takes them from the online catalog);
+    # kept here, as in pyproject.toml, for whoever inspects the installed configuration.
+    homepage_url = 'https://github.com/zipclaude/netbox-change-workflow'
+    license_type = 'Apache-2.0'
     base_url = 'change-workflow'
     min_version = '4.7.0'
     max_version = '4.7.99'

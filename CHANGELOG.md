@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-15
+
+### Added
+
+- Plugin metadata: author (shown on NetBox's plugin page), home page and licence.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added
@@ -81,7 +87,8 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.0...v0.3.1
