@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -67,6 +67,12 @@ msgstr "Yanıtlar {code: value} biçiminde bir nesne olmalıdır."
 msgid "Unknown question."
 msgstr "Bilinmeyen soru."
 
+msgid "This question is answered by the executor."
+msgstr "Bu soruyu uygulayıcı yanıtlar."
+
+msgid "This question is answered by the requester."
+msgstr "Bu soruyu talep eden yanıtlar."
+
 msgid "A table answer must be a list of rows."
 msgstr "Tablo yanıtı bir satır listesi olmalıdır."
 
@@ -126,6 +132,9 @@ msgstr "Uygulayıcı"
 
 msgid "Verifier"
 msgstr "Doğrulayıcı"
+
+msgid "Requester"
+msgstr "Talep eden"
 
 msgid "To do"
 msgstr "Yapılacak"
@@ -283,9 +292,6 @@ msgstr "Durum"
 msgid "Type"
 msgstr "Tür"
 
-msgid "Requester"
-msgstr "Talep eden"
-
 msgid "Performer"
 msgstr "Uygulayıcı"
 
@@ -300,6 +306,9 @@ msgstr "Seçenek listesi"
 
 msgid "Active"
 msgstr "Aktif"
+
+msgid "Filled in by"
+msgstr "Dolduran"
 
 msgid "Change field"
 msgstr "Değişiklik alanı"
@@ -342,6 +351,9 @@ msgstr "Faz"
 
 msgid "Comment"
 msgstr "Yorum"
+
+msgid "Default: requester"
+msgstr "Varsayılan: talep eden"
 
 msgid "Section"
 msgstr "Bölüm"
@@ -660,6 +672,16 @@ msgstr "değişiklik alanı"
 msgid "Copy the answer into this field of the change"
 msgstr "Yanıtı değişikliğin bu alanına kopyala"
 
+msgid "filled in by"
+msgstr "dolduran"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Talep eden talepte yanıtlar; uygulayıcı uygulama sırasında yapılan seçimleri "
+"kaydeder"
+
 msgid "template question"
 msgstr "şablon sorusu"
 
@@ -678,6 +700,12 @@ msgid ""
 msgstr ""
 "Koşul anlaşılamadı: \"CODE = değer\", \"CODE ≠ değer\", \"CODE empty\" (boş) "
 "veya \"CODE not empty\" (boş değil) kullanın."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Uygulayıcı sorusu değişikliğin bir alanını dolduramaz."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "Talep eden sorusu bir uygulayıcı sorusuna bağlı olamaz."
 
 msgid "Changes"
 msgstr "Değişiklikler"
@@ -842,6 +870,18 @@ msgstr "Nesne bağla"
 msgid "Request"
 msgstr "Talep"
 
+msgid "Execution data"
+msgstr "Uygulama verileri"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "To fill in before verification:"
+msgstr "Doğrulamadan önce doldurulacak:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Değişikliğin uygulanması sırasında uygulayıcı tarafından kaydedildi."
+
 msgid "Impact analysis"
 msgstr "Etki analizi"
 
@@ -856,6 +896,13 @@ msgstr "Kontrol listesi"
 
 msgid "No checklist items"
 msgstr "Kontrol listesi maddesi yok"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Değişikliğin uygulanması sırasında yapılan seçimler. Zorunlu yanıtlar, "
+"değişiklik doğrulamaya gönderildiğinde kontrol edilir."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1000,6 +1047,13 @@ msgstr "Diğer yanıtlar"
 msgid "Only the requester groups may open a change."
 msgstr "Değişiklik yalnızca talep eden grupları tarafından açılabilir."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Uygulama verileri yalnızca değişiklik uygulanırken ve onu uygulama yetkisi "
+"olan kişi tarafından kaydedilebilir."
+
 msgid "Change updated."
 msgstr "Değişiklik güncellendi."
 
@@ -1090,6 +1144,10 @@ msgstr "Bu değişiklik zaten onaylandı."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Tamamlanmamış kontrol listesi maddeleri (yapıldı veya U/D): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Eksik uygulama verileri: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

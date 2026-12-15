@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -67,6 +67,12 @@ msgstr "Antwoorden moeten een object {code: waarde} zijn."
 msgid "Unknown question."
 msgstr "Onbekende vraag."
 
+msgid "This question is answered by the executor."
+msgstr "Deze vraag wordt beantwoord door de uitvoerder."
+
+msgid "This question is answered by the requester."
+msgstr "Deze vraag wordt beantwoord door de aanvrager."
+
 msgid "A table answer must be a list of rows."
 msgstr "Een tabelantwoord moet een lijst met rijen zijn."
 
@@ -126,6 +132,9 @@ msgstr "Uitvoerder"
 
 msgid "Verifier"
 msgstr "Controleur"
+
+msgid "Requester"
+msgstr "Aanvrager"
 
 msgid "To do"
 msgstr "Te doen"
@@ -283,9 +292,6 @@ msgstr "Status"
 msgid "Type"
 msgstr "Type"
 
-msgid "Requester"
-msgstr "Aanvrager"
-
 msgid "Performer"
 msgstr "Uitvoerder"
 
@@ -300,6 +306,9 @@ msgstr "Keuzelijst"
 
 msgid "Active"
 msgstr "Actief"
+
+msgid "Filled in by"
+msgstr "Ingevuld door"
 
 msgid "Change field"
 msgstr "Changeveld"
@@ -342,6 +351,9 @@ msgstr "Fase"
 
 msgid "Comment"
 msgstr "Opmerking"
+
+msgid "Default: requester"
+msgstr "Standaard: aanvrager"
 
 msgid "Section"
 msgstr "Sectie"
@@ -666,6 +678,16 @@ msgstr "changeveld"
 msgid "Copy the answer into this field of the change"
 msgstr "Kopieer het antwoord naar dit veld van de change"
 
+msgid "filled in by"
+msgstr "ingevuld door"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"De aanvrager antwoordt in de aanvraag; de uitvoerder legt de keuzes vast die "
+"tijdens de uitvoering zijn gemaakt"
+
 msgid "template question"
 msgstr "sjabloonvraag"
 
@@ -684,6 +706,13 @@ msgid ""
 msgstr ""
 "Voorwaarde niet begrepen: gebruik \"CODE = waarde\", \"CODE ≠ waarde\", "
 "\"CODE empty\" (leeg) of \"CODE not empty\" (niet leeg)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Een vraag van de uitvoerder kan geen veld van de change invullen."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr ""
+"Een vraag van de aanvrager kan niet afhangen van een vraag van de uitvoerder."
 
 msgid "Changes"
 msgstr "Changes"
@@ -848,6 +877,18 @@ msgstr "Object koppelen"
 msgid "Request"
 msgstr "Aanvraag"
 
+msgid "Execution data"
+msgstr "Uitvoeringsgegevens"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "To fill in before verification:"
+msgstr "In te vullen vóór de verificatie:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Vastgelegd door de uitvoerder tijdens de uitvoering van de change."
+
 msgid "Impact analysis"
 msgstr "Impactanalyse"
 
@@ -862,6 +903,14 @@ msgstr "Checklist"
 
 msgid "No checklist items"
 msgstr "Geen checklistitems"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"De keuzes die tijdens de uitvoering van de change zijn gemaakt. Verplichte "
+"antwoorden worden gecontroleerd wanneer de change ter verificatie wordt "
+"gestuurd."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1005,6 +1054,13 @@ msgstr "Overige antwoorden"
 msgid "Only the requester groups may open a change."
 msgstr "Alleen de aanvragersgroepen mogen een change openen."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Uitvoeringsgegevens kunnen alleen worden vastgelegd terwijl de change wordt "
+"uitgevoerd, door wie hem mag uitvoeren."
+
 msgid "Change updated."
 msgstr "Change bijgewerkt."
 
@@ -1100,6 +1156,10 @@ msgstr "Deze change is al goedgekeurd."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Checklistitems niet afgerond (gedaan of n.v.t.): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Ontbrekende uitvoeringsgegevens: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

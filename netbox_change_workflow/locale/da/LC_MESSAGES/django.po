@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -67,6 +67,12 @@ msgstr "Svar skal være et objekt {kode: værdi}."
 msgid "Unknown question."
 msgstr "Ukendt spørgsmål."
 
+msgid "This question is answered by the executor."
+msgstr "Dette spørgsmål besvares af udføreren."
+
+msgid "This question is answered by the requester."
+msgstr "Dette spørgsmål besvares af anmoderen."
+
 msgid "A table answer must be a list of rows."
 msgstr "Et tabelsvar skal være en liste af rækker."
 
@@ -126,6 +132,9 @@ msgstr "Udfører"
 
 msgid "Verifier"
 msgstr "Kontrollant"
+
+msgid "Requester"
+msgstr "Anmoder"
 
 msgid "To do"
 msgstr "Skal gøres"
@@ -283,9 +292,6 @@ msgstr "Status"
 msgid "Type"
 msgstr "Type"
 
-msgid "Requester"
-msgstr "Anmoder"
-
 msgid "Performer"
 msgstr "Udfører"
 
@@ -300,6 +306,9 @@ msgstr "Valgliste"
 
 msgid "Active"
 msgstr "Aktiv"
+
+msgid "Filled in by"
+msgstr "Udfyldes af"
 
 msgid "Change field"
 msgstr "Ændringsfelt"
@@ -342,6 +351,9 @@ msgstr "Fase"
 
 msgid "Comment"
 msgstr "Kommentar"
+
+msgid "Default: requester"
+msgstr "Standard: anmoder"
 
 msgid "Section"
 msgstr "Sektion"
@@ -662,6 +674,16 @@ msgstr "ændringsfelt"
 msgid "Copy the answer into this field of the change"
 msgstr "Kopiér svaret til dette felt i ændringen"
 
+msgid "filled in by"
+msgstr "udfyldes af"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Anmoderen svarer i anmodningen; udføreren registrerer de valg, der træffes "
+"under udførelsen"
+
 msgid "template question"
 msgstr "skabelonspørgsmål"
 
@@ -680,6 +702,13 @@ msgid ""
 msgstr ""
 "Betingelsen blev ikke forstået: brug \"CODE = værdi\", \"CODE ≠ værdi\", "
 "\"CODE empty\" (tom) eller \"CODE not empty\" (ikke tom)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Et spørgsmål til udføreren kan ikke udfylde et felt i ændringen."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr ""
+"Et spørgsmål til anmoderen kan ikke afhænge af et spørgsmål til udføreren."
 
 msgid "Changes"
 msgstr "Ændringer"
@@ -844,6 +873,18 @@ msgstr "Tilknyt objekt"
 msgid "Request"
 msgstr "Anmodning"
 
+msgid "Execution data"
+msgstr "Udførelsesdata"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "To fill in before verification:"
+msgstr "Skal udfyldes før verifikation:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Registreret af udføreren under udførelsen af ændringen."
+
 msgid "Impact analysis"
 msgstr "Konsekvensanalyse"
 
@@ -858,6 +899,13 @@ msgstr "Tjekliste"
 
 msgid "No checklist items"
 msgstr "Ingen tjeklistepunkter"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"De valg, der er truffet under udførelsen af ændringen. Obligatoriske svar "
+"kontrolleres, når ændringen sendes til verifikation."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1001,6 +1049,13 @@ msgstr "Andre svar"
 msgid "Only the requester groups may open a change."
 msgstr "Kun anmodergrupperne kan oprette en ændring."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Udførelsesdata kan kun registreres, mens ændringen udføres, af den, der må "
+"udføre den."
+
 msgid "Change updated."
 msgstr "Ændring opdateret."
 
@@ -1090,6 +1145,10 @@ msgstr "Denne ændring er allerede godkendt."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Tjeklistepunkter ikke fuldført (udført eller N/A): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Manglende udførelsesdata: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

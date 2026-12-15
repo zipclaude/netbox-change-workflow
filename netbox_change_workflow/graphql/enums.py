@@ -12,6 +12,7 @@ from ..choices import (
     ChecklistItemStatusChoices,
     LevelChoices,
     PerformerChoices,
+    QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
 )
@@ -25,6 +26,7 @@ __all__ = (
     'ChecklistItemStatusEnum',
     'LevelEnum',
     'PerformerEnum',
+    'QuestionFilledByEnum',
     'QuestionTargetEnum',
     'QuestionTypeEnum',
 )
@@ -42,5 +44,6 @@ ChangeTypeEnum = _enum(ChangeTypeChoices, 'ChangeTypeEnum', 'type')
 ChecklistItemStatusEnum = _enum(ChecklistItemStatusChoices, 'ChecklistItemStatusEnum', 'status')
 LevelEnum = _enum(LevelChoices, 'LevelEnum', 'level')
 PerformerEnum = _enum(PerformerChoices, 'PerformerEnum', 'performer')
+QuestionFilledByEnum = _enum(QuestionFilledByChoices, 'QuestionFilledByEnum', 'filled_by')
 QuestionTargetEnum = _enum(QuestionTargetChoices, 'QuestionTargetEnum', 'target')
 QuestionTypeEnum = _enum(QuestionTypeChoices, 'QuestionTypeEnum', 'type')

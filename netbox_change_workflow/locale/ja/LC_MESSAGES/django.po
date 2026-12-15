@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -68,6 +68,12 @@ msgstr "回答はオブジェクト {code: value} である必要があります
 msgid "Unknown question."
 msgstr "不明な質問です。"
 
+msgid "This question is answered by the executor."
+msgstr "この質問には実施者が回答します。"
+
+msgid "This question is answered by the requester."
+msgstr "この質問には申請者が回答します。"
+
 msgid "A table answer must be a list of rows."
 msgstr "テーブルの回答は行のリストである必要があります。"
 
@@ -127,6 +133,9 @@ msgstr "実施者"
 
 msgid "Verifier"
 msgstr "検証者"
+
+msgid "Requester"
+msgstr "申請者"
 
 msgid "To do"
 msgstr "未実施"
@@ -284,9 +293,6 @@ msgstr "ステータス"
 msgid "Type"
 msgstr "タイプ"
 
-msgid "Requester"
-msgstr "申請者"
-
 msgid "Performer"
 msgstr "実施者"
 
@@ -301,6 +307,9 @@ msgstr "選択肢リスト"
 
 msgid "Active"
 msgstr "有効"
+
+msgid "Filled in by"
+msgstr "記入者"
 
 msgid "Change field"
 msgstr "変更フィールド"
@@ -343,6 +352,9 @@ msgstr "フェーズ"
 
 msgid "Comment"
 msgstr "コメント"
+
+msgid "Default: requester"
+msgstr "既定: 申請者"
 
 msgid "Section"
 msgstr "セクション"
@@ -659,6 +671,14 @@ msgstr "変更フィールド"
 msgid "Copy the answer into this field of the change"
 msgstr "回答を変更のこのフィールドにコピーします"
 
+msgid "filled in by"
+msgstr "記入者"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr "申請者は申請で回答し、実施者は実施中に行った選択を記録します"
+
 msgid "template question"
 msgstr "テンプレート質問"
 
@@ -677,6 +697,12 @@ msgid ""
 msgstr ""
 "条件を解釈できません: 「CODE = 値」、「CODE ≠ 値」、「CODE empty」(空) または"
 "「CODE not empty」(空でない) を使用してください。"
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "実施者の質問で変更のフィールドを埋めることはできません。"
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "申請者の質問を実施者の質問に依存させることはできません。"
 
 msgid "Changes"
 msgstr "変更"
@@ -841,6 +867,18 @@ msgstr "オブジェクトをリンク"
 msgid "Request"
 msgstr "申請"
 
+msgid "Execution data"
+msgstr "実施データ"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "To fill in before verification:"
+msgstr "検証前に記入が必要:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "変更の実施中に実施者が記録します。"
+
 msgid "Impact analysis"
 msgstr "影響分析"
 
@@ -855,6 +893,13 @@ msgstr "チェックリスト"
 
 msgid "No checklist items"
 msgstr "チェックリスト項目はありません"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"変更の実施中に行った選択です。必須の回答は、変更を検証へ送るときに確認されま"
+"す。"
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -998,6 +1043,11 @@ msgstr "その他の回答"
 msgid "Only the requester groups may open a change."
 msgstr "変更を作成できるのは申請者グループのみです。"
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr "実施データは、変更の実施中に、実施する権限を持つ人だけが記録できます。"
+
 msgid "Change updated."
 msgstr "変更を更新しました。"
 
@@ -1086,6 +1136,10 @@ msgstr "この変更は既に承認されています。"
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "完了していないチェックリスト項目 (完了または該当なし): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "実施データが不足しています: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

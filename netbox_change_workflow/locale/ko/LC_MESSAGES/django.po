@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -67,6 +67,12 @@ msgstr "답변은 {code: value} 형식의 객체여야 합니다."
 msgid "Unknown question."
 msgstr "알 수 없는 질문입니다."
 
+msgid "This question is answered by the executor."
+msgstr "이 질문은 실행자가 답합니다."
+
+msgid "This question is answered by the requester."
+msgstr "이 질문은 요청자가 답합니다."
+
 msgid "A table answer must be a list of rows."
 msgstr "테이블 답변은 행 목록이어야 합니다."
 
@@ -126,6 +132,9 @@ msgstr "실행자"
 
 msgid "Verifier"
 msgstr "검증자"
+
+msgid "Requester"
+msgstr "요청자"
 
 msgid "To do"
 msgstr "할 일"
@@ -283,9 +292,6 @@ msgstr "상태"
 msgid "Type"
 msgstr "유형"
 
-msgid "Requester"
-msgstr "요청자"
-
 msgid "Performer"
 msgstr "실행자"
 
@@ -300,6 +306,9 @@ msgstr "선택 목록"
 
 msgid "Active"
 msgstr "활성"
+
+msgid "Filled in by"
+msgstr "작성자"
 
 msgid "Change field"
 msgstr "변경 필드"
@@ -342,6 +351,9 @@ msgstr "단계"
 
 msgid "Comment"
 msgstr "코멘트"
+
+msgid "Default: requester"
+msgstr "기본값: 요청자"
 
 msgid "Section"
 msgstr "섹션"
@@ -658,6 +670,14 @@ msgstr "변경 필드"
 msgid "Copy the answer into this field of the change"
 msgstr "답변을 변경의 이 필드에 복사합니다"
 
+msgid "filled in by"
+msgstr "작성자"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr "요청자는 요청에서 답하고, 실행자는 실행 중에 내린 선택을 기록합니다"
+
 msgid "template question"
 msgstr "템플릿 질문"
 
@@ -676,6 +696,12 @@ msgid ""
 msgstr ""
 "조건을 이해할 수 없습니다. \"CODE = 값\", \"CODE ≠ 값\", \"CODE empty\"(비어 "
 "있음) 또는 \"CODE not empty\"(비어 있지 않음)를 사용하세요."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "실행자 질문은 변경의 필드를 채울 수 없습니다."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "요청자 질문은 실행자 질문에 의존할 수 없습니다."
 
 msgid "Changes"
 msgstr "변경"
@@ -839,6 +865,18 @@ msgstr "객체 연결"
 msgid "Request"
 msgstr "요청"
 
+msgid "Execution data"
+msgstr "실행 데이터"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "To fill in before verification:"
+msgstr "검증 전에 작성할 항목:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "변경을 실행하는 동안 실행자가 기록합니다."
+
 msgid "Impact analysis"
 msgstr "영향 분석"
 
@@ -853,6 +891,13 @@ msgstr "체크리스트"
 
 msgid "No checklist items"
 msgstr "체크리스트 항목 없음"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"변경을 실행하는 동안 내린 선택입니다. 필수 답변은 변경을 검증 요청할 때 확인"
+"됩니다."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr "브라우저의 인쇄 명령(Ctrl+P)을 사용하여 인쇄하거나 PDF로 저장하세요."
@@ -992,6 +1037,12 @@ msgstr "기타 답변"
 msgid "Only the requester groups may open a change."
 msgstr "요청자 그룹만 변경을 생성할 수 있습니다."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"실행 데이터는 변경이 실행 중일 때 실행 권한이 있는 사람만 기록할 수 있습니다."
+
 msgid "Change updated."
 msgstr "변경이 업데이트되었습니다."
 
@@ -1081,6 +1132,10 @@ msgstr "이 변경은 이미 승인되었습니다."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "완료되지 않은 체크리스트 항목(완료 또는 해당 없음): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "실행 데이터 누락: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

@@ -23,6 +23,7 @@ from ..choices import (
     ImpactChoices,
     LevelChoices,
     PerformerChoices,
+    QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
 )
@@ -215,10 +216,11 @@ class TemplateQuestionSerializer(NetBoxModelSerializer):
     type = ChoiceField(choices=QuestionTypeChoices)
     choice_list = ChoiceListSerializer(nested=True, required=False, allow_null=True)
     target = ChoiceField(choices=QuestionTargetChoices, required=False, allow_blank=True)
+    filled_by = ChoiceField(choices=QuestionFilledByChoices, required=False)
 
     class Meta:
         model = TemplateQuestion
-        fields = ('id', 'url', 'display', 'template', 'section', 'code', 'label', 'help_text', 'type', 'choice_list',
-                  'choices', 'table', 'required', 'default', 'condition', 'target', 'position', 'tags', 'custom_fields',
+        fields = ('id', 'url', 'display', 'template', 'section', 'code', 'label', 'help_text', 'filled_by', 'type',
+                  'choice_list', 'choices', 'table', 'required', 'default', 'condition', 'target', 'position', 'tags', 'custom_fields',
                   'created', 'last_updated')
         brief_fields = ('id', 'url', 'display', 'code', 'label')

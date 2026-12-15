@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Italian\n"
@@ -67,6 +67,12 @@ msgstr "Le risposte devono essere un oggetto {codice: valore}."
 msgid "Unknown question."
 msgstr "Domanda sconosciuta."
 
+msgid "This question is answered by the executor."
+msgstr "A questa domanda risponde l'esecutore."
+
+msgid "This question is answered by the requester."
+msgstr "A questa domanda risponde il richiedente."
+
 msgid "A table answer must be a list of rows."
 msgstr "La risposta a una tabella deve essere un elenco di righe."
 
@@ -126,6 +132,9 @@ msgstr "Esecutore"
 
 msgid "Verifier"
 msgstr "Verificatore"
+
+msgid "Requester"
+msgstr "Richiedente"
 
 msgid "To do"
 msgstr "Da fare"
@@ -283,9 +292,6 @@ msgstr "Stato"
 msgid "Type"
 msgstr "Tipo"
 
-msgid "Requester"
-msgstr "Richiedente"
-
 msgid "Performer"
 msgstr "Esecutore"
 
@@ -300,6 +306,9 @@ msgstr "Elenco"
 
 msgid "Active"
 msgstr "Attivo"
+
+msgid "Filled in by"
+msgstr "Compilata da"
 
 msgid "Change field"
 msgstr "Campo del change"
@@ -342,6 +351,9 @@ msgstr "Fase"
 
 msgid "Comment"
 msgstr "Commento"
+
+msgid "Default: requester"
+msgstr "Predefinito: richiedente"
 
 msgid "Section"
 msgstr "Sezione"
@@ -664,6 +676,16 @@ msgstr "campo del change"
 msgid "Copy the answer into this field of the change"
 msgstr "Copia la risposta in questo campo del change"
 
+msgid "filled in by"
+msgstr "compilata da"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Il richiedente risponde nella richiesta; l'esecutore registra le scelte "
+"fatte durante l'esecuzione"
+
 msgid "template question"
 msgstr "domanda del modello"
 
@@ -682,6 +704,13 @@ msgid ""
 msgstr ""
 "Condizione non riconosciuta: usare «CODICE = valore», «CODICE ≠ valore», "
 "«CODICE vuoto» o «CODICE non vuoto»."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Una domanda dell'esecutore non può compilare un campo del change."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr ""
+"Una domanda del richiedente non può dipendere da una domanda dell'esecutore."
 
 msgid "Changes"
 msgstr "Change"
@@ -846,6 +875,18 @@ msgstr "Collega oggetto"
 msgid "Request"
 msgstr "Richiesta"
 
+msgid "Execution data"
+msgstr "Dati di realizzazione"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "To fill in before verification:"
+msgstr "Da compilare prima della verifica:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Registrati dall'esecutore durante l'esecuzione del change."
+
 msgid "Impact analysis"
 msgstr "Analisi d'impatto"
 
@@ -860,6 +901,13 @@ msgstr "Checklist"
 
 msgid "No checklist items"
 msgstr "Nessuna voce di checklist"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Le scelte fatte durante l'esecuzione del change. Le risposte obbligatorie "
+"sono controllate quando il change viene inviato a verifica."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1004,6 +1052,13 @@ msgstr "Altre risposte"
 msgid "Only the requester groups may open a change."
 msgstr "Solo i gruppi dei richiedenti possono aprire un change."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"I dati di realizzazione si registrano solo mentre il change è in esecuzione, "
+"da parte di chi può eseguirlo."
+
 msgid "Change updated."
 msgstr "Change aggiornato."
 
@@ -1093,6 +1148,10 @@ msgstr "Questo change è già stato approvato."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Voci della checklist non completate (fatte o N/A): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Dati di realizzazione mancanti: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

@@ -157,7 +157,7 @@ class TemplateQuestionFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = TemplateQuestion
-        fields = ('id', 'code', 'section', 'type', 'required', 'target')
+        fields = ('id', 'code', 'section', 'type', 'required', 'target', 'filled_by')
 
     def search(self, queryset, name, value):
         if not value.strip():

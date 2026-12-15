@@ -21,6 +21,7 @@ from .choices import (
     LevelChoices,
     PerformerChoices,
     PriorityChoices,
+    QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
 )
@@ -226,8 +227,9 @@ class Change(NetBoxModel):
     comments = models.TextField(verbose_name=_('comments'), blank=True)
 
     TEXT_FIELDS = ('title', 'description', 'impact_analysis', 'implementation_plan', 'rollback_plan', 'comments')
-    # Answers can be changed until approval.
+    # Answers can be changed until approval; the executor's answers (execution data) while executing.
     ANSWERS_EDITABLE = (ChangeStatusChoices.DRAFT, ChangeStatusChoices.REQUESTED)
+    EXECUTION_DATA_EDITABLE = (ChangeStatusChoices.EXECUTING,)
 
     class Meta:
         ordering = ('-pk',)
@@ -307,7 +309,7 @@ class Change(NetBoxModel):
             super().save(*args, **kwargs)
             if adding:
                 self.populate_checklist()
-            if self.status in self.ANSWERS_EDITABLE:
+            if self.status in self.ANSWERS_EDITABLE + self.EXECUTION_DATA_EDITABLE:
                 from .answers import apply_auto_na
                 apply_auto_na(self)
         if self.assignee_id and self.assignee_id != previous_assignee:
@@ -544,6 +546,11 @@ class TemplateQuestion(NetBoxModel):
                                  help_text=_('E.g. "E1 = Yes", "D7 ≠ None", "B5 not empty"'))
     target = models.CharField(verbose_name=_('change field'), max_length=20, choices=QuestionTargetChoices,
                               blank=True, help_text=_('Copy the answer into this field of the change'))
+    filled_by = models.CharField(
+        verbose_name=_('filled in by'), max_length=20, choices=QuestionFilledByChoices,
+        default=QuestionFilledByChoices.REQUESTER,
+        help_text=_('The requester answers in the request; the executor records the choices made while executing'),
+    )
     position = models.PositiveSmallIntegerField(verbose_name=_('position'), default=100)
 
     class Meta:
@@ -574,6 +581,13 @@ class TemplateQuestion(NetBoxModel):
         if self.condition and not is_evaluable(self.condition):
             raise ValidationError({'condition': _('Condition not understood: use "CODE = value", "CODE ≠ value", '
                                                   '"CODE empty" or "CODE not empty".')})
+        if self.filled_by == QuestionFilledByChoices.EXECUTOR and self.target:
+            raise ValidationError({'target': _('An executor question cannot fill a field of the change.')})
+        if self.filled_by == QuestionFilledByChoices.REQUESTER and self.condition and self.template_id:
+            from .conditions import referenced_code
+            if TemplateQuestion.objects.filter(template=self.template_id, code=referenced_code(self.condition),
+                                               filled_by=QuestionFilledByChoices.EXECUTOR).exists():
+                raise ValidationError({'condition': _('A requester question cannot depend on an executor question.')})
 
     def get_choices(self):
         if self.choice_list_id:

@@ -17,6 +17,9 @@ executed, and the objects created or modified in it are linked to the change at 
   selection from a choice list, NetBox objects such as tenant, site, cluster, VLAN,
   prefix and user, and tables with repeated rows), with "shown only if" conditions.
   The form re-renders through NetBox's own HTMX mechanism: no custom JavaScript.
+- **Execution data**: questions answered by the executor while executing (the
+  products and options chosen, the platform, the licences used…), with the same
+  types and conditions; required ones are checked before verification.
 - **Checklist**: each change copies the checklist of its template. Items are done
   (with evidence, optionally validated by a regular expression), not applicable
   (with a reason, or automatically from the answers) or failed.
@@ -155,6 +158,24 @@ grammar are kept as text and the item stays manual.
 Answers are stored in the change, validated by the API as well, and can fill change
 fields (tenant, ticket, urgency, impact) and the title (`title_template`, with `{A1}`
 or `{A1|short}`). They can be changed until the change is approved.
+
+### Execution data
+
+Each question is **filled in by** the requester (default) or the executor. The request
+asks what is needed (e.g. "Antivirus: yes"); the executor records how it was done (e.g.
+"Antivirus product", shown only if the requester asked for one). Executor questions:
+
+- appear in the **Execution data** panel of the change and are edited with its
+  **Edit** button while the change is executing, by whoever may execute it;
+- use the same types, choice lists and conditions; a condition may refer to any
+  earlier question, but a requester question cannot depend on an executor question;
+- block **Send to verification** while a required one (visible for the current
+  answers) has no answer; checklist items can become not applicable from them;
+- cannot fill change fields; they are stored with the other answers, shown read-only
+  to the verifier and printed in their own section.
+
+The REST API returns all the answers; through `answers` it accepts only the
+requester's, until approval, and keeps the executor's unchanged.
 
 ### netbox-branching
 

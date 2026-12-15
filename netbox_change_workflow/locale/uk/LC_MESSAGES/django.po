@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Ukrainian\n"
@@ -70,6 +70,12 @@ msgstr "Відповіді мають бути об'єктом {code: value}."
 msgid "Unknown question."
 msgstr "Невідоме питання."
 
+msgid "This question is answered by the executor."
+msgstr "На це питання відповідає виконавець."
+
+msgid "This question is answered by the requester."
+msgstr "На це питання відповідає заявник."
+
 msgid "A table answer must be a list of rows."
 msgstr "Відповідь у вигляді таблиці має бути списком рядків."
 
@@ -129,6 +135,9 @@ msgstr "Виконавець"
 
 msgid "Verifier"
 msgstr "Перевіряльник"
+
+msgid "Requester"
+msgstr "Заявник"
 
 msgid "To do"
 msgstr "До виконання"
@@ -286,9 +295,6 @@ msgstr "Статус"
 msgid "Type"
 msgstr "Тип"
 
-msgid "Requester"
-msgstr "Заявник"
-
 msgid "Performer"
 msgstr "Виконавець"
 
@@ -303,6 +309,9 @@ msgstr "Список значень"
 
 msgid "Active"
 msgstr "Активний"
+
+msgid "Filled in by"
+msgstr "Заповнює"
 
 msgid "Change field"
 msgstr "Поле зміни"
@@ -345,6 +354,9 @@ msgstr "Фаза"
 
 msgid "Comment"
 msgstr "Коментар"
+
+msgid "Default: requester"
+msgstr "За замовчуванням: заявник"
 
 msgid "Section"
 msgstr "Розділ"
@@ -665,6 +677,16 @@ msgstr "поле зміни"
 msgid "Copy the answer into this field of the change"
 msgstr "Скопіювати відповідь у це поле зміни"
 
+msgid "filled in by"
+msgstr "заповнює"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Заявник відповідає в запиті; виконавець фіксує рішення, ухвалені під час "
+"виконання"
+
 msgid "template question"
 msgstr "питання шаблону"
 
@@ -683,6 +705,12 @@ msgid ""
 msgstr ""
 "Умову не розпізнано: використовуйте «CODE = значення», «CODE ≠ значення», "
 "«CODE empty» (порожнє) або «CODE not empty» (не порожнє)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Питання виконавця не може заповнювати поле зміни."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "Питання заявника не може залежати від питання виконавця."
 
 msgid "Changes"
 msgstr "Зміни"
@@ -849,6 +877,18 @@ msgstr "Прив'язати об'єкт"
 msgid "Request"
 msgstr "Запит"
 
+msgid "Execution data"
+msgstr "Дані виконання"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "To fill in before verification:"
+msgstr "Заповнити до перевірки:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Зафіксовано виконавцем під час виконання зміни."
+
 msgid "Impact analysis"
 msgstr "Аналіз впливу"
 
@@ -863,6 +903,13 @@ msgstr "Чек-лист"
 
 msgid "No checklist items"
 msgstr "У чек-листі немає пунктів"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Рішення, ухвалені під час виконання зміни. Обов'язкові відповіді "
+"перевіряються під час надсилання зміни на перевірку."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1006,6 +1053,13 @@ msgstr "Інші відповіді"
 msgid "Only the requester groups may open a change."
 msgstr "Відкривати зміни можуть лише групи заявників."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Дані виконання можна фіксувати лише під час виконання зміни, і лише тим, хто "
+"може її виконувати."
+
 msgid "Change updated."
 msgstr "Зміну оновлено."
 
@@ -1093,6 +1147,10 @@ msgstr "Цю зміну вже затверджено."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Не завершено пункти чек-листа (виконано або Н/З): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Бракує даних виконання: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

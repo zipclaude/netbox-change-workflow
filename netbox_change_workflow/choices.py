@@ -64,6 +64,17 @@ class PerformerChoices(ChoiceSet):
     ]
 
 
+class QuestionFilledByChoices(ChoiceSet):
+    """Who answers a template question: the requester in the request, the executor while executing."""
+    REQUESTER = 'requester'
+    EXECUTOR = 'executor'
+
+    CHOICES = [
+        (REQUESTER, _('Requester'), 'blue'),
+        (EXECUTOR, _('Executor'), 'orange'),
+    ]
+
+
 class ChecklistItemStatusChoices(ChoiceSet):
     TODO = 'todo'
     DONE = 'done'

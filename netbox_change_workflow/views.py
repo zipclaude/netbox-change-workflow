@@ -19,7 +19,7 @@ from utilities.views import register_model_view
 
 from . import answers, branching, filtersets, forms, tables, vm_disks, workflow
 from .branching import MainSchemaMixin
-from .choices import ChangeOutcomeChoices, ChecklistItemStatusChoices
+from .choices import ChangeOutcomeChoices, ChecklistItemStatusChoices, QuestionFilledByChoices
 from .models import (
     Change,
     ChangeObject,
@@ -263,17 +263,31 @@ def disks_context(change, user):
     return context
 
 
-def answer_sections(change):
-    """[(section, [(code, label, display value)])] in question order; answers to removed questions at the end."""
+def answer_sections(change, filled_by=QuestionFilledByChoices.REQUESTER):
+    """
+    [(section, [(code, label, display value)])] of one side's answers, in question order;
+    answers to removed questions at the end of the request.
+    """
     sections, seen = {}, set()
     for q in change.template.questions.all():
-        if q.code in change.answers:
+        seen.add(q.code)
+        if q.filled_by == filled_by and q.code in change.answers:
             sections.setdefault(q.section, []).append((q.code, q.label, answers.display(change.answers[q.code], q)))
-            seen.add(q.code)
     rest = [(code, code, answers.display(v)) for code, v in change.answers.items() if code not in seen]
-    if rest:
+    if rest and filled_by == QuestionFilledByChoices.REQUESTER:
         sections[_('Other answers')] = rest
     return list(sections.items())
+
+
+def execution_context(change, user):
+    has_questions = change.template.questions.filter(filled_by=QuestionFilledByChoices.EXECUTOR).exists()
+    return {
+        'execution_sections': answer_sections(change, QuestionFilledByChoices.EXECUTOR),
+        'has_execution_questions': has_questions,
+        'can_edit_execution_data': workflow.can_edit_execution_data(change, user),
+        'missing_execution_data': answers.missing_execution_data(change)
+        if has_questions and change.status in Change.EXECUTION_DATA_EDITABLE else [],
+    }
 
 
 @register_model_view(Change)
@@ -287,6 +301,7 @@ class ChangeView(MainSchemaMixin, generic.ObjectView):
         )
         return {
             **checklist_context(instance, request.user),
+            **execution_context(instance, request.user),
             'answer_sections': answer_sections(instance),
             'transitions': workflow.available_transitions(instance, request.user),
             'approvals': instance.approvals.select_related('approver'),
@@ -310,6 +325,7 @@ class ChangePrintView(MainSchemaMixin, generic.ObjectView):
             'approvals': instance.approvals.select_related('approver'),
             'linked_objects': instance.linked_objects.select_related('object_type'),
             'answer_sections': answer_sections(instance),
+            'execution_sections': answer_sections(instance, QuestionFilledByChoices.EXECUTOR),
             'journal': JournalEntry.objects.filter(
                 assigned_object_type=ContentType.objects.get_for_model(Change), assigned_object_id=instance.pk,
             ).select_related('created_by').order_by('created'),
@@ -340,6 +356,27 @@ class ChangeEditView(MainSchemaMixin, generic.ObjectEditView):
             messages.error(request, _('A change in a final state cannot be modified.'))
             return redirect(obj.get_absolute_url())
         return super().get(request, *args, **kwargs)
+
+
+@register_model_view(Change, 'execution', path='execution-data')
+class ChangeExecutionDataView(MainSchemaMixin, generic.ObjectEditView):
+    """The executor's answers: allowed while executing, to whoever may execute the change."""
+    queryset = Change.objects.select_related('template')
+    form = forms.ExecutionDataForm
+    template_name = 'netbox_change_workflow/change_execution.html'
+
+    def get_required_permission(self):
+        return 'netbox_change_workflow.execute_change'
+
+    def get_object(self, **kwargs):
+        obj = super().get_object(**kwargs)
+        if not workflow.can_edit_execution_data(obj, self.request.user):
+            raise PermissionDenied(_('Execution data can be recorded only while the change is being executed, by '
+                                     'whoever may execute it.'))
+        return obj
+
+    def get_return_url(self, request, obj=None):
+        return obj.get_absolute_url() if obj is not None else super().get_return_url(request, obj)
 
 
 @register_model_view(Change, 'delete')

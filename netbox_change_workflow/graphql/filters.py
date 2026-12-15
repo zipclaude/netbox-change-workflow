@@ -26,6 +26,7 @@ if TYPE_CHECKING:
         ChecklistItemStatusEnum,
         LevelEnum,
         PerformerEnum,
+        QuestionFilledByEnum,
         QuestionTargetEnum,
         QuestionTypeEnum,
     )
@@ -171,6 +172,9 @@ class TemplateQuestionFilter(NetBoxModelFilter):
         strawberry_django.filter_field()
     )
     target: BaseFilterLookup[Annotated['QuestionTargetEnum', strawberry.lazy(ENUMS)]] | None = (
+        strawberry_django.filter_field()
+    )
+    filled_by: BaseFilterLookup[Annotated['QuestionFilledByEnum', strawberry.lazy(ENUMS)]] | None = (
         strawberry_django.filter_field()
     )
     choice_list: Annotated['ChoiceListFilter', strawberry.lazy(FILTERS)] | None = strawberry_django.filter_field()

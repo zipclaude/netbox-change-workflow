@@ -11,7 +11,9 @@
     {"name": "Environments", "values": ["Production", "Test", "Development"]},
     {"name": "Disk types", "values": ["NVMe", "SSD", "HDD"]},
     {"name": "Disk connections", "values": ["SCSI", "SATA", "VirtIO"]},
-    {"name": "Yes / No", "values": ["Yes", "No"]}
+    {"name": "Yes / No", "values": ["Yes", "No"]},
+    {"name": "Virtualization platforms", "values": ["VMware vSphere", "Proxmox VE", "Hyper-V"]},
+    {"name": "Backup products", "values": ["Veeam", "Proxmox Backup Server", "Other"]}
   ],
   "questions": [
     {"code": "A1", "section": "A. Request", "label": "Tenant", "type": "tenant", "required": true, "target": "tenant"},
@@ -42,7 +44,15 @@
     {"code": "D1", "section": "D. Operations", "label": "Backup required", "type": "select", "list": "Yes / No",
      "required": true, "default": "Yes"},
     {"code": "D2", "section": "D. Operations", "label": "Backup retention (days)", "type": "integer",
-     "condition": "D1 = Yes", "required": true, "default": "30"}
+     "condition": "D1 = Yes", "required": true, "default": "30"},
+    {"code": "X1", "section": "X. Execution", "label": "Platform", "type": "select", "list": "Virtualization platforms",
+     "filled_by": "executor", "required": true},
+    {"code": "X2", "section": "X. Execution", "label": "Built from", "type": "text", "filled_by": "executor",
+     "help_text": "Template, image or ISO used to create the VM"},
+    {"code": "X3", "section": "X. Execution", "label": "Backup product", "type": "select", "list": "Backup products",
+     "filled_by": "executor", "condition": "D1 = Yes", "required": true},
+    {"code": "X4", "section": "X. Execution", "label": "Paid licences", "type": "longtext", "filled_by": "executor",
+     "help_text": "Products with a licence fee used by this VM, one per line"}
   ],
   "items": [
     {"code": "1.1", "phase": "1. Build", "title": "Create the VM in the change branch", "performer": "executor",

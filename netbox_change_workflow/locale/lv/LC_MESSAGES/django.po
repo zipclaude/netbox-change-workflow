@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -68,6 +68,12 @@ msgstr "Atbildēm jābūt objektam {code: value}."
 msgid "Unknown question."
 msgstr "Nezināms jautājums."
 
+msgid "This question is answered by the executor."
+msgstr "Uz šo jautājumu atbild izpildītājs."
+
+msgid "This question is answered by the requester."
+msgstr "Uz šo jautājumu atbild pieprasītājs."
+
 msgid "A table answer must be a list of rows."
 msgstr "Tabulas atbildei jābūt rindu sarakstam."
 
@@ -127,6 +133,9 @@ msgstr "Izpildītājs"
 
 msgid "Verifier"
 msgstr "Pārbaudītājs"
+
+msgid "Requester"
+msgstr "Pieprasītājs"
 
 msgid "To do"
 msgstr "Jāizdara"
@@ -284,9 +293,6 @@ msgstr "Statuss"
 msgid "Type"
 msgstr "Veids"
 
-msgid "Requester"
-msgstr "Pieprasītājs"
-
 msgid "Performer"
 msgstr "Izpildītājs"
 
@@ -301,6 +307,9 @@ msgstr "Izvēļu saraksts"
 
 msgid "Active"
 msgstr "Aktīvs"
+
+msgid "Filled in by"
+msgstr "Aizpilda"
 
 msgid "Change field"
 msgstr "Izmaiņu pieprasījuma lauks"
@@ -343,6 +352,9 @@ msgstr "Fāze"
 
 msgid "Comment"
 msgstr "Komentārs"
+
+msgid "Default: requester"
+msgstr "Noklusējums: pieprasītājs"
 
 msgid "Section"
 msgstr "Sadaļa"
@@ -665,6 +677,16 @@ msgstr "izmaiņu pieprasījuma lauks"
 msgid "Copy the answer into this field of the change"
 msgstr "Kopēt atbildi šajā izmaiņu pieprasījuma laukā"
 
+msgid "filled in by"
+msgstr "aizpilda"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Pieprasītājs atbild pieprasījumā; izpildītājs reģistrē izpildes laikā "
+"izdarītās izvēles"
+
 msgid "template question"
 msgstr "veidnes jautājums"
 
@@ -683,6 +705,12 @@ msgid ""
 msgstr ""
 "Nosacījums nav saprotams: izmantojiet \"CODE = value\", \"CODE ≠ value\", "
 "\"CODE empty\" (tukšs) vai \"CODE not empty\" (nav tukšs)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Izpildītāja jautājums nevar aizpildīt izmaiņu pieprasījuma lauku."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "Pieprasītāja jautājums nevar būt atkarīgs no izpildītāja jautājuma."
 
 msgid "Changes"
 msgstr "Izmaiņu pieprasījumi"
@@ -848,6 +876,18 @@ msgstr "Piesaistīt objektu"
 msgid "Request"
 msgstr "Pieprasījums"
 
+msgid "Execution data"
+msgstr "Izpildes dati"
+
+msgid "Edit"
+msgstr "Rediģēt"
+
+msgid "To fill in before verification:"
+msgstr "Jāaizpilda pirms pārbaudes:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Izpildītājs reģistrējis izmaiņu pieprasījuma izpildes laikā."
+
 msgid "Impact analysis"
 msgstr "Ietekmes analīze"
 
@@ -862,6 +902,13 @@ msgstr "Kontrolsaraksts"
 
 msgid "No checklist items"
 msgstr "Nav kontrolsaraksta vienumu"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Izmaiņu pieprasījuma izpildes laikā izdarītās izvēles. Obligātās atbildes "
+"tiek pārbaudītas, kad izmaiņu pieprasījums tiek nodots pārbaudei."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1007,6 +1054,13 @@ msgstr "Citas atbildes"
 msgid "Only the requester groups may open a change."
 msgstr "Izmaiņu pieprasījumu var atvērt tikai pieprasītāju grupas."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Izpildes datus var reģistrēt tikai izmaiņu pieprasījuma izpildes laikā, un "
+"to var darīt tas, kam atļauts to izpildīt."
+
 msgid "Change updated."
 msgstr "Izmaiņu pieprasījums atjaunināts."
 
@@ -1098,6 +1152,10 @@ msgstr "Šis izmaiņu pieprasījums jau ir apstiprināts."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Nepabeigti kontrolsaraksta vienumi (izdarīts vai N/A): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Trūkst izpildes datu: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

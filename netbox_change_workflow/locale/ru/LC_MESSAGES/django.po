@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Russian\n"
@@ -69,6 +69,12 @@ msgstr "Ответы должны быть объектом {code: value}."
 msgid "Unknown question."
 msgstr "Неизвестный вопрос."
 
+msgid "This question is answered by the executor."
+msgstr "На этот вопрос отвечает исполнитель."
+
+msgid "This question is answered by the requester."
+msgstr "На этот вопрос отвечает заявитель."
+
 msgid "A table answer must be a list of rows."
 msgstr "Ответ в виде таблицы должен быть списком строк."
 
@@ -128,6 +134,9 @@ msgstr "Исполнитель"
 
 msgid "Verifier"
 msgstr "Проверяющий"
+
+msgid "Requester"
+msgstr "Заявитель"
 
 msgid "To do"
 msgstr "К выполнению"
@@ -285,9 +294,6 @@ msgstr "Статус"
 msgid "Type"
 msgstr "Тип"
 
-msgid "Requester"
-msgstr "Заявитель"
-
 msgid "Performer"
 msgstr "Исполнитель"
 
@@ -302,6 +308,9 @@ msgstr "Список значений"
 
 msgid "Active"
 msgstr "Активно"
+
+msgid "Filled in by"
+msgstr "Заполняет"
 
 msgid "Change field"
 msgstr "Поле изменения"
@@ -344,6 +353,9 @@ msgstr "Фаза"
 
 msgid "Comment"
 msgstr "Комментарий"
+
+msgid "Default: requester"
+msgstr "По умолчанию: заявитель"
 
 msgid "Section"
 msgstr "Раздел"
@@ -663,6 +675,16 @@ msgstr "поле изменения"
 msgid "Copy the answer into this field of the change"
 msgstr "Скопировать ответ в это поле изменения"
 
+msgid "filled in by"
+msgstr "заполняет"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Заявитель отвечает в запросе; исполнитель фиксирует решения, принятые при "
+"выполнении"
+
 msgid "template question"
 msgstr "вопрос шаблона"
 
@@ -681,6 +703,12 @@ msgid ""
 msgstr ""
 "Условие не распознано: используйте «CODE = значение», «CODE ≠ значение», "
 "«CODE empty» (пусто) или «CODE not empty» (не пусто)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Вопрос исполнителя не может заполнять поле изменения."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "Вопрос заявителя не может зависеть от вопроса исполнителя."
 
 msgid "Changes"
 msgstr "Изменения"
@@ -847,6 +875,18 @@ msgstr "Привязать объект"
 msgid "Request"
 msgstr "Запрос"
 
+msgid "Execution data"
+msgstr "Данные выполнения"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "To fill in before verification:"
+msgstr "Заполнить до проверки:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Зафиксированы исполнителем при выполнении изменения."
+
 msgid "Impact analysis"
 msgstr "Анализ влияния"
 
@@ -861,6 +901,13 @@ msgstr "Чек-лист"
 
 msgid "No checklist items"
 msgstr "В чек-листе нет пунктов"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Решения, принятые при выполнении изменения. Обязательные ответы проверяются "
+"при отправке изменения на проверку."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1004,6 +1051,13 @@ msgstr "Другие ответы"
 msgid "Only the requester groups may open a change."
 msgstr "Открывать изменения могут только группы заявителей."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Данные выполнения можно фиксировать только во время выполнения изменения, и "
+"только тем, кто может его выполнять."
+
 msgid "Change updated."
 msgstr "Изменение обновлено."
 
@@ -1091,6 +1145,10 @@ msgstr "Это изменение уже утверждено."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Не завершены пункты чек-листа (выполнено или Н/П): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Отсутствуют данные выполнения: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

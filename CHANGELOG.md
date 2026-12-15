@@ -6,6 +6,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+
+### Added
+
+- **Execution data**: a template question is now *filled in by* the requester (default)
+  or the executor. Executor questions are answered while the change is executing, in a
+  new panel of the change page with its own form (same types, choice lists, conditions
+  and credential check as the request), and printed in their own section. Required ones
+  block *Send to verification*; checklist items can become not applicable from them.
+  The field is available in the question form, filters, tables, CSV import, bulk edit,
+  REST and GraphQL APIs and in the template file (`"filled_by": "executor"`).
+
+### Changed
+
+- The request form, and the `answers` field of the REST API, handle only the
+  requester's questions and keep the executor's answers unchanged.
+
+### Upgrading
+
+- Run `manage.py migrate` (migration `0005`: existing questions become requester
+  questions, so nothing changes until a template defines executor questions).
+
 ## [0.3.2] - 2026-12-14
 
 ### Fixed
@@ -59,7 +81,8 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/zipclaude/netbox-change-workflow/releases/tag/v0.3.0

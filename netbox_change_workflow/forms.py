@@ -38,6 +38,7 @@ from .choices import (
     ImpactChoices,
     LevelChoices,
     PerformerChoices,
+    QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
 )
@@ -89,7 +90,69 @@ class ChecklistTemplateItemForm(NetBoxModelForm):
 HTMX_RERENDER = {'hx-get': '.', 'hx-include': '#form_fields', 'hx-target': '#form_fields'}
 
 
-class ChangeForm(NetBoxModelForm):
+class QuestionFieldsMixin:
+    """
+    Form fields built from the template questions answered by one side (requester or
+    executor), grouped by section; questions with a condition appear only when it holds.
+    Fields referenced by a condition re-render the form through NetBox's HTMX mechanism.
+    """
+
+    def _raw(self, question, stored):
+        name = answers.field_name(question)
+        if self.is_bound:
+            if question.type == QuestionTypeChoices.MULTISELECT:
+                return self.data.getlist(self.add_prefix(name)) if hasattr(self.data, 'getlist') else \
+                    self.data.get(self.add_prefix(name))
+            return self.data.get(self.add_prefix(name))
+        if name in self.initial:
+            return self.initial[name]
+        return stored.get(question.code) if question.code in stored else (question.default or None)
+
+    def _add_questions(self, filled_by):
+        """Add the visible questions of `filled_by`; return {section: [field names]}."""
+        self.filled_by = filled_by
+        questions = list(self.change_template.questions.select_related('choice_list'))
+        stored = self.instance.answers or {}
+        # The other side's answers are fixed here: their stored values drive the conditions.
+        raw = {q.code: self._raw(q, stored) if q.filled_by == filled_by else stored.get(q.code) for q in questions}
+        controls = answers.controlling_codes(questions)
+        sections = {}
+        for q in answers.visible(questions, raw, filled_by):
+            name = answers.field_name(q)
+            field = answers.build_field(q, stored.get(q.code))
+            if q.code in controls:
+                field.widget.attrs.update(HTMX_RERENDER)
+            self.fields[name] = field
+            if q.type == QuestionTypeChoices.TABLE and not self.is_bound:
+                # HTMX re-render: the rows come back in the query string as "<name>-<row>-<column>"
+                if rows := answers.rows_from(self.initial, name):
+                    self.initial[name] = rows
+            if name not in self.initial:
+                self.initial[name] = answers.initial_value(q, stored.get(q.code))
+            sections.setdefault(q.section, []).append(name)
+            self.questions.append(q)
+        return sections
+
+    def _clean_answers(self):
+        """The answers of this side in the stored format, with the other side's answers kept."""
+        result = {}
+        for q in self.questions:
+            name = answers.field_name(q)
+            if name not in self.cleaned_data:
+                continue  # invalid: the field already carries the error
+            value = answers.serialize(q, self.cleaned_data[name])
+            if isinstance(value, str):
+                try:
+                    secret_filter.check(value)
+                except forms.ValidationError as exc:
+                    self.add_error(name, exc)
+                    continue
+            if value is not None:
+                result[q.code] = value
+        return {**answers.other_answers(self.change_template, self.instance.answers, self.filled_by), **result}
+
+
+class ChangeForm(QuestionFieldsMixin, NetBoxModelForm):
     """
     Change form. Once a template is chosen it shows the template questions, grouped by
     section; questions with a condition appear only when it holds. Fields referenced by a
@@ -157,40 +220,12 @@ class ChangeForm(NetBoxModelForm):
         except (TypeError, ValueError):
             return None
 
-    def _raw(self, question, stored):
-        name = answers.field_name(question)
-        if self.is_bound:
-            if question.type == QuestionTypeChoices.MULTISELECT:
-                return self.data.getlist(self.add_prefix(name)) if hasattr(self.data, 'getlist') else \
-                    self.data.get(self.add_prefix(name))
-            return self.data.get(self.add_prefix(name))
-        if name in self.initial:
-            return self.initial[name]
-        return stored.get(question.code) if question.code in stored else (question.default or None)
-
-    def _add_questions(self):
-        questions = list(self.change_template.questions.select_related('choice_list'))
-        stored = self.instance.answers or {}
-        raw = {q.code: self._raw(q, stored) for q in questions}
-        controls = answers.controlling_codes(questions)
-        sections = {}
-        for q in answers.visible(questions, raw):
-            name = answers.field_name(q)
-            field = answers.build_field(q, stored.get(q.code))
-            if q.code in controls:
-                field.widget.attrs.update(HTMX_RERENDER)
-            self.fields[name] = field
-            if q.type == QuestionTypeChoices.TABLE and not self.is_bound:
-                # HTMX re-render: the rows come back in the query string as "<name>-<row>-<column>"
-                if rows := answers.rows_from(self.initial, name):
-                    self.initial[name] = rows
-            if name not in self.initial:
-                self.initial[name] = answers.initial_value(q, stored.get(q.code))
-            sections.setdefault(q.section, []).append(name)
-            self.questions.append(q)
+    def _add_questions(self, filled_by=QuestionFilledByChoices.REQUESTER):
+        sections = super()._add_questions(filled_by)
         # A change field filled from an answer is not asked twice.
-        for target in {q.target for q in questions if q.target in QuestionTargetChoices.CHANGE_FIELDS}:
-            self.fields.pop(target, None)
+        for target in set(self.change_template.questions.exclude(target='').values_list('target', flat=True)):
+            if target in QuestionTargetChoices.CHANGE_FIELDS:
+                self.fields.pop(target, None)
         return sections
 
     def _fieldsets(self, sections):
@@ -207,20 +242,7 @@ class ChangeForm(NetBoxModelForm):
         super().clean()
         if self.change_template is None or not self.questions:
             return self.cleaned_data
-        result = {}
-        for q in self.questions:
-            name = answers.field_name(q)
-            if name not in self.cleaned_data:
-                continue  # invalid: the field already carries the error
-            value = answers.serialize(q, self.cleaned_data[name])
-            if isinstance(value, str):
-                try:
-                    secret_filter.check(value)
-                except forms.ValidationError as exc:
-                    self.add_error(name, exc)
-                    continue
-            if value is not None:
-                result[q.code] = value
+        result = self._clean_answers()
         self.answers = result
         if not (self.cleaned_data.get('title') or '').strip() and self.change_template.title_template:
             self.cleaned_data['title'] = answers.render_title(self.change_template, result)
@@ -233,6 +255,31 @@ class ChangeForm(NetBoxModelForm):
         if self.answers is not None:
             self.instance.answers = self.answers
             answers.apply_targets(self.instance, self.answers)
+        return super().save(*args, **kwargs)
+
+
+class ExecutionDataForm(QuestionFieldsMixin, forms.ModelForm):
+    """The executor's answers (execution data) of a change being executed."""
+
+    class Meta:
+        model = Change
+        fields = ()
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.questions = []
+        self.answers = None
+        self.change_template = self.instance.template
+        sections = self._add_questions(QuestionFilledByChoices.EXECUTOR)
+        self.fieldsets = [FieldSet(*fields, name=section) for section, fields in sections.items()]
+
+    def clean(self):
+        super().clean()
+        self.answers = self._clean_answers()
+        return self.cleaned_data
+
+    def save(self, *args, **kwargs):
+        self.instance.answers = self.answers
         return super().save(*args, **kwargs)
 
 
@@ -321,12 +368,13 @@ class TemplateQuestionFilterForm(NetBoxModelFilterSetForm):
     model = TemplateQuestion
     fieldsets = (
         FieldSet('q', 'filter_id', 'tag'),
-        FieldSet('template_id', 'type', 'target', 'choice_list_id', 'required', name=_('Attributes')),
+        FieldSet('template_id', 'filled_by', 'type', 'target', 'choice_list_id', 'required', name=_('Attributes')),
     )
     template_id = DynamicModelMultipleChoiceField(
         label=_('Template'), queryset=ChangeTemplate.objects.all(), required=False
     )
     type = forms.MultipleChoiceField(label=_('Type'), choices=QuestionTypeChoices, required=False)
+    filled_by = forms.MultipleChoiceField(label=_('Filled in by'), choices=QuestionFilledByChoices, required=False)
     target = forms.MultipleChoiceField(label=_('Change field'), choices=QuestionTargetChoices, required=False)
     choice_list_id = DynamicModelMultipleChoiceField(
         label=_('Choice list'), queryset=ChoiceList.objects.all(), required=False
@@ -408,15 +456,15 @@ class TemplateQuestionForm(NetBoxModelForm):
     choice_list = DynamicModelChoiceField(label=_('Choice list'), queryset=ChoiceList.objects.all(), required=False)
 
     fieldsets = (
-        FieldSet('template', 'section', 'code', 'label', 'help_text', 'position', name=_('Question')),
+        FieldSet('template', 'section', 'code', 'label', 'help_text', 'filled_by', 'position', name=_('Question')),
         FieldSet('type', 'choice_list', 'choices', 'table', 'required', 'default', 'condition', 'target', 'tags',
                  name=_('Answer')),
     )
 
     class Meta:
         model = TemplateQuestion
-        fields = ('template', 'section', 'code', 'label', 'help_text', 'position', 'type', 'choice_list', 'choices',
-                  'table', 'required', 'default', 'condition', 'target', 'tags')
+        fields = ('template', 'section', 'code', 'label', 'help_text', 'filled_by', 'position', 'type', 'choice_list',
+                  'choices', 'table', 'required', 'default', 'condition', 'target', 'tags')
 
 
 #
@@ -514,18 +562,25 @@ class TemplateQuestionImportForm(PositionImportMixin, NetBoxModelImportForm):
         label=_('Choice list'), queryset=ChoiceList.objects.all(), to_field_name='name', required=False
     )
     target = CSVChoiceField(label=_('Change field'), choices=QuestionTargetChoices, required=False)
+    filled_by = CSVChoiceField(label=_('Filled in by'), choices=QuestionFilledByChoices, required=False,
+                               help_text=_('Default: requester'))
 
     class Meta:
         model = TemplateQuestion
-        fields = ('template', 'position', 'section', 'code', 'label', 'help_text', 'type', 'choice_list', 'choices',
-                  'table', 'required', 'default', 'condition', 'target', 'tags')
+        fields = ('template', 'position', 'section', 'code', 'label', 'help_text', 'filled_by', 'type', 'choice_list',
+                  'choices', 'table', 'required', 'default', 'condition', 'target', 'tags')
+
+    def clean_filled_by(self):
+        return self.cleaned_data.get('filled_by') or QuestionFilledByChoices.REQUESTER
 
 
 class TemplateQuestionBulkEditForm(NetBoxModelBulkEditForm):
     model = TemplateQuestion
     section = forms.CharField(label=_('Section'), max_length=100, required=False)
     required = forms.NullBooleanField(label=_('Required'), required=False, widget=BulkEditNullBooleanSelect)
-    fieldsets = (FieldSet('section', 'required'),)
+    filled_by = forms.ChoiceField(label=_('Filled in by'), choices=add_blank_choice(QuestionFilledByChoices),
+                                  required=False)
+    fieldsets = (FieldSet('section', 'filled_by', 'required'),)
     nullable_fields = ('help_text', 'default', 'condition')
 
 

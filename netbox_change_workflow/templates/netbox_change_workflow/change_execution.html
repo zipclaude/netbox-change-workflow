@@ -1,0 +1,22 @@
+{% extends 'generic/object_edit.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Execution data" %} – {{ object }}{% endblock title %}
+
+{% block tabs %}
+  <ul class="nav nav-tabs">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="edit-form-tab" data-bs-toggle="tab" data-bs-target="#edit-form" type="button"
+              role="tab" aria-controls="edit-form" aria-selected="true">{% trans "Execution data" %}</button>
+    </li>
+  </ul>
+{% endblock tabs %}
+
+{% block pre_form_fields %}
+  <p class="text-muted">
+    {% blocktrans trimmed %}
+      The choices made while executing the change. Required answers are checked when the change is sent to
+      verification.
+    {% endblocktrans %}
+  </p>
+{% endblock pre_form_fields %}

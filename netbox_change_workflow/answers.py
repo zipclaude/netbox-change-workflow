@@ -1,8 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Flavio Visentin
 """
-Request answers: form fields built from the template questions, visibility, validation,
+Answers: form fields built from the template questions, visibility, validation,
 storage format, title generation and automatic N/A of checklist items.
+
+Questions are answered by the requester (the request, until approval) or by the executor
+(the execution data, while executing). Both are stored together, so conditions and
+"N/A when" can refer to any earlier question.
 
 Stored format (Change.answers): {code: value} for the visible questions only, where
 value is a string, an integer, an ISO date, a list of strings (multiple selection) or
@@ -24,6 +28,7 @@ from utilities.forms.widgets import DatePicker
 from . import secret_filter
 from .choices import ChecklistItemStatusChoices as I
 from .choices import ImpactChoices, LevelChoices, QuestionTargetChoices
+from .choices import QuestionFilledByChoices as F
 from .choices import QuestionTypeChoices as Q
 from .conditions import evaluate, referenced_code
 
@@ -51,14 +56,31 @@ def controlling_codes(questions):
     return {referenced_code(q.condition) for q in questions if q.condition} - {None}
 
 
-def visible(questions, raw):
-    """Questions shown for the raw answers (conditions only see earlier visible questions)."""
+def visible(questions, raw, filled_by=None):
+    """
+    Questions shown for the raw answers (conditions only see earlier visible questions),
+    optionally only those answered by `filled_by`. `questions` must be all the questions
+    of the template, in order, when the conditions may refer to the other side's answers.
+    """
     shown, seen = [], {}
     for q in questions:
         if not q.condition or evaluate(q.condition, seen):
             shown.append(q)
             seen[q.code] = raw.get(q.code)
-    return shown
+    return [q for q in shown if filled_by is None or q.filled_by == filled_by]
+
+
+def other_answers(template, stored, filled_by):
+    """Stored answers to the questions of the other side (kept when one side saves)."""
+    codes = set(template.questions.exclude(filled_by=filled_by).values_list('code', flat=True))
+    return {code: value for code, value in (stored or {}).items() if code in codes}
+
+
+def missing_execution_data(change):
+    """Required executor questions, visible for the current answers, still without an answer."""
+    questions = list(change.template.questions.all())
+    return [q for q in visible(questions, change.answers or {}, F.EXECUTOR)
+            if q.required and change.answers.get(q.code) in EMPTY]
 
 
 # ---------------------------------------------------------------- table questions (repeated rows)
@@ -299,10 +321,11 @@ def serialize(question, value):
 
 # ---------------------------------------------------------------- API validation
 
-def validate(template, data, stored=None):
+def validate(template, data, stored=None, filled_by=F.REQUESTER):
     """
-    Validate raw answers (API) against the template questions; return the stored format.
-    `stored` are the answers already saved: only those may keep an inactive list value.
+    Validate raw answers (API) to the questions of `filled_by` against the template; return the
+    stored format, keeping the stored answers of the other side. `stored` are the answers
+    already saved: only those may keep an inactive list value.
     """
     stored = stored or {}
     if not isinstance(data, dict):
@@ -310,8 +333,15 @@ def validate(template, data, stored=None):
     questions = list(template.questions.select_related('choice_list'))
     known = {q.code for q in questions}
     errors = {code: _('Unknown question.') for code in data if code not in known}
+    kept = other_answers(template, stored, filled_by)
+    own = {q.code for q in questions if q.filled_by == filled_by}
+    for code in data:
+        if code in known and code not in own:
+            errors[code] = _('This question is answered by the executor.') if filled_by == F.REQUESTER else \
+                _('This question is answered by the requester.')
     answers = {}
-    for q in visible(questions, data):
+    raw = {**{k: v for k, v in stored.items() if k in kept}, **data} if filled_by == F.EXECUTOR else data
+    for q in visible(questions, raw, filled_by):
         raw = data.get(q.code)
         if q.type == Q.TABLE and raw is not None and not isinstance(raw, list):
             errors[q.code] = _('A table answer must be a list of rows.')
@@ -334,7 +364,7 @@ def validate(template, data, stored=None):
             answers[q.code] = result
     if errors:
         raise ValidationError(errors)
-    return answers
+    return {**kept, **answers}
 
 
 # ---------------------------------------------------------------- effects on the change

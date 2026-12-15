@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -67,6 +67,12 @@ msgstr "答案必须是一个对象 {code: value}。"
 msgid "Unknown question."
 msgstr "未知问题。"
 
+msgid "This question is answered by the executor."
+msgstr "此问题由执行人回答。"
+
+msgid "This question is answered by the requester."
+msgstr "此问题由申请人回答。"
+
 msgid "A table answer must be a list of rows."
 msgstr "表格答案必须是行的列表。"
 
@@ -124,6 +130,9 @@ msgstr "执行人"
 
 msgid "Verifier"
 msgstr "验证人"
+
+msgid "Requester"
+msgstr "申请人"
 
 msgid "To do"
 msgstr "待办"
@@ -281,9 +290,6 @@ msgstr "状态"
 msgid "Type"
 msgstr "类型"
 
-msgid "Requester"
-msgstr "申请人"
-
 msgid "Performer"
 msgstr "执行人"
 
@@ -298,6 +304,9 @@ msgstr "选项列表"
 
 msgid "Active"
 msgstr "启用"
+
+msgid "Filled in by"
+msgstr "填写人"
 
 msgid "Change field"
 msgstr "变更字段"
@@ -340,6 +349,9 @@ msgstr "阶段"
 
 msgid "Comment"
 msgstr "评论"
+
+msgid "Default: requester"
+msgstr "默认:申请人"
 
 msgid "Section"
 msgstr "部分"
@@ -656,6 +668,14 @@ msgstr "变更字段"
 msgid "Copy the answer into this field of the change"
 msgstr "将答案复制到变更的此字段"
 
+msgid "filled in by"
+msgstr "填写人"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr "申请人在申请中回答;执行人记录执行期间所做的选择"
+
 msgid "template question"
 msgstr "模板问题"
 
@@ -674,6 +694,12 @@ msgid ""
 msgstr ""
 "无法识别条件：请使用“CODE = 值”、“CODE ≠ 值”、“CODE empty”（为空）或“CODE "
 "not empty”（非空）。"
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "执行人问题不能填写变更的字段。"
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "申请人问题不能依赖执行人问题。"
 
 msgid "Changes"
 msgstr "变更"
@@ -835,6 +861,18 @@ msgstr "关联对象"
 msgid "Request"
 msgstr "申请"
 
+msgid "Execution data"
+msgstr "执行数据"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "To fill in before verification:"
+msgstr "验证前需填写:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "由执行人在执行变更期间记录。"
+
 msgid "Impact analysis"
 msgstr "影响分析"
 
@@ -849,6 +887,11 @@ msgstr "检查清单"
 
 msgid "No checklist items"
 msgstr "没有检查清单条目"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr "执行变更期间所做的选择。提交验证时会检查必填答案。"
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr "使用浏览器的打印命令（Ctrl+P）打印或保存为 PDF。"
@@ -986,6 +1029,11 @@ msgstr "其他答案"
 msgid "Only the requester groups may open a change."
 msgstr "只有申请人组才能创建变更。"
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr "只有在变更执行期间,且只有有权执行该变更的人才能记录执行数据。"
+
 msgid "Change updated."
 msgstr "变更已更新。"
 
@@ -1073,6 +1121,10 @@ msgstr "此变更已被批准。"
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "检查清单条目未完成（已完成或不适用）：{items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "缺少执行数据:{questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

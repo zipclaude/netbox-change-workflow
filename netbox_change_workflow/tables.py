@@ -133,10 +133,12 @@ class TemplateQuestionTable(NetBoxTable):
     required = columns.BooleanColumn(verbose_name=_('Required'))
     condition = tables.Column(verbose_name=_('Shown only if'))
     target = columns.ChoiceFieldColumn(verbose_name=_('Change field'))
+    filled_by = columns.ChoiceFieldColumn(verbose_name=_('Filled in by'))
     actions = columns.ActionsColumn(actions=('edit', 'delete'))
 
     class Meta(NetBoxTable.Meta):
         model = TemplateQuestion
-        fields = ('pk', 'id', 'template', 'position', 'section', 'code', 'label', 'type', 'choice_list', 'required',
-                  'default', 'condition', 'target')
-        default_columns = ('section', 'code', 'label', 'type', 'choice_list', 'required', 'condition', 'target')
+        fields = ('pk', 'id', 'template', 'position', 'section', 'code', 'label', 'filled_by', 'type', 'choice_list',
+                  'required', 'default', 'condition', 'target')
+        default_columns = ('section', 'code', 'label', 'filled_by', 'type', 'choice_list', 'required', 'condition',
+                           'target')

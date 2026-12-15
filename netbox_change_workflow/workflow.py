@@ -25,6 +25,7 @@ from .choices import (
     ApprovalDecisionChoices,
     ChangeOutcomeChoices,
     PerformerChoices,
+    QuestionFilledByChoices,
 )
 from .choices import (
     ChangeStatusChoices as S,
@@ -113,6 +114,10 @@ def _guard_to_verification(change, user, data):
         raise ValidationError(
             _('Checklist items not completed (done or N/A): {items}').format(items='; '.join(problems))
         )
+    from .answers import missing_execution_data
+    if missing := missing_execution_data(change):
+        raise ValidationError(_('Execution data missing: {questions}').format(
+            questions='; '.join(f'{q.code} {q.label}' for q in missing)))
     if change.branch_pk:
         branch = get_branch(change.branch_pk)
         if branch is not None and branch.status not in BRANCH_MERGED:
@@ -231,6 +236,11 @@ def transition(change, name, user, comment='', **data):
         _journal(change, user, text, kind)
         notify_transition(change, name, user, executors=executors(change), comment=comment)
         return change
+
+
+def can_edit_execution_data(change, user):
+    return change.status in change.EXECUTION_DATA_EDITABLE and has_action(user, 'execute', change) \
+        and change.template.questions.filter(filled_by=QuestionFilledByChoices.EXECUTOR).exists()
 
 
 def can_update_item(item, user):

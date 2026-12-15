@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Polish\n"
@@ -69,6 +69,12 @@ msgstr "Odpowiedzi muszą być obiektem {code: value}."
 msgid "Unknown question."
 msgstr "Nieznane pytanie."
 
+msgid "This question is answered by the executor."
+msgstr "Na to pytanie odpowiada wykonawca."
+
+msgid "This question is answered by the requester."
+msgstr "Na to pytanie odpowiada wnioskodawca."
+
 msgid "A table answer must be a list of rows."
 msgstr "Odpowiedź tabelaryczna musi być listą wierszy."
 
@@ -128,6 +134,9 @@ msgstr "Wykonawca"
 
 msgid "Verifier"
 msgstr "Weryfikujący"
+
+msgid "Requester"
+msgstr "Wnioskodawca"
 
 msgid "To do"
 msgstr "Do zrobienia"
@@ -285,9 +294,6 @@ msgstr "Status"
 msgid "Type"
 msgstr "Typ"
 
-msgid "Requester"
-msgstr "Wnioskodawca"
-
 msgid "Performer"
 msgstr "Wykonawca"
 
@@ -302,6 +308,9 @@ msgstr "Lista wyboru"
 
 msgid "Active"
 msgstr "Aktywny"
+
+msgid "Filled in by"
+msgstr "Wypełnia"
 
 msgid "Change field"
 msgstr "Pole zmiany"
@@ -344,6 +353,9 @@ msgstr "Faza"
 
 msgid "Comment"
 msgstr "Komentarz"
+
+msgid "Default: requester"
+msgstr "Domyślnie: wnioskodawca"
 
 msgid "Section"
 msgstr "Sekcja"
@@ -664,6 +676,16 @@ msgstr "pole zmiany"
 msgid "Copy the answer into this field of the change"
 msgstr "Kopiuj odpowiedź do tego pola zmiany"
 
+msgid "filled in by"
+msgstr "wypełnia"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Wnioskodawca odpowiada we wniosku; wykonawca zapisuje wybory dokonane "
+"podczas realizacji"
+
 msgid "template question"
 msgstr "pytanie szablonu"
 
@@ -682,6 +704,12 @@ msgid ""
 msgstr ""
 "Niezrozumiały warunek: użyj \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" (puste) lub \"CODE not empty\" (niepuste)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Pytanie wykonawcy nie może wypełniać pola zmiany."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "Pytanie wnioskodawcy nie może zależeć od pytania wykonawcy."
 
 msgid "Changes"
 msgstr "Zmiany"
@@ -848,6 +876,18 @@ msgstr "Powiąż obiekt"
 msgid "Request"
 msgstr "Wniosek"
 
+msgid "Execution data"
+msgstr "Dane realizacji"
+
+msgid "Edit"
+msgstr "Edytuj"
+
+msgid "To fill in before verification:"
+msgstr "Do uzupełnienia przed weryfikacją:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Zapisane przez wykonawcę podczas realizacji zmiany."
+
 msgid "Impact analysis"
 msgstr "Analiza wpływu"
 
@@ -862,6 +902,13 @@ msgstr "Lista kontrolna"
 
 msgid "No checklist items"
 msgstr "Brak punktów listy kontrolnej"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Wybory dokonane podczas realizacji zmiany. Obowiązkowe odpowiedzi są "
+"sprawdzane przy wysyłaniu zmiany do weryfikacji."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1004,6 +1051,13 @@ msgstr "Inne odpowiedzi"
 msgid "Only the requester groups may open a change."
 msgstr "Tylko grupy wnioskodawców mogą otwierać zmiany."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Dane realizacji można zapisywać tylko w trakcie realizacji zmiany, przez "
+"osobę uprawnioną do jej wykonania."
+
 msgid "Change updated."
 msgstr "Zmiana zaktualizowana."
 
@@ -1091,6 +1145,10 @@ msgstr "Ta zmiana została już zatwierdzona."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Nieukończone punkty listy kontrolnej (wykonane lub N/D): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Brakujące dane realizacji: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

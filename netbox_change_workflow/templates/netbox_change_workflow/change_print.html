@@ -56,6 +56,18 @@
     </table>
   {% endif %}
 
+  {% if execution_sections %}
+    <h2>{% trans "Execution data" %}</h2>
+    <table class="attrs">
+      {% for section, rows in execution_sections %}
+        <tr><th colspan="2">{{ section }}</th></tr>
+        {% for code, label, value in rows %}
+          <tr><td>{{ code }} {{ label }}</td><td>{{ value|linebreaksbr }}</td></tr>
+        {% endfor %}
+      {% endfor %}
+    </table>
+  {% endif %}
+
   <h2>{% trans "Description" %}</h2>
   {{ object.description|markdown|placeholder }}
   <h3>{% trans "Impact analysis" %}</h3>

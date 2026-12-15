@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 12:21+0000\n"
+"POT-Creation-Date: 2026-12-15 09:21+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -68,6 +68,12 @@ msgstr "Odpovědi musí být objekt {code: value}."
 msgid "Unknown question."
 msgstr "Neznámá otázka."
 
+msgid "This question is answered by the executor."
+msgstr "Na tuto otázku odpovídá realizátor."
+
+msgid "This question is answered by the requester."
+msgstr "Na tuto otázku odpovídá žadatel."
+
 msgid "A table answer must be a list of rows."
 msgstr "Odpověď typu tabulka musí být seznam řádků."
 
@@ -127,6 +133,9 @@ msgstr "Realizátor"
 
 msgid "Verifier"
 msgstr "Ověřovatel"
+
+msgid "Requester"
+msgstr "Žadatel"
 
 msgid "To do"
 msgstr "K provedení"
@@ -284,9 +293,6 @@ msgstr "Stav"
 msgid "Type"
 msgstr "Typ"
 
-msgid "Requester"
-msgstr "Žadatel"
-
 msgid "Performer"
 msgstr "Realizátor"
 
@@ -301,6 +307,9 @@ msgstr "Seznam voleb"
 
 msgid "Active"
 msgstr "Aktivní"
+
+msgid "Filled in by"
+msgstr "Vyplňuje"
 
 msgid "Change field"
 msgstr "Pole změny"
@@ -343,6 +352,9 @@ msgstr "Fáze"
 
 msgid "Comment"
 msgstr "Komentář"
+
+msgid "Default: requester"
+msgstr "Výchozí: žadatel"
 
 msgid "Section"
 msgstr "Sekce"
@@ -663,6 +675,16 @@ msgstr "pole změny"
 msgid "Copy the answer into this field of the change"
 msgstr "Zkopírovat odpověď do tohoto pole změny"
 
+msgid "filled in by"
+msgstr "vyplňuje"
+
+msgid ""
+"The requester answers in the request; the executor records the choices made "
+"while executing"
+msgstr ""
+"Žadatel odpovídá v požadavku; realizátor zaznamenává volby provedené během "
+"realizace"
+
 msgid "template question"
 msgstr "otázka šablony"
 
@@ -681,6 +703,12 @@ msgid ""
 msgstr ""
 "Podmínce nelze porozumět: použijte \"CODE = value\", \"CODE ≠ value\", "
 "\"CODE empty\" (prázdné) nebo \"CODE not empty\" (není prázdné)."
+
+msgid "An executor question cannot fill a field of the change."
+msgstr "Otázka realizátora nemůže vyplnit pole změny."
+
+msgid "A requester question cannot depend on an executor question."
+msgstr "Otázka žadatele nemůže záviset na otázce realizátora."
 
 msgid "Changes"
 msgstr "Změny"
@@ -847,6 +875,18 @@ msgstr "Připojit objekt"
 msgid "Request"
 msgstr "Požadavek"
 
+msgid "Execution data"
+msgstr "Údaje o realizaci"
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "To fill in before verification:"
+msgstr "Vyplnit před ověřením:"
+
+msgid "Recorded by the executor while executing the change."
+msgstr "Zaznamenáno realizátorem během realizace změny."
+
 msgid "Impact analysis"
 msgstr "Analýza dopadu"
 
@@ -861,6 +901,13 @@ msgstr "Kontrolní seznam"
 
 msgid "No checklist items"
 msgstr "Žádné položky kontrolního seznamu"
+
+msgid ""
+"The choices made while executing the change. Required answers are checked "
+"when the change is sent to verification."
+msgstr ""
+"Volby provedené během realizace změny. Povinné odpovědi se kontrolují při "
+"odeslání změny k ověření."
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
@@ -1002,6 +1049,13 @@ msgstr "Ostatní odpovědi"
 msgid "Only the requester groups may open a change."
 msgstr "Změnu mohou otevřít pouze skupiny žadatelů."
 
+msgid ""
+"Execution data can be recorded only while the change is being executed, by "
+"whoever may execute it."
+msgstr ""
+"Údaje o realizaci lze zaznamenat pouze během realizace změny, a to tím, kdo "
+"ji smí realizovat."
+
 msgid "Change updated."
 msgstr "Změna aktualizována."
 
@@ -1089,6 +1143,10 @@ msgstr "Tato změna již byla schválena."
 #, python-brace-format
 msgid "Checklist items not completed (done or N/A): {items}"
 msgstr "Nedokončené položky kontrolního seznamu (hotovo nebo N/A): {items}"
+
+#, python-brace-format
+msgid "Execution data missing: {questions}"
+msgstr "Chybějící údaje o realizaci: {questions}"
 
 #, python-brace-format
 msgid "The branch \"{name}\" has not been merged yet."

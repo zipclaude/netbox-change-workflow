@@ -11,14 +11,22 @@ import json
 from django.db import transaction
 
 from .branching import main_schema
-from .choices import ChangeTypeChoices, PerformerChoices, QuestionTargetChoices, QuestionTypeChoices
+from .choices import (
+    ChangeTypeChoices,
+    PerformerChoices,
+    QuestionFilledByChoices,
+    QuestionTargetChoices,
+    QuestionTypeChoices,
+)
+from .conditions import referenced_code
 from .models import ChangeTemplate, ChecklistTemplateItem, ChoiceList, ChoiceListItem, TemplateQuestion
 
 TEMPLATE_FIELDS = ('change_type', 'description', 'title_template', 'default_impact_analysis',
                    'default_implementation_plan', 'default_rollback_plan')
 ITEM_FIELDS = ('phase', 'title', 'instructions', 'performer', 'evidence_required', 'evidence_hint',
                'evidence_validator', 'na_when')
-QUESTION_FIELDS = ('section', 'label', 'help_text', 'type', 'required', 'default', 'condition', 'target', 'table')
+QUESTION_FIELDS = ('section', 'label', 'help_text', 'filled_by', 'type', 'required', 'default', 'condition', 'target',
+                   'table')
 
 
 class TemplateImportError(Exception):
@@ -88,6 +96,8 @@ class TemplateImporter:
         codes = [q.get('code') for q in spec.get('questions', [])]
         if not all(codes) or len(codes) != len(set(codes)):
             raise TemplateImportError('Every question needs a unique "code".')
+        executor_codes = {q.get('code') for q in spec.get('questions', [])
+                          if q.get('filled_by') == QuestionFilledByChoices.EXECUTOR}
         for q in spec.get('questions', []):
             unknown = set(q) - set(QUESTION_FIELDS) - {'code', 'list', 'choices'}
             if unknown:
@@ -98,6 +108,14 @@ class TemplateImporter:
                 raise TemplateImportError(f'Question {q["code"]}: invalid target {q.get("target")}')
             if q.get('list') and q['list'] not in list_names and not ChoiceList.objects.filter(name=q['list']).exists():
                 raise TemplateImportError(f'Question {q["code"]}: unknown list {q["list"]}')
+            filled_by = q.get('filled_by', QuestionFilledByChoices.REQUESTER)
+            if filled_by not in QuestionFilledByChoices.values():
+                raise TemplateImportError(f'Question {q["code"]}: invalid filled_by {filled_by}')
+            if filled_by == QuestionFilledByChoices.EXECUTOR and q.get('target'):
+                raise TemplateImportError(f'Question {q["code"]}: an executor question cannot have a target')
+            if filled_by == QuestionFilledByChoices.REQUESTER and executor_codes & {referenced_code(q.get('condition'))}:
+                raise TemplateImportError(
+                    f'Question {q["code"]}: a requester question cannot depend on an executor question')
 
     def apply(self, spec, prune):
         template = ChangeTemplate.objects.filter(name=spec['name']).first()
