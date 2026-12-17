@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Italian\n"
@@ -912,6 +912,76 @@ msgstr "Change chiuso"
 msgid "Change cancelled"
 msgstr "Change annullato"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Solo se %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "Su carta: scrivi il valore scelto (elenco «%(list)s»)."
+
+msgid "Name as in NetBox"
+msgstr "Nome come in NetBox"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Data (AAAA-MM-GG)"
+
+msgid "Change request"
+msgstr "Richiesta di change"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Modulo generato il %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Pagina %(page)s"
+
+msgid "Change request form"
+msgstr "Modulo di richiesta change"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Compila a schermo, oppure stampa e compila a mano. Le risposte obbligatorie "
+"sono segnate con *. La richiesta va poi inserita in NetBox, che controlla le"
+" risposte."
+
+msgid "Change data"
+msgstr "Dati della change"
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "Planned start"
+msgstr "Inizio previsto"
+
+msgid "Planned end"
+msgstr "Fine prevista"
+
+msgid "Impact analysis"
+msgstr "Analisi d'impatto"
+
+msgid "Implementation plan"
+msgstr "Piano di attuazione"
+
+msgid "Rollback plan"
+msgstr "Piano di rollback"
+
+msgid "Signatures"
+msgstr "Firme"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Signature"
+msgstr "Firma"
+
+msgid "Approver"
+msgstr "Approvatore"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -919,17 +989,11 @@ msgstr ""
 "Questo testo sembra contenere una credenziale: scrivere solo il riferimento "
 "alla voce della cassaforte delle password, mai il segreto."
 
-msgid "Name"
-msgstr "Nome"
-
 msgid "Items"
 msgstr "Voci"
 
 msgid "Code"
 msgstr "Codice"
-
-msgid "Title"
-msgstr "Titolo"
 
 msgid "Performed by"
 msgstr "Eseguita da"
@@ -1080,15 +1144,6 @@ msgstr "Da compilare prima della verifica:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Registrati dall'esecutore durante l'esecuzione del change."
 
-msgid "Impact analysis"
-msgstr "Analisi d'impatto"
-
-msgid "Implementation plan"
-msgstr "Piano di attuazione"
-
-msgid "Rollback plan"
-msgstr "Piano di rollback"
-
 msgid "Checklist"
 msgstr "Checklist"
 
@@ -1115,9 +1170,6 @@ msgstr "Ultimo aggiornamento"
 
 msgid "Decision"
 msgstr "Decisione"
-
-msgid "Approver"
-msgstr "Approvatore"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1165,15 +1217,15 @@ msgstr "Journal"
 msgid "Entry"
 msgstr "Voce"
 
-msgid "Signatures"
-msgstr "Firme"
-
-msgid "Signature"
-msgstr "Firma"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Stampato il %(now)s da %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Modulo di richiesta vuoto da compilare a schermo o a mano"
+
+msgid "Request form (PDF)"
+msgstr "Modulo di richiesta (PDF)"
 
 msgid "Title template"
 msgstr "Modello del titolo"

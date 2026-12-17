@@ -88,6 +88,22 @@ class ChangeTemplateView(MainSchemaMixin, generic.ObjectView):
         return {'items_table': items_table, 'questions_table': questions_table}
 
 
+@register_model_view(ChangeTemplate, 'pdf', path='pdf')
+class ChangeTemplatePDFView(MainSchemaMixin, generic.ObjectView):
+    """Blank request form of the template as a fillable PDF, to fill in on screen or by hand."""
+    queryset = ChangeTemplate.objects.all()
+
+    def get(self, request, **kwargs):
+        from django.http import HttpResponse
+        from django.utils.text import slugify
+
+        from . import request_pdf
+        instance = self.get_object(**kwargs)
+        response = HttpResponse(request_pdf.build(instance, request.user), content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="{slugify(instance.name) or "change-request"}.pdf"'
+        return response
+
+
 @register_model_view(ChangeTemplate, 'add', detail=False)
 @register_model_view(ChangeTemplate, 'edit')
 class ChangeTemplateEditView(MainSchemaMixin, generic.ObjectEditView):

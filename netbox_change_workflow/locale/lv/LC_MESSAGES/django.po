@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -906,6 +906,76 @@ msgstr "Izmaiņu pieprasījums slēgts"
 msgid "Change cancelled"
 msgstr "Izmaiņu pieprasījums atcelts"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Tikai ja %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "Uz papīra: ierakstiet izvēlēto vērtību (saraksts “%(list)s”)."
+
+msgid "Name as in NetBox"
+msgstr "Nosaukums kā NetBox"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Datums (GGGG-MM-DD)"
+
+msgid "Change request"
+msgstr "Change pieprasījums"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Veidlapa izveidota %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Lapa %(page)s"
+
+msgid "Change request form"
+msgstr "Change pieprasījuma veidlapa"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Aizpildiet ekrānā vai izdrukājiet un aizpildiet ar roku. Obligātās atbildes "
+"ir atzīmētas ar *. Pēc tam pieprasījumu ievada NetBox, kas pārbauda "
+"atbildes."
+
+msgid "Change data"
+msgstr "Change dati"
+
+msgid "Title"
+msgstr "Nosaukums"
+
+msgid "Planned start"
+msgstr "Plānotais sākums"
+
+msgid "Planned end"
+msgstr "Plānotās beigas"
+
+msgid "Impact analysis"
+msgstr "Ietekmes analīze"
+
+msgid "Implementation plan"
+msgstr "Ieviešanas plāns"
+
+msgid "Rollback plan"
+msgstr "Atrites plāns"
+
+msgid "Signatures"
+msgstr "Paraksti"
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Signature"
+msgstr "Paraksts"
+
+msgid "Approver"
+msgstr "Apstiprinātājs"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -913,17 +983,11 @@ msgstr ""
 "Šķiet, ka šis teksts satur akreditācijas datus: norādiet tikai atsauci uz "
 "ierakstu glabātuvē, nekad pašu noslēpumu."
 
-msgid "Name"
-msgstr "Nosaukums"
-
 msgid "Items"
 msgstr "Vienumi"
 
 msgid "Code"
 msgstr "Kods"
-
-msgid "Title"
-msgstr "Nosaukums"
 
 msgid "Performed by"
 msgstr "Izpilda"
@@ -1075,15 +1139,6 @@ msgstr "Jāaizpilda pirms pārbaudes:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Izpildītājs reģistrējis izmaiņu pieprasījuma izpildes laikā."
 
-msgid "Impact analysis"
-msgstr "Ietekmes analīze"
-
-msgid "Implementation plan"
-msgstr "Ieviešanas plāns"
-
-msgid "Rollback plan"
-msgstr "Atrites plāns"
-
 msgid "Checklist"
 msgstr "Kontrolsaraksts"
 
@@ -1111,9 +1166,6 @@ msgstr "Pēdējo reizi atjaunināts"
 
 msgid "Decision"
 msgstr "Lēmums"
-
-msgid "Approver"
-msgstr "Apstiprinātājs"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1162,15 +1214,15 @@ msgstr "Žurnāls"
 msgid "Entry"
 msgstr "Ieraksts"
 
-msgid "Signatures"
-msgstr "Paraksti"
-
-msgid "Signature"
-msgstr "Paraksts"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Izdrukāts %(now)s, lietotājs %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Tukša pieprasījuma veidlapa aizpildīšanai ekrānā vai ar roku"
+
+msgid "Request form (PDF)"
+msgstr "Pieprasījuma veidlapa (PDF)"
 
 msgid "Title template"
 msgstr "Nosaukuma veidne"

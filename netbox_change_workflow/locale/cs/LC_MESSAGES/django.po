@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -903,6 +903,75 @@ msgstr "Změna uzavřena"
 msgid "Change cancelled"
 msgstr "Změna zrušena"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Pouze pokud %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "Na papíře: napište zvolenou hodnotu (seznam „%(list)s“)."
+
+msgid "Name as in NetBox"
+msgstr "Název jako v NetBoxu"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Datum (RRRR-MM-DD)"
+
+msgid "Change request"
+msgstr "Žádost o change"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formulář vytvořen %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Strana %(page)s"
+
+msgid "Change request form"
+msgstr "Formulář žádosti o change"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Vyplňte na obrazovce, nebo vytiskněte a vyplňte ručně. Povinné odpovědi jsou"
+" označeny *. Žádost se pak zadá do NetBoxu, který odpovědi zkontroluje."
+
+msgid "Change data"
+msgstr "Údaje change"
+
+msgid "Title"
+msgstr "Název"
+
+msgid "Planned start"
+msgstr "Plánovaný začátek"
+
+msgid "Planned end"
+msgstr "Plánovaný konec"
+
+msgid "Impact analysis"
+msgstr "Analýza dopadu"
+
+msgid "Implementation plan"
+msgstr "Plán implementace"
+
+msgid "Rollback plan"
+msgstr "Plán vrácení zpět"
+
+msgid "Signatures"
+msgstr "Podpisy"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Signature"
+msgstr "Podpis"
+
+msgid "Approver"
+msgstr "Schvalovatel"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -910,17 +979,11 @@ msgstr ""
 "Tento text zřejmě obsahuje přihlašovací údaj: uveďte pouze odkaz na záznam v"
 " trezoru, nikdy samotné tajemství."
 
-msgid "Name"
-msgstr "Název"
-
 msgid "Items"
 msgstr "Položky"
 
 msgid "Code"
 msgstr "Kód"
-
-msgid "Title"
-msgstr "Název"
 
 msgid "Performed by"
 msgstr "Provádí"
@@ -1072,15 +1135,6 @@ msgstr "Vyplnit před ověřením:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Zaznamenáno realizátorem během realizace změny."
 
-msgid "Impact analysis"
-msgstr "Analýza dopadu"
-
-msgid "Implementation plan"
-msgstr "Plán implementace"
-
-msgid "Rollback plan"
-msgstr "Plán vrácení zpět"
-
 msgid "Checklist"
 msgstr "Kontrolní seznam"
 
@@ -1107,9 +1161,6 @@ msgstr "Naposledy aktualizováno"
 
 msgid "Decision"
 msgstr "Rozhodnutí"
-
-msgid "Approver"
-msgstr "Schvalovatel"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1157,15 +1208,15 @@ msgstr "Deník"
 msgid "Entry"
 msgstr "Záznam"
 
-msgid "Signatures"
-msgstr "Podpisy"
-
-msgid "Signature"
-msgstr "Podpis"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Vytištěno %(now)s uživatelem %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Prázdný formulář žádosti k vyplnění na obrazovce nebo ručně"
+
+msgid "Request form (PDF)"
+msgstr "Formulář žádosti (PDF)"
 
 msgid "Title template"
 msgstr "Šablona názvu"

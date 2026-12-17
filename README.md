@@ -64,8 +64,9 @@ executed, and the objects created or modified in it are linked to the change at 
 |----------------|----------------|
 | 4.7.x          | 0.3.x – 0.7.x  |
 
-Python 3.12 or later. No dependencies beyond NetBox; netbox-branching (1.2 or later)
-is optional.
+Python 3.12 or later. Besides NetBox, the plugin needs reportlab (pure Python, installed
+by pip with the plugin) for the PDF request form; netbox-branching (1.2 or later) is
+optional.
 
 ## Installing
 
@@ -323,6 +324,27 @@ who printed it and when.
   change afterwards.
 - **Complete record**: everything, execution data, checklist with evidence, closure
   summary and journal included. For the archive.
+
+### Request form (PDF)
+
+**Request form (PDF)** on a change template page downloads a blank request form as a
+fillable PDF, to fill in on screen (any PDF viewer with forms: browsers, Acrobat Reader,
+Okular…) or to print and fill in by hand, e.g. when the requester cannot reach NetBox.
+It holds:
+
+- the change fields not filled by a question (ticket, urgency, impact, planned dates) plus
+  requester and date;
+- the requester's questions by section, with help text, "only if" conditions and `*` for
+  the required ones: text fields (several lines for long text), radio buttons for a choice,
+  check boxes for multiple choices, a drop-down for lists longer than 15 values (with a note
+  for paper), a grid of fields for table questions (at least 3 rows, `min_rows` if more);
+- the plans, with the template's default texts prefilled, and signature lines for
+  requester and approver.
+
+Executor questions are not included. The form is entered in NetBox afterwards, where the
+answers are checked. Field names are stable, so a filled form can be read by a script:
+`q.<code>` (radio buttons export `o1`, `o2`… in the order of the choices), `q.<code>.<n>`
+for each check box, `q.<code>.<row>.<column>` for table cells and `change.<field>`.
 
 ### Bulk operations
 

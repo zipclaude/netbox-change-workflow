@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Ukrainian\n"
@@ -908,6 +908,76 @@ msgstr "Зміну закрито"
 msgid "Change cancelled"
 msgstr "Зміну скасовано"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Лише якщо %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "На папері: впишіть вибране значення (список «%(list)s»)."
+
+msgid "Name as in NetBox"
+msgstr "Назва як у NetBox"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Дата (РРРР-ММ-ДД)"
+
+msgid "Change request"
+msgstr "Запит на change"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Форму створено %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Сторінка %(page)s"
+
+msgid "Change request form"
+msgstr "Форма запиту на change"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Заповніть на екрані або роздрукуйте й заповніть від руки. Обовʼязкові "
+"відповіді позначено *. Потім запит вносять у NetBox, який перевіряє "
+"відповіді."
+
+msgid "Change data"
+msgstr "Дані change"
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "Planned start"
+msgstr "Запланований початок"
+
+msgid "Planned end"
+msgstr "Заплановане завершення"
+
+msgid "Impact analysis"
+msgstr "Аналіз впливу"
+
+msgid "Implementation plan"
+msgstr "План впровадження"
+
+msgid "Rollback plan"
+msgstr "План відкату"
+
+msgid "Signatures"
+msgstr "Підписи"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Signature"
+msgstr "Підпис"
+
+msgid "Approver"
+msgstr "Затверджувач"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -915,17 +985,11 @@ msgstr ""
 "Схоже, цей текст містить облікові дані: вказуйте лише посилання на запис у "
 "сховищі паролів, але ніколи не сам секрет."
 
-msgid "Name"
-msgstr "Назва"
-
 msgid "Items"
 msgstr "Пункти"
 
 msgid "Code"
 msgstr "Код"
-
-msgid "Title"
-msgstr "Заголовок"
 
 msgid "Performed by"
 msgstr "Виконує"
@@ -1078,15 +1142,6 @@ msgstr "Заповнити до перевірки:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Зафіксовано виконавцем під час виконання зміни."
 
-msgid "Impact analysis"
-msgstr "Аналіз впливу"
-
-msgid "Implementation plan"
-msgstr "План впровадження"
-
-msgid "Rollback plan"
-msgstr "План відкату"
-
 msgid "Checklist"
 msgstr "Чек-лист"
 
@@ -1114,9 +1169,6 @@ msgstr "Останнє оновлення"
 
 msgid "Decision"
 msgstr "Рішення"
-
-msgid "Approver"
-msgstr "Затверджувач"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1165,15 +1217,15 @@ msgstr "Журнал"
 msgid "Entry"
 msgstr "Запис"
 
-msgid "Signatures"
-msgstr "Підписи"
-
-msgid "Signature"
-msgstr "Підпис"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Надруковано %(now)s користувачем %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Порожня форма запиту для заповнення на екрані або від руки"
+
+msgid "Request form (PDF)"
+msgstr "Форма запиту (PDF)"
 
 msgid "Title template"
 msgstr "Шаблон заголовка"

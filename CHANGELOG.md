@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-17
+
+### Added
+
+- Request form as a fillable PDF ("Request form (PDF)" on the change template page): the
+  change fields, the requester's questions by section and the plans (template texts
+  prefilled), with signature lines. Choices are radio buttons or check boxes, visible on
+  paper too; lists longer than 15 values become a drop-down; table questions a grid of
+  fields. Field names are stable (`q.<code>`, `q.<code>.<row>.<column>`, `change.<field>`).
+
+### Changed
+
+- New dependency: reportlab (pure Python, BSD licence), installed by pip with the plugin.
+
 ## [0.7.0] - 2026-12-17
 
 ### Added
@@ -158,7 +172,8 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.1...v0.5.0

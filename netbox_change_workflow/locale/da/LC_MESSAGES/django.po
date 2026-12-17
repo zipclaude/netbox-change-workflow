@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -906,6 +906,76 @@ msgstr "Ændring lukket"
 msgid "Change cancelled"
 msgstr "Ændring annulleret"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Kun hvis %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "På papir: skriv den valgte værdi (liste \"%(list)s\")."
+
+msgid "Name as in NetBox"
+msgstr "Navn som i NetBox"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Dato (ÅÅÅÅ-MM-DD)"
+
+msgid "Change request"
+msgstr "Change-anmodning"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formular genereret %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Side %(page)s"
+
+msgid "Change request form"
+msgstr "Change-anmodningsformular"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Udfyld på skærmen, eller udskriv og udfyld i hånden. Obligatoriske svar er "
+"markeret med *. Anmodningen indtastes derefter i NetBox, som kontrollerer "
+"svarene."
+
+msgid "Change data"
+msgstr "Change-data"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Planned start"
+msgstr "Planlagt start"
+
+msgid "Planned end"
+msgstr "Planlagt afslutning"
+
+msgid "Impact analysis"
+msgstr "Konsekvensanalyse"
+
+msgid "Implementation plan"
+msgstr "Implementeringsplan"
+
+msgid "Rollback plan"
+msgstr "Tilbagerulningsplan"
+
+msgid "Signatures"
+msgstr "Underskrifter"
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Signature"
+msgstr "Underskrift"
+
+msgid "Approver"
+msgstr "Godkender"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -913,17 +983,11 @@ msgstr ""
 "Denne tekst ser ud til at indeholde en adgangsoplysning: skriv kun en "
 "henvisning til posten i adgangskodeboksen, aldrig selve hemmeligheden."
 
-msgid "Name"
-msgstr "Navn"
-
 msgid "Items"
 msgstr "Punkter"
 
 msgid "Code"
 msgstr "Kode"
-
-msgid "Title"
-msgstr "Titel"
 
 msgid "Performed by"
 msgstr "Udføres af"
@@ -1074,15 +1138,6 @@ msgstr "Skal udfyldes før verifikation:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Registreret af udføreren under udførelsen af ændringen."
 
-msgid "Impact analysis"
-msgstr "Konsekvensanalyse"
-
-msgid "Implementation plan"
-msgstr "Implementeringsplan"
-
-msgid "Rollback plan"
-msgstr "Tilbagerulningsplan"
-
 msgid "Checklist"
 msgstr "Tjekliste"
 
@@ -1110,9 +1165,6 @@ msgstr "Senest opdateret"
 
 msgid "Decision"
 msgstr "Beslutning"
-
-msgid "Approver"
-msgstr "Godkender"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1161,15 +1213,15 @@ msgstr "Journal"
 msgid "Entry"
 msgstr "Post"
 
-msgid "Signatures"
-msgstr "Underskrifter"
-
-msgid "Signature"
-msgstr "Underskrift"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Udskrevet %(now)s af %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Tom anmodningsformular til udfyldning på skærmen eller i hånden"
+
+msgid "Request form (PDF)"
+msgstr "Anmodningsformular (PDF)"
 
 msgid "Title template"
 msgstr "Titelskabelon"

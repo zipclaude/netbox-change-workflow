@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -885,22 +885,83 @@ msgstr "变更已关闭"
 msgid "Change cancelled"
 msgstr "变更已取消"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "仅当 %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "纸质填写：请写下所选值（列表“%(list)s”）。"
+
+msgid "Name as in NetBox"
+msgstr "与 NetBox 中的名称一致"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "日期（YYYY-MM-DD）"
+
+msgid "Change request"
+msgstr "变更申请"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "表单生成于 %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "第 %(page)s 页"
+
+msgid "Change request form"
+msgstr "变更申请表"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr "可在屏幕上填写，或打印后手工填写。必填项标有 *。之后将申请录入 NetBox，由其检查答案。"
+
+msgid "Change data"
+msgstr "变更信息"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "Planned start"
+msgstr "计划开始"
+
+msgid "Planned end"
+msgstr "计划结束"
+
+msgid "Impact analysis"
+msgstr "影响分析"
+
+msgid "Implementation plan"
+msgstr "实施计划"
+
+msgid "Rollback plan"
+msgstr "回滚计划"
+
+msgid "Signatures"
+msgstr "签名"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Signature"
+msgstr "签名"
+
+msgid "Approver"
+msgstr "审批人"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
 msgstr "此文本似乎包含凭据：只填写密码库条目的引用，切勿填写密钥本身。"
-
-msgid "Name"
-msgstr "名称"
 
 msgid "Items"
 msgstr "条目"
 
 msgid "Code"
 msgstr "代码"
-
-msgid "Title"
-msgstr "标题"
 
 msgid "Performed by"
 msgstr "执行方"
@@ -1047,15 +1108,6 @@ msgstr "验证前需填写:"
 msgid "Recorded by the executor while executing the change."
 msgstr "由执行人在执行变更期间记录。"
 
-msgid "Impact analysis"
-msgstr "影响分析"
-
-msgid "Implementation plan"
-msgstr "实施计划"
-
-msgid "Rollback plan"
-msgstr "回滚计划"
-
 msgid "Checklist"
 msgstr "检查清单"
 
@@ -1079,9 +1131,6 @@ msgstr "最后更新"
 
 msgid "Decision"
 msgstr "决定"
-
-msgid "Approver"
-msgstr "审批人"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1125,15 +1174,15 @@ msgstr "日志"
 msgid "Entry"
 msgstr "条目"
 
-msgid "Signatures"
-msgstr "签名"
-
-msgid "Signature"
-msgstr "签名"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "由 %(user)s 于 %(now)s 打印"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "可在屏幕上或手工填写的空白申请表"
+
+msgid "Request form (PDF)"
+msgstr "申请表（PDF）"
 
 msgid "Title template"
 msgstr "标题模板"

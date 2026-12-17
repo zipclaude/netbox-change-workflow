@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -888,22 +888,84 @@ msgstr "変更がクローズされました"
 msgid "Change cancelled"
 msgstr "変更がキャンセルされました"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "%(condition)s の場合のみ"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "紙の場合: 選んだ値を記入してください (リスト「%(list)s」)。"
+
+msgid "Name as in NetBox"
+msgstr "NetBox での名前"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "日付 (YYYY-MM-DD)"
+
+msgid "Change request"
+msgstr "チェンジ申請"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "フォーム作成日 %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "%(page)s ページ"
+
+msgid "Change request form"
+msgstr "チェンジ申請書"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"画面で入力するか、印刷して手書きで記入してください。必須の回答には * が付いています。申請はその後 NetBox に入力され、回答が確認されます。"
+
+msgid "Change data"
+msgstr "チェンジの情報"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "Planned start"
+msgstr "開始予定"
+
+msgid "Planned end"
+msgstr "終了予定"
+
+msgid "Impact analysis"
+msgstr "影響分析"
+
+msgid "Implementation plan"
+msgstr "実施計画"
+
+msgid "Rollback plan"
+msgstr "ロールバック計画"
+
+msgid "Signatures"
+msgstr "署名"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Signature"
+msgstr "署名"
+
+msgid "Approver"
+msgstr "承認者"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
 msgstr "このテキストには認証情報が含まれているようです。シークレットそのものではなく、パスワード保管庫のエントリへの参照のみを記入してください。"
-
-msgid "Name"
-msgstr "名前"
 
 msgid "Items"
 msgstr "項目"
 
 msgid "Code"
 msgstr "コード"
-
-msgid "Title"
-msgstr "タイトル"
 
 msgid "Performed by"
 msgstr "実施担当"
@@ -1050,15 +1112,6 @@ msgstr "検証前に記入が必要:"
 msgid "Recorded by the executor while executing the change."
 msgstr "変更の実施中に実施者が記録します。"
 
-msgid "Impact analysis"
-msgstr "影響分析"
-
-msgid "Implementation plan"
-msgstr "実施計画"
-
-msgid "Rollback plan"
-msgstr "ロールバック計画"
-
 msgid "Checklist"
 msgstr "チェックリスト"
 
@@ -1082,9 +1135,6 @@ msgstr "最終更新"
 
 msgid "Decision"
 msgstr "判断"
-
-msgid "Approver"
-msgstr "承認者"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1129,15 +1179,15 @@ msgstr "ジャーナル"
 msgid "Entry"
 msgstr "エントリ"
 
-msgid "Signatures"
-msgstr "署名"
-
-msgid "Signature"
-msgstr "署名"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "%(now)s に %(user)s が印刷"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "画面または手書きで記入する空の申請書"
+
+msgid "Request form (PDF)"
+msgstr "申請書 (PDF)"
 
 msgid "Title template"
 msgstr "タイトルテンプレート"

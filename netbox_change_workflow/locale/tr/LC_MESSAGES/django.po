@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -901,6 +901,75 @@ msgstr "Değişiklik kapatıldı"
 msgid "Change cancelled"
 msgstr "Değişiklik iptal edildi"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Yalnızca %(condition)s ise"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "Kâğıtta: seçilen değeri yazın (\"%(list)s\" listesi)."
+
+msgid "Name as in NetBox"
+msgstr "NetBox'taki ad"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Tarih (YYYY-AA-GG)"
+
+msgid "Change request"
+msgstr "Change talebi"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Form oluşturma tarihi: %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Sayfa %(page)s"
+
+msgid "Change request form"
+msgstr "Change talep formu"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Ekranda doldurun ya da yazdırıp elle doldurun. Zorunlu yanıtlar * ile "
+"işaretlidir. Talep daha sonra yanıtları denetleyen NetBox'a girilir."
+
+msgid "Change data"
+msgstr "Change bilgileri"
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "Planned start"
+msgstr "Planlanan başlangıç"
+
+msgid "Planned end"
+msgstr "Planlanan bitiş"
+
+msgid "Impact analysis"
+msgstr "Etki analizi"
+
+msgid "Implementation plan"
+msgstr "Uygulama planı"
+
+msgid "Rollback plan"
+msgstr "Geri alma planı"
+
+msgid "Signatures"
+msgstr "İmzalar"
+
+msgid "Name"
+msgstr "İsim"
+
+msgid "Signature"
+msgstr "İmza"
+
+msgid "Approver"
+msgstr "Onaylayan"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -908,17 +977,11 @@ msgstr ""
 "Bu metin bir kimlik bilgisi içeriyor gibi görünüyor: yalnızca parola "
 "kasasındaki kayda bir referans yazın, sırrın kendisini asla yazmayın."
 
-msgid "Name"
-msgstr "İsim"
-
 msgid "Items"
 msgstr "Maddeler"
 
 msgid "Code"
 msgstr "Kod"
-
-msgid "Title"
-msgstr "Başlık"
 
 msgid "Performed by"
 msgstr "Gerçekleştiren"
@@ -1070,15 +1133,6 @@ msgstr "Doğrulamadan önce doldurulacak:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Değişikliğin uygulanması sırasında uygulayıcı tarafından kaydedildi."
 
-msgid "Impact analysis"
-msgstr "Etki analizi"
-
-msgid "Implementation plan"
-msgstr "Uygulama planı"
-
-msgid "Rollback plan"
-msgstr "Geri alma planı"
-
 msgid "Checklist"
 msgstr "Kontrol listesi"
 
@@ -1106,9 +1160,6 @@ msgstr "Son güncelleme"
 
 msgid "Decision"
 msgstr "Karar"
-
-msgid "Approver"
-msgstr "Onaylayan"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1156,15 +1207,15 @@ msgstr "Günlük"
 msgid "Entry"
 msgstr "Kayıt"
 
-msgid "Signatures"
-msgstr "İmzalar"
-
-msgid "Signature"
-msgstr "İmza"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Yazdırılma: %(now)s, yazdıran: %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Ekranda ya da elle doldurulacak boş talep formu"
+
+msgid "Request form (PDF)"
+msgstr "Talep formu (PDF)"
 
 msgid "Title template"
 msgstr "Başlık şablonu"

@@ -4,6 +4,13 @@
 {% load render_table from django_tables2 %}
 {% load i18n %}
 
+{% block extra_controls %}
+  <a href="{% url 'plugins:netbox_change_workflow:changetemplate_pdf' pk=object.pk %}" class="btn btn-outline-secondary"
+     target="_blank" rel="noopener" title="{% trans 'Blank request form to fill in on screen or by hand' %}">
+    <i class="mdi mdi-file-pdf-box"></i> {% trans "Request form (PDF)" %}
+  </a>
+{% endblock extra_controls %}
+
 {% block content %}
   <div class="row mb-3">
     <div class="col col-md-6">

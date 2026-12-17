@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-change-workflow"
-version = "0.7.0"
+version = "0.7.1"
 authors = [
   { name = "Flavio Visentin" },
 ]
@@ -13,8 +13,9 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-# No runtime dependencies beyond NetBox itself; netbox-branching is optional.
-dependencies = []
+# Beyond NetBox itself: reportlab for the fillable PDF request form (pure Python, BSD).
+# netbox-branching is optional.
+dependencies = ["reportlab>=4.0"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Framework :: Django",

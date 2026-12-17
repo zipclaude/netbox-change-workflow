@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -889,22 +889,85 @@ msgstr "변경 종료됨"
 msgid "Change cancelled"
 msgstr "변경 취소됨"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "%(condition)s인 경우에만"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "종이에서는 선택한 값을 적으세요(목록 \"%(list)s\")."
+
+msgid "Name as in NetBox"
+msgstr "NetBox에서의 이름"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "날짜(YYYY-MM-DD)"
+
+msgid "Change request"
+msgstr "변경 요청"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "양식 생성일 %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "%(page)s페이지"
+
+msgid "Change request form"
+msgstr "변경 요청서"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"화면에서 입력하거나 인쇄해서 손으로 작성하세요. 필수 답변은 *로 표시되어 있습니다. 요청은 이후 NetBox에 입력되며, 그곳에서 "
+"답변이 검사됩니다."
+
+msgid "Change data"
+msgstr "변경 정보"
+
+msgid "Title"
+msgstr "제목"
+
+msgid "Planned start"
+msgstr "시작 예정"
+
+msgid "Planned end"
+msgstr "종료 예정"
+
+msgid "Impact analysis"
+msgstr "영향 분석"
+
+msgid "Implementation plan"
+msgstr "실행 계획"
+
+msgid "Rollback plan"
+msgstr "롤백 계획"
+
+msgid "Signatures"
+msgstr "서명"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Signature"
+msgstr "서명"
+
+msgid "Approver"
+msgstr "승인자"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
 msgstr "이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정보 자체가 아니라 비밀번호 보관소 항목에 대한 참조만 작성하세요."
-
-msgid "Name"
-msgstr "이름"
 
 msgid "Items"
 msgstr "항목"
 
 msgid "Code"
 msgstr "코드"
-
-msgid "Title"
-msgstr "제목"
 
 msgid "Performed by"
 msgstr "수행자"
@@ -1051,15 +1114,6 @@ msgstr "검증 전에 작성할 항목:"
 msgid "Recorded by the executor while executing the change."
 msgstr "변경을 실행하는 동안 실행자가 기록합니다."
 
-msgid "Impact analysis"
-msgstr "영향 분석"
-
-msgid "Implementation plan"
-msgstr "실행 계획"
-
-msgid "Rollback plan"
-msgstr "롤백 계획"
-
 msgid "Checklist"
 msgstr "체크리스트"
 
@@ -1083,9 +1137,6 @@ msgstr "최종 수정"
 
 msgid "Decision"
 msgstr "결정"
-
-msgid "Approver"
-msgstr "승인자"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1131,15 +1182,15 @@ msgstr "저널"
 msgid "Entry"
 msgstr "항목"
 
-msgid "Signatures"
-msgstr "서명"
-
-msgid "Signature"
-msgstr "서명"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "%(now)s에 %(user)s이(가) 인쇄함"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "화면이나 손으로 작성하는 빈 요청서"
+
+msgid "Request form (PDF)"
+msgstr "요청서(PDF)"
 
 msgid "Title template"
 msgstr "제목 템플릿"

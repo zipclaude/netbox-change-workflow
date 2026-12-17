@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: French\n"
@@ -920,6 +920,76 @@ msgstr "Changement clôturé"
 msgid "Change cancelled"
 msgstr "Changement annulé"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Seulement si %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "Sur papier : écrivez la valeur choisie (liste « %(list)s »)."
+
+msgid "Name as in NetBox"
+msgstr "Nom tel que dans NetBox"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Date (AAAA-MM-JJ)"
+
+msgid "Change request"
+msgstr "Demande de change"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formulaire généré le %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Page %(page)s"
+
+msgid "Change request form"
+msgstr "Formulaire de demande de change"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Remplissez à l'écran, ou imprimez et remplissez à la main. Les réponses "
+"obligatoires sont marquées d'un *. La demande est ensuite saisie dans "
+"NetBox, qui vérifie les réponses."
+
+msgid "Change data"
+msgstr "Données de la change"
+
+msgid "Title"
+msgstr "Titre"
+
+msgid "Planned start"
+msgstr "Début prévu"
+
+msgid "Planned end"
+msgstr "Fin prévue"
+
+msgid "Impact analysis"
+msgstr "Analyse d'impact"
+
+msgid "Implementation plan"
+msgstr "Plan de mise en œuvre"
+
+msgid "Rollback plan"
+msgstr "Plan de retour arrière"
+
+msgid "Signatures"
+msgstr "Signatures"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Signature"
+msgstr "Signature"
+
+msgid "Approver"
+msgstr "Approbateur"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -927,17 +997,11 @@ msgstr ""
 "Ce texte semble contenir des identifiants : indiquez uniquement une "
 "référence à l'entrée du coffre-fort, jamais le secret."
 
-msgid "Name"
-msgstr "Nom"
-
 msgid "Items"
 msgstr "Éléments"
 
 msgid "Code"
 msgstr "Code"
-
-msgid "Title"
-msgstr "Titre"
 
 msgid "Performed by"
 msgstr "Effectué par"
@@ -1090,15 +1154,6 @@ msgstr "À remplir avant la vérification :"
 msgid "Recorded by the executor while executing the change."
 msgstr "Enregistrées par l'exécutant pendant l'exécution du changement."
 
-msgid "Impact analysis"
-msgstr "Analyse d'impact"
-
-msgid "Implementation plan"
-msgstr "Plan de mise en œuvre"
-
-msgid "Rollback plan"
-msgstr "Plan de retour arrière"
-
 msgid "Checklist"
 msgstr "Liste de contrôle"
 
@@ -1126,9 +1181,6 @@ msgstr "Dernière mise à jour"
 
 msgid "Decision"
 msgstr "Décision"
-
-msgid "Approver"
-msgstr "Approbateur"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1177,15 +1229,15 @@ msgstr "Journal"
 msgid "Entry"
 msgstr "Entrée"
 
-msgid "Signatures"
-msgstr "Signatures"
-
-msgid "Signature"
-msgstr "Signature"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Imprimé le %(now)s par %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Formulaire de demande vierge à remplir à l'écran ou à la main"
+
+msgid "Request form (PDF)"
+msgstr "Formulaire de demande (PDF)"
 
 msgid "Title template"
 msgstr "Modèle de titre"

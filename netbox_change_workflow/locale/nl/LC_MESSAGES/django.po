@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 13:55+0000\n"
+"POT-Creation-Date: 2026-12-17 14:07+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -912,6 +912,76 @@ msgstr "Change gesloten"
 msgid "Change cancelled"
 msgstr "Change geannuleerd"
 
+#, python-format
+msgid "Only if %(condition)s"
+msgstr "Alleen als %(condition)s"
+
+#, python-format
+msgid "On paper: write the chosen value (list \"%(list)s\")."
+msgstr "Op papier: schrijf de gekozen waarde (lijst \"%(list)s\")."
+
+msgid "Name as in NetBox"
+msgstr "Naam zoals in NetBox"
+
+msgid "Date (YYYY-MM-DD)"
+msgstr "Datum (JJJJ-MM-DD)"
+
+msgid "Change request"
+msgstr "Change-aanvraag"
+
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formulier gegenereerd op %(date)s"
+
+#, python-format
+msgid "Page %(page)s"
+msgstr "Pagina %(page)s"
+
+msgid "Change request form"
+msgstr "Change-aanvraagformulier"
+
+msgid ""
+"Fill in on screen or print and fill in by hand. Required answers are marked "
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr ""
+"Vul in op het scherm, of druk af en vul met de hand in. Verplichte "
+"antwoorden zijn gemarkeerd met *. De aanvraag wordt daarna in NetBox "
+"ingevoerd, dat de antwoorden controleert."
+
+msgid "Change data"
+msgstr "Change-gegevens"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Planned start"
+msgstr "Gepland begin"
+
+msgid "Planned end"
+msgstr "Gepland einde"
+
+msgid "Impact analysis"
+msgstr "Impactanalyse"
+
+msgid "Implementation plan"
+msgstr "Implementatieplan"
+
+msgid "Rollback plan"
+msgstr "Rollbackplan"
+
+msgid "Signatures"
+msgstr "Handtekeningen"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Signature"
+msgstr "Handtekening"
+
+msgid "Approver"
+msgstr "Goedkeurder"
+
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
 " vault entry, never the secret."
@@ -919,17 +989,11 @@ msgstr ""
 "Deze tekst lijkt een inloggegeven te bevatten: noteer alleen een verwijzing "
 "naar het item in de wachtwoordkluis, nooit het geheim zelf."
 
-msgid "Name"
-msgstr "Naam"
-
 msgid "Items"
 msgstr "Items"
 
 msgid "Code"
 msgstr "Code"
-
-msgid "Title"
-msgstr "Titel"
 
 msgid "Performed by"
 msgstr "Uitgevoerd door"
@@ -1081,15 +1145,6 @@ msgstr "In te vullen vóór de verificatie:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Vastgelegd door de uitvoerder tijdens de uitvoering van de change."
 
-msgid "Impact analysis"
-msgstr "Impactanalyse"
-
-msgid "Implementation plan"
-msgstr "Implementatieplan"
-
-msgid "Rollback plan"
-msgstr "Rollbackplan"
-
 msgid "Checklist"
 msgstr "Checklist"
 
@@ -1118,9 +1173,6 @@ msgstr "Laatst bijgewerkt"
 
 msgid "Decision"
 msgstr "Besluit"
-
-msgid "Approver"
-msgstr "Goedkeurder"
 
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
@@ -1169,15 +1221,15 @@ msgstr "Journaal"
 msgid "Entry"
 msgstr "Journaalpost"
 
-msgid "Signatures"
-msgstr "Handtekeningen"
-
-msgid "Signature"
-msgstr "Handtekening"
-
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
 msgstr "Afgedrukt op %(now)s door %(user)s"
+
+msgid "Blank request form to fill in on screen or by hand"
+msgstr "Leeg aanvraagformulier om op het scherm of met de hand in te vullen"
+
+msgid "Request form (PDF)"
+msgstr "Aanvraagformulier (PDF)"
 
 msgid "Title template"
 msgstr "Titelsjabloon"
