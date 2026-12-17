@@ -159,6 +159,28 @@
           </div>
         </div>
       {% endif %}
+      {% if resources %}
+        <div class="card">
+          <h2 class="card-header">{% trans "Resources of the VM" %}</h2>
+          <div class="card-body small">
+            <div><strong>{{ resources.vm.display }}</strong></div>
+            <div class="text-muted">{% trans "At the request" %}: {{ resources.before }}</div>
+            <div class="text-muted">{% trans "Now in NetBox" %}: {{ resources_now }}</div>
+            <ul class="mb-0 mt-2">{% for line in resources.lines %}<li>{{ line }}</li>{% empty %}<li>{% trans "No change requested." %}</li>{% endfor %}</ul>
+            {% if resources_problem %}
+              <div class="text-muted mt-2">{{ resources_problem }}</div>
+            {% else %}
+              <form method="post" action="{% url 'plugins:netbox_change_workflow:change_resources' pk=object.pk %}" class="mt-2">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-primary">
+                  <i class="mdi mdi-server-plus"></i> {% trans "Apply in the branch" %}
+                </button>
+                <div class="text-muted mt-1">{% trans "Applying again changes nothing; check the branch before merging it." %}</div>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
       <div class="card">
         <h2 class="card-header">{% trans "Approvals" %}</h2>
         <table class="table table-hover">

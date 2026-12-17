@@ -13,6 +13,10 @@ Grammar (one clause; codes are question codes):
 
 The Italian keywords "vuoto" / "non vuoto" are accepted as well.
 An unanswered (or hidden) question makes "=" and "≠" false and "empty" true.
+
+A column of a table question is referenced as CODE.column (e.g. "E1.action"):
+"=" holds when some row has the value, "≠" when no row has it (also when the
+table is empty or hidden), "not empty" when some row fills the column.
 Text that does not follow the grammar (e.g. "no service users") is not
 evaluated: such items stay manual.
 """
@@ -37,9 +41,16 @@ def is_evaluable(condition):
     return parse(condition) is not None
 
 
+def split_code(code):
+    """("E1", "action") for a table column reference, ("E1", None) otherwise."""
+    base, _sep, column = code.partition('.')
+    return base, column or None
+
+
 def referenced_code(condition):
+    """Code of the question the condition depends on (the table, for a column reference)."""
     parsed = parse(condition)
-    return parsed[0] if parsed else None
+    return split_code(parsed[0])[0] if parsed else None
 
 
 def _values(answer):
@@ -58,7 +69,15 @@ def evaluate(condition, answers):
     if parsed is None:
         return None
     code, op, value = parsed
-    values = _values(answers.get(code))
+    base, column = split_code(code)
+    if column is not None:
+        rows = answers.get(base)
+        rows = rows if isinstance(rows, list) else []
+        values = [str(r.get(column)).strip() for r in rows if isinstance(r, dict) and r.get(column) not in (None, '')]
+        if op == '!=':
+            return value not in values
+    else:
+        values = _values(answers.get(code))
     if op == 'empty':
         return not values
     if op == 'not_empty':

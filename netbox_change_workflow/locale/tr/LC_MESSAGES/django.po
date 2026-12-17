@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -16,6 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "disk yok"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "Bir tablo için \"columns\" listesi gerekir."
 
@@ -23,8 +34,21 @@ msgid "Every column needs a unique \"name\"."
 msgstr "Her sütunun benzersiz bir \"name\" değeri olmalıdır."
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "Sütun {name}: tür text, integer veya select olmalıdır."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "Sütun {name}: tür text, integer, select veya disk olmalıdır."
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr ""
+"Sütun {name}: disk sütunu için \"source\", yani bir sanal makine sorusunun "
+"kodu gerekir."
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr ""
+"Sütun {name}: \"{key}\" diğer sütunları değer listeleriyle eşlemelidir."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -60,6 +84,18 @@ msgstr "{row}: \"{column}\" bir kimlik bilgisine benziyor."
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "En az ilk satırı doldurun ({label})."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: \"{column}\" boş bırakılmalıdır."
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "Şu an: {resources}."
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} diğer yanıtlarla eşleşmiyor ({filter})."
 
 msgid "Answers must be an object {code: value}."
 msgstr "Yanıtlar {code: value} biçiminde bir nesne olmalıdır."
@@ -238,6 +274,9 @@ msgstr "Önek"
 msgid "User"
 msgstr "Kullanıcı"
 
+msgid "Virtual machine"
+msgstr "Sanal makine"
+
 msgid "Table (repeated rows)"
 msgstr "Tablo (tekrarlanan satırlar)"
 
@@ -249,6 +288,30 @@ msgstr "Etki"
 
 msgid "Disks of the VM (table)"
 msgstr "VM diskleri (tablo)"
+
+msgid "VM to modify"
+msgstr "Değiştirilecek VM"
+
+msgid "vCPUs of the VM"
+msgstr "VM vCPU'ları"
+
+msgid "Memory of the VM (GB)"
+msgstr "VM belleği (GB)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "VM disk değişiklikleri (tablo)"
+
+msgid "Add"
+msgstr "Ekle"
+
+msgid "Extend"
+msgstr "Genişlet"
+
+msgid "Shrink"
+msgstr "Küçült"
+
+msgid "Remove"
+msgstr "Kaldır"
 
 msgid "Change template"
 msgstr "Değişiklik şablonu"
@@ -315,9 +378,6 @@ msgstr "Değişiklik alanı"
 
 msgid "Required"
 msgstr "Zorunlu"
-
-msgid "Virtual machine"
-msgstr "Sanal makine"
 
 msgid "Device"
 msgstr "Cihaz"
@@ -617,6 +677,25 @@ msgstr "seçenek listesi değeri"
 msgid "choice list items"
 msgstr "seçenek listesi değerleri"
 
+msgid "The disks of the VM come from a table question."
+msgstr "VM diskleri bir tablo sorusundan gelir."
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "Değiştirilecek VM bir sanal makine sorusundan gelir."
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU ve bellek bir sayı sorusundan gelir."
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"Disk değişiklikleri tablosu bir \"action\" sütunu ve değerlerini add, "
+"extend, shrink veya remove ile eşleyen \"actions\" gerektirir."
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "Disk değişiklikleri tablosu \"disk\" ve \"gb\" sütunlarını gerektirir."
+
 msgid "section"
 msgstr "bölüm"
 
@@ -639,6 +718,16 @@ msgstr "seçenekler"
 
 msgid "One value per line, when no choice list is used"
 msgstr "Seçenek listesi kullanılmadığında her satıra bir değer"
+
+msgid "object filter"
+msgstr "nesne filtresi"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"NetBox nesneleri için: yalnızca başka bir sorunun yanıtıyla eşleşenler, ör. "
+"\"tenant_id=A2\" (birden çok ise virgülle ayrılır)"
 
 msgid "table definition"
 msgstr "tablo tanımı"
@@ -688,11 +777,17 @@ msgstr "şablon sorusu"
 msgid "template questions"
 msgstr "şablon soruları"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "Harf, rakam ve \"_\"; bir harfle başlamalı (ör. \"B3\")."
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "Yalnızca NetBox nesnesi soruları filtrelenebilir."
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "\"alan=KOD\" kullanın, ör. \"tenant_id=A2\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Bir seçim için seçenek listesi veya satır içi seçenekler gerekir."
-
-msgid "The disks of the VM come from a table question."
-msgstr "VM diskleri bir tablo sorusundan gelir."
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -709,9 +804,6 @@ msgstr "Talep eden sorusu bir uygulayıcı sorusuna bağlı olamaz."
 
 msgid "Changes"
 msgstr "Değişiklikler"
-
-msgid "Add"
-msgstr "Ekle"
 
 msgid "Linked objects"
 msgstr "Bağlı nesneler"
@@ -857,6 +949,26 @@ msgstr "Diskleri dalda oluştur"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "Zaten mevcut olan diskler (aynı isimli) değiştirilmez."
+
+msgid "Resources of the VM"
+msgstr "VM kaynakları"
+
+msgid "At the request"
+msgstr "Talep anında"
+
+msgid "Now in NetBox"
+msgstr "Şu an NetBox'ta"
+
+msgid "No change requested."
+msgstr "Değişiklik istenmedi."
+
+msgid "Apply in the branch"
+msgstr "Dalda uygula"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr ""
+"Yeniden uygulamak hiçbir şeyi değiştirmez; birleştirmeden önce dalı kontrol "
+"edin."
 
 msgid "Approvals"
 msgstr "Onaylar"
@@ -1041,6 +1153,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "\"{name}\" şablonu içe aktarıldı."
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "talep anında: {resources}"
+
 msgid "Other answers"
 msgstr "Diğer yanıtlar"
 
@@ -1064,6 +1180,13 @@ msgstr "Son durumdaki bir değişikliğin nesnelerinin bağlantısı kaldırıla
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "Oluşturulan diskler: {created}; zaten mevcut: {skipped}."
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "Dalda uygulandı: {done}."
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr "Uygulanacak bir şey yok: dal istenen kaynaklara zaten sahip."
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Diskler, değişiklik uygulanırken bir uygulayıcı tarafından oluşturulabilir."
@@ -1086,6 +1209,132 @@ msgstr "Bu VM için sanal disk oluşturma yetkiniz yok."
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr "Talepten \"{branch}\" dalında {vm} için oluşturulan diskler: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "VM'de zaten {count} vCPU var."
+
+msgid "At least one vCPU."
+msgstr "En az bir vCPU."
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "VM'de zaten {gb} GB bellek var."
+
+msgid "At least 1 GB of memory."
+msgstr "En az 1 GB bellek."
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: bilinmeyen işlem \"{value}\"."
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: yeni diskin mevcut bir diski olmaz."
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: yeni diskin boyutu zorunludur."
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: diski seçin."
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: VM'de \"{disk}\" diski yok."
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: \"{disk}\" birden fazla satırda var."
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: kaldırılan diskin yeni boyutu olmaz."
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: yeni boyut zorunludur."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} GB, mevcut {now} GB'tan büyük değil."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} GB, mevcut {now} GB'tan küçük değil."
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "Bellek: {before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "Yeni disk: {gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "{disk} kaldır ({now} GB)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr ""
+"Kaynaklar, değişiklik yürütülürken bir uygulayıcı tarafından uygulanabilir."
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr ""
+"Değişikliğin hazır bir dala ihtiyacı var: kaynaklar onun içinde değiştirilir."
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "{object} öğesini değiştirme izniniz yok."
+
+msgid "The request does not name a virtual machine."
+msgstr "Talep bir sanal makine belirtmiyor."
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "Bellek: {gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "\"{branch}\" dalında {vm} için kaynaklar uygulandı: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} eklendi ({gb} GB)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} kaldırıldı"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "VM'nin dalda \"{disk}\" diski yok."
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "VM artık yok."
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "netbox-branching kurulu değil: VM'yi elle değiştirin."
 
 msgid "My changes"
 msgstr "Değişikliklerim"

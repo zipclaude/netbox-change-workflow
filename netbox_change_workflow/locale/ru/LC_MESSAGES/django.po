@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Russian\n"
@@ -18,6 +18,17 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "нет дисков"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "Для таблицы нужен список \"columns\"."
 
@@ -25,8 +36,21 @@ msgid "Every column needs a unique \"name\"."
 msgstr "У каждого столбца должно быть уникальное \"name\"."
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "Столбец {name}: тип должен быть text, integer или select."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "Столбец {name}: тип должен быть text, integer, select или disk."
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr ""
+"Столбец {name}: для столбца disk нужен «source» — код вопроса о виртуальной "
+"машине."
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr ""
+"Столбец {name}: «{key}» должен сопоставлять другим столбцам списки значений."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -62,6 +86,18 @@ msgstr "{row}: «{column}» похоже на учётные данные."
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "Заполните хотя бы первую строку ({label})."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: поле «{column}» должно остаться пустым."
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "Сейчас: {resources}."
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} не соответствует другим ответам ({filter})."
 
 msgid "Answers must be an object {code: value}."
 msgstr "Ответы должны быть объектом {code: value}."
@@ -240,6 +276,9 @@ msgstr "Префикс"
 msgid "User"
 msgstr "Пользователь"
 
+msgid "Virtual machine"
+msgstr "Виртуальная машина"
+
 msgid "Table (repeated rows)"
 msgstr "Таблица (повторяющиеся строки)"
 
@@ -251,6 +290,30 @@ msgstr "Влияние"
 
 msgid "Disks of the VM (table)"
 msgstr "Диски ВМ (таблица)"
+
+msgid "VM to modify"
+msgstr "Изменяемая ВМ"
+
+msgid "vCPUs of the VM"
+msgstr "vCPU ВМ"
+
+msgid "Memory of the VM (GB)"
+msgstr "Память ВМ (ГБ)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "Изменения дисков ВМ (таблица)"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Extend"
+msgstr "Увеличить"
+
+msgid "Shrink"
+msgstr "Уменьшить"
+
+msgid "Remove"
+msgstr "Удалить"
 
 msgid "Change template"
 msgstr "Шаблон изменения"
@@ -317,9 +380,6 @@ msgstr "Поле изменения"
 
 msgid "Required"
 msgstr "Обязательно"
-
-msgid "Virtual machine"
-msgstr "Виртуальная машина"
 
 msgid "Device"
 msgstr "Устройство"
@@ -621,6 +681,25 @@ msgstr "значение списка"
 msgid "choice list items"
 msgstr "значения списков"
 
+msgid "The disks of the VM come from a table question."
+msgstr "Диски ВМ берутся из вопроса типа «таблица»."
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "Изменяемая ВМ берётся из вопроса о виртуальной машине."
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU и память берутся из числового вопроса."
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"Таблице изменений дисков нужен столбец «action» и «actions», сопоставляющий "
+"его значения с add, extend, shrink или remove."
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "Таблице изменений дисков нужны столбцы «disk» и «gb»."
+
 msgid "section"
 msgstr "раздел"
 
@@ -642,6 +721,16 @@ msgstr "варианты"
 
 msgid "One value per line, when no choice list is used"
 msgstr "По одному значению в строке, если список значений не используется"
+
+msgid "object filter"
+msgstr "фильтр объектов"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"Для объектов NetBox: только соответствующие ответу на другой вопрос, напр. "
+"«tenant_id=A2» (несколько — через запятую)"
 
 msgid "table definition"
 msgstr "определение таблицы"
@@ -691,11 +780,17 @@ msgstr "вопрос шаблона"
 msgid "template questions"
 msgstr "вопросы шаблонов"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "Буквы, цифры и «_», начиная с буквы (напр. «B3»)."
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "Фильтровать можно только вопросы об объектах NetBox."
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "Используйте «поле=КОД», напр. «tenant_id=A2»."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Для выбора нужен список значений или варианты, заданные на месте."
-
-msgid "The disks of the VM come from a table question."
-msgstr "Диски ВМ берутся из вопроса типа «таблица»."
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -712,9 +807,6 @@ msgstr "Вопрос заявителя не может зависеть от в
 
 msgid "Changes"
 msgstr "Изменения"
-
-msgid "Add"
-msgstr "Добавить"
 
 msgid "Linked objects"
 msgstr "Связанные объекты"
@@ -862,6 +954,24 @@ msgstr "Создать диски в ветке"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "Уже существующие диски (с тем же именем) не затрагиваются."
+
+msgid "Resources of the VM"
+msgstr "Ресурсы ВМ"
+
+msgid "At the request"
+msgstr "На момент запроса"
+
+msgid "Now in NetBox"
+msgstr "Сейчас в NetBox"
+
+msgid "No change requested."
+msgstr "Изменения не запрошены."
+
+msgid "Apply in the branch"
+msgstr "Применить в ветке"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr "Повторное применение ничего не меняет; проверьте ветку перед слиянием."
 
 msgid "Approvals"
 msgstr "Утверждения"
@@ -1045,6 +1155,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "Шаблон «{name}» импортирован."
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "на момент запроса: {resources}"
+
 msgid "Other answers"
 msgstr "Другие ответы"
 
@@ -1068,6 +1182,13 @@ msgstr "Объекты изменения в конечном статусе н�
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "Создано дисков: {created}; уже существовало: {skipped}."
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "Применено в ветке: {done}."
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr "Нечего применять: в ветке уже есть запрошенные ресурсы."
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Диски может создавать исполнитель, пока изменение выполняется."
 
@@ -1087,6 +1208,130 @@ msgstr "У вас нет прав на создание виртуальных �
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr "Диски созданы по запросу в ветке «{branch}» для {vm}: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "У ВМ уже {count} vCPU."
+
+msgid "At least one vCPU."
+msgstr "Не менее одного vCPU."
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "У ВМ уже {gb} ГБ памяти."
+
+msgid "At least 1 GB of memory."
+msgstr "Не менее 1 ГБ памяти."
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: неизвестная операция «{value}»."
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: у нового диска нет существующего диска."
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: размер нового диска обязателен."
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: выберите диск."
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: у ВМ нет диска «{disk}»."
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: «{disk}» встречается в нескольких строках."
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: у удаляемого диска нет нового размера."
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: новый размер обязателен."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} ГБ не больше текущих {now} ГБ."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} ГБ не меньше текущих {now} ГБ."
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "Память: {before} → {after} ГБ"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "Новый диск: {gb} ГБ"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "Удалить {disk} ({now} ГБ)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} ГБ"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr "Ресурсы применяет исполнитель во время выполнения изменения."
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "Изменению нужна готовая ветка: ресурсы изменяются в ней."
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "У вас нет прав на изменение {object}."
+
+msgid "The request does not name a virtual machine."
+msgstr "В запросе не указана виртуальная машина."
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "Память: {gb} ГБ"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "Ресурсы применены в ветке «{branch}» к {vm}: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} добавлен ({gb} ГБ)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} удалён"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "У ВМ нет диска «{disk}» в ветке."
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} ГБ"
+
+msgid "The VM no longer exists."
+msgstr "ВМ больше не существует."
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "netbox-branching не установлен: измените ВМ вручную."
 
 msgid "My changes"
 msgstr "Мои изменения"

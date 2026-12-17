@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -17,6 +17,17 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "žádné disky"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "Tabulka potřebuje seznam \"columns\"."
 
@@ -24,8 +35,20 @@ msgid "Every column needs a unique \"name\"."
 msgstr "Každý sloupec potřebuje jedinečné \"name\"."
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "Sloupec {name}: typ musí být text, integer nebo select."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "Sloupec {name}: typ musí být text, integer, select nebo disk."
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr ""
+"Sloupec {name}: sloupec disk vyžaduje „source“, kód otázky typu virtuální "
+"stroj."
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr "Sloupec {name}: „{key}“ musí přiřadit jiným sloupcům seznamy hodnot."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -61,6 +84,18 @@ msgstr "{row}: „{column}“ vypadá jako přihlašovací údaj."
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "Vyplňte alespoň první řádek ({label})."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: „{column}“ musí zůstat prázdné."
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "Nyní: {resources}."
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} neodpovídá ostatním odpovědím ({filter})."
 
 msgid "Answers must be an object {code: value}."
 msgstr "Odpovědi musí být objekt {code: value}."
@@ -239,6 +274,9 @@ msgstr "Předpona"
 msgid "User"
 msgstr "Uživatel"
 
+msgid "Virtual machine"
+msgstr "Virtuální stroj"
+
 msgid "Table (repeated rows)"
 msgstr "Tabulka (opakované řádky)"
 
@@ -250,6 +288,30 @@ msgstr "Dopad"
 
 msgid "Disks of the VM (table)"
 msgstr "Disky VM (tabulka)"
+
+msgid "VM to modify"
+msgstr "VM ke změně"
+
+msgid "vCPUs of the VM"
+msgstr "vCPU VM"
+
+msgid "Memory of the VM (GB)"
+msgstr "Paměť VM (GB)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "Změny disků VM (tabulka)"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Extend"
+msgstr "Zvětšit"
+
+msgid "Shrink"
+msgstr "Zmenšit"
+
+msgid "Remove"
+msgstr "Odebrat"
 
 msgid "Change template"
 msgstr "Šablona změny"
@@ -316,9 +378,6 @@ msgstr "Pole změny"
 
 msgid "Required"
 msgstr "Povinné"
-
-msgid "Virtual machine"
-msgstr "Virtuální stroj"
 
 msgid "Device"
 msgstr "Zařízení"
@@ -620,6 +679,25 @@ msgstr "položka seznamu voleb"
 msgid "choice list items"
 msgstr "položky seznamu voleb"
 
+msgid "The disks of the VM come from a table question."
+msgstr "Disky VM pocházejí z otázky typu tabulka."
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "VM ke změně pochází z otázky typu virtuální stroj."
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU a paměť pocházejí z číselné otázky."
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"Tabulka změn disků vyžaduje sloupec „action“ a „actions“, které přiřadí jeho "
+"hodnoty k add, extend, shrink nebo remove."
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "Tabulka změn disků vyžaduje sloupce „disk“ a „gb“."
+
 msgid "section"
 msgstr "sekce"
 
@@ -642,6 +720,16 @@ msgstr "volby"
 
 msgid "One value per line, when no choice list is used"
 msgstr "Jedna hodnota na řádek, pokud se nepoužívá seznam voleb"
+
+msgid "object filter"
+msgstr "filtr objektů"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"Pro objekty NetBoxu: jen ty, které odpovídají odpovědi na jinou otázku, "
+"např. „tenant_id=A2“ (více oddělených čárkami)"
 
 msgid "table definition"
 msgstr "definice tabulky"
@@ -691,11 +779,17 @@ msgstr "otázka šablony"
 msgid "template questions"
 msgstr "otázky šablony"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "Písmena, číslice a „_“, začínající písmenem (např. „B3“)."
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "Filtrovat lze jen otázky na objekty NetBoxu."
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "Použijte „pole=KÓD“, např. „tenant_id=A2“."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Výběr potřebuje seznam voleb nebo přímo zadané volby."
-
-msgid "The disks of the VM come from a table question."
-msgstr "Disky VM pocházejí z otázky typu tabulka."
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -712,9 +806,6 @@ msgstr "Otázka žadatele nemůže záviset na otázce realizátora."
 
 msgid "Changes"
 msgstr "Změny"
-
-msgid "Add"
-msgstr "Přidat"
 
 msgid "Linked objects"
 msgstr "Připojené objekty"
@@ -862,6 +953,24 @@ msgstr "Vytvořit disky ve větvi"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "Již existující disky (se stejným názvem) zůstanou nedotčeny."
+
+msgid "Resources of the VM"
+msgstr "Prostředky VM"
+
+msgid "At the request"
+msgstr "Při žádosti"
+
+msgid "Now in NetBox"
+msgstr "Nyní v NetBoxu"
+
+msgid "No change requested."
+msgstr "Žádná změna nebyla požadována."
+
+msgid "Apply in the branch"
+msgstr "Použít ve větvi"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr "Opakované použití nic nezmění; před sloučením větev zkontrolujte."
 
 msgid "Approvals"
 msgstr "Schválení"
@@ -1043,6 +1152,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "Šablona „{name}“ byla importována."
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "při žádosti: {resources}"
+
 msgid "Other answers"
 msgstr "Ostatní odpovědi"
 
@@ -1066,6 +1179,13 @@ msgstr "Objekty změny v konečném stavu nelze odpojit."
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "Vytvořené disky: {created}; již existující: {skipped}."
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "Použito ve větvi: {done}."
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr "Není co použít: větev už má požadované prostředky."
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Disky může vytvořit realizátor během realizace změny."
 
@@ -1085,6 +1205,130 @@ msgstr "Nemáte oprávnění vytvářet virtuální disky pro tento VM."
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr "Disky vytvořené z požadavku ve větvi „{branch}“ pro {vm}: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "VM už má {count} vCPU."
+
+msgid "At least one vCPU."
+msgstr "Alespoň jedna vCPU."
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "VM už má {gb} GB paměti."
+
+msgid "At least 1 GB of memory."
+msgstr "Alespoň 1 GB paměti."
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: neznámá operace „{value}“."
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: nový disk nemá existující disk."
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: velikost nového disku je povinná."
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: vyberte disk."
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: VM nemá disk „{disk}“."
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: „{disk}“ je ve více řádcích."
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: odebraný disk nemá novou velikost."
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: nová velikost je povinná."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} GB není více než současných {now} GB."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} GB není méně než současných {now} GB."
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "Paměť: {before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "Nový disk: {gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "Odebrat {disk} ({now} GB)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr "Prostředky může použít realizátor, když se změna provádí."
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "Změna potřebuje připravenou větev: prostředky se mění v ní."
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "Nemáte oprávnění měnit {object}."
+
+msgid "The request does not name a virtual machine."
+msgstr "Žádost neuvádí virtuální stroj."
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "Paměť: {gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "Prostředky použity ve větvi „{branch}“ na {vm}: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} přidán ({gb} GB)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} odebrán"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "VM nemá ve větvi disk „{disk}“."
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "VM již neexistuje."
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "netbox-branching není nainstalován: změňte VM ručně."
 
 msgid "My changes"
 msgstr "Moje změny"

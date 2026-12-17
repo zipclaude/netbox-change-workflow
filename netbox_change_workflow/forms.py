@@ -29,7 +29,7 @@ from utilities.forms.utils import get_field_value
 from utilities.forms.widgets import BulkEditNullBooleanSelect, DateTimePicker
 from virtualization.models import Cluster, VirtualMachine
 
-from . import answers, secret_filter
+from . import answers, secret_filter, vm_resources
 from .answers import TENANT_CONTEXT
 from .choices import (
     ChangeObjectRoleChoices,
@@ -99,6 +99,11 @@ class QuestionFieldsMixin:
 
     def _raw(self, question, stored):
         name = answers.field_name(question)
+        if question.type == QuestionTypeChoices.TABLE:
+            source = self.data if self.is_bound else self.initial
+            if rows := answers.rows_from(source, self.add_prefix(name) if self.is_bound else name):
+                return rows
+            return None if self.is_bound else stored.get(question.code)
         if self.is_bound:
             if question.type == QuestionTypeChoices.MULTISELECT:
                 return self.data.getlist(self.add_prefix(name)) if hasattr(self.data, 'getlist') else \
@@ -116,10 +121,11 @@ class QuestionFieldsMixin:
         # The other side's answers are fixed here: their stored values drive the conditions.
         raw = {q.code: self._raw(q, stored) if q.filled_by == filled_by else stored.get(q.code) for q in questions}
         controls = answers.controlling_codes(questions)
+        self.raw_answers = raw
         sections = {}
         for q in answers.visible(questions, raw, filled_by):
             name = answers.field_name(q)
-            field = answers.build_field(q, stored.get(q.code))
+            field = answers.build_field(q, stored.get(q.code), raw)
             if q.code in controls:
                 field.widget.attrs.update(HTMX_RERENDER)
             self.fields[name] = field
@@ -140,6 +146,10 @@ class QuestionFieldsMixin:
             name = answers.field_name(q)
             if name not in self.cleaned_data:
                 continue  # invalid: the field already carries the error
+            if q.type in QuestionTypeChoices.OBJECT_TYPES and (
+                    error := answers.object_filter_error(q, self.cleaned_data[name], self.raw_answers)):
+                self.add_error(name, error)
+                continue
             value = answers.serialize(q, self.cleaned_data[name])
             if isinstance(value, str):
                 try:
@@ -149,7 +159,13 @@ class QuestionFieldsMixin:
                     continue
             if value is not None:
                 result[q.code] = value
-        return {**answers.other_answers(self.change_template, self.instance.answers, self.filled_by), **result}
+        result = {**answers.other_answers(self.change_template, self.instance.answers, self.filled_by), **result}
+        if not self.errors:
+            for code, messages in vm_resources.request_errors(self.change_template, result).items():
+                name = answers.FIELD_PREFIX + code
+                for message in messages:
+                    self.add_error(name if name in self.fields else None, message)
+        return result
 
 
 class ChangeForm(QuestionFieldsMixin, NetBoxModelForm):
@@ -255,7 +271,9 @@ class ChangeForm(QuestionFieldsMixin, NetBoxModelForm):
         if self.answers is not None:
             self.instance.answers = self.answers
             answers.apply_targets(self.instance, self.answers)
-        return super().save(*args, **kwargs)
+        instance = super().save(*args, **kwargs)
+        answers.link_answered_objects(instance)
+        return instance
 
 
 class ExecutionDataForm(QuestionFieldsMixin, forms.ModelForm):
@@ -457,14 +475,14 @@ class TemplateQuestionForm(NetBoxModelForm):
 
     fieldsets = (
         FieldSet('template', 'section', 'code', 'label', 'help_text', 'filled_by', 'position', name=_('Question')),
-        FieldSet('type', 'choice_list', 'choices', 'table', 'required', 'default', 'condition', 'target', 'tags',
-                 name=_('Answer')),
+        FieldSet('type', 'choice_list', 'choices', 'object_filter', 'table', 'required', 'default', 'condition',
+                 'target', 'tags', name=_('Answer')),
     )
 
     class Meta:
         model = TemplateQuestion
         fields = ('template', 'section', 'code', 'label', 'help_text', 'filled_by', 'position', 'type', 'choice_list',
-                  'choices', 'table', 'required', 'default', 'condition', 'target', 'tags')
+                  'choices', 'object_filter', 'table', 'required', 'default', 'condition', 'target', 'tags')
 
 
 #
@@ -568,7 +586,7 @@ class TemplateQuestionImportForm(PositionImportMixin, NetBoxModelImportForm):
     class Meta:
         model = TemplateQuestion
         fields = ('template', 'position', 'section', 'code', 'label', 'help_text', 'filled_by', 'type', 'choice_list',
-                  'choices', 'table', 'required', 'default', 'condition', 'target', 'tags')
+                  'choices', 'object_filter', 'table', 'required', 'default', 'condition', 'target', 'tags')
 
     def clean_filled_by(self):
         return self.cleaned_data.get('filled_by') or QuestionFilledByChoices.REQUESTER

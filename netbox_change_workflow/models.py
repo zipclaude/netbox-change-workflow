@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Flavio Visentin
 
+import re
+
 from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.exceptions import ValidationError
@@ -510,6 +512,43 @@ class ChoiceListItem(NetBoxModel):
         return self.choice_list.get_absolute_url()
 
 
+CODE_RE = re.compile(r'[A-Za-z]\w*')
+_FILTER_RE = re.compile(r'^\s*(?P<field>[a-z][a-z0-9_]*)\s*=\s*(?P<code>[A-Za-z]\w*)\s*$')
+
+
+def parse_object_filter(text):
+    """[(lookup, question code)] from "tenant_id=A2, site_id=B1"; None if not understood."""
+    pairs = []
+    for part in (text or '').split(','):
+        m = _FILTER_RE.match(part)
+        if m is None:
+            return None
+        pairs.append((m['field'], m['code']))
+    return pairs
+
+
+def target_error(target, type_, table):
+    """Why a question of this type cannot fill the target (None when it can)."""
+    T, Q = QuestionTargetChoices, QuestionTypeChoices
+    if target in (T.VIRTUAL_DISKS, T.DISK_CHANGES) and type_ != Q.TABLE:
+        return _('The disks of the VM come from a table question.')
+    if target == T.VIRTUAL_MACHINE and type_ != Q.VIRTUAL_MACHINE:
+        return _('The VM to modify comes from a virtual machine question.')
+    if target in (T.VCPUS, T.MEMORY_GB) and type_ != Q.INTEGER:
+        return _('vCPUs and memory come from a number question.')
+    if target == T.DISK_CHANGES:
+        from .choices import DiskActionChoices
+        columns = {c.get('name'): c for c in (table or {}).get('columns', []) if isinstance(c, dict)}
+        actions = (table or {}).get('actions')
+        if 'action' not in columns or not isinstance(actions, dict) or not actions or \
+                not set(actions.values()) <= set(DiskActionChoices.values()):
+            return _('A disk changes table needs an "action" column and "actions" mapping its values to '
+                     'add, extend, shrink or remove.')
+        if 'disk' not in columns or 'gb' not in columns:
+            return _('A disk changes table needs the columns "disk" and "gb".')
+    return None
+
+
 class TemplateQuestion(NetBoxModel):
     """A question of the request form of a change template."""
     template = models.ForeignKey(
@@ -534,6 +573,11 @@ class TemplateQuestion(NetBoxModel):
     )
     choices = models.TextField(verbose_name=_('choices'), blank=True,
                                help_text=_('One value per line, when no choice list is used'))
+    object_filter = models.CharField(
+        verbose_name=_('object filter'), max_length=200, blank=True,
+        help_text=_('For NetBox objects: only those matching the answer to another question, e.g. "tenant_id=A2" '
+                    '(several separated by commas)'),
+    )
     table = models.JSONField(
         verbose_name=_('table definition'), default=dict, blank=True,
         help_text=_('For "table" questions: {"columns": [{"name", "label", "type": text|integer|select, "list" or '
@@ -570,10 +614,17 @@ class TemplateQuestion(NetBoxModel):
     def clean(self):
         super().clean()
         from .conditions import is_evaluable
+        if self.code and not CODE_RE.fullmatch(self.code):
+            raise ValidationError({'code': _('Letters, digits and "_", starting with a letter (e.g. "B3").')})
+        if self.object_filter:
+            if self.type not in QuestionTypeChoices.OBJECT_TYPES:
+                raise ValidationError({'object_filter': _('Only NetBox object questions can be filtered.')})
+            if parse_object_filter(self.object_filter) is None:
+                raise ValidationError({'object_filter': _('Use "field=CODE", e.g. "tenant_id=A2".')})
+        if error := target_error(self.target, self.type, self.table):
+            raise ValidationError({'target': error})
         if self.type in QuestionTypeChoices.CHOICE_TYPES and not (self.choice_list_id or self.choices.strip()):
             raise ValidationError({'choices': _('A selection needs a choice list or inline choices.')})
-        if self.target == QuestionTargetChoices.VIRTUAL_DISKS and self.type != QuestionTypeChoices.TABLE:
-            raise ValidationError({'target': _('The disks of the VM come from a table question.')})
         if self.type == QuestionTypeChoices.TABLE:
             from .answers import table_definition_errors
             if errors := table_definition_errors(self.table):

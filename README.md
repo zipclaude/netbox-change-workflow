@@ -15,7 +15,9 @@ executed, and the objects created or modified in it are linked to the change at 
   default impact analysis, implementation and rollback plans, and a title template.
 - **Request form**: per-template questions grouped in sections (text, number, date,
   selection from a choice list, NetBox objects such as tenant, site, cluster, VLAN,
-  prefix and user, and tables with repeated rows), with "shown only if" conditions.
+  prefix, user and virtual machine, and tables with repeated rows), with "shown only
+  if" conditions. Object selectors can be filtered by another answer (e.g. the VMs of
+  the chosen tenant).
   The form re-renders through NetBox's own HTMX mechanism: no custom JavaScript.
 - **Execution data**: questions answered by the executor while executing (the
   products and options chosen, the platform, the licences used…), with the same
@@ -41,6 +43,9 @@ executed, and the objects created or modified in it are linked to the change at 
 - **Dashboard widget** "My changes": to approve, assigned to me, to verify, stalled.
 - **VM disks from the request**: a disk table in the request creates the virtual
   disks of the VM inside the change's branch.
+- **Resources of an existing VM**: a request picks a VM and asks for vCPUs, memory
+  and disk changes (add, extend, shrink, remove); it is checked against the VM, and
+  an executor applies it inside the change's branch.
 - **REST and GraphQL APIs** for changes, checklists, approvals, linked objects, templates, questions
   and choice lists; workflow transitions through the REST API.
 - Translated into all the languages shipped with NetBox.
@@ -155,6 +160,20 @@ not applicable automatically:
 An unanswered or hidden question makes `=` and `≠` false. Conditions outside this
 grammar are kept as text and the item stays manual.
 
+A column of a table question is referenced as `CODE.column`: `E1.action = Remove`
+holds when some row has that value, `E1.action ≠ Remove` when no row has it (also
+when the table is empty or hidden), `E1.disk not empty` when some row fills the
+column. Question codes are letters, digits and `_`.
+
+Table columns are `text`, `integer`, `select` (with `choices` or a `list`) or `disk`
+(the disks of the VM answered in the question named by `source`). A column can be
+`required_when` or must stay empty (`empty_when`) depending on other columns of the
+row, e.g. `"required_when": {"action": ["Extend", "Shrink"]}`.
+
+An object question can have an **object filter**, `field=CODE` pairs separated by
+commas: `tenant_id=A2` offers only the objects of the tenant answered in A2 (the
+selector reads the other field directly, and the server checks it again).
+
 Answers are stored in the change, validated by the API as well, and can fill change
 fields (tenant, ticket, urgency, impact) and the title (`title_template`, with `{A1}`
 or `{A1|short}`). They can be changed until the change is approved.
@@ -198,6 +217,40 @@ being the system disk. Columns, by name: `gb` (size in GB), `type`, `connection`
 (those created in the change's branch come first) and the disks are created inside
 the branch as "Hard disk 1…N", with the custom fields of `virtual_disk_fields` (select
 values are matched by label). Existing disks are left untouched.
+
+### Resources of an existing VM
+
+A template changes the resources of a VM with questions marked by their target:
+
+| Target                 | Question type   | Meaning                                         |
+|------------------------|-----------------|-------------------------------------------------|
+| `virtual_machine`      | virtual machine | the VM to modify                                |
+| `vcpus`                | number          | vCPUs after the change (total)                  |
+| `memory_gb`            | number          | memory after the change, in GB (total)          |
+| `virtual_disk_changes` | table           | one row per disk operation                      |
+
+The disk table has the columns `action`, `disk` (a `disk` column whose `source` is the
+VM question) and `gb` (size after the change), plus optionally `type`, `connection`,
+`mount` and `description` as for new VMs; `"actions"` maps the labels of the action
+column to `add`, `extend`, `shrink` and `remove`. See `examples/vm-resources.json`.
+
+- When the VM is chosen, the form shows its current resources and offers its disks;
+  the answer keeps them ("at the request"), so approver and verifier see the starting
+  point even after the VM changed.
+- The request is refused when it asks for what the VM already has, extends a disk to
+  a smaller size, shrinks it to a larger one, names a disk twice or a disk the VM
+  does not have.
+- The VM is linked to the change as *involved* from the request on, and becomes
+  *modified* when the branch is merged.
+- While the change is executing, the **Resources of the VM** panel shows before and
+  after and an executor can **Apply in the branch**: vCPUs and memory are set, disks
+  resized or deleted, new disks created as the next "Hard disk N" with the custom
+  fields of `virtual_disk_fields`. NetBox object permissions apply. Applying again
+  changes nothing (disks added in the branch are counted), so the branch can be
+  reviewed and fixed by hand before the merge.
+
+GB are converted with NetBox's `RAM_BASE_UNIT` and `DISK_BASE_UNIT` (1000 by default;
+set 1024 if memory and disk sizes come from a hypervisor in MiB).
 
 ### Bulk operations
 

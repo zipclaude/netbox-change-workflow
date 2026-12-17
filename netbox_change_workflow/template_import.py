@@ -8,6 +8,7 @@ management/commands/import_change_template.py.
 """
 import json
 
+from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from .branching import main_schema
@@ -26,7 +27,7 @@ TEMPLATE_FIELDS = ('change_type', 'description', 'title_template', 'default_impa
 ITEM_FIELDS = ('phase', 'title', 'instructions', 'performer', 'evidence_required', 'evidence_hint',
                'evidence_validator', 'na_when')
 QUESTION_FIELDS = ('section', 'label', 'help_text', 'filled_by', 'type', 'required', 'default', 'condition', 'target',
-                   'table')
+                   'table', 'object_filter')
 
 
 class TemplateImportError(Exception):
@@ -42,6 +43,7 @@ class TemplateImporter:
 
     def __init__(self):
         self.messages = []
+        self.current = ''  # what is being saved, for error messages
 
     def info(self, text):
         self.messages.append(('info', text))
@@ -74,6 +76,11 @@ class TemplateImporter:
         except DryRun:
             self.warning('Dry run: nothing saved.')
             return None
+        except ValidationError as exc:
+            # a field the model refuses (too long, wrong target for the type...): nothing saved
+            details = '; '.join(f'{field}: {" ".join(msgs)}' for field, msgs in exc.message_dict.items()) \
+                if hasattr(exc, 'error_dict') else ' '.join(exc.messages)
+            raise TemplateImportError(f'{self.current}: {details}' if self.current else details)
         return template
 
     def validate(self, spec):
@@ -120,6 +127,7 @@ class TemplateImporter:
     def apply(self, spec, prune):
         template = ChangeTemplate.objects.filter(name=spec['name']).first()
         created = template is None
+        self.current = f'Template "{spec["name"]}"'
         if created:
             template = ChangeTemplate(name=spec['name'])
         else:
@@ -139,6 +147,7 @@ class TemplateImporter:
         for position, data in enumerate(spec.get('items', []), start=1):
             values = {f: data.get(f, ChecklistTemplateItem._meta.get_field(f).get_default()) for f in ITEM_FIELDS}
             values['position'] = position * 10
+            self.current = f'Item {data["code"]}'
             item = existing.pop(data['code'], None)
             if item is None:
                 item = ChecklistTemplateItem(template=template, code=data['code'], **values)
@@ -166,6 +175,7 @@ class TemplateImporter:
 
     def apply_lists(self, lists):
         for data in lists:
+            self.current = f'List "{data["name"]}"'
             choice_list, created = ChoiceList.objects.get_or_create(name=data['name'])
             if data.get('description', '') != choice_list.description:
                 choice_list.snapshot()
@@ -205,6 +215,7 @@ class TemplateImporter:
             values['position'] = position * 10
             values['choice_list'] = ChoiceList.objects.get(name=data['list']) if data.get('list') else None
             values['choices'] = '\n'.join(data.get('choices', []))
+            self.current = f'Question {data["code"]}'
             question = existing.pop(data['code'], None)
             if question is None:
                 question = TemplateQuestion(template=template, code=data['code'], **values)

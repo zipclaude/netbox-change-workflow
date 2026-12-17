@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -16,6 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "无磁盘"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "表格需要一个“columns”列表。"
 
@@ -23,8 +34,18 @@ msgid "Every column needs a unique \"name\"."
 msgstr "每一列都需要一个唯一的“name”。"
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "列 {name}：类型必须是 text、integer 或 select。"
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "列 {name}：类型必须为 text、integer、select 或 disk。"
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr "列 {name}：disk 列需要 “source”，即虚拟机问题的代码。"
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr "列 {name}：“{key}”必须将其他列映射到值列表。"
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -60,6 +81,18 @@ msgstr "{row}：“{column}”似乎包含凭据。"
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "请至少填写第一行（{label}）。"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}：“{column}”必须留空。"
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "当前：{resources}。"
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} 与其他回答不匹配（{filter}）。"
 
 msgid "Answers must be an object {code: value}."
 msgstr "答案必须是一个对象 {code: value}。"
@@ -236,6 +269,9 @@ msgstr "IP前缀"
 msgid "User"
 msgstr "用户"
 
+msgid "Virtual machine"
+msgstr "虚拟机"
+
 msgid "Table (repeated rows)"
 msgstr "表格（重复行）"
 
@@ -247,6 +283,30 @@ msgstr "影响程度"
 
 msgid "Disks of the VM (table)"
 msgstr "虚拟机磁盘（表格）"
+
+msgid "VM to modify"
+msgstr "要修改的虚拟机"
+
+msgid "vCPUs of the VM"
+msgstr "虚拟机 vCPU"
+
+msgid "Memory of the VM (GB)"
+msgstr "虚拟机内存（GB）"
+
+msgid "Disk changes of the VM (table)"
+msgstr "虚拟机磁盘变更（表格）"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Extend"
+msgstr "扩容"
+
+msgid "Shrink"
+msgstr "缩容"
+
+msgid "Remove"
+msgstr "移除"
 
 msgid "Change template"
 msgstr "变更模板"
@@ -313,9 +373,6 @@ msgstr "变更字段"
 
 msgid "Required"
 msgstr "必填"
-
-msgid "Virtual machine"
-msgstr "虚拟机"
 
 msgid "Device"
 msgstr "设备"
@@ -614,6 +671,25 @@ msgstr "选项列表条目"
 msgid "choice list items"
 msgstr "选项列表条目"
 
+msgid "The disks of the VM come from a table question."
+msgstr "虚拟机的磁盘来自表格类问题。"
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "要修改的虚拟机来自虚拟机类型的问题。"
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU 和内存来自数字类型的问题。"
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"磁盘变更表需要 “action” 列，以及将其值映射到 add、extend、shrink 或 remove "
+"的 “actions”。"
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "磁盘变更表需要 “disk” 和 “gb” 列。"
+
 msgid "section"
 msgstr "部分"
 
@@ -635,6 +711,16 @@ msgstr "选项"
 
 msgid "One value per line, when no choice list is used"
 msgstr "未使用选项列表时，每行一个值"
+
+msgid "object filter"
+msgstr "对象筛选"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"用于 NetBox 对象：仅限与另一个问题的回答匹配的对象，例如 “tenant_id=A2”（多个"
+"用逗号分隔）"
 
 msgid "table definition"
 msgstr "表格定义"
@@ -682,11 +768,17 @@ msgstr "模板问题"
 msgid "template questions"
 msgstr "模板问题"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "字母、数字和 “_”，以字母开头（例如 “B3”）。"
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "只有 NetBox 对象类型的问题可以筛选。"
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "请使用 “字段=代码”，例如 “tenant_id=A2”。"
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "单选题需要选项列表或内联选项。"
-
-msgid "The disks of the VM come from a table question."
-msgstr "虚拟机的磁盘来自表格类问题。"
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -703,9 +795,6 @@ msgstr "申请人问题不能依赖执行人问题。"
 
 msgid "Changes"
 msgstr "变更"
-
-msgid "Add"
-msgstr "添加"
 
 msgid "Linked objects"
 msgstr "关联的对象"
@@ -848,6 +937,24 @@ msgstr "在分支中创建磁盘"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "已存在的磁盘（同名）保持不变。"
+
+msgid "Resources of the VM"
+msgstr "虚拟机资源"
+
+msgid "At the request"
+msgstr "申请时"
+
+msgid "Now in NetBox"
+msgstr "NetBox 当前"
+
+msgid "No change requested."
+msgstr "未请求任何更改。"
+
+msgid "Apply in the branch"
+msgstr "在分支中应用"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr "再次应用不会有任何变化；合并前请检查分支。"
 
 msgid "Approvals"
 msgstr "审批"
@@ -1023,6 +1130,10 @@ msgstr "导入模板需要对模板、其条目和问题、选项列表及其值
 msgid "Template \"{name}\" imported."
 msgstr "已导入模板“{name}”。"
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "申请时：{resources}"
+
 msgid "Other answers"
 msgstr "其他答案"
 
@@ -1044,6 +1155,13 @@ msgstr "无法取消关联处于最终状态的变更的对象。"
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "已创建磁盘：{created}；已存在：{skipped}。"
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "已在分支中应用：{done}。"
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr "无需应用：分支已具有所请求的资源。"
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr "磁盘可由执行人在变更执行期间创建。"
 
@@ -1063,6 +1181,130 @@ msgstr "你无权为此虚拟机创建虚拟磁盘。"
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr "在分支“{branch}”中根据申请为 {vm} 创建的磁盘：{disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "虚拟机已有 {count} 个 vCPU。"
+
+msgid "At least one vCPU."
+msgstr "至少一个 vCPU。"
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "虚拟机已有 {gb} GB 内存。"
+
+msgid "At least 1 GB of memory."
+msgstr "至少 1 GB 内存。"
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}：未知操作 “{value}”。"
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}：新磁盘没有现有磁盘。"
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}：新磁盘的大小为必填项。"
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}：请选择磁盘。"
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}：虚拟机没有磁盘 “{disk}”。"
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}：“{disk}” 出现在多行中。"
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}：移除的磁盘没有新大小。"
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}：新大小为必填项。"
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}：{gb} GB 不大于当前的 {now} GB。"
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}：{gb} GB 不小于当前的 {now} GB。"
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU：{before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "内存：{before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "新磁盘：{gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "移除 {disk}（{now} GB）"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}：{now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr "资源可由执行人在变更执行期间应用。"
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "变更需要一个就绪的分支：资源在其中修改。"
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "您无权修改 {object}。"
+
+msgid "The request does not name a virtual machine."
+msgstr "申请未指定虚拟机。"
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU：{count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "内存：{gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "已在分支 “{branch}” 中对 {vm} 应用资源：{done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "已添加 {disk}（{gb} GB）"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "已移除 {disk}"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "分支中的虚拟机没有磁盘 “{disk}”。"
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}：{gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "虚拟机已不存在。"
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "未安装 netbox-branching：请手动修改虚拟机。"
 
 msgid "My changes"
 msgstr "我的变更"

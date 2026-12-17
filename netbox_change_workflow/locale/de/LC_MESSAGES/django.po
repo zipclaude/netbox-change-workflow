@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: German\n"
@@ -16,6 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "keine Festplatten"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "Eine Tabelle benötigt eine Liste von „columns“."
 
@@ -23,8 +34,20 @@ msgid "Every column needs a unique \"name\"."
 msgstr "Jede Spalte benötigt einen eindeutigen „name“."
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "Spalte {name}: Der Typ muss text, integer oder select sein."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "Spalte {name}: Der Typ muss text, integer, select oder disk sein."
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr ""
+"Spalte {name}: Eine disk-Spalte benötigt „source“, den Code einer Frage vom "
+"Typ virtuelle Maschine."
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr "Spalte {name}: „{key}“ muss anderen Spalten Wertelisten zuordnen."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -60,6 +83,18 @@ msgstr "{row}: „{column}“ scheint Zugangsdaten zu enthalten."
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "Füllen Sie mindestens die erste Zeile aus ({label})."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: „{column}“ muss leer bleiben."
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "Aktuell: {resources}."
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} passt nicht zu den anderen Antworten ({filter})."
 
 msgid "Answers must be an object {code: value}."
 msgstr "Die Antworten müssen ein Objekt {Code: Wert} sein."
@@ -238,6 +273,9 @@ msgstr "Prefix"
 msgid "User"
 msgstr "Benutzer"
 
+msgid "Virtual machine"
+msgstr "Virtuelle Maschine"
+
 msgid "Table (repeated rows)"
 msgstr "Tabelle (wiederholte Zeilen)"
 
@@ -249,6 +287,30 @@ msgstr "Auswirkung"
 
 msgid "Disks of the VM (table)"
 msgstr "Festplatten der VM (Tabelle)"
+
+msgid "VM to modify"
+msgstr "Zu ändernde VM"
+
+msgid "vCPUs of the VM"
+msgstr "vCPUs der VM"
+
+msgid "Memory of the VM (GB)"
+msgstr "Arbeitsspeicher der VM (GB)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "Festplattenänderungen der VM (Tabelle)"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Extend"
+msgstr "Vergrößern"
+
+msgid "Shrink"
+msgstr "Verkleinern"
+
+msgid "Remove"
+msgstr "Entfernen"
 
 msgid "Change template"
 msgstr "Change-Vorlage"
@@ -315,9 +377,6 @@ msgstr "Change-Feld"
 
 msgid "Required"
 msgstr "Erforderlich"
-
-msgid "Virtual machine"
-msgstr "Virtuelle Maschine"
 
 msgid "Device"
 msgstr "Gerät"
@@ -620,6 +679,26 @@ msgstr "Auswahllisteneintrag"
 msgid "choice list items"
 msgstr "Auswahllisteneinträge"
 
+msgid "The disks of the VM come from a table question."
+msgstr "Die Festplatten der VM stammen aus einer Tabellenfrage."
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "Die zu ändernde VM stammt aus einer Frage vom Typ virtuelle Maschine."
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPUs und Arbeitsspeicher stammen aus einer Zahlenfrage."
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"Eine Tabelle für Festplattenänderungen benötigt eine Spalte „action“ und "
+"„actions“, das ihre Werte add, extend, shrink oder remove zuordnet."
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr ""
+"Eine Tabelle für Festplattenänderungen benötigt die Spalten „disk“ und „gb“."
+
 msgid "section"
 msgstr "Abschnitt"
 
@@ -643,6 +722,16 @@ msgstr "Auswahlmöglichkeiten"
 
 msgid "One value per line, when no choice list is used"
 msgstr "Ein Wert pro Zeile, wenn keine Auswahlliste verwendet wird"
+
+msgid "object filter"
+msgstr "Objektfilter"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"Für NetBox-Objekte: nur die, die zur Antwort auf eine andere Frage passen, "
+"z. B. „tenant_id=A2“ (mehrere durch Kommas getrennt)"
 
 msgid "table definition"
 msgstr "Tabellendefinition"
@@ -692,13 +781,20 @@ msgstr "Vorlagenfrage"
 msgid "template questions"
 msgstr "Vorlagenfragen"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr ""
+"Buchstaben, Ziffern und „_“, beginnend mit einem Buchstaben (z. B. „B3“)."
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "Nur Fragen zu NetBox-Objekten können gefiltert werden."
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "Verwenden Sie „feld=CODE“, z. B. „tenant_id=A2“."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr ""
 "Eine Auswahl benötigt eine Auswahlliste oder direkt angegebene "
 "Auswahlmöglichkeiten."
-
-msgid "The disks of the VM come from a table question."
-msgstr "Die Festplatten der VM stammen aus einer Tabellenfrage."
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -717,9 +813,6 @@ msgstr ""
 
 msgid "Changes"
 msgstr "Changes"
-
-msgid "Add"
-msgstr "Hinzufügen"
 
 msgid "Linked objects"
 msgstr "Verknüpfte Objekte"
@@ -866,6 +959,26 @@ msgstr "Festplatten im Branch erstellen"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "Bereits vorhandene Festplatten (gleicher Name) bleiben unverändert."
+
+msgid "Resources of the VM"
+msgstr "Ressourcen der VM"
+
+msgid "At the request"
+msgstr "Bei der Anforderung"
+
+msgid "Now in NetBox"
+msgstr "Aktuell in NetBox"
+
+msgid "No change requested."
+msgstr "Keine Änderung angefordert."
+
+msgid "Apply in the branch"
+msgstr "Im Branch anwenden"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr ""
+"Erneutes Anwenden ändert nichts; prüfen Sie den Branch vor dem "
+"Zusammenführen."
 
 msgid "Approvals"
 msgstr "Genehmigungen"
@@ -1051,6 +1164,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "Vorlage „{name}“ importiert."
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "bei der Anforderung: {resources}"
+
 msgid "Other answers"
 msgstr "Weitere Antworten"
 
@@ -1073,6 +1190,14 @@ msgstr "Objekte eines Change in einem Endstatus können nicht entknüpft werden.
 #, python-brace-format
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "Festplatten erstellt: {created}; bereits vorhanden: {skipped}."
+
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "Im Branch angewendet: {done}."
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr ""
+"Nichts anzuwenden: Der Branch hat bereits die angeforderten Ressourcen."
 
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr ""
@@ -1099,6 +1224,134 @@ msgstr ""
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr ""
 "Festplatten aus dem Antrag im Branch „{branch}“ für {vm} erstellt: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "Die VM hat bereits {count} vCPU."
+
+msgid "At least one vCPU."
+msgstr "Mindestens eine vCPU."
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "Die VM hat bereits {gb} GB Arbeitsspeicher."
+
+msgid "At least 1 GB of memory."
+msgstr "Mindestens 1 GB Arbeitsspeicher."
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: unbekannter Vorgang „{value}“."
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: Eine neue Festplatte hat keine vorhandene Festplatte."
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: Die Größe der neuen Festplatte ist erforderlich."
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: Wählen Sie die Festplatte."
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: Die VM hat keine Festplatte „{disk}“."
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: „{disk}“ kommt in mehreren Zeilen vor."
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: Eine entfernte Festplatte hat keine neue Größe."
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: Die neue Größe ist erforderlich."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} GB ist nicht größer als die aktuellen {now} GB."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} GB ist nicht kleiner als die aktuellen {now} GB."
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "Arbeitsspeicher: {before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "Neue Festplatte: {gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "{disk} entfernen ({now} GB)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr ""
+"Die Ressourcen kann ein Ausführender anwenden, während der Change ausgeführt "
+"wird."
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr ""
+"Der Change benötigt einen bereiten Branch: Die Ressourcen werden darin "
+"geändert."
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "Sie dürfen {object} nicht ändern."
+
+msgid "The request does not name a virtual machine."
+msgstr "Die Anforderung nennt keine virtuelle Maschine."
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "Arbeitsspeicher: {gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "Ressourcen im Branch „{branch}“ auf {vm} angewendet: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} hinzugefügt ({gb} GB)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} entfernt"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "Die VM hat im Branch keine Festplatte „{disk}“."
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "Die VM existiert nicht mehr."
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "netbox-branching ist nicht installiert: Ändern Sie die VM von Hand."
 
 msgid "My changes"
 msgstr "Meine Changes"

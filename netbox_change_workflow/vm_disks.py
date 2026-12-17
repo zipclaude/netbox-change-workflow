@@ -20,6 +20,7 @@ from netbox.plugins import get_plugin_config
 from virtualization.models import VirtualDisk, VirtualMachine
 
 from . import branching
+from .answers import disk_base
 from .choices import ChangeStatusChoices as S
 from .choices import QuestionTargetChoices
 
@@ -105,7 +106,7 @@ def create_disks(change, user, vm_pk):
                 data[cfs['connection'].name] = v
             if cfs['usage'] and row.get('mount'):
                 data[cfs['usage'].name] = str(row['mount'])
-            disk = VirtualDisk(virtual_machine=vm, name=name, size=int(row.get('gb') or 0) * 1000,
+            disk = VirtualDisk(virtual_machine=vm, name=name, size=int(row.get('gb') or 0) * disk_base(),
                                description=str(row.get('description') or '')[:200], custom_field_data=data)
             disk.full_clean()
             disk.save()

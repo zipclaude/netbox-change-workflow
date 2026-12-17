@@ -6,6 +6,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17
+
+### Added
+
+- **Virtual machine questions**, with the current vCPUs, memory and disks shown in the form
+  and kept with the answer.
+- **Object filter** on object questions (`tenant_id=A2`): the selector offers only the objects
+  matching another answer, and the server checks it. Available in the question form, CSV
+  import, REST API and template file (`"object_filter"`).
+- **Resources of an existing VM**: question targets `virtual_machine`, `vcpus`, `memory_gb` and
+  `virtual_disk_changes`; the request is checked against the VM; a "Resources of the VM" panel
+  on the change page with **Apply in the branch** (repeatable); the VM is linked to the change
+  from the request on and becomes *modified* at merge.
+- Table questions: `disk` columns (the disks of the VM answered in another question) and
+  per-row rules `required_when` / `empty_when`.
+- Conditions on table columns: `E1.action = Remove` (some row), `E1.action ≠ Remove` (no row).
+- Translations of the new texts in all 16 languages.
+
+### Changed
+
+- Question codes are letters, digits and `_` (a dot now refers to a table column).
+- Template import reports a field the model refuses (too long, wrong target…) with the item
+  or question concerned, instead of a traceback.
+
+### Fixed
+
+- Disks created from the request use NetBox's `DISK_BASE_UNIT` instead of a fixed 1000.
+
+### Upgrading
+
+- Run `manage.py migrate` (migration `0006`: new field `object_filter`, empty for existing
+  questions).
+
 ## [0.4.1] - 2026-12-15
 
 ### Added

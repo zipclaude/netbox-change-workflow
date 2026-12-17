@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -16,6 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "ディスクなし"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "テーブルには「columns」のリストが必要です。"
 
@@ -23,9 +34,19 @@ msgid "Every column needs a unique \"name\"."
 msgstr "各列には一意の「name」が必要です。"
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "列 {name}: 型は text、integer、select、disk のいずれかです。"
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
-"列 {name}: タイプは text、integer、select のいずれかである必要があります。"
+"列 {name}: disk 列には「source」(仮想マシンの質問のコード) が必要です。"
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr "列 {name}: 「{key}」は他の列を値のリストに対応付ける必要があります。"
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -61,6 +82,18 @@ msgstr "{row}: 「{column}」に認証情報が含まれているようです。
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "少なくとも最初の行 ({label}) を入力してください。"
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: 「{column}」は空にしてください。"
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "現在: {resources}。"
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} は他の回答と一致しません ({filter})。"
 
 msgid "Answers must be an object {code: value}."
 msgstr "回答はオブジェクト {code: value} である必要があります。"
@@ -239,6 +272,9 @@ msgstr "プレフィックス"
 msgid "User"
 msgstr "ユーザ"
 
+msgid "Virtual machine"
+msgstr "仮想マシン"
+
 msgid "Table (repeated rows)"
 msgstr "テーブル (繰り返し行)"
 
@@ -250,6 +286,30 @@ msgstr "影響度"
 
 msgid "Disks of the VM (table)"
 msgstr "VM のディスク (テーブル)"
+
+msgid "VM to modify"
+msgstr "変更する VM"
+
+msgid "vCPUs of the VM"
+msgstr "VM の vCPU"
+
+msgid "Memory of the VM (GB)"
+msgstr "VM のメモリ (GB)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "VM のディスク変更 (表)"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Extend"
+msgstr "拡張"
+
+msgid "Shrink"
+msgstr "縮小"
+
+msgid "Remove"
+msgstr "削除"
 
 msgid "Change template"
 msgstr "変更テンプレート"
@@ -316,9 +376,6 @@ msgstr "変更フィールド"
 
 msgid "Required"
 msgstr "必須"
-
-msgid "Virtual machine"
-msgstr "仮想マシン"
 
 msgid "Device"
 msgstr "デバイス"
@@ -617,6 +674,25 @@ msgstr "選択肢リスト項目"
 msgid "choice list items"
 msgstr "選択肢リスト項目"
 
+msgid "The disks of the VM come from a table question."
+msgstr "VM のディスクはテーブル型の質問から取得されます。"
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "変更する VM は仮想マシンの質問から取得します。"
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU とメモリは数値の質問から取得します。"
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"ディスク変更の表には「action」列と、その値を add、extend、shrink、remove に対"
+"応付ける「actions」が必要です。"
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "ディスク変更の表には「disk」列と「gb」列が必要です。"
+
 msgid "section"
 msgstr "セクション"
 
@@ -638,6 +714,16 @@ msgstr "選択肢"
 
 msgid "One value per line, when no choice list is used"
 msgstr "選択肢リストを使用しない場合、1 行に 1 つの値"
+
+msgid "object filter"
+msgstr "オブジェクトフィルター"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"NetBox オブジェクト用: 別の質問の回答に一致するものだけ。例: 「tenant_id=A2」"
+"(複数はカンマ区切り)"
 
 msgid "table definition"
 msgstr "テーブル定義"
@@ -685,11 +771,17 @@ msgstr "テンプレート質問"
 msgid "template questions"
 msgstr "テンプレート質問"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "英字、数字、「_」で、英字で始めてください (例: 「B3」)。"
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "フィルターできるのは NetBox オブジェクトの質問だけです。"
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "「フィールド=コード」の形式で指定してください (例: 「tenant_id=A2」)。"
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "選択には選択肢リストまたはインラインの選択肢が必要です。"
-
-msgid "The disks of the VM come from a table question."
-msgstr "VM のディスクはテーブル型の質問から取得されます。"
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -706,9 +798,6 @@ msgstr "申請者の質問を実施者の質問に依存させることはでき
 
 msgid "Changes"
 msgstr "変更"
-
-msgid "Add"
-msgstr "追加"
 
 msgid "Linked objects"
 msgstr "リンクされたオブジェクト"
@@ -854,6 +943,25 @@ msgstr "ブランチにディスクを作成"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "既に存在するディスク (同じ名前) は変更されません。"
+
+msgid "Resources of the VM"
+msgstr "VM のリソース"
+
+msgid "At the request"
+msgstr "申請時"
+
+msgid "Now in NetBox"
+msgstr "現在の NetBox"
+
+msgid "No change requested."
+msgstr "変更の依頼はありません。"
+
+msgid "Apply in the branch"
+msgstr "ブランチに適用"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr ""
+"再度適用しても何も変わりません。マージする前にブランチを確認してください。"
 
 msgid "Approvals"
 msgstr "承認"
@@ -1037,6 +1145,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "テンプレート「{name}」をインポートしました。"
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "申請時: {resources}"
+
 msgid "Other answers"
 msgstr "その他の回答"
 
@@ -1058,6 +1170,14 @@ msgstr "最終状態の変更のオブジェクトはリンク解除できませ
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "作成したディスク: {created}、既存: {skipped}。"
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "ブランチに適用しました: {done}。"
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr ""
+"適用するものはありません。ブランチには既に依頼されたリソースがあります。"
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr "ディスクは、変更の実施中に実施者が作成できます。"
 
@@ -1078,6 +1198,131 @@ msgstr "この VM の仮想ディスクを作成する権限がありません�
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr "ブランチ「{branch}」で申請から {vm} のディスクを作成しました: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "VM には既に {count} vCPU があります。"
+
+msgid "At least one vCPU."
+msgstr "vCPU は 1 以上です。"
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "VM には既に {gb} GB のメモリがあります。"
+
+msgid "At least 1 GB of memory."
+msgstr "メモリは 1 GB 以上です。"
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: 不明な操作「{value}」です。"
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: 新しいディスクには既存のディスクを指定しません。"
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: 新しいディスクのサイズは必須です。"
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: ディスクを選択してください。"
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: VM にディスク「{disk}」はありません。"
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: 「{disk}」が複数の行にあります。"
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: 削除するディスクに新しいサイズはありません。"
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: 新しいサイズは必須です。"
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} GB は現在の {now} GB より大きくありません。"
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} GB は現在の {now} GB より小さくありません。"
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "メモリ: {before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "新しいディスク: {gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "{disk} を削除 ({now} GB)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr "リソースは、変更の実施中に実施者が適用できます。"
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "変更には準備済みのブランチが必要です。リソースはその中で変更されます。"
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "{object} を変更する権限がありません。"
+
+msgid "The request does not name a virtual machine."
+msgstr "申請に仮想マシンが指定されていません。"
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "メモリ: {gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "ブランチ「{branch}」で {vm} にリソースを適用しました: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} を追加 ({gb} GB)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} を削除"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "ブランチの VM にディスク「{disk}」はありません。"
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "VM はもう存在しません。"
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr ""
+"netbox-branching がインストールされていません。VM を手動で変更してください。"
 
 msgid "My changes"
 msgstr "自分の変更"

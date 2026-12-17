@@ -117,6 +117,16 @@ class ChangeSerializer(NetBoxModelSerializer):
             raise serializers.ValidationError({'title': 'A title is required.'})
         return super().validate(data)
 
+    def create(self, validated_data):
+        instance = super().create(validated_data)
+        answer_logic.link_answered_objects(instance)
+        return instance
+
+    def update(self, instance, validated_data):
+        instance = super().update(instance, validated_data)
+        answer_logic.link_answered_objects(instance)
+        return instance
+
 
 class ChecklistItemSerializer(NetBoxModelSerializer):
     change = ChangeSerializer(nested=True, read_only=True)
@@ -221,6 +231,6 @@ class TemplateQuestionSerializer(NetBoxModelSerializer):
     class Meta:
         model = TemplateQuestion
         fields = ('id', 'url', 'display', 'template', 'section', 'code', 'label', 'help_text', 'filled_by', 'type',
-                  'choice_list', 'choices', 'table', 'required', 'default', 'condition', 'target', 'position', 'tags', 'custom_fields',
+                  'choice_list', 'choices', 'object_filter', 'table', 'required', 'default', 'condition', 'target', 'position', 'tags', 'custom_fields',
                   'created', 'last_updated')
         brief_fields = ('id', 'url', 'display', 'code', 'label')

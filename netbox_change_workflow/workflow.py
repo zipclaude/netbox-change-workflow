@@ -376,6 +376,11 @@ def link_branch_objects(change, branch, user=None):
             change=change, object_type_id=ct_id, object_id=obj_id,
             defaults={'role': role, 'object_repr': (repr_ or '')[:200]},
         )
+        if not created and link.role == R.INVOLVED:
+            # linked from the request (e.g. the VM to modify): now we know what happened to it
+            link.snapshot()
+            link.role = role
+            link.save()
         linked += created
     _journal(change, user, _('Branch "{name}" merged: {count} objects linked to the change.').format(
         name=branch.name, count=linked), JournalEntryKindChoices.KIND_SUCCESS)

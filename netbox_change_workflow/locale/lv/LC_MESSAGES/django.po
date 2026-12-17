@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -17,6 +17,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "nav disku"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "Tabulai nepieciešams \"columns\" saraksts."
 
@@ -24,8 +35,20 @@ msgid "Every column needs a unique \"name\"."
 msgstr "Katrai kolonnai nepieciešams unikāls \"name\"."
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "Kolonna {name}: tipam jābūt text, integer vai select."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "Kolonna {name}: tipam jābūt text, integer, select vai disk."
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr ""
+"Kolonna {name}: disk kolonnai nepieciešams \"source\" – virtuālās mašīnas "
+"jautājuma kods."
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr "Kolonna {name}: \"{key}\" jāpiesaista citām kolonnām vērtību saraksti."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -61,6 +84,18 @@ msgstr "{row}: lauks \"{column}\" izskatās pēc akreditācijas datiem."
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "Aizpildiet vismaz pirmo rindu ({label})."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: laukam \"{column}\" jāpaliek tukšam."
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "Pašlaik: {resources}."
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} neatbilst citām atbildēm ({filter})."
 
 msgid "Answers must be an object {code: value}."
 msgstr "Atbildēm jābūt objektam {code: value}."
@@ -239,6 +274,9 @@ msgstr "Prefikss"
 msgid "User"
 msgstr "Lietotājs"
 
+msgid "Virtual machine"
+msgstr "Virtuālā mašīna"
+
 msgid "Table (repeated rows)"
 msgstr "Tabula (atkārtotas rindas)"
 
@@ -250,6 +288,30 @@ msgstr "Ietekme"
 
 msgid "Disks of the VM (table)"
 msgstr "VM diski (tabula)"
+
+msgid "VM to modify"
+msgstr "Maināmā VM"
+
+msgid "vCPUs of the VM"
+msgstr "VM vCPU"
+
+msgid "Memory of the VM (GB)"
+msgstr "VM atmiņa (GB)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "VM disku izmaiņas (tabula)"
+
+msgid "Add"
+msgstr "Pievienot"
+
+msgid "Extend"
+msgstr "Palielināt"
+
+msgid "Shrink"
+msgstr "Samazināt"
+
+msgid "Remove"
+msgstr "Noņemt"
 
 msgid "Change template"
 msgstr "Izmaiņu pieprasījuma veidne"
@@ -316,9 +378,6 @@ msgstr "Izmaiņu pieprasījuma lauks"
 
 msgid "Required"
 msgstr "Obligāts"
-
-msgid "Virtual machine"
-msgstr "Virtuālā mašīna"
 
 msgid "Device"
 msgstr "Iekārta"
@@ -621,6 +680,25 @@ msgstr "izvēļu saraksta vienums"
 msgid "choice list items"
 msgstr "izvēļu saraksta vienumi"
 
+msgid "The disks of the VM come from a table question."
+msgstr "VM diski tiek ņemti no tabulas jautājuma."
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "Maināmā VM nāk no virtuālās mašīnas jautājuma."
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU un atmiņa nāk no skaitliska jautājuma."
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"Disku izmaiņu tabulai nepieciešama kolonna \"action\" un \"actions\", kas "
+"tās vērtības piesaista add, extend, shrink vai remove."
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "Disku izmaiņu tabulai nepieciešamas kolonnas \"disk\" un \"gb\"."
+
 msgid "section"
 msgstr "sadaļa"
 
@@ -644,6 +722,16 @@ msgstr "izvēles"
 
 msgid "One value per line, when no choice list is used"
 msgstr "Viena vērtība katrā rindā, ja netiek izmantots izvēļu saraksts"
+
+msgid "object filter"
+msgstr "objektu filtrs"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"NetBox objektiem: tikai tie, kas atbilst atbildei uz citu jautājumu, piem., "
+"\"tenant_id=A2\" (vairāki, atdalīti ar komatiem)"
 
 msgid "table definition"
 msgstr "tabulas definīcija"
@@ -693,11 +781,17 @@ msgstr "veidnes jautājums"
 msgid "template questions"
 msgstr "veidnes jautājumi"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "Burti, cipari un \"_\", sākot ar burtu (piem., \"B3\")."
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "Filtrēt var tikai jautājumus par NetBox objektiem."
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "Izmantojiet \"lauks=KODS\", piem., \"tenant_id=A2\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Izvēlei nepieciešams izvēļu saraksts vai tieši norādītas izvēles."
-
-msgid "The disks of the VM come from a table question."
-msgstr "VM diski tiek ņemti no tabulas jautājuma."
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -714,9 +808,6 @@ msgstr "Pieprasītāja jautājums nevar būt atkarīgs no izpildītāja jautāju
 
 msgid "Changes"
 msgstr "Izmaiņu pieprasījumi"
-
-msgid "Add"
-msgstr "Pievienot"
 
 msgid "Linked objects"
 msgstr "Piesaistītie objekti"
@@ -863,6 +954,25 @@ msgstr "Izveidot diskus atzarā"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "Jau esošie diski (ar tādu pašu nosaukumu) netiek mainīti."
+
+msgid "Resources of the VM"
+msgstr "VM resursi"
+
+msgid "At the request"
+msgstr "Pieprasījuma brīdī"
+
+msgid "Now in NetBox"
+msgstr "Pašlaik NetBox"
+
+msgid "No change requested."
+msgstr "Izmaiņas nav pieprasītas."
+
+msgid "Apply in the branch"
+msgstr "Lietot atzarā"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr ""
+"Atkārtota lietošana neko nemaina; pirms apvienošanas pārbaudiet atzaru."
 
 msgid "Approvals"
 msgstr "Apstiprinājumi"
@@ -1048,6 +1158,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "Veidne \"{name}\" importēta."
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "pieprasījuma brīdī: {resources}"
+
 msgid "Other answers"
 msgstr "Citas atbildes"
 
@@ -1071,6 +1185,13 @@ msgstr "Izmaiņu pieprasījuma galīgajā stāvoklī objektus nevar atsaistīt."
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "Izveidotie diski: {created}; jau esošie: {skipped}."
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "Lietots atzarā: {done}."
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr "Nav ko lietot: atzarā jau ir pieprasītie resursi."
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Diskus var izveidot izpildītājs izmaiņu pieprasījuma izpildes laikā."
 
@@ -1092,6 +1213,130 @@ msgstr "Jums nav atļaujas izveidot virtuālos diskus šai VM."
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr ""
 "No pieprasījuma atzarā \"{branch}\" izveidotie diski mašīnai {vm}: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "VM jau ir {count} vCPU."
+
+msgid "At least one vCPU."
+msgstr "Vismaz viens vCPU."
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "VM jau ir {gb} GB atmiņas."
+
+msgid "At least 1 GB of memory."
+msgstr "Vismaz 1 GB atmiņas."
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: nezināma darbība \"{value}\"."
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: jaunam diskam nav esoša diska."
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: jaunā diska izmērs ir obligāts."
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: izvēlieties disku."
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: VM nav diska \"{disk}\"."
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: \"{disk}\" ir vairākās rindās."
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: noņemtam diskam nav jauna izmēra."
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: jaunais izmērs ir obligāts."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} GB nav vairāk par pašreizējiem {now} GB."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} GB nav mazāk par pašreizējiem {now} GB."
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "Atmiņa: {before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "Jauns disks: {gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "Noņemt {disk} ({now} GB)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr "Resursus var lietot izpildītājs, kamēr izmaiņas tiek izpildītas."
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "Izmaiņām nepieciešams gatavs atzars: resursi tiek mainīti tajā."
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "Jums nav atļauts mainīt {object}."
+
+msgid "The request does not name a virtual machine."
+msgstr "Pieprasījumā nav norādīta virtuālā mašīna."
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "Atmiņa: {gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "Resursi lietoti atzarā \"{branch}\" VM {vm}: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} pievienots ({gb} GB)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} noņemts"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "VM atzarā nav diska \"{disk}\"."
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "VM vairs nepastāv."
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "netbox-branching nav instalēts: mainiet VM manuāli."
 
 msgid "My changes"
 msgstr "Mani izmaiņu pieprasījumi"

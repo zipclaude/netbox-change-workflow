@@ -139,6 +139,6 @@ class TemplateQuestionTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = TemplateQuestion
         fields = ('pk', 'id', 'template', 'position', 'section', 'code', 'label', 'filled_by', 'type', 'choice_list',
-                  'required', 'default', 'condition', 'target')
+                  'object_filter', 'required', 'default', 'condition', 'target')
         default_columns = ('section', 'code', 'label', 'filled_by', 'type', 'choice_list', 'required', 'condition',
                            'target')

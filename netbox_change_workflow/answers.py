@@ -11,13 +11,16 @@ Questions are answered by the requester (the request, until approval) or by the 
 Stored format (Change.answers): {code: value} for the visible questions only, where
 value is a string, an integer, an ISO date, a list of strings (multiple selection) or
 {"id": pk, "display": "..."} for NetBox objects (the display text keeps the answer
-readable after the object is renamed or deleted).
+readable after the object is renamed or deleted). A virtual machine also keeps
+"resources": its vCPUs, memory and disks when the answer was saved, so the approver
+sees what the request starts from.
 """
 import datetime
 import re
 
 from django import forms
 from django.apps import apps
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.utils.html import format_html, format_html_join, mark_safe
 from django.utils.translation import gettext as _
@@ -51,9 +54,93 @@ def object_model(question):
     return apps.get_model(app_label, model)
 
 
+def object_id(value):
+    """Primary key of an object answer: stored {"id": ...}, a form value or None."""
+    if isinstance(value, dict):
+        value = value.get('id')
+    if isinstance(value, (list, tuple)):
+        value = value[0] if value else None
+    try:
+        return int(value) if value not in EMPTY else None
+    except (TypeError, ValueError):
+        return None
+
+
 def controlling_codes(questions):
-    """Codes referenced by some condition: changing them must re-render the form."""
-    return {referenced_code(q.condition) for q in questions if q.condition} - {None}
+    """
+    Codes whose answer changes the form, which must then re-render: those referenced by a
+    condition, virtual machines (their resources are shown) and the sources of disk columns.
+    """
+    codes = {referenced_code(q.condition) for q in questions if q.condition}
+    codes |= {q.code for q in questions if q.type == Q.VIRTUAL_MACHINE}
+    for q in questions:
+        if q.type == Q.TABLE:
+            codes |= {c.get('source') for c in (q.table or {}).get('columns', []) if isinstance(c, dict)}
+    return codes - {None}
+
+
+# ---------------------------------------------------------------- virtual machine resources
+
+def _number(value):
+    """A Decimal (vCPUs) as an int when integral, else a float: JSON friendly."""
+    if value is None:
+        return None
+    return int(value) if value == int(value) else float(value)
+
+
+def vm_resources(vm):
+    """vCPUs, memory (MB) and disks [{name, size}] (MB) of a VM, as NetBox stores them."""
+    return {
+        'vcpus': _number(vm.vcpus),
+        'memory': vm.memory,
+        'disks': [{'name': d.name, 'size': d.size} for d in vm.virtualdisks.order_by('name')],
+    }
+
+
+def ram_base():
+    return getattr(settings, 'RAM_BASE_UNIT', 1000)
+
+
+def disk_base():
+    return getattr(settings, 'DISK_BASE_UNIT', 1000)
+
+
+def to_gb(mb, base):
+    """MB → GB with the base unit of NetBox (RAM_BASE_UNIT / DISK_BASE_UNIT), rounded to 0.1."""
+    if mb in (None, ''):
+        return None
+    gb = round(mb / base, 1)
+    return int(gb) if gb == int(gb) else gb
+
+
+def resources_text(resources):
+    """ "4 vCPU · 8 GB RAM · Hard disk 1 80 GB, Hard disk 2 200 GB" """
+    if not isinstance(resources, dict):
+        return ''
+    parts = []
+    if resources.get('vcpus') is not None:
+        parts.append(_('{count} vCPU').format(count=resources['vcpus']))
+    if resources.get('memory') is not None:
+        parts.append(_('{gb} GB RAM').format(gb=to_gb(resources['memory'], ram_base())))
+    disks = [f'{d.get("name")} {to_gb(d.get("size"), disk_base())} GB' for d in resources.get('disks') or []]
+    parts.append(', '.join(disks) if disks else _('no disks'))
+    return ' · '.join(parts)
+
+
+def chosen_vm(value):
+    from virtualization.models import VirtualMachine
+    pk = object_id(value)
+    return VirtualMachine.objects.filter(pk=pk).first() if pk else None
+
+
+def disk_options(vm_value):
+    """[(disk name, "name – size GB")] of the VM answered in the source question."""
+    from virtualization.models import VirtualDisk
+    pk = object_id(vm_value)
+    if not pk:
+        return []
+    return [(d.name, f'{d.name} – {to_gb(d.size, disk_base())} GB')
+            for d in VirtualDisk.objects.filter(virtual_machine_id=pk).order_by('name')]
 
 
 def visible(questions, raw, filled_by=None):
@@ -85,7 +172,7 @@ def missing_execution_data(change):
 
 # ---------------------------------------------------------------- table questions (repeated rows)
 
-TABLE_COLUMN_TYPES = ('text', 'integer', 'select')
+TABLE_COLUMN_TYPES = ('text', 'integer', 'select', 'disk')
 _ROW_KEY = re.compile(r'^(?P<name>.+)-(?P<row>\d+)-(?P<col>\w+)$')
 
 
@@ -103,7 +190,16 @@ def table_definition_errors(definition):
         if not isinstance(c, dict):
             continue
         if c.get('type', 'text') not in TABLE_COLUMN_TYPES:
-            errors.append(_('Column {name}: type must be text, integer or select.').format(name=c.get('name')))
+            errors.append(_('Column {name}: type must be text, integer, select or disk.').format(name=c.get('name')))
+        if c.get('type') == 'disk' and not c.get('source'):
+            errors.append(_('Column {name}: a disk column needs "source", the code of a virtual machine '
+                            'question.').format(name=c.get('name')))
+        for key in ('required_when', 'empty_when'):
+            rule = c.get(key)
+            if rule is not None and not (isinstance(rule, dict) and all(
+                    k in names and isinstance(v, list) for k, v in rule.items())):
+                errors.append(_('Column {name}: "{key}" must map other columns to lists of values.').format(
+                    name=c.get('name'), key=key))
         if c.get('type') == 'select' and not (c.get('choices') or c.get('list')):
             errors.append(_('Column {name}: a select needs "choices" or "list".').format(name=c.get('name')))
         if c.get('list') and not ChoiceList.objects.filter(name=c['list']).exists():
@@ -122,9 +218,11 @@ def table_row_labels(definition, count):
     return [first if (i == 0 and first) else f'{label} {i + 1}'.strip() for i in range(count)]
 
 
-def column_choices(column, current=()):
+def column_choices(column, current=(), options=None):
     from .models import ChoiceList
-    if column.get('list'):
+    if column.get('type') == 'disk':
+        values = [v for v, _label in (options or {}).get(column['name'], [])]
+    elif column.get('list'):
         lst = ChoiceList.objects.filter(name=column['list']).first()
         values = lst.values() if lst else []
     else:
@@ -153,10 +251,11 @@ def _blank(row):
 class TableWidget(forms.Widget):
     """A table of inputs, one row per entry, always with one empty row at the end."""
 
-    def __init__(self, definition, current=(), attrs=None):
+    def __init__(self, definition, current=(), options=None, attrs=None):
         super().__init__(attrs)
         self.definition = definition
         self.current = current
+        self.options = options or {}  # disk columns: {column: [(value, label)]}
 
     def value_from_datadict(self, data, files, name):
         return rows_from(data, name)
@@ -182,12 +281,14 @@ class TableWidget(forms.Widget):
             for c in columns:
                 field = f'{name}-{i}-{c["name"]}'
                 current = '' if row.get(c['name']) is None else str(row.get(c['name']))
-                if c.get('type') == 'select':
+                if c.get('type') in ('select', 'disk'):
+                    labels_of = dict(self.options.get(c['name'], []))
                     options = format_html_join('', '<option value="{}"{}>{}</option>', (
-                        (v, mark_safe(' selected') if v == current else '', v)
-                        for v in ['', *column_choices(c, [current])]))
-                    cells.append(format_html('<td><select name="{}" class="form-select form-select-sm">{}</select></td>',
-                                             field, options))
+                        (v, mark_safe(' selected') if v == current else '', labels_of.get(v, v))
+                        for v in ['', *column_choices(c, [current], self.options)]))
+                    cells.append(format_html(
+                        '<td><select name="{}" class="form-select form-select-sm"{}>{}</select></td>',
+                        field, self._hx(), options))
                 else:
                     kind = 'number' if c.get('type') == 'integer' else 'text'
                     cells.append(format_html(
@@ -201,11 +302,16 @@ class TableWidget(forms.Widget):
             'hx-target="#form_fields"><i class="mdi mdi-plus"></i> {}</button>',
             head, mark_safe(''.join(body)), _('Add row'))
 
+    def _hx(self):
+        """The re-render attributes, when a condition refers to a column of this table."""
+        return format_html_join('', ' {}="{}"', ((k, v) for k, v in self.attrs.items() if k.startswith('hx-')))
+
 
 class TableField(forms.Field):
-    def __init__(self, definition, current=(), **kwargs):
+    def __init__(self, definition, current=(), options=None, **kwargs):
         self.definition = definition
-        super().__init__(widget=TableWidget(definition, current), **kwargs)
+        self.options = options or {}
+        super().__init__(widget=TableWidget(definition, current, self.options), **kwargs)
 
     def clean(self, value):
         columns = self.definition['columns']
@@ -230,8 +336,8 @@ class TableField(forms.Field):
                         errors.append(_('{row}: "{column}" must be a positive number.').format(row=label, column=name))
                         continue
                     v = int(v)
-                elif c.get('type') == 'select' and v not in column_choices(c, [
-                        r.get(c['name']) for r in (self.widget.current or []) if isinstance(r, dict)]):
+                elif c.get('type') in ('select', 'disk') and v not in column_choices(c, [
+                        r.get(c['name']) for r in (self.widget.current or []) if isinstance(r, dict)], self.options):
                     errors.append(_('{row}: "{value}" is not a valid choice for "{column}".').format(
                         row=label, value=v, column=name))
                     continue
@@ -242,6 +348,7 @@ class TableField(forms.Field):
                     errors.append(_('{row}: "{column}" looks like a credential.').format(row=label, column=name))
                     continue
                 row[c['name']] = v
+            errors += row_rule_errors(columns, row, label)
             rows.append(row)
         if errors:
             raise ValidationError(errors)
@@ -251,9 +358,31 @@ class TableField(forms.Field):
         return rows
 
 
+def row_rule_errors(columns, row, label):
+    """Columns required, or to be left empty, depending on the values of other columns of the row."""
+    errors = []
+    for c in columns:
+        name = c.get('label') or c['name']
+        filled = row.get(c['name']) not in (None, '')
+        for key, wanted in (('required_when', True), ('empty_when', False)):
+            rule = c.get(key) or {}
+            if not any(str(row.get(other, '')) in [str(v) for v in values] for other, values in rule.items()):
+                continue
+            if wanted and not filled:
+                errors.append(_('{row}: "{column}" is required.').format(row=label, column=name))
+            elif not wanted and filled:
+                errors.append(_('{row}: "{column}" must be left empty.').format(row=label, column=name))
+    return errors
+
+
 # ---------------------------------------------------------------- form fields
 
-def build_field(question, current=None):
+def build_field(question, current=None, raw=None):
+    """
+    Form field of a question. `current` is its stored answer; `raw` the answers given so far
+    ({code: value}), used by object filters, disk columns and the resources of a VM.
+    """
+    raw = raw or {}
     common = {'label': question.label, 'required': question.required, 'help_text': question.help_text}
     t = question.type
     if t == Q.TEXT:
@@ -275,12 +404,21 @@ def build_field(question, current=None):
             return forms.MultipleChoiceField(choices=[(v, v) for v in values], **common)
         return forms.ChoiceField(choices=[('', '---------')] + [(v, v) for v in values], **common)
     if t in Q.OBJECT_TYPES:
+        from .models import parse_object_filter
         model = object_model(question)
-        return DynamicModelChoiceField(queryset=model.objects.all(),
+        if t == Q.VIRTUAL_MACHINE and (vm := chosen_vm(raw.get(question.code))):
+            common['help_text'] = ' '.join(filter(None, [
+                question.help_text, _('Now: {resources}.').format(resources=resources_text(vm_resources(vm)))]))
+        query_params = {field: f'${FIELD_PREFIX}{code}'
+                        for field, code in parse_object_filter(question.object_filter) or []}
+        return DynamicModelChoiceField(queryset=model.objects.all(), query_params=query_params or None,
                                        context=SELECTOR_CONTEXT.get((model._meta.app_label, model._meta.model_name)),
                                        **common)
     if t == Q.TABLE:
-        return TableField(question.table, current=current if isinstance(current, list) else (), **common)
+        options = {c['name']: disk_options(raw.get(c.get('source'))) for c in (question.table or {}).get('columns', [])
+                   if isinstance(c, dict) and c.get('type') == 'disk'}
+        return TableField(question.table, current=current if isinstance(current, list) else (), options=options,
+                          **common)
     raise ValueError(f'Unknown question type {t}')
 
 
@@ -307,9 +445,24 @@ def table_lines(question, rows):
     return lines
 
 
+def object_filter_error(question, value, raw):
+    """The chosen object must match the object filter of the question (checked on the server too)."""
+    from .models import parse_object_filter
+    pairs = parse_object_filter(question.object_filter) or []
+    if value in EMPTY or not pairs:
+        return None
+    lookups = {field: object_id(raw.get(code)) for field, code in pairs}
+    if type(value).objects.filter(pk=value.pk, **lookups).exists():
+        return None
+    return _('{object} does not match the other answers ({filter}).').format(
+        object=value, filter=question.object_filter)
+
+
 def serialize(question, value):
     if value in EMPTY:
         return None
+    if question.type == Q.VIRTUAL_MACHINE:
+        return {'id': value.pk, 'display': str(value), 'resources': vm_resources(value)}
     if question.type in Q.OBJECT_TYPES:
         return {'id': value.pk, 'display': str(value)}
     if isinstance(value, datetime.date):
@@ -341,6 +494,7 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
                 _('This question is answered by the requester.')
     answers = {}
     raw = {**{k: v for k, v in stored.items() if k in kept}, **data} if filled_by == F.EXECUTOR else data
+    context = {**stored, **data}
     for q in visible(questions, raw, filled_by):
         raw = data.get(q.code)
         if q.type == Q.TABLE and raw is not None and not isinstance(raw, list):
@@ -348,12 +502,14 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
             continue
         if isinstance(raw, dict):
             raw = raw.get('id')
-        field = build_field(q, stored.get(q.code))
+        field = build_field(q, stored.get(q.code), context)
         if isinstance(field, DynamicModelChoiceField):
             field = forms.ModelChoiceField(queryset=field.queryset, required=q.required)
         try:
             empty = [] if q.type in (Q.MULTISELECT, Q.TABLE) else ''
             value = field.clean(raw if raw is not None else empty)
+            if q.type in Q.OBJECT_TYPES and (error := object_filter_error(q, value, context)):
+                raise ValidationError(error)
             result = serialize(q, value)
             if isinstance(result, str):
                 secret_filter.check(result)
@@ -362,6 +518,9 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
             continue
         if result is not None:
             answers[q.code] = result
+    if not errors:
+        from .vm_resources import request_errors
+        errors.update(request_errors(template, {**kept, **answers}))
     if errors:
         raise ValidationError(errors)
     return {**kept, **answers}
@@ -419,3 +578,21 @@ def apply_auto_na(change):
             )
         elif result is False and item.auto_na:
             ChecklistItem.objects.filter(pk=item.pk).update(status=I.TODO, auto_na=False, na_reason='')
+
+
+def link_answered_objects(change):
+    """Link the VM to modify (target "virtual_machine") to the change as involved, from the request on."""
+    from django.contrib.contenttypes.models import ContentType
+
+    from virtualization.models import VirtualMachine
+
+    from .choices import ChangeObjectRoleChoices
+    from .models import ChangeObject
+    if change.is_final:
+        return
+    for q in change.template.questions.filter(target=QuestionTargetChoices.VIRTUAL_MACHINE):
+        vm = VirtualMachine.objects.filter(pk=object_id(change.answers.get(q.code))).first()
+        if vm is not None:
+            ChangeObject.objects.get_or_create(
+                change=change, object_type=ContentType.objects.get_for_model(VirtualMachine), object_id=vm.pk,
+                defaults={'role': ChangeObjectRoleChoices.INVOLVED, 'object_repr': str(vm)[:200]})

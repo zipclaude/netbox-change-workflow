@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 09:21+0000\n"
+"POT-Creation-Date: 2026-12-17 08:46+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -16,6 +16,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#, python-brace-format
+msgid "{count} vCPU"
+msgstr "{count} vCPU"
+
+#, python-brace-format
+msgid "{gb} GB RAM"
+msgstr "{gb} GB RAM"
+
+msgid "no disks"
+msgstr "ingen diske"
+
 msgid "A table needs a list of \"columns\"."
 msgstr "En tabel skal have en liste over \"columns\"."
 
@@ -23,8 +34,21 @@ msgid "Every column needs a unique \"name\"."
 msgstr "Hver kolonne skal have et unikt \"name\"."
 
 #, python-brace-format
-msgid "Column {name}: type must be text, integer or select."
-msgstr "Kolonne {name}: typen skal være text, integer eller select."
+msgid "Column {name}: type must be text, integer, select or disk."
+msgstr "Kolonne {name}: typen skal være text, integer, select eller disk."
+
+#, python-brace-format
+msgid ""
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
+msgstr ""
+"Kolonne {name}: en disk-kolonne kræver \"source\", koden for et spørgsmål om "
+"en virtuel maskine."
+
+#, python-brace-format
+msgid "Column {name}: \"{key}\" must map other columns to lists of values."
+msgstr ""
+"Kolonne {name}: \"{key}\" skal knytte andre kolonner til lister med værdier."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -60,6 +84,18 @@ msgstr "{row}: \"{column}\" ligner en adgangsoplysning."
 #, python-brace-format
 msgid "Fill in at least the first row ({label})."
 msgstr "Udfyld mindst den første række ({label})."
+
+#, python-brace-format
+msgid "{row}: \"{column}\" must be left empty."
+msgstr "{row}: \"{column}\" skal være tom."
+
+#, python-brace-format
+msgid "Now: {resources}."
+msgstr "Nu: {resources}."
+
+#, python-brace-format
+msgid "{object} does not match the other answers ({filter})."
+msgstr "{object} passer ikke til de andre svar ({filter})."
 
 msgid "Answers must be an object {code: value}."
 msgstr "Svar skal være et objekt {kode: værdi}."
@@ -238,6 +274,9 @@ msgstr "Præfiks"
 msgid "User"
 msgstr "Bruger"
 
+msgid "Virtual machine"
+msgstr "Virtuel maskine"
+
 msgid "Table (repeated rows)"
 msgstr "Tabel (gentagne rækker)"
 
@@ -249,6 +288,30 @@ msgstr "Påvirkning"
 
 msgid "Disks of the VM (table)"
 msgstr "VM'ens diske (tabel)"
+
+msgid "VM to modify"
+msgstr "VM der skal ændres"
+
+msgid "vCPUs of the VM"
+msgstr "VM'ens vCPU'er"
+
+msgid "Memory of the VM (GB)"
+msgstr "VM'ens hukommelse (GB)"
+
+msgid "Disk changes of the VM (table)"
+msgstr "Ændringer af VM'ens diske (tabel)"
+
+msgid "Add"
+msgstr "Tilføj"
+
+msgid "Extend"
+msgstr "Udvid"
+
+msgid "Shrink"
+msgstr "Formindsk"
+
+msgid "Remove"
+msgstr "Fjern"
 
 msgid "Change template"
 msgstr "Ændringsskabelon"
@@ -315,9 +378,6 @@ msgstr "Ændringsfelt"
 
 msgid "Required"
 msgstr "Påkrævet"
-
-msgid "Virtual machine"
-msgstr "Virtuel maskine"
 
 msgid "Device"
 msgstr "Enhed"
@@ -618,6 +678,25 @@ msgstr "valglistepunkt"
 msgid "choice list items"
 msgstr "valglistepunkter"
 
+msgid "The disks of the VM come from a table question."
+msgstr "VM'ens diske kommer fra et tabelspørgsmål."
+
+msgid "The VM to modify comes from a virtual machine question."
+msgstr "VM'en der skal ændres, kommer fra et spørgsmål om en virtuel maskine."
+
+msgid "vCPUs and memory come from a number question."
+msgstr "vCPU'er og hukommelse kommer fra et talspørgsmål."
+
+msgid ""
+"A disk changes table needs an \"action\" column and \"actions\" mapping its "
+"values to add, extend, shrink or remove."
+msgstr ""
+"En tabel med diskændringer kræver en kolonne \"action\" og \"actions\", der "
+"knytter dens værdier til add, extend, shrink eller remove."
+
+msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
+msgstr "En tabel med diskændringer kræver kolonnerne \"disk\" og \"gb\"."
+
 msgid "section"
 msgstr "sektion"
 
@@ -641,6 +720,16 @@ msgstr "valg"
 
 msgid "One value per line, when no choice list is used"
 msgstr "Én værdi pr. linje, når der ikke bruges en valgliste"
+
+msgid "object filter"
+msgstr "objektfilter"
+
+msgid ""
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"For NetBox-objekter: kun dem, der passer til svaret på et andet spørgsmål, "
+"f.eks. \"tenant_id=A2\" (flere adskilt af kommaer)"
 
 msgid "table definition"
 msgstr "tabeldefinition"
@@ -690,11 +779,17 @@ msgstr "skabelonspørgsmål"
 msgid "template questions"
 msgstr "skabelonspørgsmål"
 
+msgid "Letters, digits and \"_\", starting with a letter (e.g. \"B3\")."
+msgstr "Bogstaver, cifre og \"_\", begyndende med et bogstav (f.eks. \"B3\")."
+
+msgid "Only NetBox object questions can be filtered."
+msgstr "Kun spørgsmål om NetBox-objekter kan filtreres."
+
+msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
+msgstr "Brug \"felt=KODE\", f.eks. \"tenant_id=A2\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Et valg kræver en valgliste eller direkte angivne valg."
-
-msgid "The disks of the VM come from a table question."
-msgstr "VM'ens diske kommer fra et tabelspørgsmål."
 
 msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
@@ -712,9 +807,6 @@ msgstr ""
 
 msgid "Changes"
 msgstr "Ændringer"
-
-msgid "Add"
-msgstr "Tilføj"
 
 msgid "Linked objects"
 msgstr "Tilknyttede objekter"
@@ -860,6 +952,24 @@ msgstr "Opret diskene i branchen"
 
 msgid "Disks already present (same name) are left untouched."
 msgstr "Diske, der allerede findes (samme navn), forbliver uændrede."
+
+msgid "Resources of the VM"
+msgstr "VM'ens ressourcer"
+
+msgid "At the request"
+msgstr "Ved anmodningen"
+
+msgid "Now in NetBox"
+msgstr "Nu i NetBox"
+
+msgid "No change requested."
+msgstr "Ingen ændring anmodet."
+
+msgid "Apply in the branch"
+msgstr "Anvend i branchen"
+
+msgid "Applying again changes nothing; check the branch before merging it."
+msgstr "At anvende igen ændrer intet; kontrollér branchen, før du fletter den."
 
 msgid "Approvals"
 msgstr "Godkendelser"
@@ -1043,6 +1153,10 @@ msgstr ""
 msgid "Template \"{name}\" imported."
 msgstr "Skabelonen \"{name}\" er importeret."
 
+#, python-brace-format
+msgid "at the request: {resources}"
+msgstr "ved anmodningen: {resources}"
+
 msgid "Other answers"
 msgstr "Andre svar"
 
@@ -1067,6 +1181,13 @@ msgstr ""
 msgid "Disks created: {created}; already present: {skipped}."
 msgstr "Diske oprettet: {created}; findes allerede: {skipped}."
 
+#, python-brace-format
+msgid "Applied in the branch: {done}."
+msgstr "Anvendt i branchen: {done}."
+
+msgid "Nothing to apply: the branch already has the requested resources."
+msgstr "Intet at anvende: branchen har allerede de ønskede ressourcer."
+
 msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Diske kan oprettes af en udfører, mens ændringen udføres."
 
@@ -1087,6 +1208,130 @@ msgstr "Du har ikke tilladelse til at oprette virtuelle diske til denne VM."
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr ""
 "Diske oprettet ud fra anmodningen i branch \"{branch}\" til {vm}: {disks}"
+
+#, python-brace-format
+msgid "The VM already has {count} vCPU."
+msgstr "VM'en har allerede {count} vCPU."
+
+msgid "At least one vCPU."
+msgstr "Mindst én vCPU."
+
+#, python-brace-format
+msgid "The VM already has {gb} GB of memory."
+msgstr "VM'en har allerede {gb} GB hukommelse."
+
+msgid "At least 1 GB of memory."
+msgstr "Mindst 1 GB hukommelse."
+
+#, python-brace-format
+msgid "{row}: unknown operation \"{value}\"."
+msgstr "{row}: ukendt handling \"{value}\"."
+
+#, python-brace-format
+msgid "{row}: a new disk has no existing disk."
+msgstr "{row}: en ny disk har ingen eksisterende disk."
+
+#, python-brace-format
+msgid "{row}: the size of the new disk is required."
+msgstr "{row}: størrelsen på den nye disk er påkrævet."
+
+#, python-brace-format
+msgid "{row}: choose the disk."
+msgstr "{row}: vælg disken."
+
+#, python-brace-format
+msgid "{row}: the VM has no disk \"{disk}\"."
+msgstr "{row}: VM'en har ingen disk \"{disk}\"."
+
+#, python-brace-format
+msgid "{row}: \"{disk}\" appears in more than one row."
+msgstr "{row}: \"{disk}\" optræder i mere end én række."
+
+#, python-brace-format
+msgid "{row}: a removed disk has no new size."
+msgstr "{row}: en fjernet disk har ingen ny størrelse."
+
+#, python-brace-format
+msgid "{row}: the new size is required."
+msgstr "{row}: den nye størrelse er påkrævet."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not larger than the current {now} GB."
+msgstr "{row}: {gb} GB er ikke større end de nuværende {now} GB."
+
+#, python-brace-format
+msgid "{row}: {gb} GB is not smaller than the current {now} GB."
+msgstr "{row}: {gb} GB er ikke mindre end de nuværende {now} GB."
+
+#, python-brace-format
+msgid "vCPU: {before} → {after}"
+msgstr "vCPU: {before} → {after}"
+
+#, python-brace-format
+msgid "Memory: {before} → {after} GB"
+msgstr "Hukommelse: {before} → {after} GB"
+
+#, python-brace-format
+msgid "New disk: {gb} GB"
+msgstr "Ny disk: {gb} GB"
+
+#, python-brace-format
+msgid "Remove {disk} ({now} GB)"
+msgstr "Fjern {disk} ({now} GB)"
+
+#, python-brace-format
+msgid "{disk}: {now} → {gb} GB"
+msgstr "{disk}: {now} → {gb} GB"
+
+msgid ""
+"The resources can be applied by an executor while the change is being "
+"executed."
+msgstr "Ressourcerne kan anvendes af en udfører, mens ændringen udføres."
+
+msgid ""
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "Ændringen kræver en klar branch: ressourcerne ændres i den."
+
+#, python-brace-format
+msgid "You are not allowed to change {object}."
+msgstr "Du har ikke tilladelse til at ændre {object}."
+
+msgid "The request does not name a virtual machine."
+msgstr "Anmodningen angiver ingen virtuel maskine."
+
+#, python-brace-format
+msgid "vCPU: {count}"
+msgstr "vCPU: {count}"
+
+#, python-brace-format
+msgid "Memory: {gb} GB"
+msgstr "Hukommelse: {gb} GB"
+
+#, python-brace-format
+msgid "Resources applied in branch \"{branch}\" to {vm}: {done}"
+msgstr "Ressourcer anvendt i branchen \"{branch}\" på {vm}: {done}"
+
+#, python-brace-format
+msgid "{disk} added ({gb} GB)"
+msgstr "{disk} tilføjet ({gb} GB)"
+
+#, python-brace-format
+msgid "{disk} removed"
+msgstr "{disk} fjernet"
+
+#, python-brace-format
+msgid "The VM has no disk \"{disk}\" in the branch."
+msgstr "VM'en har ingen disk \"{disk}\" i branchen."
+
+#, python-brace-format
+msgid "{disk}: {gb} GB"
+msgstr "{disk}: {gb} GB"
+
+msgid "The VM no longer exists."
+msgstr "VM'en findes ikke længere."
+
+msgid "netbox-branching is not installed: change the VM by hand."
+msgstr "netbox-branching er ikke installeret: ændr VM'en manuelt."
 
 msgid "My changes"
 msgstr "Mine ændringer"

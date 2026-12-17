@@ -170,6 +170,7 @@ class QuestionTypeChoices(ChoiceSet):
     VLAN = 'vlan'
     PREFIX = 'prefix'
     USER = 'user'
+    VIRTUAL_MACHINE = 'virtual_machine'
     TABLE = 'table'
 
     CHOICES = [
@@ -186,6 +187,7 @@ class QuestionTypeChoices(ChoiceSet):
         (VLAN, _('VLAN')),
         (PREFIX, _('Prefix')),
         (USER, _('User')),
+        (VIRTUAL_MACHINE, _('Virtual machine')),
         (TABLE, _('Table (repeated rows)')),
     ]
 
@@ -196,6 +198,7 @@ class QuestionTypeChoices(ChoiceSet):
         VLAN: ('ipam', 'vlan'),
         PREFIX: ('ipam', 'prefix'),
         USER: ('users', 'user'),
+        VIRTUAL_MACHINE: ('virtualization', 'virtualmachine'),
     }
     CHOICE_TYPES = (SELECT, MULTISELECT)
 
@@ -207,6 +210,10 @@ class QuestionTargetChoices(ChoiceSet):
     URGENCY = 'urgency'
     IMPACT = 'impact'
     VIRTUAL_DISKS = 'virtual_disks'
+    VIRTUAL_MACHINE = 'virtual_machine'
+    VCPUS = 'vcpus'
+    MEMORY_GB = 'memory_gb'
+    DISK_CHANGES = 'virtual_disk_changes'
 
     CHOICES = [
         (TENANT, _('Tenant')),
@@ -214,6 +221,27 @@ class QuestionTargetChoices(ChoiceSet):
         (URGENCY, _('Urgency')),
         (IMPACT, _('Impact')),
         (VIRTUAL_DISKS, _('Disks of the VM (table)')),
+        (VIRTUAL_MACHINE, _('VM to modify')),
+        (VCPUS, _('vCPUs of the VM')),
+        (MEMORY_GB, _('Memory of the VM (GB)')),
+        (DISK_CHANGES, _('Disk changes of the VM (table)')),
     ]
 
     CHANGE_FIELDS = (TENANT, TICKET, URGENCY, IMPACT)
+    # Resources of an existing VM, applied inside the change's branch (vm_resources.py)
+    RESOURCE_FIELDS = (VIRTUAL_MACHINE, VCPUS, MEMORY_GB, DISK_CHANGES)
+
+
+class DiskActionChoices(ChoiceSet):
+    """Operations of a disk changes table: the table maps its own labels to these values ("actions")."""
+    ADD = 'add'
+    EXTEND = 'extend'
+    SHRINK = 'shrink'
+    REMOVE = 'remove'
+
+    CHOICES = [
+        (ADD, _('Add')),
+        (EXTEND, _('Extend')),
+        (SHRINK, _('Shrink')),
+        (REMOVE, _('Remove')),
+    ]

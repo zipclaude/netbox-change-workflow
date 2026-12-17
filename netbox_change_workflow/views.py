@@ -17,9 +17,9 @@ from netbox.object_actions import AddObject, BulkDelete, BulkEdit, BulkExport, B
 from netbox.views import generic
 from utilities.views import register_model_view
 
-from . import answers, branching, filtersets, forms, tables, vm_disks, workflow
+from . import answers, branching, filtersets, forms, tables, vm_disks, vm_resources, workflow
 from .branching import MainSchemaMixin
-from .choices import ChangeOutcomeChoices, ChecklistItemStatusChoices, QuestionFilledByChoices
+from .choices import ChangeOutcomeChoices, ChecklistItemStatusChoices, QuestionFilledByChoices, QuestionTypeChoices
 from .models import (
     Change,
     ChangeObject,
@@ -272,7 +272,12 @@ def answer_sections(change, filled_by=QuestionFilledByChoices.REQUESTER):
     for q in change.template.questions.all():
         seen.add(q.code)
         if q.filled_by == filled_by and q.code in change.answers:
-            sections.setdefault(q.section, []).append((q.code, q.label, answers.display(change.answers[q.code], q)))
+            text = answers.display(change.answers[q.code], q)
+            if q.type == QuestionTypeChoices.VIRTUAL_MACHINE and isinstance(change.answers[q.code], dict) \
+                    and change.answers[q.code].get('resources'):
+                text += ' (' + _('at the request: {resources}').format(
+                    resources=answers.resources_text(change.answers[q.code]['resources'])) + ')'
+            sections.setdefault(q.section, []).append((q.code, q.label, text))
     rest = [(code, code, answers.display(v)) for code, v in change.answers.items() if code not in seen]
     if rest and filled_by == QuestionFilledByChoices.REQUESTER:
         sections[_('Other answers')] = rest
@@ -310,6 +315,7 @@ class ChangeView(MainSchemaMixin, generic.ObjectView):
             'objects_table': objects_table,
             **branch_context(instance, request.user),
             **disks_context(instance, request.user),
+            **vm_resources.context(instance, request.user),
         }
 
 
@@ -664,4 +670,22 @@ class ChangeDisksView(MainSchemaMixin, View):
         else:
             messages.success(request, _('Disks created: {created}; already present: {skipped}.').format(
                 created=len(created), skipped=len(skipped)))
+        return redirect(change.get_absolute_url())
+
+
+@register_model_view(Change, 'resources', path='resources')
+class ChangeResourcesView(MainSchemaMixin, View):
+    """POST only: apply the requested resources of the VM inside the change's branch."""
+
+    def post(self, request, pk):
+        change = get_object_or_404(Change.objects.restrict(request.user, 'view'), pk=pk)
+        try:
+            done = vm_resources.apply(change, request.user)
+        except (PermissionDenied, ValidationError) as exc:
+            messages.error(request, _error_text(exc))
+        else:
+            if done:
+                messages.success(request, _('Applied in the branch: {done}.').format(done='; '.join(done)))
+            else:
+                messages.info(request, _('Nothing to apply: the branch already has the requested resources.'))
         return redirect(change.get_absolute_url())

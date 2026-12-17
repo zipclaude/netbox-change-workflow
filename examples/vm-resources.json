@@ -1,0 +1,206 @@
+{
+  "name": "VM resources",
+  "change_type": "standard",
+  "description": "Change the vCPUs, memory or disks of an existing VM.",
+  "title_template": "VM resources – {A1} – {B1} – {B2}",
+  "default_rollback_plan": "Previous vCPUs and memory (see the request); disks from the backup.",
+  "lists": [
+    {
+      "name": "Disk operations",
+      "values": [
+        "Add",
+        "Extend",
+        "Shrink",
+        "Remove"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "code": "A1",
+      "section": "A. Customer",
+      "label": "Tenant",
+      "type": "tenant",
+      "required": true,
+      "target": "tenant"
+    },
+    {
+      "code": "B1",
+      "section": "B. VM",
+      "label": "Virtual machine",
+      "type": "virtual_machine",
+      "required": true,
+      "target": "virtual_machine",
+      "object_filter": "tenant_id=A1"
+    },
+    {
+      "code": "B2",
+      "section": "B. VM",
+      "label": "Resources to change",
+      "type": "multiselect",
+      "required": true,
+      "choices": [
+        "CPU",
+        "Memory",
+        "Disks"
+      ]
+    },
+    {
+      "code": "C1",
+      "section": "C. CPU and memory",
+      "label": "vCPUs after the change",
+      "type": "integer",
+      "required": true,
+      "target": "vcpus",
+      "condition": "B2 = CPU"
+    },
+    {
+      "code": "C2",
+      "section": "C. CPU and memory",
+      "label": "Memory after the change (GB)",
+      "type": "integer",
+      "required": true,
+      "target": "memory_gb",
+      "condition": "B2 = Memory"
+    },
+    {
+      "code": "D1",
+      "section": "D. Disks",
+      "label": "Disk operations",
+      "type": "table",
+      "required": true,
+      "target": "virtual_disk_changes",
+      "condition": "B2 = Disks",
+      "table": {
+        "columns": [
+          {
+            "name": "action",
+            "label": "Operation",
+            "type": "select",
+            "list": "Disk operations",
+            "required": true
+          },
+          {
+            "name": "disk",
+            "label": "Disk",
+            "type": "disk",
+            "source": "B1",
+            "required_when": {
+              "action": [
+                "Extend",
+                "Shrink",
+                "Remove"
+              ]
+            },
+            "empty_when": {
+              "action": [
+                "Add"
+              ]
+            }
+          },
+          {
+            "name": "gb",
+            "label": "Size after (GB)",
+            "type": "integer",
+            "suffix": "GB",
+            "required_when": {
+              "action": [
+                "Add",
+                "Extend",
+                "Shrink"
+              ]
+            },
+            "empty_when": {
+              "action": [
+                "Remove"
+              ]
+            }
+          },
+          {
+            "name": "mount",
+            "label": "Mount point / drive",
+            "type": "text"
+          }
+        ],
+        "actions": {
+          "Add": "add",
+          "Extend": "extend",
+          "Shrink": "shrink",
+          "Remove": "remove"
+        },
+        "row_label": "Operation",
+        "min_rows": 1,
+        "max_rows": 16
+      }
+    },
+    {
+      "code": "E1",
+      "section": "E. Notes",
+      "label": "Reason",
+      "type": "longtext",
+      "required": true
+    }
+  ],
+  "items": [
+    {
+      "code": "1.1",
+      "phase": "1. Intake",
+      "title": "Request checked",
+      "instructions": "VM, tenant and current resources match the platform."
+    },
+    {
+      "code": "2.1",
+      "phase": "2. Execution",
+      "title": "vCPUs changed",
+      "na_when": "B2 ≠ CPU",
+      "evidence_required": true
+    },
+    {
+      "code": "2.2",
+      "phase": "2. Execution",
+      "title": "Memory changed",
+      "na_when": "B2 ≠ Memory",
+      "evidence_required": true
+    },
+    {
+      "code": "2.3",
+      "phase": "2. Execution",
+      "title": "Disks added",
+      "na_when": "D1.action ≠ Add",
+      "evidence_required": true
+    },
+    {
+      "code": "2.4",
+      "phase": "2. Execution",
+      "title": "Disks extended",
+      "na_when": "D1.action ≠ Extend",
+      "evidence_required": true
+    },
+    {
+      "code": "2.5",
+      "phase": "2. Execution",
+      "title": "Disks shrunk",
+      "na_when": "D1.action ≠ Shrink",
+      "evidence_required": true
+    },
+    {
+      "code": "2.6",
+      "phase": "2. Execution",
+      "title": "Disks removed",
+      "na_when": "D1.action ≠ Remove",
+      "evidence_required": true
+    },
+    {
+      "code": "3.1",
+      "phase": "3. Registration",
+      "title": "NetBox",
+      "instructions": "Apply in the branch from the «Resources of the VM» panel, review the branch, merge it."
+    },
+    {
+      "code": "4.1",
+      "phase": "4. Verification",
+      "title": "Four-eyes check",
+      "performer": "verifier"
+    }
+  ]
+}
