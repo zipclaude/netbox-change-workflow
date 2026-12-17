@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:07+0000\n"
+"POT-Creation-Date: 2026-12-17 14:39+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Polish\n"
@@ -352,6 +352,10 @@ msgstr "Jeśli puste, używany jest tekst szablonu"
 msgid "Left empty, it is generated from the answers"
 msgstr "Jeśli puste, jest generowane z odpowiedzi"
 
+#, python-brace-format
+msgid "Cloned from {change} ({status})."
+msgstr "Sklonowano z {change} ({status})."
+
 msgid "Attributes"
 msgstr "Atrybuty"
 
@@ -589,6 +593,9 @@ msgstr "podsumowanie zamknięcia"
 
 msgid "outcome"
 msgstr "wynik"
+
+msgid "status before closing"
+msgstr "status przed zamknięciem"
 
 msgid "answers"
 msgstr "odpowiedzi"
@@ -905,6 +912,9 @@ msgstr "Zmiana zamknięta"
 msgid "Change cancelled"
 msgstr "Zmiana anulowana"
 
+msgid "Change reopened"
+msgstr "Change ponownie otwarta"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Tylko jeśli %(condition)s"
@@ -1018,6 +1028,12 @@ msgstr "Etykieta"
 msgid "Shown only if"
 msgstr "Wyświetlane tylko, jeśli"
 
+msgid "New draft with the data and the answers of this change"
+msgstr "Nowy szkic z danymi i odpowiedziami tej change"
+
+msgid "Clone"
+msgstr "Klonuj"
+
 msgid "Print"
 msgstr "Drukuj"
 
@@ -1034,10 +1050,10 @@ msgid "Checklist item failed"
 msgstr "Punkt listy kontrolnej nie powiódł się"
 
 msgid ""
-"The change cannot proceed: reject it, or correct that item if it was marked "
-"by mistake."
+"The next phases are blocked: reject the change, or correct that item if it "
+"was marked by mistake."
 msgstr ""
-"Change nie może być kontynuowana: odrzuć ją albo popraw ten punkt, jeśli "
+"Kolejne fazy są zablokowane: odrzuć change albo popraw ten punkt, jeśli "
 "oznaczono go przez pomyłkę."
 
 msgid "Workflow"
@@ -1561,6 +1577,9 @@ msgstr "Zwróć"
 msgid "Close"
 msgstr "Zamknij"
 
+msgid "Reopen"
+msgstr "Otwórz ponownie"
+
 msgid "A title is required."
 msgstr "Tytuł jest wymagany."
 
@@ -1611,6 +1630,10 @@ msgstr "„{label}” nie jest możliwe w stanie „{state}”."
 msgid "A comment is required for \"{label}\"."
 msgstr "Dla „{label}” wymagany jest komentarz."
 
+#, python-brace-format
+msgid "Previous closure: {closure}"
+msgstr "Poprzednie zamknięcie: {closure}"
+
 msgid "Invalid status."
 msgstr "Nieprawidłowy status."
 
@@ -1619,12 +1642,13 @@ msgstr "Nie możesz teraz zaktualizować tego punktu listy kontrolnej."
 
 #, python-brace-format
 msgid ""
-"Checklist item failed: {items}. The change cannot proceed: reject it, or "
-"correct that item if it was marked by mistake."
+"Checklist item failed in an earlier phase: {items}. The next phases are "
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"Punkt listy kontrolnej nie powiódł się: {items}. Change nie może być "
-"kontynuowana: odrzuć ją albo popraw ten punkt, jeśli oznaczono go przez "
-"pomyłkę."
+"Punkt listy kontrolnej we wcześniejszej fazie nie powiódł się: {items}. "
+"Kolejne fazy są zablokowane: odrzuć change albo popraw ten punkt, jeśli "
+"oznaczono go przez pomyłkę."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Aby oznaczyć ten punkt jako wykonany, wymagany jest dowód."

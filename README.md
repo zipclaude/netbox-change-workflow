@@ -31,8 +31,9 @@ executed, and the objects created or modified in it are linked to the change at 
   A change can be rejected at any stage after the request, with the reason only: by
   approvers, and by whoever works on the stage in progress (executors while it is approved
   or executing, and at the request of standard and emergency changes; verifiers while
-  verifying). A failed checklist item stops the other items of the same performer until
-  it is corrected or the change is rejected.
+  verifying). A failed checklist item blocks the following phases until it is corrected
+  or the change is rejected. Verifiers and administrators can reopen a final change; any
+  change, rejected ones included, can be cloned into a new draft.
 - **Roles**: requester, approver, executor and verifier, mapped to NetBox groups in
   the plugin configuration, on top of NetBox object permissions with the custom
   actions `approve`, `execute` and `verify`.
@@ -283,7 +284,7 @@ so they change without touching `configuration.py` or restarting NetBox.
 - Validators still in `PLUGINS_CONFIG` keep working and are listed on the validators page;
   to move one, create it in the UI with the same name, then remove it from the configuration.
 
-### Rejecting a change and failed checks
+### Rejecting, reopening and cloning a change; failed checks
 
 **Reject** stops a change at any stage after the request (requested, approved,
 executing, verifying), for every change type. The only input is the reason, in the
@@ -300,11 +301,22 @@ in the journal. Requester, assignee and whoever executed checklist items are not
 A rejected change is final. Anything already done in the infrastructure or merged from
 the branch is not undone: describe it in the reason, or open a new change to roll it back.
 
-A checklist item marked **Failed** stops the work: the other items of the same performer
-can no longer be updated (so the change cannot go to verification, or be closed), and
-the change page shows which item failed. The failed item itself can still be corrected
-if it was marked by mistake; otherwise reject the change. A failed verifier item does not
-block the executor after **Send back**.
+A checklist item marked **Failed** blocks the following phases: their items can no longer
+be updated (so the change cannot go to verification, or be closed), while the other items
+of the same phase can still be done, in any order. The change page shows which item
+failed. The failed item itself can still be corrected if it was marked by mistake;
+otherwise reject the change. Phases follow the order of their first item in the checklist.
+
+**Reopen** brings a rejected, closed or cancelled change back to the status it had before
+becoming final (a closed change back to verification; its outcome and closure summary
+move to the journal). It needs a reason and is available to verifiers and administrators
+(superusers). Requester, assignee and executors are notified (approvers too, when the
+change goes back to the request).
+
+**Clone** (change page, any state) opens a new draft with the template, tenant, ticket,
+assignee, urgency, impact, texts and the requester's answers of the change, to resubmit a
+rejected request with the missing parts. Execution data, checklist and history are not
+copied; the new change's journal names its source. It needs the requester role.
 
 ### Printing
 
@@ -377,7 +389,7 @@ items. Workflow actions on a change:
 - `POST changes/{id}/transition/` `{"transition": "submit", "comment": "…"}`; transitions:
   `submit`, `approve`, `reject`, `approve_late` (emergency), `start`, `start_preauthorized`
   (standard and emergency), `to_verification`, `send_back`, `close` (with `outcome` and
-  `closure_summary`), `cancel`
+  `closure_summary`), `cancel`, `reopen`
 - `POST changes/{id}/branch/` `{"action": "create" | "link" | "unlink", "branch": <id>}`
 - `POST changes/{id}/create-disks/` `{"virtual_machine": <id in the branch>}`
 

@@ -31,7 +31,7 @@ from netbox.plugins import get_plugin_config
 from users.models import User
 
 from . import roles
-from .choices import ChangeTypeChoices
+from .choices import ChangeStatusChoices, ChangeTypeChoices
 
 APPROVAL_REQUESTED = 'cw_approval_requested'
 APPROVED = 'cw_approved'
@@ -41,6 +41,7 @@ VERIFICATION_REQUESTED = 'cw_verification_requested'
 SENT_BACK = 'cw_sent_back'
 CLOSED = 'cw_closed'
 CANCELLED = 'cw_cancelled'
+REOPENED = 'cw_reopened'
 
 EVENT_TYPES = (
     (APPROVAL_REQUESTED, _('Change awaiting approval'), EVENT_TYPE_KIND_INFO),
@@ -51,6 +52,7 @@ EVENT_TYPES = (
     (SENT_BACK, _('Change sent back'), EVENT_TYPE_KIND_WARNING),
     (CLOSED, _('Change closed'), EVENT_TYPE_KIND_SUCCESS),
     (CANCELLED, _('Change cancelled'), EVENT_TYPE_KIND_WARNING),
+    (REOPENED, _('Change reopened'), EVENT_TYPE_KIND_WARNING),
 )
 
 
@@ -139,3 +141,7 @@ def notify_transition(change, name, actor, executors=(), comment=''):
         notify(change, CLOSED, [*people, *executor_users], actor, comment)
     elif name == 'cancel':
         notify(change, CANCELLED, [*people, *approvers], actor, comment)
+    elif name == 'reopen':
+        notify(change, REOPENED, [*people, *executor_users,
+                                  *(approvers if change.status == ChangeStatusChoices.REQUESTED else ())],
+               actor, comment)

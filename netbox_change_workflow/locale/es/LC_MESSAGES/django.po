@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:07+0000\n"
+"POT-Creation-Date: 2026-12-17 14:39+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Spanish\n"
@@ -353,6 +353,10 @@ msgstr "Si se deja vacío, se usa el texto de la plantilla"
 msgid "Left empty, it is generated from the answers"
 msgstr "Si se deja vacío, se genera a partir de las respuestas"
 
+#, python-brace-format
+msgid "Cloned from {change} ({status})."
+msgstr "Clonada de {change} ({status})."
+
 msgid "Attributes"
 msgstr "Atributos"
 
@@ -592,6 +596,9 @@ msgstr "resumen de cierre"
 
 msgid "outcome"
 msgstr "resultado"
+
+msgid "status before closing"
+msgstr "estado antes del cierre"
 
 msgid "answers"
 msgstr "respuestas"
@@ -913,6 +920,9 @@ msgstr "Cambio cerrado"
 msgid "Change cancelled"
 msgstr "Cambio cancelado"
 
+msgid "Change reopened"
+msgstr "Change reabierta"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Solo si %(condition)s"
@@ -1026,6 +1036,12 @@ msgstr "Etiqueta"
 msgid "Shown only if"
 msgstr "Mostrada solo si"
 
+msgid "New draft with the data and the answers of this change"
+msgstr "Nuevo borrador con los datos y las respuestas de esta change"
+
+msgid "Clone"
+msgstr "Clonar"
+
 msgid "Print"
 msgstr "Imprimir"
 
@@ -1042,11 +1058,11 @@ msgid "Checklist item failed"
 msgstr "Elemento de la checklist fallido"
 
 msgid ""
-"The change cannot proceed: reject it, or correct that item if it was marked "
-"by mistake."
+"The next phases are blocked: reject the change, or correct that item if it "
+"was marked by mistake."
 msgstr ""
-"La change no puede continuar: recházala, o corrige ese elemento si se marcó "
-"por error."
+"Las fases siguientes están bloqueadas: rechaza la change, o corrige ese "
+"elemento si se marcó por error."
 
 msgid "Workflow"
 msgstr "Flujo de trabajo"
@@ -1572,6 +1588,9 @@ msgstr "Devolver"
 msgid "Close"
 msgstr "Cerrar"
 
+msgid "Reopen"
+msgstr "Reabrir"
+
 msgid "A title is required."
 msgstr "El título es obligatorio."
 
@@ -1623,6 +1642,10 @@ msgstr "«{label}» no es posible en el estado «{state}»."
 msgid "A comment is required for \"{label}\"."
 msgstr "Se necesita un comentario para «{label}»."
 
+#, python-brace-format
+msgid "Previous closure: {closure}"
+msgstr "Cierre anterior: {closure}"
+
 msgid "Invalid status."
 msgstr "Estado no válido."
 
@@ -1632,11 +1655,13 @@ msgstr ""
 
 #, python-brace-format
 msgid ""
-"Checklist item failed: {items}. The change cannot proceed: reject it, or "
-"correct that item if it was marked by mistake."
+"Checklist item failed in an earlier phase: {items}. The next phases are "
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"Elemento de la checklist fallido: {items}. La change no puede continuar: "
-"recházala, o corrige ese elemento si se marcó por error."
+"Elemento de la checklist fallido en una fase anterior: {items}. Las fases "
+"siguientes están bloqueadas: rechaza la change, o corrige ese elemento si se"
+" marcó por error."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Se necesita una evidencia para marcar este elemento como hecho."

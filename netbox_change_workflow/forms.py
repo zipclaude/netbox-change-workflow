@@ -290,8 +290,15 @@ class ChangeForm(QuestionFieldsMixin, NetBoxModelForm):
         if self.answers is not None:
             self.instance.answers = self.answers
             answers.apply_targets(self.instance, self.answers)
+        created = not self.instance.pk
         instance = super().save(*args, **kwargs)
         answers.link_answered_objects(instance)
+        if created and (source := getattr(self.instance, '_clone_source', None)):
+            from extras.models import JournalEntry
+            JournalEntry.objects.create(
+                assigned_object=instance, created_by=instance.requester,
+                comments=_('Cloned from {change} ({status}).').format(change=source,
+                                                                       status=source.get_status_display()))
         return instance
 
 

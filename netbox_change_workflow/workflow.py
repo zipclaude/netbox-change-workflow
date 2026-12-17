@@ -48,7 +48,7 @@ APP = 'netbox_change_workflow'
 class Transition:
     name: str
     label: str
-    target: str | None          # None: no state change (e.g. late approval of an emergency)
+    target: object              # status; None: no state change (late approval); callable(change) -> status
     permission: str             # action of the ObjectPermission on Change
     sources: tuple = ()
     color: str = 'primary'
@@ -59,6 +59,13 @@ class Transition:
 
     def allowed_actions(self, change):
         return self.actions(change) if self.actions else (self.permission,)
+
+
+def _reopen_target(change):
+    """The status the change had before becoming final; for older records, a safe guess."""
+    if change.reopen_status and change.reopen_status not in S.FINAL:
+        return change.reopen_status
+    return {S.CLOSED: S.VERIFYING, S.CANCELLED: S.DRAFT}.get(change.status, S.REQUESTED)
 
 
 def _reject_actions(change):
@@ -92,6 +99,9 @@ TRANSITIONS = {t.name: t for t in (
                extra_fields=('outcome', 'closure_summary')),
     Transition('cancel', _('Cancel'), S.CANCELLED, 'change', (S.DRAFT, S.REQUESTED, S.APPROVED), 'secondary',
                comment_required=True),
+    # A final change can be reopened, with a reason, by verifiers and administrators (superusers):
+    # back to the status it had before becoming final.
+    Transition('reopen', _('Reopen'), _reopen_target, 'verify', S.FINAL, 'yellow', comment_required=True),
 )}
 
 
@@ -224,6 +234,7 @@ def transition(change, name, user, comment='', **data):
 
         change.snapshot()
         old_status = change.get_status_display()
+        target = t.target(change) if callable(t.target) else t.target
 
         # A rejection is an approval decision only at the request, by an approver; later it is in the journal.
         if name in ('approve', 'approve_late') or (
@@ -237,20 +248,31 @@ def transition(change, name, user, comment='', **data):
         if name == 'close':
             change.outcome = data['outcome']
             change.closure_summary = data['closure_summary'].strip()
-        if t.target:
-            change.status = t.target
+        previous_closure = ''
+        if name == 'reopen':
+            # the closure belongs to the journal from now on: the reopened change has none
+            if change.outcome or change.closure_summary:
+                previous_closure = f'{change.get_outcome_display()}: {change.closure_summary}'.strip(': ')
+            change.outcome, change.closure_summary, change.reopen_status = '', '', ''
+        elif target in S.FINAL:
+            change.reopen_status = change.status
+        if target:
+            change.status = target
         change.save()
 
-        if t.target:
+        if target:
             text = f'**{t.label}**: {old_status} → {change.get_status_display()}'
         else:
             text = f'**{t.label}**'
         if comment:
             text += f'\n\n{comment}'
+        if previous_closure:
+            text += '\n\n' + _('Previous closure: {closure}').format(closure=previous_closure)
         kind = {
             'reject': JournalEntryKindChoices.KIND_DANGER,
             'send_back': JournalEntryKindChoices.KIND_WARNING,
             'cancel': JournalEntryKindChoices.KIND_WARNING,
+            'reopen': JournalEntryKindChoices.KIND_WARNING,
             'close': JournalEntryKindChoices.KIND_SUCCESS
             if data.get('outcome') == ChangeOutcomeChoices.SUCCESS else JournalEntryKindChoices.KIND_DANGER,
         }.get(name, JournalEntryKindChoices.KIND_INFO)
@@ -271,12 +293,23 @@ def can_update_item(item, user):
     return change.status == S.VERIFYING and has_action(user, 'verify', change)
 
 
+def failures_by_item(items):
+    """
+    {item pk: failed items of earlier phases} for the checklist `items` (in checklist order).
+    A failed check stops the following phases, not its own: within a phase the items can be
+    done in any order. Phases are ordered by their first item.
+    """
+    rank, result = {}, {}
+    for item in items:
+        rank.setdefault(item.phase, len(rank))
+    for item in items:
+        result[item.pk] = [f for f in items if f.status == I.FAILED and rank[f.phase] < rank[item.phase]]
+    return result
+
+
 def blocking_failures(item):
-    """
-    Failed items that stop the others of the same performer: a failed check blocks the work
-    (only that item may still be corrected; the change is then rejected, or sent back by the verifier).
-    """
-    return list(item.change.checklist.filter(performer=item.performer, status=I.FAILED).exclude(pk=item.pk))
+    """Failed items of the phases before the item's: they block it (see failures_by_item)."""
+    return failures_by_item(list(item.change.checklist.all())).get(item.pk, [])
 
 
 def update_checklist_item(item, user, status, evidence='', na_reason=''):
@@ -292,8 +325,8 @@ def update_checklist_item(item, user, status, evidence='', na_reason=''):
             raise PermissionDenied(_('This checklist item cannot be updated now by you.'))
         if failed := blocking_failures(item):
             raise ValidationError(_(
-                'Checklist item failed: {items}. The change cannot proceed: reject it, or correct that item if it '
-                'was marked by mistake.').format(items='; '.join(f'{i.code} {i.title}' for i in failed)))
+                'Checklist item failed in an earlier phase: {items}. The next phases are blocked: reject the '
+                'change, or correct that item if it was marked by mistake.').format(items='; '.join(f'{i.code} {i.title}' for i in failed)))
         if status == I.DONE and item.evidence_required and not evidence:
             raise ValidationError(_('Evidence is required to mark this item as done.'))
         if status == I.DONE:

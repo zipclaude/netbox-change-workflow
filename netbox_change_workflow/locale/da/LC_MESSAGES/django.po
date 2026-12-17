@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:07+0000\n"
+"POT-Creation-Date: 2026-12-17 14:39+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -352,6 +352,10 @@ msgstr "Hvis tom, bruges skabelonens tekst"
 msgid "Left empty, it is generated from the answers"
 msgstr "Hvis tom, genereres den ud fra svarene"
 
+#, python-brace-format
+msgid "Cloned from {change} ({status})."
+msgstr "Klonet fra {change} ({status})."
+
 msgid "Attributes"
 msgstr "Attributter"
 
@@ -589,6 +593,9 @@ msgstr "afsluttende resumé"
 
 msgid "outcome"
 msgstr "resultat"
+
+msgid "status before closing"
+msgstr "status før afslutning"
 
 msgid "answers"
 msgstr "svar"
@@ -906,6 +913,9 @@ msgstr "Ændring lukket"
 msgid "Change cancelled"
 msgstr "Ændring annulleret"
 
+msgid "Change reopened"
+msgstr "Change genåbnet"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Kun hvis %(condition)s"
@@ -1019,6 +1029,12 @@ msgstr "Mærke"
 msgid "Shown only if"
 msgstr "Vises kun hvis"
 
+msgid "New draft with the data and the answers of this change"
+msgstr "Nyt udkast med data og svar fra denne change"
+
+msgid "Clone"
+msgstr "Klon"
+
 msgid "Print"
 msgstr "Udskriv"
 
@@ -1035,11 +1051,11 @@ msgid "Checklist item failed"
 msgstr "Tjeklistepunkt mislykkedes"
 
 msgid ""
-"The change cannot proceed: reject it, or correct that item if it was marked "
-"by mistake."
+"The next phases are blocked: reject the change, or correct that item if it "
+"was marked by mistake."
 msgstr ""
-"Changen kan ikke fortsætte: afvis den, eller ret punktet, hvis det blev "
-"markeret ved en fejl."
+"De følgende faser er blokeret: afvis changen, eller ret punktet, hvis det "
+"blev markeret ved en fejl."
 
 msgid "Workflow"
 msgstr "Workflow"
@@ -1564,6 +1580,9 @@ msgstr "Send tilbage"
 msgid "Close"
 msgstr "Luk"
 
+msgid "Reopen"
+msgstr "Genåbn"
+
 msgid "A title is required."
 msgstr "En titel er påkrævet."
 
@@ -1614,6 +1633,10 @@ msgstr "\"{label}\" er ikke muligt i status \"{state}\"."
 msgid "A comment is required for \"{label}\"."
 msgstr "En kommentar er påkrævet for \"{label}\"."
 
+#, python-brace-format
+msgid "Previous closure: {closure}"
+msgstr "Tidligere afslutning: {closure}"
+
 msgid "Invalid status."
 msgstr "Ugyldig status."
 
@@ -1622,11 +1645,13 @@ msgstr "Du kan ikke opdatere dette tjeklistepunkt lige nu."
 
 #, python-brace-format
 msgid ""
-"Checklist item failed: {items}. The change cannot proceed: reject it, or "
-"correct that item if it was marked by mistake."
+"Checklist item failed in an earlier phase: {items}. The next phases are "
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"Tjeklistepunkt mislykkedes: {items}. Changen kan ikke fortsætte: afvis den, "
-"eller ret punktet, hvis det blev markeret ved en fejl."
+"Tjeklistepunkt mislykkedes i en tidligere fase: {items}. De følgende faser "
+"er blokeret: afvis changen, eller ret punktet, hvis det blev markeret ved en"
+" fejl."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Bevis er påkrævet for at markere dette punkt som udført."

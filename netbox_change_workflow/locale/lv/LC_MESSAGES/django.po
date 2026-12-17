@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:07+0000\n"
+"POT-Creation-Date: 2026-12-17 14:39+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -352,6 +352,10 @@ msgstr "Ja atstāts tukšs, tiek izmantots veidnes teksts"
 msgid "Left empty, it is generated from the answers"
 msgstr "Ja atstāts tukšs, tiek ģenerēts no atbildēm"
 
+#, python-brace-format
+msgid "Cloned from {change} ({status})."
+msgstr "Klonēts no {change} ({status})."
+
 msgid "Attributes"
 msgstr "Atribūti"
 
@@ -590,6 +594,9 @@ msgstr "slēgšanas kopsavilkums"
 
 msgid "outcome"
 msgstr "rezultāts"
+
+msgid "status before closing"
+msgstr "statuss pirms slēgšanas"
 
 msgid "answers"
 msgstr "atbildes"
@@ -906,6 +913,9 @@ msgstr "Izmaiņu pieprasījums slēgts"
 msgid "Change cancelled"
 msgstr "Izmaiņu pieprasījums atcelts"
 
+msgid "Change reopened"
+msgstr "Change atkārtoti atvērta"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Tikai ja %(condition)s"
@@ -1019,6 +1029,12 @@ msgstr "Etiķete"
 msgid "Shown only if"
 msgstr "Rādīt tikai, ja"
 
+msgid "New draft with the data and the answers of this change"
+msgstr "Jauns melnraksts ar šīs change datiem un atbildēm"
+
+msgid "Clone"
+msgstr "Klonēt"
+
 msgid "Print"
 msgstr "Drukāt"
 
@@ -1035,11 +1051,11 @@ msgid "Checklist item failed"
 msgstr "Kontrolsaraksta punkts neizdevās"
 
 msgid ""
-"The change cannot proceed: reject it, or correct that item if it was marked "
-"by mistake."
+"The next phases are blocked: reject the change, or correct that item if it "
+"was marked by mistake."
 msgstr ""
-"Change nevar turpināties: noraidiet to vai izlabojiet šo punktu, ja tas "
-"atzīmēts kļūdas pēc."
+"Nākamās fāzes ir bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas"
+" atzīmēts kļūdas pēc."
 
 msgid "Workflow"
 msgstr "Darbplūsma"
@@ -1566,6 +1582,9 @@ msgstr "Atgriezt"
 msgid "Close"
 msgstr "Slēgt"
 
+msgid "Reopen"
+msgstr "Atvērt atkārtoti"
+
 msgid "A title is required."
 msgstr "Nosaukums ir obligāts."
 
@@ -1616,6 +1635,10 @@ msgstr "Darbība \"{label}\" nav iespējama stāvoklī \"{state}\"."
 msgid "A comment is required for \"{label}\"."
 msgstr "Darbībai \"{label}\" nepieciešams komentārs."
 
+#, python-brace-format
+msgid "Previous closure: {closure}"
+msgstr "Iepriekšējā slēgšana: {closure}"
+
 msgid "Invalid status."
 msgstr "Nederīgs statuss."
 
@@ -1624,11 +1647,13 @@ msgstr "Jūs šobrīd nevarat atjaunināt šo kontrolsaraksta vienumu."
 
 #, python-brace-format
 msgid ""
-"Checklist item failed: {items}. The change cannot proceed: reject it, or "
-"correct that item if it was marked by mistake."
+"Checklist item failed in an earlier phase: {items}. The next phases are "
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"Kontrolsaraksta punkts neizdevās: {items}. Change nevar turpināties: "
-"noraidiet to vai izlabojiet šo punktu, ja tas atzīmēts kļūdas pēc."
+"Kontrolsaraksta punkts iepriekšējā fāzē neizdevās: {items}. Nākamās fāzes ir"
+" bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas atzīmēts kļūdas"
+" pēc."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Lai atzīmētu šo vienumu kā izdarītu, nepieciešams pierādījums."

@@ -230,6 +230,9 @@ class Change(NetBoxModel):
         blank=True,
         editable=False,
     )
+    # status before the change became final (rejected, closed, cancelled): where "reopen" takes it back
+    reopen_status = models.CharField(verbose_name=_('status before closing'), max_length=20,
+                                     choices=ChangeStatusChoices, blank=True, editable=False)
     answers = models.JSONField(verbose_name=_('answers'), default=dict, blank=True)
     # netbox-branching is optional: the branch is referenced by primary key, its name kept for the record
     branch_pk = models.PositiveBigIntegerField(verbose_name=_('branch'), blank=True, null=True, unique=True,

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:07+0000\n"
+"POT-Creation-Date: 2026-12-17 14:39+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -347,6 +347,10 @@ msgstr "留空则使用模板文本"
 msgid "Left empty, it is generated from the answers"
 msgstr "留空则根据答案生成"
 
+#, python-brace-format
+msgid "Cloned from {change} ({status})."
+msgstr "克隆自 {change}（{status}）。"
+
 msgid "Attributes"
 msgstr "属性"
 
@@ -579,6 +583,9 @@ msgstr "关闭总结"
 
 msgid "outcome"
 msgstr "结果"
+
+msgid "status before closing"
+msgstr "关闭前状态"
 
 msgid "answers"
 msgstr "答案"
@@ -885,6 +892,9 @@ msgstr "变更已关闭"
 msgid "Change cancelled"
 msgstr "变更已取消"
 
+msgid "Change reopened"
+msgstr "变更已重新打开"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "仅当 %(condition)s"
@@ -993,6 +1003,12 @@ msgstr "标签"
 msgid "Shown only if"
 msgstr "显示条件"
 
+msgid "New draft with the data and the answers of this change"
+msgstr "使用此变更的数据和答案的新草稿"
+
+msgid "Clone"
+msgstr "克隆"
+
 msgid "Print"
 msgstr "打印"
 
@@ -1009,9 +1025,9 @@ msgid "Checklist item failed"
 msgstr "检查项失败"
 
 msgid ""
-"The change cannot proceed: reject it, or correct that item if it was marked "
-"by mistake."
-msgstr "该变更无法继续：请驳回，或者如果该项是误标，请更正。"
+"The next phases are blocked: reject the change, or correct that item if it "
+"was marked by mistake."
+msgstr "后续阶段已被阻止：请驳回该变更，或者如果该项是误标，请更正。"
 
 msgid "Workflow"
 msgstr "工作流"
@@ -1510,6 +1526,9 @@ msgstr "退回"
 msgid "Close"
 msgstr "关闭"
 
+msgid "Reopen"
+msgstr "重新打开"
+
 msgid "A title is required."
 msgstr "标题为必填项。"
 
@@ -1560,6 +1579,10 @@ msgstr "在状态“{state}”下无法执行“{label}”。"
 msgid "A comment is required for \"{label}\"."
 msgstr "“{label}”需要填写评论。"
 
+#, python-brace-format
+msgid "Previous closure: {closure}"
+msgstr "上次关闭：{closure}"
+
 msgid "Invalid status."
 msgstr "无效的状态。"
 
@@ -1568,9 +1591,10 @@ msgstr "你目前无法更新此检查清单条目。"
 
 #, python-brace-format
 msgid ""
-"Checklist item failed: {items}. The change cannot proceed: reject it, or "
-"correct that item if it was marked by mistake."
-msgstr "检查项失败：{items}。该变更无法继续：请驳回，或者如果该项是误标，请更正。"
+"Checklist item failed in an earlier phase: {items}. The next phases are "
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
+msgstr "前一阶段的检查项失败：{items}。后续阶段已被阻止：请驳回该变更，或者如果该项是误标，请更正。"
 
 msgid "Evidence is required to mark this item as done."
 msgstr "将此条目标记为已完成需要提供证据。"

@@ -4,8 +4,10 @@
 from django.conf import settings
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import TestCase, override_settings
+from django.urls import reverse
 
 from core.models import ObjectType
+from extras.models import JournalEntry
 from tenancy.models import Tenant
 from users.models import Group, ObjectPermission, User
 
@@ -212,7 +214,8 @@ class WorkflowTests(WorkflowBase):
                     self.assertEqual(change.status, 'rejected')
                     # an approval decision only at the request; later stages leave it to the journal
                     self.assertEqual(change.approvals.count(), approvals + (stage == 'requested'))
-                    self.assertFalse(workflow.available_transitions(change, self.admin2))
+                    self.assertEqual([t.name for t in workflow.available_transitions(change, self.admin2)],
+                                     ['reopen'])  # final: only a verifier may reopen it
             # standard changes need no approval: the executor may refuse them at the request
             change = self.make_change(E1='No')
             change.change_type = 'standard'
@@ -222,31 +225,105 @@ class WorkflowTests(WorkflowBase):
             self.assertTrue(can_reject(change, people['executor']))
             self.assertFalse(can_reject(change, people['verifier']))
 
-    def test_failed_check_stops_the_work(self):
-        # e.g. the request turns out incomplete at the first check of a standard change
-        ChecklistTemplateItem.objects.create(template=self.template, phase='P', code='1.2', title='Capacity',
-                                             performer='executor', position=1)
-        change = self.make_change(E1='No')
+    def test_failed_check_blocks_the_next_phases(self):
+        # e.g. the request turns out incomplete at the first check of a standard change;
+        # the base items 1.1, 7.1 (executor) and 9.1 (verifier) are all in phase "P"
+        ChecklistTemplateItem.objects.create(template=self.template, phase='Q', code='2.1', title='Next phase',
+                                             performer='executor', position=10)
+        change = self.make_change(E1='Yes', E2='Veeam')
         change.change_type = 'standard'
         change.save()
         workflow.transition(change, 'submit', self.requester)
         workflow.transition(change, 'start_preauthorized', self.admin1)
         workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'failed')
-        with self.assertRaisesMessage(ValidationError, 'cannot proceed'):
-            workflow.update_checklist_item(change.checklist.get(code='1.2'), self.admin1, 'done')
+        # the same phase goes on, in any order
+        workflow.update_checklist_item(change.checklist.get(code='7.1'), self.admin1, 'done')
+        with self.assertRaisesMessage(ValidationError, 'next phases are blocked'):
+            workflow.update_checklist_item(change.checklist.get(code='2.1'), self.admin1, 'done')
         with self.assertRaises(ValidationError):  # nor can it go to verification
             workflow.transition(change, 'to_verification', self.admin1)
         self.client.force_login(self.admin1)
         page = self.client.get(change.get_absolute_url())
         self.assertContains(page, 'alert-danger')
         self.assertContains(page, 'value="reject"')
-        # a mistake can be corrected: the failed item itself stays editable, and then the work goes on
+        # a mistake can be corrected, and then the work goes on
         workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'done')
-        workflow.update_checklist_item(change.checklist.get(code='1.2'), self.admin1, 'done')
-        workflow.update_checklist_item(change.checklist.get(code='1.2'), self.admin1, 'failed')
+        workflow.update_checklist_item(change.checklist.get(code='2.1'), self.admin1, 'done')
+        # a failure in the last phase blocks nothing before it
+        workflow.update_checklist_item(change.checklist.get(code='2.1'), self.admin1, 'failed')
+        workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'todo')
         change = workflow.transition(change, 'reject', self.admin1, comment='Request incomplete')
         self.assertEqual(change.status, 'rejected')
         self.assertNotContains(self.client.get(change.get_absolute_url()), 'alert-danger')
+
+    def test_reopen(self):
+        ot = ObjectType.objects.get_for_model(Change)
+        verifier = User.objects.create_user(username='ver')
+        verifier.groups.add(Group.objects.create(name='Verifiers'))
+        perm = ObjectPermission.objects.create(name='ver', actions=['view', 'verify'])
+        perm.object_types.set([ot])
+        perm.users.add(verifier)
+        root = User.objects.create_user(username='root', is_superuser=True)
+        config = {**CONFIG, 'netbox_change_workflow': {**CONFIG['netbox_change_workflow'], 'role_groups': {
+            'approver': ['Admins'], 'executor': ['Admins'], 'verifier': ['Verifiers']}}}
+        with override_settings(PLUGINS_CONFIG=config):
+            # rejected while executing: back to executing
+            change = self.make_change(E1='No')
+            workflow.transition(change, 'submit', self.requester)
+            workflow.transition(change, 'approve', self.admin1)
+            workflow.transition(change, 'start', self.admin1)
+            change = workflow.transition(change, 'reject', self.admin1, comment='Wrong window')
+            self.assertEqual(change.reopen_status, 'executing')
+            names = [t.name for t in workflow.available_transitions(change, self.admin1)]
+            self.assertNotIn('reopen', names)  # approvers and executors cannot reopen
+            self.assertIn('reopen', [t.name for t in workflow.available_transitions(change, verifier)])
+            self.assertIn('reopen', [t.name for t in workflow.available_transitions(change, root)])
+            with self.assertRaises(ValidationError):  # the reason is required
+                workflow.transition(change, 'reopen', verifier)
+            change = workflow.transition(change, 'reopen', verifier, comment='Window agreed after all')
+            self.assertEqual((change.status, change.reopen_status), ('executing', ''))
+            # closed: back to verification, the closure moves to the journal
+            workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'done')
+            workflow.transition(change, 'to_verification', self.admin1)
+            workflow.update_checklist_item(change.checklist.get(code='9.1'), verifier, 'done')
+            change = workflow.transition(change, 'close', verifier, outcome='success', closure_summary='Delivered')
+            change = workflow.transition(change, 'reopen', root, comment='Disk missing')
+            self.assertEqual((change.status, change.outcome, change.closure_summary), ('verifying', '', ''))
+            self.assertTrue(JournalEntry.objects.filter(assigned_object_id=change.pk,
+                                                        comments__contains='Delivered').exists())
+            # a final change without the saved status (older records): a safe guess
+            change = self.make_change(E1='No')
+            workflow.transition(change, 'submit', self.requester)
+            change = workflow.transition(change, 'cancel', self.requester, comment='Not needed')
+            self.assertEqual(change.reopen_status, 'requested')
+            Change.objects.filter(pk=change.pk).update(reopen_status='')
+            change.refresh_from_db()
+            self.assertEqual(workflow.transition(change, 'reopen', root, comment='Needed').status, 'draft')
+
+    def test_clone(self):
+        change = self.make_change(E1='Yes', E2='Veeam', C6=[{'type': 'SSD', 'gb': 80}])
+        change.ticket = 'T-1'
+        change.save()
+        workflow.transition(change, 'submit', self.requester)
+        change = workflow.transition(change, 'reject', self.admin1, comment='Missing analysis')
+        url = reverse('plugins:netbox_change_workflow:change_add') + f'?clone={change.pk}'
+        perm = ObjectPermission.objects.create(name='req-view', actions=['view'])
+        perm.object_types.set([ObjectType.objects.get_for_model(ChangeTemplate), ObjectType.objects.get_for_model(Tenant)])
+        perm.users.add(self.requester)
+        self.client.force_login(self.requester)
+        self.assertContains(self.client.get(change.get_absolute_url()), f'?clone={change.pk}')
+        form = self.client.get(url)
+        self.assertContains(form, 'value="T-1"')
+        self.assertContains(form, 'Veeam')
+        data = {'template': self.template.pk, 'title': '', 'ticket': 'T-1', 'q_A2': self.tenant.pk,
+                'q_B1': 'app – App', 'q_E1': 'Yes', 'q_E2': 'Veeam', 'q_C6-0-type': 'SSD', 'q_C6-0-gb': '80',
+                'urgency': 'medium', 'impact': 'medium'}
+        response = self.client.post(url, data)
+        self.assertEqual(response.status_code, 302, response.context['form'].errors if response.context else '')
+        clone = Change.objects.exclude(pk=change.pk).latest('pk')
+        self.assertEqual((clone.status, clone.ticket, clone.answers['E2']), ('draft', 'T-1', 'Veeam'))
+        self.assertTrue(JournalEntry.objects.filter(assigned_object_id=clone.pk,
+                                                    comments__contains=change.number).exists())
 
     def test_role_members(self):
         self.assertEqual(set(roles.members(roles.APPROVER)), {self.admin1, self.admin2})

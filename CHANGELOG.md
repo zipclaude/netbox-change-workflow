@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-17
+
+### Added
+
+- `reopen`: a rejected, closed or cancelled change can be reopened, with a reason, by
+  verifiers and administrators (superusers). It goes back to the status it had before
+  (a closed one to verification, clearing outcome and closure summary, which are kept in
+  the journal). New field `reopen_status`, migration 0008; for changes that became final
+  before this release the status is guessed (rejected → requested, closed → verifying,
+  cancelled → draft). New notification "Change reopened".
+- **Clone** on the change page, in any state (rejected included): a new draft with the
+  template, tenant, ticket, assignee, urgency, impact, texts and the requester's answers;
+  execution data, checklist and history are not copied. The new change's journal records
+  its source.
+
+### Changed
+
+- A failed checklist item now blocks the items of the following phases, not the other
+  items of its own phase, which can be done in any order.
+
 ## [0.7.1] - 2026-12-17
 
 ### Added
@@ -172,7 +192,8 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.5.0...v0.6.0

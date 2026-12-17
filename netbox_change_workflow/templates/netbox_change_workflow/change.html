@@ -14,6 +14,12 @@
 {% endblock subtitle %}
 
 {% block extra_controls %}
+  {% if can_clone %}
+    <a href="{% url 'plugins:netbox_change_workflow:change_add' %}?clone={{ object.pk }}" class="btn btn-outline-primary"
+       title="{% trans 'New draft with the data and the answers of this change' %}">
+      <i class="mdi mdi-content-copy"></i> {% trans "Clone" %}
+    </a>
+  {% endif %}
   {% url 'plugins:netbox_change_workflow:change_print' pk=object.pk as print_url %}
   <div class="dropdown">
     <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"
@@ -34,7 +40,7 @@
       <i class="mdi mdi-alert-octagon"></i>
       {% trans "Checklist item failed" %}:
       {% for i in failed_items %}<strong>{{ i.code }} {{ i.title }}</strong>{% if not forloop.last %}; {% endif %}{% endfor %}.
-      {% trans "The change cannot proceed: reject it, or correct that item if it was marked by mistake." %}
+      {% trans "The next phases are blocked: reject the change, or correct that item if it was marked by mistake." %}
     </div>
   {% endif %}
   {% if transitions %}

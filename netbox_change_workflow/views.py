@@ -248,9 +248,9 @@ def checklist_context(change, user):
     phases = OrderedDict()
     items = list(change.checklist.select_related('done_by'))
     failed = [i for i in items if i.status == ChecklistItemStatusChoices.FAILED]
+    blocked = workflow.failures_by_item(items)
     for item in items:
-        item.can_update = workflow.can_update_item(item, user) and not any(
-            f.performer == item.performer and f.pk != item.pk for f in failed)
+        item.can_update = workflow.can_update_item(item, user) and not blocked[item.pk]
         phases.setdefault(item.phase, []).append(item)
     complete = sum(1 for i in items if i.is_complete)
     return {
@@ -396,6 +396,7 @@ class ChangeView(MainSchemaMixin, generic.ObjectView):
             **execution_context(instance, request.user),
             'answer_sections': answer_sections(instance),
             'transitions': workflow.available_transitions(instance, request.user),
+            'can_clone': request.user.has_perm('netbox_change_workflow.add_change') and in_role(request.user, REQUESTER),
             'approvals': instance.approvals.select_related('approver'),
             'outcome_choices': ChangeOutcomeChoices,
             'executors': workflow.executors(instance),
@@ -440,10 +441,31 @@ class ChangeEditView(MainSchemaMixin, generic.ObjectEditView):
     queryset = Change.objects.all()
     form = forms.ChangeForm
 
+    # copied by "Clone": what the requester wrote, not what happened afterwards
+    CLONE_FIELDS = ('template', 'change_type', 'tenant', 'ticket', 'assignee', 'urgency', 'impact', 'description',
+                    'impact_analysis', 'implementation_plan', 'rollback_plan')
+
     def alter_object(self, obj, request, url_args, url_kwargs):
         if not obj.pk:
             obj.requester = request.user
+            if source := self._clone_source(request):
+                for name in self.CLONE_FIELDS:
+                    setattr(obj, name, getattr(source, name))
+                if not source.template.title_template:
+                    obj.title = source.title
+                requester_codes = set(source.template.questions.filter(
+                    filled_by=QuestionFilledByChoices.REQUESTER).values_list('code', flat=True))
+                obj.answers = {k: v for k, v in (source.answers or {}).items() if k in requester_codes}
+                obj._clone_source = source
         return obj
+
+    @staticmethod
+    def _clone_source(request):
+        """The change named by ?clone=<pk>, in any state, if the user may see it."""
+        pk = request.GET.get('clone')
+        if not pk or not str(pk).isdigit():
+            return None
+        return Change.objects.restrict(request.user, 'view').select_related('template').filter(pk=pk).first()
 
     def dispatch(self, request, *args, **kwargs):
         # Opening a request is reserved to the requester role (plugin config), on top of "add".
