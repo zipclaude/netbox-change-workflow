@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -123,6 +123,176 @@ msgstr ""
 "Dal, durumu \"{status}\" olan {change} değişikliğine ait: yalnızca "
 "değişiklik uygulanırken birleştirilebilir."
 
+msgid "Request and approval"
+msgstr "Talep ve onay"
+
+msgid "Execution worksheet"
+msgstr "Uygulama formu"
+
+msgid "Complete record"
+msgstr "Tam kayıt"
+
+msgid "Tenant"
+msgstr "Kiracı"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Priority"
+msgstr "Öncelik"
+
+msgid "urgency"
+msgstr "aciliyet"
+
+msgid "impact"
+msgstr "etki"
+
+msgid "Requester"
+msgstr "Talep eden"
+
+msgid "Assignee"
+msgstr "Atanan kişi"
+
+msgid "Planned"
+msgstr "Planlanan"
+
+msgid "Created"
+msgstr "Oluşturuldu"
+
+msgid "Last updated"
+msgstr "Son güncelleme"
+
+msgid "Branch"
+msgstr "Dal"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "Impact analysis"
+msgstr "Etki analizi"
+
+msgid "Implementation plan"
+msgstr "Uygulama planı"
+
+msgid "Rollback plan"
+msgstr "Geri alma planı"
+
+msgid "Decision"
+msgstr "Karar"
+
+msgid "Approver"
+msgstr "Onaylayan"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Comment"
+msgstr "Yorum"
+
+msgid "Approvals"
+msgstr "Onaylar"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Object"
+msgstr "Nesne"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Objects"
+msgstr "Nesneler"
+
+msgid "Checklist"
+msgstr "Kontrol listesi"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Item"
+msgstr "Madde"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Evidence / reason"
+msgstr "Kanıt / neden"
+
+msgid "By"
+msgstr "Yapan"
+
+msgid "verifier"
+msgstr "doğrulayıcı"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Her maddenin sonucunu işaretleyin, kanıtı (veya neden uygulanmadığını) yazın"
+" ve paraflayın. Çevrimiçi kaydedilmiş maddeler sonuçlarıyla basılıdır."
+
+msgid "Done"
+msgstr "Yapıldı"
+
+msgid "N/A"
+msgstr "U/D"
+
+msgid "Failed"
+msgstr "Başarısız"
+
+msgid "Outcome"
+msgstr "Sonuç"
+
+msgid "Initials, date"
+msgstr "Paraf, tarih"
+
+msgid "Expected evidence"
+msgstr "Beklenen kanıt"
+
+msgid "Execution data"
+msgstr "Uygulama verileri"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Uygulama sırasında kaydedilecek yanıtlar; kaydedilmiş olanlar basılıdır. "
+"Ardından bunları çevrimiçi change'e aktarın."
+
+msgid "User"
+msgstr "Kullanıcı"
+
+msgid "Entry"
+msgstr "Kayıt"
+
+msgid "Journal"
+msgstr "Günlük"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "yazdırma anındaki durum: %(status)s"
+
+msgid "Change data"
+msgstr "Change bilgileri"
+
+msgid "Request"
+msgstr "Talep"
+
+msgid "Closure summary"
+msgstr "Kapanış özeti"
+
+msgid "Executor"
+msgstr "Uygulayıcı"
+
+msgid "Verifier"
+msgstr "Doğrulayıcı"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Yazdırılma: %(now)s, yazdıran: %(user)s"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -162,26 +332,11 @@ msgstr "Başarılı"
 msgid "Failed (rolled back)"
 msgstr "Başarısız (geri alındı)"
 
-msgid "Executor"
-msgstr "Uygulayıcı"
-
-msgid "Verifier"
-msgstr "Doğrulayıcı"
-
-msgid "Requester"
-msgstr "Talep eden"
-
 msgid "To do"
 msgstr "Yapılacak"
 
-msgid "Done"
-msgstr "Yapıldı"
-
 msgid "Not applicable"
 msgstr "Uygulanamaz"
-
-msgid "Failed"
-msgstr "Başarısız"
 
 msgctxt "urgency"
 msgid "Low"
@@ -222,9 +377,6 @@ msgstr "Düşük"
 msgid "Planning"
 msgstr "Planlı"
 
-msgid "Created"
-msgstr "Oluşturuldu"
-
 msgid "Modified"
 msgstr "Değiştirildi"
 
@@ -243,9 +395,6 @@ msgstr "Uzun metin"
 msgid "Number"
 msgstr "Sayı"
 
-msgid "Date"
-msgstr "Tarih"
-
 msgid "Selection"
 msgstr "Seçim"
 
@@ -254,9 +403,6 @@ msgstr "Çoklu seçim"
 
 msgid "Urgency"
 msgstr "Aciliyet"
-
-msgid "Tenant"
-msgstr "Kiracı"
 
 msgid "Site"
 msgstr "Site"
@@ -270,17 +416,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Önek"
 
-msgid "User"
-msgstr "Kullanıcı"
-
 msgid "Virtual machine"
 msgstr "Sanal makine"
 
 msgid "Table (repeated rows)"
 msgstr "Tablo (tekrarlanan satırlar)"
-
-msgid "Ticket"
-msgstr "Ticket"
 
 msgid "Impact"
 msgstr "Etki"
@@ -327,14 +467,8 @@ msgstr "Kanıtın uyması gereken desen (Changes → Kanıt doğrulayıcıları)
 msgid "Template"
 msgstr "Şablon"
 
-msgid "Item"
-msgstr "Madde"
-
 msgid "Execution"
 msgstr "Uygulama"
-
-msgid "Assignee"
-msgstr "Atanan kişi"
 
 msgid "Change"
 msgstr "Değişiklik"
@@ -358,20 +492,11 @@ msgstr "{change} kaynağından klonlandı ({status})."
 msgid "Attributes"
 msgstr "Öznitelikler"
 
-msgid "Status"
-msgstr "Durum"
-
-msgid "Type"
-msgstr "Tür"
-
 msgid "Performer"
 msgstr "Uygulayıcı"
 
 msgid "Evidence required"
 msgstr "Kanıt zorunlu"
-
-msgid "Role"
-msgstr "Rol"
 
 msgid "Choice list"
 msgstr "Seçenek listesi"
@@ -412,17 +537,11 @@ msgstr "Yanıt"
 msgid "Position"
 msgstr "Pozisyon"
 
-msgid "Description"
-msgstr "Açıklama"
-
 msgid "Phase"
 msgstr "Faz"
 
 msgid "Message"
 msgstr "Mesaj"
-
-msgid "Comment"
-msgstr "Yorum"
 
 msgid "Default: requester"
 msgstr "Varsayılan: talep eden"
@@ -565,12 +684,6 @@ msgstr "kiracı"
 
 msgid "ticket"
 msgstr "ticket"
-
-msgid "urgency"
-msgstr "aciliyet"
-
-msgid "impact"
-msgstr "etki"
 
 msgid "planned start"
 msgstr "planlanan başlangıç"
@@ -925,12 +1038,14 @@ msgstr "NetBox'taki ad"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Tarih (YYYY-AA-GG)"
 
-msgid "Change request"
-msgstr "Change talebi"
+msgid "Name"
+msgstr "İsim"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Form oluşturma tarihi: %(date)s"
+msgid "Signature"
+msgstr "İmza"
+
+msgid "Signatures"
+msgstr "İmzalar"
 
 #, python-format
 msgid "Page %(page)s"
@@ -947,9 +1062,6 @@ msgstr ""
 "Ekranda doldurun ya da yazdırıp elle doldurun. Zorunlu yanıtlar * ile "
 "işaretlidir. Talep daha sonra yanıtları denetleyen NetBox'a girilir."
 
-msgid "Change data"
-msgstr "Change bilgileri"
-
 msgid "Title"
 msgstr "Başlık"
 
@@ -959,26 +1071,12 @@ msgstr "Planlanan başlangıç"
 msgid "Planned end"
 msgstr "Planlanan bitiş"
 
-msgid "Impact analysis"
-msgstr "Etki analizi"
+msgid "Change request"
+msgstr "Change talebi"
 
-msgid "Implementation plan"
-msgstr "Uygulama planı"
-
-msgid "Rollback plan"
-msgstr "Geri alma planı"
-
-msgid "Signatures"
-msgstr "İmzalar"
-
-msgid "Name"
-msgstr "İsim"
-
-msgid "Signature"
-msgstr "İmza"
-
-msgid "Approver"
-msgstr "Onaylayan"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Form oluşturma tarihi: %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -990,23 +1088,11 @@ msgstr ""
 msgid "Items"
 msgstr "Maddeler"
 
-msgid "Code"
-msgstr "Kod"
-
 msgid "Performed by"
 msgstr "Gerçekleştiren"
 
 msgid "Evidence"
 msgstr "Kanıt"
-
-msgid "Priority"
-msgstr "Öncelik"
-
-msgid "Outcome"
-msgstr "Sonuç"
-
-msgid "Object"
-msgstr "Nesne"
 
 msgid "deleted"
 msgstr "silindi"
@@ -1029,17 +1115,8 @@ msgstr "Bu change'in verileri ve yanıtlarıyla yeni taslak"
 msgid "Clone"
 msgstr "Klonla"
 
-msgid "Print"
-msgstr "Yazdır"
-
-msgid "Request and approval"
-msgstr "Talep ve onay"
-
-msgid "Execution worksheet"
-msgstr "Uygulama formu"
-
-msgid "Complete record"
-msgstr "Tam kayıt"
+msgid "Export PDF"
+msgstr "PDF olarak dışa aktar"
 
 msgid "Checklist item failed"
 msgstr "Kontrol listesi maddesi başarısız"
@@ -1056,15 +1133,6 @@ msgstr "İş akışı"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Reddetmek, geri göndermek veya iptal etmek için zorunlu"
-
-msgid "Closure summary"
-msgstr "Kapanış özeti"
-
-msgid "Planned"
-msgstr "Planlanan"
-
-msgid "Branch"
-msgstr "Dal"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1125,20 +1193,8 @@ msgstr ""
 "Yeniden uygulamak hiçbir şeyi değiştirmez; birleştirmeden önce dalı kontrol "
 "edin."
 
-msgid "Approvals"
-msgstr "Onaylar"
-
-msgid "Objects"
-msgstr "Nesneler"
-
 msgid "Link object"
 msgstr "Nesne bağla"
-
-msgid "Request"
-msgstr "Talep"
-
-msgid "Execution data"
-msgstr "Uygulama verileri"
 
 msgid "Edit"
 msgstr "Düzenle"
@@ -1149,9 +1205,6 @@ msgstr "Doğrulamadan önce doldurulacak:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Değişikliğin uygulanması sırasında uygulayıcı tarafından kaydedildi."
 
-msgid "Checklist"
-msgstr "Kontrol listesi"
-
 msgid "No checklist items"
 msgstr "Kontrol listesi maddesi yok"
 
@@ -1161,71 +1214,6 @@ msgid ""
 msgstr ""
 "Değişikliğin uygulanması sırasında yapılan seçimler. Zorunlu yanıtlar, "
 "değişiklik doğrulamaya gönderildiğinde kontrol edilir."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Yazdırmak veya PDF olarak kaydetmek için tarayıcının yazdırma komutunu "
-"(Ctrl+P) kullanın."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "yazdırma anındaki durum: %(status)s"
-
-msgid "Last updated"
-msgstr "Son güncelleme"
-
-msgid "Decision"
-msgstr "Karar"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Uygulama sırasında kaydedilecek yanıtlar; kaydedilmiş olanlar basılıdır. "
-"Ardından bunları çevrimiçi change'e aktarın."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "yalnızca %(condition)s ise"
-
-msgid "(one or more)"
-msgstr "(bir veya daha fazla)"
-
-msgid "Evidence / reason"
-msgstr "Kanıt / neden"
-
-msgid "By"
-msgstr "Yapan"
-
-msgid "verifier"
-msgstr "doğrulayıcı"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Her maddenin sonucunu işaretleyin, kanıtı (veya neden uygulanmadığını) yazın"
-" ve paraflayın. Çevrimiçi kaydedilmiş maddeler sonuçlarıyla basılıdır."
-
-msgid "Initials, date"
-msgstr "Paraf, tarih"
-
-msgid "Expected evidence"
-msgstr "Beklenen kanıt"
-
-msgid "N/A"
-msgstr "U/D"
-
-msgid "Journal"
-msgstr "Günlük"
-
-msgid "Entry"
-msgstr "Kayıt"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Yazdırılma: %(now)s, yazdıran: %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Ekranda ya da elle doldurulacak boş talep formu"

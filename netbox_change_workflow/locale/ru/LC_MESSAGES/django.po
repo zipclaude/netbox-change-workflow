@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Russian\n"
@@ -124,6 +124,177 @@ msgstr ""
 "Ветка принадлежит {change} в статусе «{status}»: её можно слить, только пока"
 " изменение выполняется."
 
+msgid "Request and approval"
+msgstr "Запрос и утверждение"
+
+msgid "Execution worksheet"
+msgstr "Лист выполнения"
+
+msgid "Complete record"
+msgstr "Полная запись"
+
+msgid "Tenant"
+msgstr "Арендатор"
+
+msgid "Ticket"
+msgstr "Тикет"
+
+msgid "Priority"
+msgstr "Приоритет"
+
+msgid "urgency"
+msgstr "срочность"
+
+msgid "impact"
+msgstr "влияние"
+
+msgid "Requester"
+msgstr "Заявитель"
+
+msgid "Assignee"
+msgstr "Ответственный"
+
+msgid "Planned"
+msgstr "Запланировано"
+
+msgid "Created"
+msgstr "Создан"
+
+msgid "Last updated"
+msgstr "Последнее обновление"
+
+msgid "Branch"
+msgstr "Ветка"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Impact analysis"
+msgstr "Анализ влияния"
+
+msgid "Implementation plan"
+msgstr "План внедрения"
+
+msgid "Rollback plan"
+msgstr "План отката"
+
+msgid "Decision"
+msgstr "Решение"
+
+msgid "Approver"
+msgstr "Утверждающий"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Comment"
+msgstr "Комментарий"
+
+msgid "Approvals"
+msgstr "Утверждения"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Object"
+msgstr "Объект"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Objects"
+msgstr "Объекты"
+
+msgid "Checklist"
+msgstr "Чек-лист"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Item"
+msgstr "Пункт"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Evidence / reason"
+msgstr "Подтверждение / причина"
+
+msgid "By"
+msgstr "Кем"
+
+msgid "verifier"
+msgstr "проверяющий"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Отметьте результат каждого пункта, запишите подтверждение (или почему он "
+"неприменим) и поставьте инициалы. Пункты, уже внесённые онлайн, напечатаны с"
+" результатом."
+
+msgid "Done"
+msgstr "Выполнено"
+
+msgid "N/A"
+msgstr "Н/П"
+
+msgid "Failed"
+msgstr "Не выполнено"
+
+msgid "Outcome"
+msgstr "Результат"
+
+msgid "Initials, date"
+msgstr "Инициалы, дата"
+
+msgid "Expected evidence"
+msgstr "Ожидаемое подтверждение"
+
+msgid "Execution data"
+msgstr "Данные выполнения"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Ответы, которые нужно записать при выполнении; уже внесённые напечатаны. "
+"Затем перенесите их в онлайн-change."
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "Entry"
+msgstr "Запись"
+
+msgid "Journal"
+msgstr "Журнал"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "статус на момент печати: %(status)s"
+
+msgid "Change data"
+msgstr "Данные change"
+
+msgid "Request"
+msgstr "Запрос"
+
+msgid "Closure summary"
+msgstr "Итоги закрытия"
+
+msgid "Executor"
+msgstr "Исполнитель"
+
+msgid "Verifier"
+msgstr "Проверяющий"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Напечатано %(now)s пользователем %(user)s"
+
 msgid "Normal"
 msgstr "Обычное"
 
@@ -163,26 +334,11 @@ msgstr "Успешно"
 msgid "Failed (rolled back)"
 msgstr "Неудачно (выполнен откат)"
 
-msgid "Executor"
-msgstr "Исполнитель"
-
-msgid "Verifier"
-msgstr "Проверяющий"
-
-msgid "Requester"
-msgstr "Заявитель"
-
 msgid "To do"
 msgstr "К выполнению"
 
-msgid "Done"
-msgstr "Выполнено"
-
 msgid "Not applicable"
 msgstr "Неприменимо"
-
-msgid "Failed"
-msgstr "Не выполнено"
 
 msgctxt "urgency"
 msgid "Low"
@@ -223,9 +379,6 @@ msgstr "Низкий"
 msgid "Planning"
 msgstr "Плановый"
 
-msgid "Created"
-msgstr "Создан"
-
 msgid "Modified"
 msgstr "Изменён"
 
@@ -244,9 +397,6 @@ msgstr "Длинный текст"
 msgid "Number"
 msgstr "Число"
 
-msgid "Date"
-msgstr "Дата"
-
 msgid "Selection"
 msgstr "Выбор"
 
@@ -255,9 +405,6 @@ msgstr "Множественный выбор"
 
 msgid "Urgency"
 msgstr "Срочность"
-
-msgid "Tenant"
-msgstr "Арендатор"
 
 msgid "Site"
 msgstr "Площадка"
@@ -271,17 +418,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Префикс"
 
-msgid "User"
-msgstr "Пользователь"
-
 msgid "Virtual machine"
 msgstr "Виртуальная машина"
 
 msgid "Table (repeated rows)"
 msgstr "Таблица (повторяющиеся строки)"
-
-msgid "Ticket"
-msgstr "Тикет"
 
 msgid "Impact"
 msgstr "Влияние"
@@ -330,14 +471,8 @@ msgstr ""
 msgid "Template"
 msgstr "Шаблон"
 
-msgid "Item"
-msgstr "Пункт"
-
 msgid "Execution"
 msgstr "Выполнение"
-
-msgid "Assignee"
-msgstr "Ответственный"
 
 msgid "Change"
 msgstr "Изменение"
@@ -361,20 +496,11 @@ msgstr "Клонировано из {change} ({status})."
 msgid "Attributes"
 msgstr "Атрибуты"
 
-msgid "Status"
-msgstr "Статус"
-
-msgid "Type"
-msgstr "Тип"
-
 msgid "Performer"
 msgstr "Исполнитель"
 
 msgid "Evidence required"
 msgstr "Подтверждение обязательно"
-
-msgid "Role"
-msgstr "Роль"
 
 msgid "Choice list"
 msgstr "Список значений"
@@ -415,17 +541,11 @@ msgstr "Ответ"
 msgid "Position"
 msgstr "Позиция"
 
-msgid "Description"
-msgstr "Описание"
-
 msgid "Phase"
 msgstr "Фаза"
 
 msgid "Message"
 msgstr "Сообщение"
-
-msgid "Comment"
-msgstr "Комментарий"
 
 msgid "Default: requester"
 msgstr "По умолчанию: заявитель"
@@ -567,12 +687,6 @@ msgstr "арендатор"
 
 msgid "ticket"
 msgstr "тикет"
-
-msgid "urgency"
-msgstr "срочность"
-
-msgid "impact"
-msgstr "влияние"
 
 msgid "planned start"
 msgstr "плановое начало"
@@ -932,12 +1046,14 @@ msgstr "Имя как в NetBox"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Дата (ГГГГ-ММ-ДД)"
 
-msgid "Change request"
-msgstr "Запрос на change"
+msgid "Name"
+msgstr "Имя"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Форма создана %(date)s"
+msgid "Signature"
+msgstr "Подпись"
+
+msgid "Signatures"
+msgstr "Подписи"
 
 #, python-format
 msgid "Page %(page)s"
@@ -954,9 +1070,6 @@ msgstr ""
 "Заполните на экране или распечатайте и заполните от руки. Обязательные "
 "ответы отмечены *. Затем запрос вносится в NetBox, который проверяет ответы."
 
-msgid "Change data"
-msgstr "Данные change"
-
 msgid "Title"
 msgstr "Заголовок"
 
@@ -966,26 +1079,12 @@ msgstr "Плановое начало"
 msgid "Planned end"
 msgstr "Плановое окончание"
 
-msgid "Impact analysis"
-msgstr "Анализ влияния"
+msgid "Change request"
+msgstr "Запрос на change"
 
-msgid "Implementation plan"
-msgstr "План внедрения"
-
-msgid "Rollback plan"
-msgstr "План отката"
-
-msgid "Signatures"
-msgstr "Подписи"
-
-msgid "Name"
-msgstr "Имя"
-
-msgid "Signature"
-msgstr "Подпись"
-
-msgid "Approver"
-msgstr "Утверждающий"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Форма создана %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -997,23 +1096,11 @@ msgstr ""
 msgid "Items"
 msgstr "Пункты"
 
-msgid "Code"
-msgstr "Код"
-
 msgid "Performed by"
 msgstr "Выполняет"
 
 msgid "Evidence"
 msgstr "Подтверждение"
-
-msgid "Priority"
-msgstr "Приоритет"
-
-msgid "Outcome"
-msgstr "Результат"
-
-msgid "Object"
-msgstr "Объект"
 
 msgid "deleted"
 msgstr "удалён"
@@ -1036,17 +1123,8 @@ msgstr "Новый черновик с данными и ответами это
 msgid "Clone"
 msgstr "Клонировать"
 
-msgid "Print"
-msgstr "Печать"
-
-msgid "Request and approval"
-msgstr "Запрос и утверждение"
-
-msgid "Execution worksheet"
-msgstr "Лист выполнения"
-
-msgid "Complete record"
-msgstr "Полная запись"
+msgid "Export PDF"
+msgstr "Экспорт в PDF"
 
 msgid "Checklist item failed"
 msgstr "Пункт чек-листа не выполнен"
@@ -1063,15 +1141,6 @@ msgstr "Рабочий процесс"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Обязателен для отклонения, возврата или отмены"
-
-msgid "Closure summary"
-msgstr "Итоги закрытия"
-
-msgid "Planned"
-msgstr "Запланировано"
-
-msgid "Branch"
-msgstr "Ветка"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1133,20 +1202,8 @@ msgid "Applying again changes nothing; check the branch before merging it."
 msgstr ""
 "Повторное применение ничего не меняет; проверьте ветку перед слиянием."
 
-msgid "Approvals"
-msgstr "Утверждения"
-
-msgid "Objects"
-msgstr "Объекты"
-
 msgid "Link object"
 msgstr "Привязать объект"
-
-msgid "Request"
-msgstr "Запрос"
-
-msgid "Execution data"
-msgstr "Данные выполнения"
 
 msgid "Edit"
 msgstr "Изменить"
@@ -1157,9 +1214,6 @@ msgstr "Заполнить до проверки:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Зафиксированы исполнителем при выполнении изменения."
 
-msgid "Checklist"
-msgstr "Чек-лист"
-
 msgid "No checklist items"
 msgstr "В чек-листе нет пунктов"
 
@@ -1169,72 +1223,6 @@ msgid ""
 msgstr ""
 "Решения, принятые при выполнении изменения. Обязательные ответы проверяются "
 "при отправке изменения на проверку."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Используйте команду печати браузера (Ctrl+P), чтобы распечатать или "
-"сохранить в PDF."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "статус на момент печати: %(status)s"
-
-msgid "Last updated"
-msgstr "Последнее обновление"
-
-msgid "Decision"
-msgstr "Решение"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Ответы, которые нужно записать при выполнении; уже внесённые напечатаны. "
-"Затем перенесите их в онлайн-change."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "только если %(condition)s"
-
-msgid "(one or more)"
-msgstr "(один или несколько)"
-
-msgid "Evidence / reason"
-msgstr "Подтверждение / причина"
-
-msgid "By"
-msgstr "Кем"
-
-msgid "verifier"
-msgstr "проверяющий"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Отметьте результат каждого пункта, запишите подтверждение (или почему он "
-"неприменим) и поставьте инициалы. Пункты, уже внесённые онлайн, напечатаны с"
-" результатом."
-
-msgid "Initials, date"
-msgstr "Инициалы, дата"
-
-msgid "Expected evidence"
-msgstr "Ожидаемое подтверждение"
-
-msgid "N/A"
-msgstr "Н/П"
-
-msgid "Journal"
-msgstr "Журнал"
-
-msgid "Entry"
-msgstr "Запись"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Напечатано %(now)s пользователем %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Пустая форма запроса для заполнения на экране или от руки"

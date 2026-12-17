@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -119,6 +119,173 @@ msgid ""
 " while the change is being executed."
 msgstr "このブランチは {change} (「{status}」) に属しています。マージできるのは変更の実施中のみです。"
 
+msgid "Request and approval"
+msgstr "申請と承認"
+
+msgid "Execution worksheet"
+msgstr "作業シート"
+
+msgid "Complete record"
+msgstr "完全な記録"
+
+msgid "Tenant"
+msgstr "テナント"
+
+msgid "Ticket"
+msgstr "チケット"
+
+msgid "Priority"
+msgstr "優先度"
+
+msgid "urgency"
+msgstr "緊急度"
+
+msgid "impact"
+msgstr "影響度"
+
+msgid "Requester"
+msgstr "申請者"
+
+msgid "Assignee"
+msgstr "担当者"
+
+msgid "Planned"
+msgstr "予定"
+
+msgid "Created"
+msgstr "作成"
+
+msgid "Last updated"
+msgstr "最終更新"
+
+msgid "Branch"
+msgstr "ブランチ"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Impact analysis"
+msgstr "影響分析"
+
+msgid "Implementation plan"
+msgstr "実施計画"
+
+msgid "Rollback plan"
+msgstr "ロールバック計画"
+
+msgid "Decision"
+msgstr "判断"
+
+msgid "Approver"
+msgstr "承認者"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Comment"
+msgstr "コメント"
+
+msgid "Approvals"
+msgstr "承認"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "Object"
+msgstr "オブジェクト"
+
+msgid "Role"
+msgstr "ロール"
+
+msgid "Objects"
+msgstr "オブジェクト"
+
+msgid "Checklist"
+msgstr "チェックリスト"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Item"
+msgstr "項目"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Evidence / reason"
+msgstr "エビデンス / 理由"
+
+msgid "By"
+msgstr "実施者"
+
+msgid "verifier"
+msgstr "検証者"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"各項目の結果に印を付け、エビデンス（または該当しない理由）を書き、イニシャルを記入してください。オンラインで記録済みの項目は結果とともに印刷されています。"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "N/A"
+msgstr "該当なし"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Outcome"
+msgstr "結果"
+
+msgid "Initials, date"
+msgstr "イニシャル・日付"
+
+msgid "Expected evidence"
+msgstr "期待されるエビデンス"
+
+msgid "Execution data"
+msgstr "実施データ"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr "作業中に記録する回答です。記録済みのものは印刷されています。後でオンラインのチェンジに転記してください。"
+
+msgid "User"
+msgstr "ユーザ"
+
+msgid "Entry"
+msgstr "エントリ"
+
+msgid "Journal"
+msgstr "ジャーナル"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "印刷時の状態: %(status)s"
+
+msgid "Change data"
+msgstr "チェンジの情報"
+
+msgid "Request"
+msgstr "申請"
+
+msgid "Closure summary"
+msgstr "完了サマリー"
+
+msgid "Executor"
+msgstr "実施者"
+
+msgid "Verifier"
+msgstr "検証者"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "%(now)s に %(user)s が印刷"
+
 msgid "Normal"
 msgstr "通常"
 
@@ -158,26 +325,11 @@ msgstr "成功"
 msgid "Failed (rolled back)"
 msgstr "失敗 (ロールバック済み)"
 
-msgid "Executor"
-msgstr "実施者"
-
-msgid "Verifier"
-msgstr "検証者"
-
-msgid "Requester"
-msgstr "申請者"
-
 msgid "To do"
 msgstr "未実施"
 
-msgid "Done"
-msgstr "完了"
-
 msgid "Not applicable"
 msgstr "該当なし"
-
-msgid "Failed"
-msgstr "失敗"
 
 msgctxt "urgency"
 msgid "Low"
@@ -218,9 +370,6 @@ msgstr "低"
 msgid "Planning"
 msgstr "計画"
 
-msgid "Created"
-msgstr "作成"
-
 msgid "Modified"
 msgstr "更新"
 
@@ -239,9 +388,6 @@ msgstr "長いテキスト"
 msgid "Number"
 msgstr "数値"
 
-msgid "Date"
-msgstr "日付"
-
 msgid "Selection"
 msgstr "選択"
 
@@ -250,9 +396,6 @@ msgstr "複数選択"
 
 msgid "Urgency"
 msgstr "緊急度"
-
-msgid "Tenant"
-msgstr "テナント"
 
 msgid "Site"
 msgstr "サイト"
@@ -266,17 +409,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "プレフィックス"
 
-msgid "User"
-msgstr "ユーザ"
-
 msgid "Virtual machine"
 msgstr "仮想マシン"
 
 msgid "Table (repeated rows)"
 msgstr "テーブル (繰り返し行)"
-
-msgid "Ticket"
-msgstr "チケット"
 
 msgid "Impact"
 msgstr "影響度"
@@ -323,14 +460,8 @@ msgstr "エビデンスが一致すべきパターン (Changes → エビデン�
 msgid "Template"
 msgstr "テンプレート"
 
-msgid "Item"
-msgstr "項目"
-
 msgid "Execution"
 msgstr "実施"
-
-msgid "Assignee"
-msgstr "担当者"
 
 msgid "Change"
 msgstr "変更"
@@ -354,20 +485,11 @@ msgstr "{change} から複製 ({status})。"
 msgid "Attributes"
 msgstr "属性"
 
-msgid "Status"
-msgstr "ステータス"
-
-msgid "Type"
-msgstr "タイプ"
-
 msgid "Performer"
 msgstr "実施者"
 
 msgid "Evidence required"
 msgstr "エビデンス必須"
-
-msgid "Role"
-msgstr "ロール"
 
 msgid "Choice list"
 msgstr "選択肢リスト"
@@ -408,17 +530,11 @@ msgstr "回答"
 msgid "Position"
 msgstr "ポジション"
 
-msgid "Description"
-msgstr "説明"
-
 msgid "Phase"
 msgstr "フェーズ"
 
 msgid "Message"
 msgstr "メッセージ"
-
-msgid "Comment"
-msgstr "コメント"
 
 msgid "Default: requester"
 msgstr "既定: 申請者"
@@ -557,12 +673,6 @@ msgstr "テナント"
 
 msgid "ticket"
 msgstr "チケット"
-
-msgid "urgency"
-msgstr "緊急度"
-
-msgid "impact"
-msgstr "影響度"
 
 msgid "planned start"
 msgstr "予定開始"
@@ -912,12 +1022,14 @@ msgstr "NetBox での名前"
 msgid "Date (YYYY-MM-DD)"
 msgstr "日付 (YYYY-MM-DD)"
 
-msgid "Change request"
-msgstr "チェンジ申請"
+msgid "Name"
+msgstr "名前"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "フォーム作成日 %(date)s"
+msgid "Signature"
+msgstr "署名"
+
+msgid "Signatures"
+msgstr "署名"
 
 #, python-format
 msgid "Page %(page)s"
@@ -933,9 +1045,6 @@ msgid ""
 msgstr ""
 "画面で入力するか、印刷して手書きで記入してください。必須の回答には * が付いています。申請はその後 NetBox に入力され、回答が確認されます。"
 
-msgid "Change data"
-msgstr "チェンジの情報"
-
 msgid "Title"
 msgstr "タイトル"
 
@@ -945,26 +1054,12 @@ msgstr "開始予定"
 msgid "Planned end"
 msgstr "終了予定"
 
-msgid "Impact analysis"
-msgstr "影響分析"
+msgid "Change request"
+msgstr "チェンジ申請"
 
-msgid "Implementation plan"
-msgstr "実施計画"
-
-msgid "Rollback plan"
-msgstr "ロールバック計画"
-
-msgid "Signatures"
-msgstr "署名"
-
-msgid "Name"
-msgstr "名前"
-
-msgid "Signature"
-msgstr "署名"
-
-msgid "Approver"
-msgstr "承認者"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "フォーム作成日 %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -974,23 +1069,11 @@ msgstr "このテキストには認証情報が含まれているようです。
 msgid "Items"
 msgstr "項目"
 
-msgid "Code"
-msgstr "コード"
-
 msgid "Performed by"
 msgstr "実施担当"
 
 msgid "Evidence"
 msgstr "エビデンス"
-
-msgid "Priority"
-msgstr "優先度"
-
-msgid "Outcome"
-msgstr "結果"
-
-msgid "Object"
-msgstr "オブジェクト"
 
 msgid "deleted"
 msgstr "削除済み"
@@ -1013,17 +1096,8 @@ msgstr "このチェンジのデータと回答を使った新しい下書き"
 msgid "Clone"
 msgstr "複製"
 
-msgid "Print"
-msgstr "印刷"
-
-msgid "Request and approval"
-msgstr "申請と承認"
-
-msgid "Execution worksheet"
-msgstr "作業シート"
-
-msgid "Complete record"
-msgstr "完全な記録"
+msgid "Export PDF"
+msgstr "PDF をエクスポート"
 
 msgid "Checklist item failed"
 msgstr "チェックリスト項目が失敗しました"
@@ -1038,15 +1112,6 @@ msgstr "ワークフロー"
 
 msgid "Required to reject, send back or cancel"
 msgstr "却下、差し戻し、キャンセルの場合は必須"
-
-msgid "Closure summary"
-msgstr "完了サマリー"
-
-msgid "Planned"
-msgstr "予定"
-
-msgid "Branch"
-msgstr "ブランチ"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1104,20 +1169,8 @@ msgstr "ブランチに適用"
 msgid "Applying again changes nothing; check the branch before merging it."
 msgstr "再度適用しても何も変わりません。マージする前にブランチを確認してください。"
 
-msgid "Approvals"
-msgstr "承認"
-
-msgid "Objects"
-msgstr "オブジェクト"
-
 msgid "Link object"
 msgstr "オブジェクトをリンク"
-
-msgid "Request"
-msgstr "申請"
-
-msgid "Execution data"
-msgstr "実施データ"
 
 msgid "Edit"
 msgstr "編集"
@@ -1128,9 +1181,6 @@ msgstr "検証前に記入が必要:"
 msgid "Recorded by the executor while executing the change."
 msgstr "変更の実施中に実施者が記録します。"
 
-msgid "Checklist"
-msgstr "チェックリスト"
-
 msgid "No checklist items"
 msgstr "チェックリスト項目はありません"
 
@@ -1138,66 +1188,6 @@ msgid ""
 "The choices made while executing the change. Required answers are checked "
 "when the change is sent to verification."
 msgstr "変更の実施中に行った選択です。必須の回答は、変更を検証へ送るときに確認されます。"
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr "ブラウザの印刷コマンド (Ctrl+P) を使用して、印刷または PDF として保存してください。"
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "印刷時の状態: %(status)s"
-
-msgid "Last updated"
-msgstr "最終更新"
-
-msgid "Decision"
-msgstr "判断"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr "作業中に記録する回答です。記録済みのものは印刷されています。後でオンラインのチェンジに転記してください。"
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "%(condition)s の場合のみ"
-
-msgid "(one or more)"
-msgstr "(1つ以上)"
-
-msgid "Evidence / reason"
-msgstr "エビデンス / 理由"
-
-msgid "By"
-msgstr "実施者"
-
-msgid "verifier"
-msgstr "検証者"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"各項目の結果に印を付け、エビデンス（または該当しない理由）を書き、イニシャルを記入してください。オンラインで記録済みの項目は結果とともに印刷されています。"
-
-msgid "Initials, date"
-msgstr "イニシャル・日付"
-
-msgid "Expected evidence"
-msgstr "期待されるエビデンス"
-
-msgid "N/A"
-msgstr "該当なし"
-
-msgid "Journal"
-msgstr "ジャーナル"
-
-msgid "Entry"
-msgstr "エントリ"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "%(now)s に %(user)s が印刷"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "画面または手書きで記入する空の申請書"

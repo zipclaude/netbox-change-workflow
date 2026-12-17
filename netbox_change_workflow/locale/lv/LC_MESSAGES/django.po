@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -123,6 +123,177 @@ msgstr ""
 "Atzars pieder izmaiņu pieprasījumam {change}, kura statuss ir \"{status}\": "
 "to var sapludināt tikai izmaiņu pieprasījuma izpildes laikā."
 
+msgid "Request and approval"
+msgstr "Pieprasījums un apstiprināšana"
+
+msgid "Execution worksheet"
+msgstr "Izpildes lapa"
+
+msgid "Complete record"
+msgstr "Pilns ieraksts"
+
+msgid "Tenant"
+msgstr "Īrnieks"
+
+msgid "Ticket"
+msgstr "Pieteikums"
+
+msgid "Priority"
+msgstr "Prioritāte"
+
+msgid "urgency"
+msgstr "steidzamība"
+
+msgid "impact"
+msgstr "ietekme"
+
+msgid "Requester"
+msgstr "Pieprasītājs"
+
+msgid "Assignee"
+msgstr "Atbildīgais"
+
+msgid "Planned"
+msgstr "Plānots"
+
+msgid "Created"
+msgstr "Izveidots"
+
+msgid "Last updated"
+msgstr "Pēdējo reizi atjaunināts"
+
+msgid "Branch"
+msgstr "Atzars"
+
+msgid "Description"
+msgstr "Apraksts"
+
+msgid "Impact analysis"
+msgstr "Ietekmes analīze"
+
+msgid "Implementation plan"
+msgstr "Ieviešanas plāns"
+
+msgid "Rollback plan"
+msgstr "Atrites plāns"
+
+msgid "Decision"
+msgstr "Lēmums"
+
+msgid "Approver"
+msgstr "Apstiprinātājs"
+
+msgid "Date"
+msgstr "Datums"
+
+msgid "Comment"
+msgstr "Komentārs"
+
+msgid "Approvals"
+msgstr "Apstiprinājumi"
+
+msgid "Type"
+msgstr "Veids"
+
+msgid "Object"
+msgstr "Objekts"
+
+msgid "Role"
+msgstr "Loma"
+
+msgid "Objects"
+msgstr "Objekti"
+
+msgid "Checklist"
+msgstr "Kontrolsaraksts"
+
+msgid "Code"
+msgstr "Kods"
+
+msgid "Item"
+msgstr "Vienums"
+
+msgid "Status"
+msgstr "Statuss"
+
+msgid "Evidence / reason"
+msgstr "Pierādījums / iemesls"
+
+msgid "By"
+msgstr "Izpildīja"
+
+msgid "verifier"
+msgstr "pārbaudītājs"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Atzīmējiet katra punkta rezultātu, ierakstiet pierādījumu (vai kāpēc tas "
+"neattiecas) un parakstieties ar iniciāļiem. Tiešsaistē jau ierakstītie "
+"punkti ir izdrukāti ar rezultātu."
+
+msgid "Done"
+msgstr "Izdarīts"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Failed"
+msgstr "Neizdevās"
+
+msgid "Outcome"
+msgstr "Rezultāts"
+
+msgid "Initials, date"
+msgstr "Iniciāļi, datums"
+
+msgid "Expected evidence"
+msgstr "Sagaidāmais pierādījums"
+
+msgid "Execution data"
+msgstr "Izpildes dati"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Atbildes, kas jāpieraksta izpildes laikā; jau ierakstītās ir izdrukātas. Pēc"
+" tam pārnesiet tās tiešsaistes change."
+
+msgid "User"
+msgstr "Lietotājs"
+
+msgid "Entry"
+msgstr "Ieraksts"
+
+msgid "Journal"
+msgstr "Žurnāls"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "statuss drukāšanas brīdī: %(status)s"
+
+msgid "Change data"
+msgstr "Change dati"
+
+msgid "Request"
+msgstr "Pieprasījums"
+
+msgid "Closure summary"
+msgstr "Slēgšanas kopsavilkums"
+
+msgid "Executor"
+msgstr "Izpildītājs"
+
+msgid "Verifier"
+msgstr "Pārbaudītājs"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Izdrukāts %(now)s, lietotājs %(user)s"
+
 msgid "Normal"
 msgstr "Parasts"
 
@@ -162,26 +333,11 @@ msgstr "Veiksmīgs"
 msgid "Failed (rolled back)"
 msgstr "Neveiksmīgs (veikta atrite)"
 
-msgid "Executor"
-msgstr "Izpildītājs"
-
-msgid "Verifier"
-msgstr "Pārbaudītājs"
-
-msgid "Requester"
-msgstr "Pieprasītājs"
-
 msgid "To do"
 msgstr "Jāizdara"
 
-msgid "Done"
-msgstr "Izdarīts"
-
 msgid "Not applicable"
 msgstr "Nav attiecināms"
-
-msgid "Failed"
-msgstr "Neizdevās"
 
 msgctxt "urgency"
 msgid "Low"
@@ -222,9 +378,6 @@ msgstr "Zema"
 msgid "Planning"
 msgstr "Plānojama"
 
-msgid "Created"
-msgstr "Izveidots"
-
 msgid "Modified"
 msgstr "Mainīts"
 
@@ -243,9 +396,6 @@ msgstr "Garš teksts"
 msgid "Number"
 msgstr "Skaitlis"
 
-msgid "Date"
-msgstr "Datums"
-
 msgid "Selection"
 msgstr "Izvēle"
 
@@ -254,9 +404,6 @@ msgstr "Vairākkārtēja izvēle"
 
 msgid "Urgency"
 msgstr "Steidzamība"
-
-msgid "Tenant"
-msgstr "Īrnieks"
 
 msgid "Site"
 msgstr "Vieta"
@@ -270,17 +417,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Prefikss"
 
-msgid "User"
-msgstr "Lietotājs"
-
 msgid "Virtual machine"
 msgstr "Virtuālā mašīna"
 
 msgid "Table (repeated rows)"
 msgstr "Tabula (atkārtotas rindas)"
-
-msgid "Ticket"
-msgstr "Pieteikums"
 
 msgid "Impact"
 msgstr "Ietekme"
@@ -328,14 +469,8 @@ msgstr ""
 msgid "Template"
 msgstr "Veidne"
 
-msgid "Item"
-msgstr "Vienums"
-
 msgid "Execution"
 msgstr "Izpilde"
-
-msgid "Assignee"
-msgstr "Atbildīgais"
 
 msgid "Change"
 msgstr "Izmaiņu pieprasījums"
@@ -359,20 +494,11 @@ msgstr "Klonēts no {change} ({status})."
 msgid "Attributes"
 msgstr "Atribūti"
 
-msgid "Status"
-msgstr "Statuss"
-
-msgid "Type"
-msgstr "Veids"
-
 msgid "Performer"
 msgstr "Izpildītājs"
 
 msgid "Evidence required"
 msgstr "Nepieciešams pierādījums"
-
-msgid "Role"
-msgstr "Loma"
 
 msgid "Choice list"
 msgstr "Izvēļu saraksts"
@@ -413,17 +539,11 @@ msgstr "Atbilde"
 msgid "Position"
 msgstr "Pozīcija"
 
-msgid "Description"
-msgstr "Apraksts"
-
 msgid "Phase"
 msgstr "Fāze"
 
 msgid "Message"
 msgstr "Ziņojums"
-
-msgid "Comment"
-msgstr "Komentārs"
 
 msgid "Default: requester"
 msgstr "Noklusējums: pieprasītājs"
@@ -567,12 +687,6 @@ msgstr "īrnieks"
 
 msgid "ticket"
 msgstr "pieteikums"
-
-msgid "urgency"
-msgstr "steidzamība"
-
-msgid "impact"
-msgstr "ietekme"
 
 msgid "planned start"
 msgstr "plānotais sākums"
@@ -930,12 +1044,14 @@ msgstr "Nosaukums kā NetBox"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datums (GGGG-MM-DD)"
 
-msgid "Change request"
-msgstr "Change pieprasījums"
+msgid "Name"
+msgstr "Nosaukums"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Veidlapa izveidota %(date)s"
+msgid "Signature"
+msgstr "Paraksts"
+
+msgid "Signatures"
+msgstr "Paraksti"
 
 #, python-format
 msgid "Page %(page)s"
@@ -953,9 +1069,6 @@ msgstr ""
 "ir atzīmētas ar *. Pēc tam pieprasījumu ievada NetBox, kas pārbauda "
 "atbildes."
 
-msgid "Change data"
-msgstr "Change dati"
-
 msgid "Title"
 msgstr "Nosaukums"
 
@@ -965,26 +1078,12 @@ msgstr "Plānotais sākums"
 msgid "Planned end"
 msgstr "Plānotās beigas"
 
-msgid "Impact analysis"
-msgstr "Ietekmes analīze"
+msgid "Change request"
+msgstr "Change pieprasījums"
 
-msgid "Implementation plan"
-msgstr "Ieviešanas plāns"
-
-msgid "Rollback plan"
-msgstr "Atrites plāns"
-
-msgid "Signatures"
-msgstr "Paraksti"
-
-msgid "Name"
-msgstr "Nosaukums"
-
-msgid "Signature"
-msgstr "Paraksts"
-
-msgid "Approver"
-msgstr "Apstiprinātājs"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Veidlapa izveidota %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -996,23 +1095,11 @@ msgstr ""
 msgid "Items"
 msgstr "Vienumi"
 
-msgid "Code"
-msgstr "Kods"
-
 msgid "Performed by"
 msgstr "Izpilda"
 
 msgid "Evidence"
 msgstr "Pierādījums"
-
-msgid "Priority"
-msgstr "Prioritāte"
-
-msgid "Outcome"
-msgstr "Rezultāts"
-
-msgid "Object"
-msgstr "Objekts"
 
 msgid "deleted"
 msgstr "dzēsts"
@@ -1035,17 +1122,8 @@ msgstr "Jauns melnraksts ar šīs change datiem un atbildēm"
 msgid "Clone"
 msgstr "Klonēt"
 
-msgid "Print"
-msgstr "Drukāt"
-
-msgid "Request and approval"
-msgstr "Pieprasījums un apstiprināšana"
-
-msgid "Execution worksheet"
-msgstr "Izpildes lapa"
-
-msgid "Complete record"
-msgstr "Pilns ieraksts"
+msgid "Export PDF"
+msgstr "Eksportēt PDF"
 
 msgid "Checklist item failed"
 msgstr "Kontrolsaraksta punkts neizdevās"
@@ -1062,15 +1140,6 @@ msgstr "Darbplūsma"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Nepieciešams, lai noraidītu, atgrieztu vai atceltu"
-
-msgid "Closure summary"
-msgstr "Slēgšanas kopsavilkums"
-
-msgid "Planned"
-msgstr "Plānots"
-
-msgid "Branch"
-msgstr "Atzars"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1131,20 +1200,8 @@ msgid "Applying again changes nothing; check the branch before merging it."
 msgstr ""
 "Atkārtota lietošana neko nemaina; pirms apvienošanas pārbaudiet atzaru."
 
-msgid "Approvals"
-msgstr "Apstiprinājumi"
-
-msgid "Objects"
-msgstr "Objekti"
-
 msgid "Link object"
 msgstr "Piesaistīt objektu"
-
-msgid "Request"
-msgstr "Pieprasījums"
-
-msgid "Execution data"
-msgstr "Izpildes dati"
 
 msgid "Edit"
 msgstr "Rediģēt"
@@ -1155,9 +1212,6 @@ msgstr "Jāaizpilda pirms pārbaudes:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Izpildītājs reģistrējis izmaiņu pieprasījuma izpildes laikā."
 
-msgid "Checklist"
-msgstr "Kontrolsaraksts"
-
 msgid "No checklist items"
 msgstr "Nav kontrolsaraksta vienumu"
 
@@ -1167,72 +1221,6 @@ msgid ""
 msgstr ""
 "Izmaiņu pieprasījuma izpildes laikā izdarītās izvēles. Obligātās atbildes "
 "tiek pārbaudītas, kad izmaiņu pieprasījums tiek nodots pārbaudei."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Lai drukātu vai saglabātu kā PDF, izmantojiet pārlūka drukāšanas komandu "
-"(Ctrl+P)."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "statuss drukāšanas brīdī: %(status)s"
-
-msgid "Last updated"
-msgstr "Pēdējo reizi atjaunināts"
-
-msgid "Decision"
-msgstr "Lēmums"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Atbildes, kas jāpieraksta izpildes laikā; jau ierakstītās ir izdrukātas. Pēc"
-" tam pārnesiet tās tiešsaistes change."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "tikai ja %(condition)s"
-
-msgid "(one or more)"
-msgstr "(viena vai vairākas)"
-
-msgid "Evidence / reason"
-msgstr "Pierādījums / iemesls"
-
-msgid "By"
-msgstr "Izpildīja"
-
-msgid "verifier"
-msgstr "pārbaudītājs"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Atzīmējiet katra punkta rezultātu, ierakstiet pierādījumu (vai kāpēc tas "
-"neattiecas) un parakstieties ar iniciāļiem. Tiešsaistē jau ierakstītie "
-"punkti ir izdrukāti ar rezultātu."
-
-msgid "Initials, date"
-msgstr "Iniciāļi, datums"
-
-msgid "Expected evidence"
-msgstr "Sagaidāmais pierādījums"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Journal"
-msgstr "Žurnāls"
-
-msgid "Entry"
-msgstr "Ieraksts"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Izdrukāts %(now)s, lietotājs %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Tukša pieprasījuma veidlapa aizpildīšanai ekrānā vai ar roku"

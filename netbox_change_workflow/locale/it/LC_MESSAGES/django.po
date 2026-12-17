@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Italian\n"
@@ -124,6 +124,176 @@ msgstr ""
 "Il branch appartiene a {change}, che è «{status}»: si può unire solo mentre "
 "il change è in esecuzione."
 
+msgid "Request and approval"
+msgstr "Richiesta e approvazione"
+
+msgid "Execution worksheet"
+msgstr "Scheda di esecuzione"
+
+msgid "Complete record"
+msgstr "Documento completo"
+
+msgid "Tenant"
+msgstr "Tenant"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Priority"
+msgstr "Priorità"
+
+msgid "urgency"
+msgstr "urgenza"
+
+msgid "impact"
+msgstr "impatto"
+
+msgid "Requester"
+msgstr "Richiedente"
+
+msgid "Assignee"
+msgstr "Assegnatario"
+
+msgid "Planned"
+msgstr "Pianificato"
+
+msgid "Created"
+msgstr "Creato"
+
+msgid "Last updated"
+msgstr "Ultimo aggiornamento"
+
+msgid "Branch"
+msgstr "Branch"
+
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Impact analysis"
+msgstr "Analisi d'impatto"
+
+msgid "Implementation plan"
+msgstr "Piano di attuazione"
+
+msgid "Rollback plan"
+msgstr "Piano di rollback"
+
+msgid "Decision"
+msgstr "Decisione"
+
+msgid "Approver"
+msgstr "Approvatore"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Comment"
+msgstr "Commento"
+
+msgid "Approvals"
+msgstr "Approvazioni"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Object"
+msgstr "Oggetto"
+
+msgid "Role"
+msgstr "Ruolo"
+
+msgid "Objects"
+msgstr "Oggetti"
+
+msgid "Checklist"
+msgstr "Checklist"
+
+msgid "Code"
+msgstr "Codice"
+
+msgid "Item"
+msgstr "Voce"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Evidence / reason"
+msgstr "Evidenza / motivo"
+
+msgid "By"
+msgstr "Da"
+
+msgid "verifier"
+msgstr "verificatore"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Segna l'esito di ogni punto, scrivi l'evidenza (o perché non si applica) e "
+"sigla. I punti già registrati online sono stampati con il loro esito."
+
+msgid "Done"
+msgstr "Fatta"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Failed"
+msgstr "Fallita"
+
+msgid "Outcome"
+msgstr "Esito"
+
+msgid "Initials, date"
+msgstr "Sigla, data"
+
+msgid "Expected evidence"
+msgstr "Evidenza attesa"
+
+msgid "Execution data"
+msgstr "Dati di realizzazione"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Risposte da registrare durante l'esecuzione; quelle già registrate sono "
+"stampate. Riportale poi nella change online."
+
+msgid "User"
+msgstr "Utente"
+
+msgid "Entry"
+msgstr "Voce"
+
+msgid "Journal"
+msgstr "Journal"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "stato alla stampa: %(status)s"
+
+msgid "Change data"
+msgstr "Dati della change"
+
+msgid "Request"
+msgstr "Richiesta"
+
+msgid "Closure summary"
+msgstr "Riepilogo di chiusura"
+
+msgid "Executor"
+msgstr "Esecutore"
+
+msgid "Verifier"
+msgstr "Verificatore"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Stampato il %(now)s da %(user)s"
+
 msgid "Normal"
 msgstr "Normale"
 
@@ -163,26 +333,11 @@ msgstr "Riuscito"
 msgid "Failed (rolled back)"
 msgstr "Fallito (rollback eseguito)"
 
-msgid "Executor"
-msgstr "Esecutore"
-
-msgid "Verifier"
-msgstr "Verificatore"
-
-msgid "Requester"
-msgstr "Richiedente"
-
 msgid "To do"
 msgstr "Da fare"
 
-msgid "Done"
-msgstr "Fatta"
-
 msgid "Not applicable"
 msgstr "Non applicabile"
-
-msgid "Failed"
-msgstr "Fallita"
 
 msgctxt "urgency"
 msgid "Low"
@@ -223,9 +378,6 @@ msgstr "Bassa"
 msgid "Planning"
 msgstr "Pianificabile"
 
-msgid "Created"
-msgstr "Creato"
-
 msgid "Modified"
 msgstr "Modificato"
 
@@ -244,9 +396,6 @@ msgstr "Testo lungo"
 msgid "Number"
 msgstr "Numero"
 
-msgid "Date"
-msgstr "Data"
-
 msgid "Selection"
 msgstr "Scelta"
 
@@ -255,9 +404,6 @@ msgstr "Scelta multipla"
 
 msgid "Urgency"
 msgstr "Urgenza"
-
-msgid "Tenant"
-msgstr "Tenant"
 
 msgid "Site"
 msgstr "Sito"
@@ -271,17 +417,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Prefisso"
 
-msgid "User"
-msgstr "Utente"
-
 msgid "Virtual machine"
 msgstr "Macchina virtuale"
 
 msgid "Table (repeated rows)"
 msgstr "Tabella (righe ripetute)"
-
-msgid "Ticket"
-msgstr "Ticket"
 
 msgid "Impact"
 msgstr "Impatto"
@@ -330,14 +470,8 @@ msgstr ""
 msgid "Template"
 msgstr "Modello"
 
-msgid "Item"
-msgstr "Voce"
-
 msgid "Execution"
 msgstr "Esecuzione"
-
-msgid "Assignee"
-msgstr "Assegnatario"
 
 msgid "Change"
 msgstr "Change"
@@ -361,20 +495,11 @@ msgstr "Clonata da {change} ({status})."
 msgid "Attributes"
 msgstr "Attributi"
 
-msgid "Status"
-msgstr "Stato"
-
-msgid "Type"
-msgstr "Tipo"
-
 msgid "Performer"
 msgstr "Esecutore"
 
 msgid "Evidence required"
 msgstr "Evidenza obbligatoria"
-
-msgid "Role"
-msgstr "Ruolo"
 
 msgid "Choice list"
 msgstr "Elenco"
@@ -415,17 +540,11 @@ msgstr "Risposta"
 msgid "Position"
 msgstr "Posizione"
 
-msgid "Description"
-msgstr "Descrizione"
-
 msgid "Phase"
 msgstr "Fase"
 
 msgid "Message"
 msgstr "Messaggio"
-
-msgid "Comment"
-msgstr "Commento"
 
 msgid "Default: requester"
 msgstr "Predefinito: richiedente"
@@ -569,12 +688,6 @@ msgstr "tenant"
 
 msgid "ticket"
 msgstr "ticket"
-
-msgid "urgency"
-msgstr "urgenza"
-
-msgid "impact"
-msgstr "impatto"
 
 msgid "planned start"
 msgstr "inizio previsto"
@@ -936,12 +1049,14 @@ msgstr "Nome come in NetBox"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Data (AAAA-MM-GG)"
 
-msgid "Change request"
-msgstr "Richiesta di change"
+msgid "Name"
+msgstr "Nome"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Modulo generato il %(date)s"
+msgid "Signature"
+msgstr "Firma"
+
+msgid "Signatures"
+msgstr "Firme"
 
 #, python-format
 msgid "Page %(page)s"
@@ -959,9 +1074,6 @@ msgstr ""
 "sono segnate con *. La richiesta va poi inserita in NetBox, che controlla le"
 " risposte."
 
-msgid "Change data"
-msgstr "Dati della change"
-
 msgid "Title"
 msgstr "Titolo"
 
@@ -971,26 +1083,12 @@ msgstr "Inizio previsto"
 msgid "Planned end"
 msgstr "Fine prevista"
 
-msgid "Impact analysis"
-msgstr "Analisi d'impatto"
+msgid "Change request"
+msgstr "Richiesta di change"
 
-msgid "Implementation plan"
-msgstr "Piano di attuazione"
-
-msgid "Rollback plan"
-msgstr "Piano di rollback"
-
-msgid "Signatures"
-msgstr "Firme"
-
-msgid "Name"
-msgstr "Nome"
-
-msgid "Signature"
-msgstr "Firma"
-
-msgid "Approver"
-msgstr "Approvatore"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Modulo generato il %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -1002,23 +1100,11 @@ msgstr ""
 msgid "Items"
 msgstr "Voci"
 
-msgid "Code"
-msgstr "Codice"
-
 msgid "Performed by"
 msgstr "Eseguita da"
 
 msgid "Evidence"
 msgstr "Evidenza"
-
-msgid "Priority"
-msgstr "Priorità"
-
-msgid "Outcome"
-msgstr "Esito"
-
-msgid "Object"
-msgstr "Oggetto"
 
 msgid "deleted"
 msgstr "eliminato"
@@ -1041,17 +1127,8 @@ msgstr "Nuova bozza con i dati e le risposte di questa change"
 msgid "Clone"
 msgstr "Clona"
 
-msgid "Print"
-msgstr "Stampa"
-
-msgid "Request and approval"
-msgstr "Richiesta e approvazione"
-
-msgid "Execution worksheet"
-msgstr "Scheda di esecuzione"
-
-msgid "Complete record"
-msgstr "Documento completo"
+msgid "Export PDF"
+msgstr "Esporta PDF"
 
 msgid "Checklist item failed"
 msgstr "Controllo fallito"
@@ -1068,15 +1145,6 @@ msgstr "Workflow"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Obbligatorio per respingere, rimandare o annullare"
-
-msgid "Closure summary"
-msgstr "Riepilogo di chiusura"
-
-msgid "Planned"
-msgstr "Pianificato"
-
-msgid "Branch"
-msgstr "Branch"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1136,20 +1204,8 @@ msgid "Applying again changes nothing; check the branch before merging it."
 msgstr ""
 "Applicare di nuovo non cambia nulla; controlla il branch prima di unirlo."
 
-msgid "Approvals"
-msgstr "Approvazioni"
-
-msgid "Objects"
-msgstr "Oggetti"
-
 msgid "Link object"
 msgstr "Collega oggetto"
-
-msgid "Request"
-msgstr "Richiesta"
-
-msgid "Execution data"
-msgstr "Dati di realizzazione"
 
 msgid "Edit"
 msgstr "Modifica"
@@ -1160,9 +1216,6 @@ msgstr "Da compilare prima della verifica:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Registrati dall'esecutore durante l'esecuzione del change."
 
-msgid "Checklist"
-msgstr "Checklist"
-
 msgid "No checklist items"
 msgstr "Nessuna voce di checklist"
 
@@ -1172,70 +1225,6 @@ msgid ""
 msgstr ""
 "Le scelte fatte durante l'esecuzione del change. Le risposte obbligatorie "
 "sono controllate quando il change viene inviato a verifica."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Usa il comando di stampa del browser (Ctrl+P) per stampare o salvare in PDF."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "stato alla stampa: %(status)s"
-
-msgid "Last updated"
-msgstr "Ultimo aggiornamento"
-
-msgid "Decision"
-msgstr "Decisione"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Risposte da registrare durante l'esecuzione; quelle già registrate sono "
-"stampate. Riportale poi nella change online."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "solo se %(condition)s"
-
-msgid "(one or more)"
-msgstr "(una o più)"
-
-msgid "Evidence / reason"
-msgstr "Evidenza / motivo"
-
-msgid "By"
-msgstr "Da"
-
-msgid "verifier"
-msgstr "verificatore"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Segna l'esito di ogni punto, scrivi l'evidenza (o perché non si applica) e "
-"sigla. I punti già registrati online sono stampati con il loro esito."
-
-msgid "Initials, date"
-msgstr "Sigla, data"
-
-msgid "Expected evidence"
-msgstr "Evidenza attesa"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Journal"
-msgstr "Journal"
-
-msgid "Entry"
-msgstr "Voce"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Stampato il %(now)s da %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Modulo di richiesta vuoto da compilare a schermo o a mano"

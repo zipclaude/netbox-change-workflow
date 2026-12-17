@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -125,6 +125,177 @@ msgstr ""
 "De branch hoort bij {change}, die de status \"{status}\" heeft: deze kan "
 "alleen worden samengevoegd terwijl de change wordt uitgevoerd."
 
+msgid "Request and approval"
+msgstr "Aanvraag en goedkeuring"
+
+msgid "Execution worksheet"
+msgstr "Uitvoeringsformulier"
+
+msgid "Complete record"
+msgstr "Volledig dossier"
+
+msgid "Tenant"
+msgstr "Tenant"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Priority"
+msgstr "Prioriteit"
+
+msgid "urgency"
+msgstr "urgentie"
+
+msgid "impact"
+msgstr "impact"
+
+msgid "Requester"
+msgstr "Aanvrager"
+
+msgid "Assignee"
+msgstr "Behandelaar"
+
+msgid "Planned"
+msgstr "Gepland"
+
+msgid "Created"
+msgstr "Aangemaakt"
+
+msgid "Last updated"
+msgstr "Laatst bijgewerkt"
+
+msgid "Branch"
+msgstr "Branch"
+
+msgid "Description"
+msgstr "Omschrijving"
+
+msgid "Impact analysis"
+msgstr "Impactanalyse"
+
+msgid "Implementation plan"
+msgstr "Implementatieplan"
+
+msgid "Rollback plan"
+msgstr "Rollbackplan"
+
+msgid "Decision"
+msgstr "Besluit"
+
+msgid "Approver"
+msgstr "Goedkeurder"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Comment"
+msgstr "Opmerking"
+
+msgid "Approvals"
+msgstr "Goedkeuringen"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Object"
+msgstr "Object"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Objects"
+msgstr "Objecten"
+
+msgid "Checklist"
+msgstr "Checklist"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Item"
+msgstr "Item"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Evidence / reason"
+msgstr "Bewijs / reden"
+
+msgid "By"
+msgstr "Door"
+
+msgid "verifier"
+msgstr "controleur"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Vink het resultaat van elk punt aan, noteer het bewijs (of waarom het niet "
+"van toepassing is) en paraaf. Punten die al online zijn vastgelegd, staan "
+"afgedrukt met hun resultaat."
+
+msgid "Done"
+msgstr "Gedaan"
+
+msgid "N/A"
+msgstr "N.v.t."
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Outcome"
+msgstr "Resultaat"
+
+msgid "Initials, date"
+msgstr "Paraaf, datum"
+
+msgid "Expected evidence"
+msgstr "Verwacht bewijs"
+
+msgid "Execution data"
+msgstr "Uitvoeringsgegevens"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Antwoorden om tijdens de uitvoering te noteren; al vastgelegde zijn "
+"afgedrukt. Neem ze daarna over in de online change."
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "Entry"
+msgstr "Journaalpost"
+
+msgid "Journal"
+msgstr "Journaal"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "status bij afdrukken: %(status)s"
+
+msgid "Change data"
+msgstr "Change-gegevens"
+
+msgid "Request"
+msgstr "Aanvraag"
+
+msgid "Closure summary"
+msgstr "Afsluitende samenvatting"
+
+msgid "Executor"
+msgstr "Uitvoerder"
+
+msgid "Verifier"
+msgstr "Controleur"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Afgedrukt op %(now)s door %(user)s"
+
 msgid "Normal"
 msgstr "Normaal"
 
@@ -164,26 +335,11 @@ msgstr "Geslaagd"
 msgid "Failed (rolled back)"
 msgstr "Mislukt (teruggedraaid)"
 
-msgid "Executor"
-msgstr "Uitvoerder"
-
-msgid "Verifier"
-msgstr "Controleur"
-
-msgid "Requester"
-msgstr "Aanvrager"
-
 msgid "To do"
 msgstr "Te doen"
 
-msgid "Done"
-msgstr "Gedaan"
-
 msgid "Not applicable"
 msgstr "Niet van toepassing"
-
-msgid "Failed"
-msgstr "Mislukt"
 
 msgctxt "urgency"
 msgid "Low"
@@ -224,9 +380,6 @@ msgstr "Laag"
 msgid "Planning"
 msgstr "Planning"
 
-msgid "Created"
-msgstr "Aangemaakt"
-
 msgid "Modified"
 msgstr "Gewijzigd"
 
@@ -245,9 +398,6 @@ msgstr "Lange tekst"
 msgid "Number"
 msgstr "Getal"
 
-msgid "Date"
-msgstr "Datum"
-
 msgid "Selection"
 msgstr "Keuze"
 
@@ -256,9 +406,6 @@ msgstr "Meervoudige keuze"
 
 msgid "Urgency"
 msgstr "Urgentie"
-
-msgid "Tenant"
-msgstr "Tenant"
 
 msgid "Site"
 msgstr "Site"
@@ -272,17 +419,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Prefix"
 
-msgid "User"
-msgstr "Gebruiker"
-
 msgid "Virtual machine"
 msgstr "Virtuele machine"
 
 msgid "Table (repeated rows)"
 msgstr "Tabel (herhaalde rijen)"
-
-msgid "Ticket"
-msgstr "Ticket"
 
 msgid "Impact"
 msgstr "Impact"
@@ -329,14 +470,8 @@ msgstr "Patroon waaraan het bewijs moet voldoen (Changes → Bewijsvalidators)"
 msgid "Template"
 msgstr "Sjabloon"
 
-msgid "Item"
-msgstr "Item"
-
 msgid "Execution"
 msgstr "Uitvoering"
-
-msgid "Assignee"
-msgstr "Behandelaar"
 
 msgid "Change"
 msgstr "Change"
@@ -360,20 +495,11 @@ msgstr "Gekloond uit {change} ({status})."
 msgid "Attributes"
 msgstr "Kenmerken"
 
-msgid "Status"
-msgstr "Status"
-
-msgid "Type"
-msgstr "Type"
-
 msgid "Performer"
 msgstr "Uitvoerder"
 
 msgid "Evidence required"
 msgstr "Bewijs verplicht"
-
-msgid "Role"
-msgstr "Rol"
 
 msgid "Choice list"
 msgstr "Keuzelijst"
@@ -414,17 +540,11 @@ msgstr "Antwoord"
 msgid "Position"
 msgstr "Positie"
 
-msgid "Description"
-msgstr "Omschrijving"
-
 msgid "Phase"
 msgstr "Fase"
 
 msgid "Message"
 msgstr "Melding"
-
-msgid "Comment"
-msgstr "Opmerking"
 
 msgid "Default: requester"
 msgstr "Standaard: aanvrager"
@@ -568,12 +688,6 @@ msgstr "tenant"
 
 msgid "ticket"
 msgstr "ticket"
-
-msgid "urgency"
-msgstr "urgentie"
-
-msgid "impact"
-msgstr "impact"
 
 msgid "planned start"
 msgstr "geplande start"
@@ -936,12 +1050,14 @@ msgstr "Naam zoals in NetBox"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datum (JJJJ-MM-DD)"
 
-msgid "Change request"
-msgstr "Change-aanvraag"
+msgid "Name"
+msgstr "Naam"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Formulier gegenereerd op %(date)s"
+msgid "Signature"
+msgstr "Handtekening"
+
+msgid "Signatures"
+msgstr "Handtekeningen"
 
 #, python-format
 msgid "Page %(page)s"
@@ -959,9 +1075,6 @@ msgstr ""
 "antwoorden zijn gemarkeerd met *. De aanvraag wordt daarna in NetBox "
 "ingevoerd, dat de antwoorden controleert."
 
-msgid "Change data"
-msgstr "Change-gegevens"
-
 msgid "Title"
 msgstr "Titel"
 
@@ -971,26 +1084,12 @@ msgstr "Gepland begin"
 msgid "Planned end"
 msgstr "Gepland einde"
 
-msgid "Impact analysis"
-msgstr "Impactanalyse"
+msgid "Change request"
+msgstr "Change-aanvraag"
 
-msgid "Implementation plan"
-msgstr "Implementatieplan"
-
-msgid "Rollback plan"
-msgstr "Rollbackplan"
-
-msgid "Signatures"
-msgstr "Handtekeningen"
-
-msgid "Name"
-msgstr "Naam"
-
-msgid "Signature"
-msgstr "Handtekening"
-
-msgid "Approver"
-msgstr "Goedkeurder"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formulier gegenereerd op %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -1002,23 +1101,11 @@ msgstr ""
 msgid "Items"
 msgstr "Items"
 
-msgid "Code"
-msgstr "Code"
-
 msgid "Performed by"
 msgstr "Uitgevoerd door"
 
 msgid "Evidence"
 msgstr "Bewijs"
-
-msgid "Priority"
-msgstr "Prioriteit"
-
-msgid "Outcome"
-msgstr "Resultaat"
-
-msgid "Object"
-msgstr "Object"
 
 msgid "deleted"
 msgstr "verwijderd"
@@ -1041,17 +1128,8 @@ msgstr "Nieuw concept met de gegevens en antwoorden van deze change"
 msgid "Clone"
 msgstr "Klonen"
 
-msgid "Print"
-msgstr "Afdrukken"
-
-msgid "Request and approval"
-msgstr "Aanvraag en goedkeuring"
-
-msgid "Execution worksheet"
-msgstr "Uitvoeringsformulier"
-
-msgid "Complete record"
-msgstr "Volledig dossier"
+msgid "Export PDF"
+msgstr "PDF exporteren"
 
 msgid "Checklist item failed"
 msgstr "Checklistpunt mislukt"
@@ -1068,15 +1146,6 @@ msgstr "Workflow"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Verplicht om af te wijzen, terug te sturen of te annuleren"
-
-msgid "Closure summary"
-msgstr "Afsluitende samenvatting"
-
-msgid "Planned"
-msgstr "Gepland"
-
-msgid "Branch"
-msgstr "Branch"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1137,20 +1206,8 @@ msgstr ""
 "Opnieuw toepassen verandert niets; controleer de branch voordat u hem "
 "samenvoegt."
 
-msgid "Approvals"
-msgstr "Goedkeuringen"
-
-msgid "Objects"
-msgstr "Objecten"
-
 msgid "Link object"
 msgstr "Object koppelen"
-
-msgid "Request"
-msgstr "Aanvraag"
-
-msgid "Execution data"
-msgstr "Uitvoeringsgegevens"
 
 msgid "Edit"
 msgstr "Bewerken"
@@ -1160,9 +1217,6 @@ msgstr "In te vullen vóór de verificatie:"
 
 msgid "Recorded by the executor while executing the change."
 msgstr "Vastgelegd door de uitvoerder tijdens de uitvoering van de change."
-
-msgid "Checklist"
-msgstr "Checklist"
 
 msgid "No checklist items"
 msgstr "Geen checklistitems"
@@ -1174,72 +1228,6 @@ msgstr ""
 "De keuzes die tijdens de uitvoering van de change zijn gemaakt. Verplichte "
 "antwoorden worden gecontroleerd wanneer de change ter verificatie wordt "
 "gestuurd."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Gebruik de afdrukopdracht van de browser (Ctrl+P) om af te drukken of als "
-"PDF op te slaan."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "status bij afdrukken: %(status)s"
-
-msgid "Last updated"
-msgstr "Laatst bijgewerkt"
-
-msgid "Decision"
-msgstr "Besluit"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Antwoorden om tijdens de uitvoering te noteren; al vastgelegde zijn "
-"afgedrukt. Neem ze daarna over in de online change."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "alleen als %(condition)s"
-
-msgid "(one or more)"
-msgstr "(een of meer)"
-
-msgid "Evidence / reason"
-msgstr "Bewijs / reden"
-
-msgid "By"
-msgstr "Door"
-
-msgid "verifier"
-msgstr "controleur"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Vink het resultaat van elk punt aan, noteer het bewijs (of waarom het niet "
-"van toepassing is) en paraaf. Punten die al online zijn vastgelegd, staan "
-"afgedrukt met hun resultaat."
-
-msgid "Initials, date"
-msgstr "Paraaf, datum"
-
-msgid "Expected evidence"
-msgstr "Verwacht bewijs"
-
-msgid "N/A"
-msgstr "N.v.t."
-
-msgid "Journal"
-msgstr "Journaal"
-
-msgid "Entry"
-msgstr "Journaalpost"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Afgedrukt op %(now)s door %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Leeg aanvraagformulier om op het scherm of met de hand in te vullen"

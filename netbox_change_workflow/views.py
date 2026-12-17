@@ -4,15 +4,12 @@
 from collections import OrderedDict
 
 from django.contrib import messages
-from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import View
 
-from extras.models import JournalEntry
 from netbox.object_actions import AddObject, BulkDelete, BulkEdit, BulkExport, BulkImport, ObjectAction
 from netbox.views import generic
 from utilities.views import register_model_view
@@ -22,13 +19,11 @@ from .branching import MainSchemaMixin
 from .choices import (
     ChangeOutcomeChoices,
     ChecklistItemStatusChoices,
-    LevelChoices,
     PerformerChoices,
     QuestionFilledByChoices,
     QuestionTypeChoices,
 )
 from .choices import ChangeStatusChoices as ChangeStatus
-from .conditions import evaluate, referenced_code
 from .models import (
     Change,
     ChangeObject,
@@ -319,58 +314,6 @@ def answer_sections(change, filled_by=QuestionFilledByChoices.REQUESTER):
     return list(sections.items())
 
 
-PRINT_MODES = ('full', 'request', 'worksheet')
-WORKSHEET_MAX_CHOICES = 15  # longer lists get a blank line to write on
-
-
-def worksheet_sections(change):
-    """
-    [(section, [entry])] of the executor's questions, for the paper worksheet. An entry is a dict
-    with code, label, help_text, required, condition (shown when it depends on another executor
-    answer, which only the person filling in the paper knows), value (already recorded answer) and,
-    for a blank answer, how to draw it: choices (boxes to tick), table (columns, row labels) or lines.
-    Questions hidden by the requester's answers are left out.
-    """
-    questions = list(change.template.questions.all())
-    executor_codes = {q.code for q in questions if q.filled_by == QuestionFilledByChoices.EXECUTOR}
-    stored = change.answers or {}
-    sections = {}
-    for q in questions:
-        if q.filled_by != QuestionFilledByChoices.EXECUTOR:
-            continue
-        condition = ''
-        if q.condition:
-            ref = referenced_code(q.condition)
-            if ref in executor_codes and stored.get(ref) in answers.EMPTY:
-                condition = q.condition
-            elif evaluate(q.condition, stored) is False:
-                continue
-        entry = {'code': q.code, 'label': q.label, 'help_text': q.help_text, 'required': q.required,
-                 'condition': condition, 'multiple': q.type == QuestionTypeChoices.MULTISELECT}
-        if stored.get(q.code) not in answers.EMPTY:
-            entry['value'] = answers.display(stored[q.code], q)
-        elif q.type == QuestionTypeChoices.TABLE:
-            definition = q.table or {}
-            count = max(int(definition.get('min_rows') or 0), 3)
-            if definition.get('max_rows'):
-                count = min(count, int(definition['max_rows']))
-            entry['table'] = {
-                'columns': [c.get('label') or c['name'] for c in definition.get('columns', []) if isinstance(c, dict)],
-                'rows': answers.table_row_labels(definition, count),
-            }
-        elif q.type in (QuestionTypeChoices.SELECT, QuestionTypeChoices.MULTISELECT, QuestionTypeChoices.URGENCY):
-            values = [str(label) for _value, label in LevelChoices] if q.type == QuestionTypeChoices.URGENCY \
-                else q.get_choices()
-            if len(values) <= WORKSHEET_MAX_CHOICES:
-                entry['choices'] = values
-            else:
-                entry['lines'] = range(1)
-        else:
-            entry['lines'] = range(4 if q.type == QuestionTypeChoices.LONGTEXT else 1)
-        sections.setdefault(q.section, []).append(entry)
-    return list(sections.items())
-
-
 def execution_context(change, user):
     has_questions = change.template.questions.filter(filled_by=QuestionFilledByChoices.EXECUTOR).exists()
     return {
@@ -410,29 +353,21 @@ class ChangeView(MainSchemaMixin, generic.ObjectView):
 @register_model_view(Change, 'print', path='print')
 class ChangePrintView(MainSchemaMixin, generic.ObjectView):
     """
-    Self-contained printable change, in three layouts (?mode=): the whole record for the archive
-    (full, default), the request with its approvals for a signed paper copy (request), and the
-    request plus a checklist to fill in by hand when the work is done offline (worksheet).
+    The change as PDF, in three layouts (?mode=): the whole record for the archive (full,
+    default), the request with its approvals for a signed paper copy (request), and the request
+    plus a fillable checklist for work done offline (worksheet). See change_pdf.
     """
     queryset = Change.objects.select_related('template', 'tenant', 'requester', 'assignee')
-    template_name = 'netbox_change_workflow/change_print.html'
 
-    def get_extra_context(self, request, instance):
-        mode = request.GET.get('mode')
-        mode = mode if mode in PRINT_MODES else 'full'
-        return {
-            'mode': mode,
-            'worksheet_sections': worksheet_sections(instance) if mode == 'worksheet' else [],
-            **checklist_context(instance, request.user),
-            'approvals': instance.approvals.select_related('approver'),
-            'linked_objects': instance.linked_objects.select_related('object_type'),
-            'answer_sections': answer_sections(instance),
-            'execution_sections': answer_sections(instance, QuestionFilledByChoices.EXECUTOR),
-            'journal': JournalEntry.objects.filter(
-                assigned_object_type=ContentType.objects.get_for_model(Change), assigned_object_id=instance.pk,
-            ).select_related('created_by').order_by('created'),
-            'now': timezone.now(),
-        }
+    def get(self, request, **kwargs):
+        from django.http import HttpResponse
+
+        from . import change_pdf
+        instance = self.get_object(**kwargs)
+        mode = request.GET.get('mode') if request.GET.get('mode') in change_pdf.MODES else 'full'
+        response = HttpResponse(change_pdf.build(instance, mode, request.user), content_type='application/pdf')
+        response['Content-Disposition'] = f'inline; filename="{instance.number.lower()}-{mode}.pdf"'
+        return response
 
 
 @register_model_view(Change, 'add', detail=False)

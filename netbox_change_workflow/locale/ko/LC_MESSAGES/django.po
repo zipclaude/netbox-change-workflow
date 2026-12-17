@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -119,6 +119,174 @@ msgid ""
 " while the change is being executed."
 msgstr "이 브랜치는 {change}(\"{status}\")에 속해 있습니다. 변경이 실행 중일 때만 병합할 수 있습니다."
 
+msgid "Request and approval"
+msgstr "요청 및 승인"
+
+msgid "Execution worksheet"
+msgstr "실행 작업지"
+
+msgid "Complete record"
+msgstr "전체 기록"
+
+msgid "Tenant"
+msgstr "테넌트"
+
+msgid "Ticket"
+msgstr "티켓"
+
+msgid "Priority"
+msgstr "우선순위"
+
+msgid "urgency"
+msgstr "긴급도"
+
+msgid "impact"
+msgstr "영향도"
+
+msgid "Requester"
+msgstr "요청자"
+
+msgid "Assignee"
+msgstr "담당자"
+
+msgid "Planned"
+msgstr "계획"
+
+msgid "Created"
+msgstr "생성됨"
+
+msgid "Last updated"
+msgstr "최종 수정"
+
+msgid "Branch"
+msgstr "브랜치"
+
+msgid "Description"
+msgstr "설명"
+
+msgid "Impact analysis"
+msgstr "영향 분석"
+
+msgid "Implementation plan"
+msgstr "실행 계획"
+
+msgid "Rollback plan"
+msgstr "롤백 계획"
+
+msgid "Decision"
+msgstr "결정"
+
+msgid "Approver"
+msgstr "승인자"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Comment"
+msgstr "코멘트"
+
+msgid "Approvals"
+msgstr "승인"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Object"
+msgstr "객체"
+
+msgid "Role"
+msgstr "역할"
+
+msgid "Objects"
+msgstr "객체"
+
+msgid "Checklist"
+msgstr "체크리스트"
+
+msgid "Code"
+msgstr "코드"
+
+msgid "Item"
+msgstr "항목"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Evidence / reason"
+msgstr "증적 / 사유"
+
+msgid "By"
+msgstr "수행자"
+
+msgid "verifier"
+msgstr "검증자"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"각 항목의 결과에 표시하고 증적(또는 해당 없음 사유)을 적은 뒤 이니셜을 기입하세요. 온라인에 이미 기록된 항목은 결과와 함께 인쇄되어"
+" 있습니다."
+
+msgid "Done"
+msgstr "완료"
+
+msgid "N/A"
+msgstr "해당 없음"
+
+msgid "Failed"
+msgstr "실패"
+
+msgid "Outcome"
+msgstr "결과"
+
+msgid "Initials, date"
+msgstr "이니셜, 날짜"
+
+msgid "Expected evidence"
+msgstr "예상 증적"
+
+msgid "Execution data"
+msgstr "실행 데이터"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr "실행 중에 기록할 답변입니다. 이미 기록된 답변은 인쇄되어 있습니다. 나중에 온라인 변경에 옮겨 적으세요."
+
+msgid "User"
+msgstr "사용자"
+
+msgid "Entry"
+msgstr "항목"
+
+msgid "Journal"
+msgstr "저널"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "인쇄 시점 상태: %(status)s"
+
+msgid "Change data"
+msgstr "변경 정보"
+
+msgid "Request"
+msgstr "요청"
+
+msgid "Closure summary"
+msgstr "종료 요약"
+
+msgid "Executor"
+msgstr "실행자"
+
+msgid "Verifier"
+msgstr "검증자"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "%(now)s에 %(user)s이(가) 인쇄함"
+
 msgid "Normal"
 msgstr "일반"
 
@@ -158,26 +326,11 @@ msgstr "성공"
 msgid "Failed (rolled back)"
 msgstr "실패 (롤백됨)"
 
-msgid "Executor"
-msgstr "실행자"
-
-msgid "Verifier"
-msgstr "검증자"
-
-msgid "Requester"
-msgstr "요청자"
-
 msgid "To do"
 msgstr "할 일"
 
-msgid "Done"
-msgstr "완료"
-
 msgid "Not applicable"
 msgstr "해당 없음"
-
-msgid "Failed"
-msgstr "실패"
 
 msgctxt "urgency"
 msgid "Low"
@@ -218,9 +371,6 @@ msgstr "낮음"
 msgid "Planning"
 msgstr "계획"
 
-msgid "Created"
-msgstr "생성됨"
-
 msgid "Modified"
 msgstr "수정됨"
 
@@ -239,9 +389,6 @@ msgstr "긴 텍스트"
 msgid "Number"
 msgstr "숫자"
 
-msgid "Date"
-msgstr "날짜"
-
 msgid "Selection"
 msgstr "선택"
 
@@ -250,9 +397,6 @@ msgstr "다중 선택"
 
 msgid "Urgency"
 msgstr "긴급도"
-
-msgid "Tenant"
-msgstr "테넌트"
 
 msgid "Site"
 msgstr "사이트"
@@ -266,17 +410,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "프리픽스"
 
-msgid "User"
-msgstr "사용자"
-
 msgid "Virtual machine"
 msgstr "가상 머신"
 
 msgid "Table (repeated rows)"
 msgstr "테이블 (반복 행)"
-
-msgid "Ticket"
-msgstr "티켓"
 
 msgid "Impact"
 msgstr "영향도"
@@ -323,14 +461,8 @@ msgstr "증적이 일치해야 하는 패턴(Changes → 증적 검증기)"
 msgid "Template"
 msgstr "템플릿"
 
-msgid "Item"
-msgstr "항목"
-
 msgid "Execution"
 msgstr "실행"
-
-msgid "Assignee"
-msgstr "담당자"
 
 msgid "Change"
 msgstr "변경"
@@ -354,20 +486,11 @@ msgstr "{change}에서 복제됨({status})."
 msgid "Attributes"
 msgstr "속성"
 
-msgid "Status"
-msgstr "상태"
-
-msgid "Type"
-msgstr "유형"
-
 msgid "Performer"
 msgstr "실행자"
 
 msgid "Evidence required"
 msgstr "증적 필수"
-
-msgid "Role"
-msgstr "역할"
 
 msgid "Choice list"
 msgstr "선택 목록"
@@ -408,17 +531,11 @@ msgstr "답변"
 msgid "Position"
 msgstr "위치"
 
-msgid "Description"
-msgstr "설명"
-
 msgid "Phase"
 msgstr "단계"
 
 msgid "Message"
 msgstr "메시지"
-
-msgid "Comment"
-msgstr "코멘트"
 
 msgid "Default: requester"
 msgstr "기본값: 요청자"
@@ -557,12 +674,6 @@ msgstr "테넌트"
 
 msgid "ticket"
 msgstr "티켓"
-
-msgid "urgency"
-msgstr "긴급도"
-
-msgid "impact"
-msgstr "영향도"
 
 msgid "planned start"
 msgstr "계획된 시작"
@@ -913,12 +1024,14 @@ msgstr "NetBox에서의 이름"
 msgid "Date (YYYY-MM-DD)"
 msgstr "날짜(YYYY-MM-DD)"
 
-msgid "Change request"
-msgstr "변경 요청"
+msgid "Name"
+msgstr "이름"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "양식 생성일 %(date)s"
+msgid "Signature"
+msgstr "서명"
+
+msgid "Signatures"
+msgstr "서명"
 
 #, python-format
 msgid "Page %(page)s"
@@ -935,9 +1048,6 @@ msgstr ""
 "화면에서 입력하거나 인쇄해서 손으로 작성하세요. 필수 답변은 *로 표시되어 있습니다. 요청은 이후 NetBox에 입력되며, 그곳에서 "
 "답변이 검사됩니다."
 
-msgid "Change data"
-msgstr "변경 정보"
-
 msgid "Title"
 msgstr "제목"
 
@@ -947,26 +1057,12 @@ msgstr "시작 예정"
 msgid "Planned end"
 msgstr "종료 예정"
 
-msgid "Impact analysis"
-msgstr "영향 분석"
+msgid "Change request"
+msgstr "변경 요청"
 
-msgid "Implementation plan"
-msgstr "실행 계획"
-
-msgid "Rollback plan"
-msgstr "롤백 계획"
-
-msgid "Signatures"
-msgstr "서명"
-
-msgid "Name"
-msgstr "이름"
-
-msgid "Signature"
-msgstr "서명"
-
-msgid "Approver"
-msgstr "승인자"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "양식 생성일 %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -976,23 +1072,11 @@ msgstr "이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정
 msgid "Items"
 msgstr "항목"
 
-msgid "Code"
-msgstr "코드"
-
 msgid "Performed by"
 msgstr "수행자"
 
 msgid "Evidence"
 msgstr "증적"
-
-msgid "Priority"
-msgstr "우선순위"
-
-msgid "Outcome"
-msgstr "결과"
-
-msgid "Object"
-msgstr "객체"
 
 msgid "deleted"
 msgstr "삭제됨"
@@ -1015,17 +1099,8 @@ msgstr "이 변경의 데이터와 답변으로 만든 새 초안"
 msgid "Clone"
 msgstr "복제"
 
-msgid "Print"
-msgstr "인쇄"
-
-msgid "Request and approval"
-msgstr "요청 및 승인"
-
-msgid "Execution worksheet"
-msgstr "실행 작업지"
-
-msgid "Complete record"
-msgstr "전체 기록"
+msgid "Export PDF"
+msgstr "PDF 내보내기"
 
 msgid "Checklist item failed"
 msgstr "체크리스트 항목 실패"
@@ -1040,15 +1115,6 @@ msgstr "워크플로"
 
 msgid "Required to reject, send back or cancel"
 msgstr "거부, 반려 또는 취소 시 필수"
-
-msgid "Closure summary"
-msgstr "종료 요약"
-
-msgid "Planned"
-msgstr "계획"
-
-msgid "Branch"
-msgstr "브랜치"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1106,20 +1172,8 @@ msgstr "브랜치에 적용"
 msgid "Applying again changes nothing; check the branch before merging it."
 msgstr "다시 적용해도 변경되지 않습니다. 병합 전에 브랜치를 확인하세요."
 
-msgid "Approvals"
-msgstr "승인"
-
-msgid "Objects"
-msgstr "객체"
-
 msgid "Link object"
 msgstr "객체 연결"
-
-msgid "Request"
-msgstr "요청"
-
-msgid "Execution data"
-msgstr "실행 데이터"
 
 msgid "Edit"
 msgstr "편집"
@@ -1130,9 +1184,6 @@ msgstr "검증 전에 작성할 항목:"
 msgid "Recorded by the executor while executing the change."
 msgstr "변경을 실행하는 동안 실행자가 기록합니다."
 
-msgid "Checklist"
-msgstr "체크리스트"
-
 msgid "No checklist items"
 msgstr "체크리스트 항목 없음"
 
@@ -1140,67 +1191,6 @@ msgid ""
 "The choices made while executing the change. Required answers are checked "
 "when the change is sent to verification."
 msgstr "변경을 실행하는 동안 내린 선택입니다. 필수 답변은 변경을 검증 요청할 때 확인됩니다."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr "브라우저의 인쇄 명령(Ctrl+P)을 사용하여 인쇄하거나 PDF로 저장하세요."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "인쇄 시점 상태: %(status)s"
-
-msgid "Last updated"
-msgstr "최종 수정"
-
-msgid "Decision"
-msgstr "결정"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr "실행 중에 기록할 답변입니다. 이미 기록된 답변은 인쇄되어 있습니다. 나중에 온라인 변경에 옮겨 적으세요."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "%(condition)s인 경우에만"
-
-msgid "(one or more)"
-msgstr "(하나 이상)"
-
-msgid "Evidence / reason"
-msgstr "증적 / 사유"
-
-msgid "By"
-msgstr "수행자"
-
-msgid "verifier"
-msgstr "검증자"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"각 항목의 결과에 표시하고 증적(또는 해당 없음 사유)을 적은 뒤 이니셜을 기입하세요. 온라인에 이미 기록된 항목은 결과와 함께 인쇄되어"
-" 있습니다."
-
-msgid "Initials, date"
-msgstr "이니셜, 날짜"
-
-msgid "Expected evidence"
-msgstr "예상 증적"
-
-msgid "N/A"
-msgstr "해당 없음"
-
-msgid "Journal"
-msgstr "저널"
-
-msgid "Entry"
-msgstr "항목"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "%(now)s에 %(user)s이(가) 인쇄함"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "화면이나 손으로 작성하는 빈 요청서"

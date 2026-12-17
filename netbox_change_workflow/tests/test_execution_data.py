@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from django.test import override_settings
 from django.urls import reverse
 
+from .pdf_utils import pdf_fields, pdf_text
 from .test_workflow import CONFIG, WorkflowBase
 from netbox_change_workflow import answers, workflow
 from netbox_change_workflow.forms import ChangeForm, ExecutionDataForm
@@ -34,44 +35,52 @@ class ExecutionDataTests(WorkflowBase):
         workflow.transition(change, 'approve', self.admin1)
         return workflow.transition(change, 'start', self.admin1)
 
-    def test_print_layouts(self):
+    def test_pdf_layouts(self):
         TemplateQuestion.objects.create(template=self.template, section='X', filled_by='executor', code='X4',
                                         label='VMware tools', type='text', condition='X2 = VMware', position=13)
         change = self.executing(E1='Yes', E2='Veeam')
         url = reverse('plugins:netbox_change_workflow:change_print', args=[change.pk])
         self.client.force_login(self.admin1)
-        full = self.client.get(url).content.decode()
-        self.assertIn('<h2>Journal</h2>', full)
-        self.assertNotIn('class="box"', full)
-        self.assertNotIn('<h2>Signatures</h2>', full)
+        response = self.client.get(url)
+        self.assertEqual(response['Content-Type'], 'application/pdf')
+        self.assertIn(f'{change.number.lower()}-full.pdf', response['Content-Disposition'])
+        full = pdf_text(response.content)
+        self.assertIn('Journal', full)
+        self.assertIn('status when printed: Executing', full)
+        self.assertNotIn('Signatures', full)
+        self.assertFalse(pdf_fields(response.content))  # the record is not a form
 
-        request = self.client.get(url + '?mode=request').content.decode()
-        self.assertIn('<h2>Signatures</h2>', request)
-        self.assertIn('<h2>Approvals</h2>', request)
-        self.assertNotIn('<h2>Journal</h2>', request)
-        self.assertNotIn('<h2>Checklist', request)
-        self.assertNotIn('<h2>Execution data</h2>', request)
+        request = pdf_text(self.client.get(url + '?mode=request').content)
+        for text in ('Request and approval', 'Signatures', 'Approvals', 'Objects'):
+            self.assertIn(text, request)
+        for text in ('Journal', 'Checklist', 'Execution data'):
+            self.assertNotIn(text, request)
 
-        sheet = self.client.get(url + '?mode=worksheet').content.decode()
-        self.assertIn('<h2>Signatures</h2>', sheet)
-        self.assertNotIn('<h2>Journal</h2>', sheet)
-        self.assertIn('<span class="box"></span>Veeam', sheet)  # X1 shown: E1 = Yes
-        self.assertEqual(sheet.count('<div class="write"></div>'), 1 + 4 + 1)  # X2, X3 (long text), X4
-        self.assertIn('only if X2 = VMware', sheet)  # depends on an answer the paper will give
-        self.assertIn('<span class="box"></span>Done', sheet)
-        self.assertEqual(self.client.get(url + '?mode=bogus').content.decode().count('<h2>Journal</h2>'), 1)
+        content = self.client.get(url + '?mode=worksheet').content
+        sheet, fields = pdf_text(content), pdf_fields(content)
+        self.assertIn('Signatures', sheet)
+        self.assertNotIn('Journal', sheet)
+        # X1 shown (E1 = Yes); X4 depends on an answer the paper will give
+        self.assertTrue({'q.X1', 'q.X2', 'q.X3', 'q.X4', 'item.1_1.outcome', 'item.1_1.evidence', 'item.1_1.by'}
+                        <= set(fields))
+        self.assertIn('Only if X2 = VMware', sheet)
+        self.assertEqual(self.client.get(url + '?mode=bogus')['Content-Disposition'].count('-full.pdf'), 1)
 
-        # recorded answers are printed, and settle the conditions on them
+        # recorded answers and items are printed, not asked again, and settle the conditions on them
         change.answers = {**change.answers, 'X2': 'Hyper-V'}
         change.save()
-        sheet = self.client.get(url + '?mode=worksheet').content.decode()
+        workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'done', evidence='ok-1')
+        content = self.client.get(url + '?mode=worksheet').content
+        sheet, fields = pdf_text(content), pdf_fields(content)
         self.assertIn('Hyper-V', sheet)
-        self.assertNotIn('X4 VMware tools', sheet)
+        self.assertIn('ok-1', sheet)
+        self.assertFalse({'q.X2', 'q.X4', 'item.1_1.outcome'} & set(fields))
         # questions hidden by the request answers are left out
         other = self.executing(E1='No')
-        sheet = self.client.get(reverse('plugins:netbox_change_workflow:change_print', args=[other.pk]) +
-                                '?mode=worksheet').content.decode()
-        self.assertNotIn('Backup product', sheet)
+        content = self.client.get(reverse('plugins:netbox_change_workflow:change_print', args=[other.pk]) +
+                                  '?mode=worksheet').content
+        self.assertNotIn('q.X1', pdf_fields(content))
+        self.assertNotIn('Backup product', pdf_text(content))
 
     def test_request_form_shows_only_requester_questions(self):
         form = ChangeForm(instance=self.make_change(E1='Yes', E2='Veeam'))
@@ -160,8 +169,8 @@ class ExecutionDataTests(WorkflowBase):
         response = self.client.post(reverse(URL, args=[change.pk]), {'q_X2': 'VMware', '_update': ''})
         self.assertRedirects(response, change.get_absolute_url(), fetch_redirect_response=False)
         self.assertEqual(Change.objects.get(pk=change.pk).answers['X2'], 'VMware')
-        self.assertContains(self.client.get(reverse('plugins:netbox_change_workflow:change_print',
-                                                    args=[change.pk])), 'VMware')
+        self.assertIn('VMware', pdf_text(self.client.get(reverse('plugins:netbox_change_workflow:change_print',
+                                                                 args=[change.pk])).content))
         # whoever may not execute cannot record execution data
         self.client.force_login(self.requester)
         self.assertEqual(self.client.get(reverse(URL, args=[change.pk])).status_code, 403)

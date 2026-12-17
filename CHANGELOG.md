@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-17
+
+### Changed
+
+- The change print layouts are PDF exports ("Export PDF" menu on the change), built like
+  the request form of a template, so the page layout no longer depends on the browser:
+  *request and approval*, *execution worksheet* and *complete record*. In the worksheet
+  the executor's questions and the open checklist items are fillable fields
+  (`q.<code>`, `item.<code>.outcome` with values `done`/`na`/`failed`,
+  `item.<code>.evidence`, `item.<code>.by`; "." in item codes becomes "_"), still
+  printable to fill in by hand. The HTML print page is removed.
+- Tests read the PDFs with pypdf (test dependency only).
+
 ## [0.7.2] - 2026-12-17
 
 ### Added
@@ -192,7 +205,8 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.2...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.3...HEAD
+[0.7.3]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.6.0...v0.7.0

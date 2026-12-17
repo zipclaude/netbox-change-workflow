@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -124,6 +124,177 @@ msgstr ""
 "Branchen tilhører {change}, som har status \"{status}\": den kan kun "
 "flettes, mens ændringen udføres."
 
+msgid "Request and approval"
+msgstr "Anmodning og godkendelse"
+
+msgid "Execution worksheet"
+msgstr "Udførelsesskema"
+
+msgid "Complete record"
+msgstr "Fuldstændig dokumentation"
+
+msgid "Tenant"
+msgstr "Lejer"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Priority"
+msgstr "Prioritet"
+
+msgid "urgency"
+msgstr "hastegrad"
+
+msgid "impact"
+msgstr "påvirkning"
+
+msgid "Requester"
+msgstr "Anmoder"
+
+msgid "Assignee"
+msgstr "Ansvarlig"
+
+msgid "Planned"
+msgstr "Planlagt"
+
+msgid "Created"
+msgstr "Oprettet"
+
+msgid "Last updated"
+msgstr "Senest opdateret"
+
+msgid "Branch"
+msgstr "Branch"
+
+msgid "Description"
+msgstr "Beskrivelse"
+
+msgid "Impact analysis"
+msgstr "Konsekvensanalyse"
+
+msgid "Implementation plan"
+msgstr "Implementeringsplan"
+
+msgid "Rollback plan"
+msgstr "Tilbagerulningsplan"
+
+msgid "Decision"
+msgstr "Beslutning"
+
+msgid "Approver"
+msgstr "Godkender"
+
+msgid "Date"
+msgstr "Dato"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid "Approvals"
+msgstr "Godkendelser"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Object"
+msgstr "Objekt"
+
+msgid "Role"
+msgstr "Rolle"
+
+msgid "Objects"
+msgstr "Objekter"
+
+msgid "Checklist"
+msgstr "Tjekliste"
+
+msgid "Code"
+msgstr "Kode"
+
+msgid "Item"
+msgstr "Punkt"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Evidence / reason"
+msgstr "Bevis / årsag"
+
+msgid "By"
+msgstr "Af"
+
+msgid "verifier"
+msgstr "kontrollant"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Afkryds resultatet for hvert punkt, skriv beviset (eller hvorfor det ikke er"
+" relevant) og sæt initialer. Punkter, der allerede er registreret online, er"
+" udskrevet med deres resultat."
+
+msgid "Done"
+msgstr "Udført"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Failed"
+msgstr "Mislykket"
+
+msgid "Outcome"
+msgstr "Resultat"
+
+msgid "Initials, date"
+msgstr "Initialer, dato"
+
+msgid "Expected evidence"
+msgstr "Forventet bevis"
+
+msgid "Execution data"
+msgstr "Udførelsesdata"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Svar, der skal noteres under udførelsen; allerede registrerede er udskrevet."
+" Overfør dem bagefter til den online change."
+
+msgid "User"
+msgstr "Bruger"
+
+msgid "Entry"
+msgstr "Post"
+
+msgid "Journal"
+msgstr "Journal"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "status ved udskrift: %(status)s"
+
+msgid "Change data"
+msgstr "Change-data"
+
+msgid "Request"
+msgstr "Anmodning"
+
+msgid "Closure summary"
+msgstr "Afsluttende resumé"
+
+msgid "Executor"
+msgstr "Udfører"
+
+msgid "Verifier"
+msgstr "Kontrollant"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Udskrevet %(now)s af %(user)s"
+
 msgid "Normal"
 msgstr "Normal"
 
@@ -163,26 +334,11 @@ msgstr "Gennemført"
 msgid "Failed (rolled back)"
 msgstr "Mislykket (rullet tilbage)"
 
-msgid "Executor"
-msgstr "Udfører"
-
-msgid "Verifier"
-msgstr "Kontrollant"
-
-msgid "Requester"
-msgstr "Anmoder"
-
 msgid "To do"
 msgstr "Skal gøres"
 
-msgid "Done"
-msgstr "Udført"
-
 msgid "Not applicable"
 msgstr "Ikke relevant"
-
-msgid "Failed"
-msgstr "Mislykket"
 
 msgctxt "urgency"
 msgid "Low"
@@ -223,9 +379,6 @@ msgstr "Lav"
 msgid "Planning"
 msgstr "Planlægning"
 
-msgid "Created"
-msgstr "Oprettet"
-
 msgid "Modified"
 msgstr "Ændret"
 
@@ -244,9 +397,6 @@ msgstr "Lang tekst"
 msgid "Number"
 msgstr "Tal"
 
-msgid "Date"
-msgstr "Dato"
-
 msgid "Selection"
 msgstr "Valg"
 
@@ -255,9 +405,6 @@ msgstr "Flere valg"
 
 msgid "Urgency"
 msgstr "Hastegrad"
-
-msgid "Tenant"
-msgstr "Lejer"
 
 msgid "Site"
 msgstr "Område"
@@ -271,17 +418,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Præfiks"
 
-msgid "User"
-msgstr "Bruger"
-
 msgid "Virtual machine"
 msgstr "Virtuel maskine"
 
 msgid "Table (repeated rows)"
 msgstr "Tabel (gentagne rækker)"
-
-msgid "Ticket"
-msgstr "Ticket"
 
 msgid "Impact"
 msgstr "Påvirkning"
@@ -328,14 +469,8 @@ msgstr "Mønster, som beviset skal matche (Changes → Bevisvalidatorer)"
 msgid "Template"
 msgstr "Skabelon"
 
-msgid "Item"
-msgstr "Punkt"
-
 msgid "Execution"
 msgstr "Udførelse"
-
-msgid "Assignee"
-msgstr "Ansvarlig"
 
 msgid "Change"
 msgstr "Ændring"
@@ -359,20 +494,11 @@ msgstr "Klonet fra {change} ({status})."
 msgid "Attributes"
 msgstr "Attributter"
 
-msgid "Status"
-msgstr "Status"
-
-msgid "Type"
-msgstr "Type"
-
 msgid "Performer"
 msgstr "Udfører"
 
 msgid "Evidence required"
 msgstr "Bevis påkrævet"
-
-msgid "Role"
-msgstr "Rolle"
 
 msgid "Choice list"
 msgstr "Valgliste"
@@ -413,17 +539,11 @@ msgstr "Svar"
 msgid "Position"
 msgstr "Position"
 
-msgid "Description"
-msgstr "Beskrivelse"
-
 msgid "Phase"
 msgstr "Fase"
 
 msgid "Message"
 msgstr "Meddelelse"
-
-msgid "Comment"
-msgstr "Kommentar"
 
 msgid "Default: requester"
 msgstr "Standard: anmoder"
@@ -566,12 +686,6 @@ msgstr "lejer"
 
 msgid "ticket"
 msgstr "ticket"
-
-msgid "urgency"
-msgstr "hastegrad"
-
-msgid "impact"
-msgstr "påvirkning"
 
 msgid "planned start"
 msgstr "planlagt start"
@@ -930,12 +1044,14 @@ msgstr "Navn som i NetBox"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Dato (ÅÅÅÅ-MM-DD)"
 
-msgid "Change request"
-msgstr "Change-anmodning"
+msgid "Name"
+msgstr "Navn"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Formular genereret %(date)s"
+msgid "Signature"
+msgstr "Underskrift"
+
+msgid "Signatures"
+msgstr "Underskrifter"
 
 #, python-format
 msgid "Page %(page)s"
@@ -953,9 +1069,6 @@ msgstr ""
 "markeret med *. Anmodningen indtastes derefter i NetBox, som kontrollerer "
 "svarene."
 
-msgid "Change data"
-msgstr "Change-data"
-
 msgid "Title"
 msgstr "Titel"
 
@@ -965,26 +1078,12 @@ msgstr "Planlagt start"
 msgid "Planned end"
 msgstr "Planlagt afslutning"
 
-msgid "Impact analysis"
-msgstr "Konsekvensanalyse"
+msgid "Change request"
+msgstr "Change-anmodning"
 
-msgid "Implementation plan"
-msgstr "Implementeringsplan"
-
-msgid "Rollback plan"
-msgstr "Tilbagerulningsplan"
-
-msgid "Signatures"
-msgstr "Underskrifter"
-
-msgid "Name"
-msgstr "Navn"
-
-msgid "Signature"
-msgstr "Underskrift"
-
-msgid "Approver"
-msgstr "Godkender"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formular genereret %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -996,23 +1095,11 @@ msgstr ""
 msgid "Items"
 msgstr "Punkter"
 
-msgid "Code"
-msgstr "Kode"
-
 msgid "Performed by"
 msgstr "Udføres af"
 
 msgid "Evidence"
 msgstr "Bevis"
-
-msgid "Priority"
-msgstr "Prioritet"
-
-msgid "Outcome"
-msgstr "Resultat"
-
-msgid "Object"
-msgstr "Objekt"
 
 msgid "deleted"
 msgstr "slettet"
@@ -1035,17 +1122,8 @@ msgstr "Nyt udkast med data og svar fra denne change"
 msgid "Clone"
 msgstr "Klon"
 
-msgid "Print"
-msgstr "Udskriv"
-
-msgid "Request and approval"
-msgstr "Anmodning og godkendelse"
-
-msgid "Execution worksheet"
-msgstr "Udførelsesskema"
-
-msgid "Complete record"
-msgstr "Fuldstændig dokumentation"
+msgid "Export PDF"
+msgstr "Eksportér PDF"
 
 msgid "Checklist item failed"
 msgstr "Tjeklistepunkt mislykkedes"
@@ -1062,15 +1140,6 @@ msgstr "Workflow"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Påkrævet for at afvise, sende tilbage eller annullere"
-
-msgid "Closure summary"
-msgstr "Afsluttende resumé"
-
-msgid "Planned"
-msgstr "Planlagt"
-
-msgid "Branch"
-msgstr "Branch"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1130,20 +1199,8 @@ msgid "Applying again changes nothing; check the branch before merging it."
 msgstr ""
 "At anvende igen ændrer intet; kontrollér branchen, før du fletter den."
 
-msgid "Approvals"
-msgstr "Godkendelser"
-
-msgid "Objects"
-msgstr "Objekter"
-
 msgid "Link object"
 msgstr "Tilknyt objekt"
-
-msgid "Request"
-msgstr "Anmodning"
-
-msgid "Execution data"
-msgstr "Udførelsesdata"
 
 msgid "Edit"
 msgstr "Rediger"
@@ -1154,9 +1211,6 @@ msgstr "Skal udfyldes før verifikation:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Registreret af udføreren under udførelsen af ændringen."
 
-msgid "Checklist"
-msgstr "Tjekliste"
-
 msgid "No checklist items"
 msgstr "Ingen tjeklistepunkter"
 
@@ -1166,72 +1220,6 @@ msgid ""
 msgstr ""
 "De valg, der er truffet under udførelsen af ændringen. Obligatoriske svar "
 "kontrolleres, når ændringen sendes til verifikation."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Brug browserens udskriftskommando (Ctrl+P) til at udskrive eller gemme som "
-"PDF."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "status ved udskrift: %(status)s"
-
-msgid "Last updated"
-msgstr "Senest opdateret"
-
-msgid "Decision"
-msgstr "Beslutning"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Svar, der skal noteres under udførelsen; allerede registrerede er udskrevet."
-" Overfør dem bagefter til den online change."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "kun hvis %(condition)s"
-
-msgid "(one or more)"
-msgstr "(en eller flere)"
-
-msgid "Evidence / reason"
-msgstr "Bevis / årsag"
-
-msgid "By"
-msgstr "Af"
-
-msgid "verifier"
-msgstr "kontrollant"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Afkryds resultatet for hvert punkt, skriv beviset (eller hvorfor det ikke er"
-" relevant) og sæt initialer. Punkter, der allerede er registreret online, er"
-" udskrevet med deres resultat."
-
-msgid "Initials, date"
-msgstr "Initialer, dato"
-
-msgid "Expected evidence"
-msgstr "Forventet bevis"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Journal"
-msgstr "Journal"
-
-msgid "Entry"
-msgstr "Post"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Udskrevet %(now)s af %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Tom anmodningsformular til udfyldning på skærmen eller i hånden"

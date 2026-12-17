@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Polish\n"
@@ -124,6 +124,176 @@ msgstr ""
 "Gałąź należy do zmiany {change}, która ma status „{status}”: można ją scalić"
 " tylko podczas realizacji zmiany."
 
+msgid "Request and approval"
+msgstr "Wniosek i zatwierdzenie"
+
+msgid "Execution worksheet"
+msgstr "Karta wykonania"
+
+msgid "Complete record"
+msgstr "Pełna dokumentacja"
+
+msgid "Tenant"
+msgstr "Najemca"
+
+msgid "Ticket"
+msgstr "Zgłoszenie"
+
+msgid "Priority"
+msgstr "Priorytet"
+
+msgid "urgency"
+msgstr "pilność"
+
+msgid "impact"
+msgstr "wpływ"
+
+msgid "Requester"
+msgstr "Wnioskodawca"
+
+msgid "Assignee"
+msgstr "Osoba przypisana"
+
+msgid "Planned"
+msgstr "Zaplanowano"
+
+msgid "Created"
+msgstr "Utworzony"
+
+msgid "Last updated"
+msgstr "Ostatnia aktualizacja"
+
+msgid "Branch"
+msgstr "Gałąź"
+
+msgid "Description"
+msgstr "Opis"
+
+msgid "Impact analysis"
+msgstr "Analiza wpływu"
+
+msgid "Implementation plan"
+msgstr "Plan wdrożenia"
+
+msgid "Rollback plan"
+msgstr "Plan wycofania"
+
+msgid "Decision"
+msgstr "Decyzja"
+
+msgid "Approver"
+msgstr "Zatwierdzający"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Comment"
+msgstr "Komentarz"
+
+msgid "Approvals"
+msgstr "Zatwierdzenia"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Object"
+msgstr "Obiekt"
+
+msgid "Role"
+msgstr "Rola"
+
+msgid "Objects"
+msgstr "Obiekty"
+
+msgid "Checklist"
+msgstr "Lista kontrolna"
+
+msgid "Code"
+msgstr "Kod"
+
+msgid "Item"
+msgstr "Punkt"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Evidence / reason"
+msgstr "Dowód / powód"
+
+msgid "By"
+msgstr "Wykonał"
+
+msgid "verifier"
+msgstr "weryfikujący"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Zaznacz wynik każdego punktu, wpisz dowód (lub dlaczego nie dotyczy) i "
+"parafuj. Punkty już zapisane online są wydrukowane z wynikiem."
+
+msgid "Done"
+msgstr "Wykonano"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Failed"
+msgstr "Niepowodzenie"
+
+msgid "Outcome"
+msgstr "Wynik"
+
+msgid "Initials, date"
+msgstr "Parafa, data"
+
+msgid "Expected evidence"
+msgstr "Oczekiwany dowód"
+
+msgid "Execution data"
+msgstr "Dane realizacji"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Odpowiedzi do zapisania podczas wykonania; już zapisane są wydrukowane. "
+"Następnie przepisz je do change online."
+
+msgid "User"
+msgstr "Użytkownik"
+
+msgid "Entry"
+msgstr "Wpis"
+
+msgid "Journal"
+msgstr "Dziennik"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "status w chwili wydruku: %(status)s"
+
+msgid "Change data"
+msgstr "Dane change"
+
+msgid "Request"
+msgstr "Wniosek"
+
+msgid "Closure summary"
+msgstr "Podsumowanie zamknięcia"
+
+msgid "Executor"
+msgstr "Wykonawca"
+
+msgid "Verifier"
+msgstr "Weryfikujący"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Wydrukowano %(now)s przez %(user)s"
+
 msgid "Normal"
 msgstr "Normalna"
 
@@ -163,26 +333,11 @@ msgstr "Powodzenie"
 msgid "Failed (rolled back)"
 msgstr "Niepowodzenie (wycofano)"
 
-msgid "Executor"
-msgstr "Wykonawca"
-
-msgid "Verifier"
-msgstr "Weryfikujący"
-
-msgid "Requester"
-msgstr "Wnioskodawca"
-
 msgid "To do"
 msgstr "Do zrobienia"
 
-msgid "Done"
-msgstr "Wykonano"
-
 msgid "Not applicable"
 msgstr "Nie dotyczy"
-
-msgid "Failed"
-msgstr "Niepowodzenie"
 
 msgctxt "urgency"
 msgid "Low"
@@ -223,9 +378,6 @@ msgstr "Niski"
 msgid "Planning"
 msgstr "Do zaplanowania"
 
-msgid "Created"
-msgstr "Utworzony"
-
 msgid "Modified"
 msgstr "Zmodyfikowany"
 
@@ -244,9 +396,6 @@ msgstr "Długi tekst"
 msgid "Number"
 msgstr "Liczba"
 
-msgid "Date"
-msgstr "Data"
-
 msgid "Selection"
 msgstr "Wybór"
 
@@ -255,9 +404,6 @@ msgstr "Wielokrotny wybór"
 
 msgid "Urgency"
 msgstr "Pilność"
-
-msgid "Tenant"
-msgstr "Najemca"
 
 msgid "Site"
 msgstr "Placówka"
@@ -271,17 +417,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Prefiks"
 
-msgid "User"
-msgstr "Użytkownik"
-
 msgid "Virtual machine"
 msgstr "Maszyna wirtualna"
 
 msgid "Table (repeated rows)"
 msgstr "Tabela (powtarzane wiersze)"
-
-msgid "Ticket"
-msgstr "Zgłoszenie"
 
 msgid "Impact"
 msgstr "Wpływ"
@@ -328,14 +468,8 @@ msgstr "Wzorzec, do którego musi pasować dowód (Changes → Walidatory dowodu
 msgid "Template"
 msgstr "Szablon"
 
-msgid "Item"
-msgstr "Punkt"
-
 msgid "Execution"
 msgstr "Realizacja"
-
-msgid "Assignee"
-msgstr "Osoba przypisana"
 
 msgid "Change"
 msgstr "Zmiana"
@@ -359,20 +493,11 @@ msgstr "Sklonowano z {change} ({status})."
 msgid "Attributes"
 msgstr "Atrybuty"
 
-msgid "Status"
-msgstr "Status"
-
-msgid "Type"
-msgstr "Typ"
-
 msgid "Performer"
 msgstr "Wykonawca"
 
 msgid "Evidence required"
 msgstr "Wymagany dowód"
-
-msgid "Role"
-msgstr "Rola"
 
 msgid "Choice list"
 msgstr "Lista wyboru"
@@ -413,17 +538,11 @@ msgstr "Odpowiedź"
 msgid "Position"
 msgstr "Pozycja"
 
-msgid "Description"
-msgstr "Opis"
-
 msgid "Phase"
 msgstr "Faza"
 
 msgid "Message"
 msgstr "Komunikat"
-
-msgid "Comment"
-msgstr "Komentarz"
 
 msgid "Default: requester"
 msgstr "Domyślnie: wnioskodawca"
@@ -566,12 +685,6 @@ msgstr "najemca"
 
 msgid "ticket"
 msgstr "zgłoszenie"
-
-msgid "urgency"
-msgstr "pilność"
-
-msgid "impact"
-msgstr "wpływ"
 
 msgid "planned start"
 msgstr "planowany początek"
@@ -929,12 +1042,14 @@ msgstr "Nazwa jak w NetBox"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Data (RRRR-MM-DD)"
 
-msgid "Change request"
-msgstr "Wniosek o change"
+msgid "Name"
+msgstr "Nazwa"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Formularz wygenerowany %(date)s"
+msgid "Signature"
+msgstr "Podpis"
+
+msgid "Signatures"
+msgstr "Podpisy"
 
 #, python-format
 msgid "Page %(page)s"
@@ -952,9 +1067,6 @@ msgstr ""
 "oznaczono *. Wniosek wprowadza się następnie do NetBox, który sprawdza "
 "odpowiedzi."
 
-msgid "Change data"
-msgstr "Dane change"
-
 msgid "Title"
 msgstr "Tytuł"
 
@@ -964,26 +1076,12 @@ msgstr "Planowany początek"
 msgid "Planned end"
 msgstr "Planowany koniec"
 
-msgid "Impact analysis"
-msgstr "Analiza wpływu"
+msgid "Change request"
+msgstr "Wniosek o change"
 
-msgid "Implementation plan"
-msgstr "Plan wdrożenia"
-
-msgid "Rollback plan"
-msgstr "Plan wycofania"
-
-msgid "Signatures"
-msgstr "Podpisy"
-
-msgid "Name"
-msgstr "Nazwa"
-
-msgid "Signature"
-msgstr "Podpis"
-
-msgid "Approver"
-msgstr "Zatwierdzający"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formularz wygenerowany %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -995,23 +1093,11 @@ msgstr ""
 msgid "Items"
 msgstr "Punkty"
 
-msgid "Code"
-msgstr "Kod"
-
 msgid "Performed by"
 msgstr "Wykonywane przez"
 
 msgid "Evidence"
 msgstr "Dowód"
-
-msgid "Priority"
-msgstr "Priorytet"
-
-msgid "Outcome"
-msgstr "Wynik"
-
-msgid "Object"
-msgstr "Obiekt"
 
 msgid "deleted"
 msgstr "usunięty"
@@ -1034,17 +1120,8 @@ msgstr "Nowy szkic z danymi i odpowiedziami tej change"
 msgid "Clone"
 msgstr "Klonuj"
 
-msgid "Print"
-msgstr "Drukuj"
-
-msgid "Request and approval"
-msgstr "Wniosek i zatwierdzenie"
-
-msgid "Execution worksheet"
-msgstr "Karta wykonania"
-
-msgid "Complete record"
-msgstr "Pełna dokumentacja"
+msgid "Export PDF"
+msgstr "Eksportuj PDF"
 
 msgid "Checklist item failed"
 msgstr "Punkt listy kontrolnej nie powiódł się"
@@ -1061,15 +1138,6 @@ msgstr "Przepływ pracy"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Wymagany do odrzucenia, zwrócenia lub anulowania"
-
-msgid "Closure summary"
-msgstr "Podsumowanie zamknięcia"
-
-msgid "Planned"
-msgstr "Zaplanowano"
-
-msgid "Branch"
-msgstr "Gałąź"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1131,20 +1199,8 @@ msgid "Applying again changes nothing; check the branch before merging it."
 msgstr ""
 "Ponowne zastosowanie niczego nie zmienia; sprawdź gałąź przed scaleniem."
 
-msgid "Approvals"
-msgstr "Zatwierdzenia"
-
-msgid "Objects"
-msgstr "Obiekty"
-
 msgid "Link object"
 msgstr "Powiąż obiekt"
-
-msgid "Request"
-msgstr "Wniosek"
-
-msgid "Execution data"
-msgstr "Dane realizacji"
 
 msgid "Edit"
 msgstr "Edytuj"
@@ -1155,9 +1211,6 @@ msgstr "Do uzupełnienia przed weryfikacją:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Zapisane przez wykonawcę podczas realizacji zmiany."
 
-msgid "Checklist"
-msgstr "Lista kontrolna"
-
 msgid "No checklist items"
 msgstr "Brak punktów listy kontrolnej"
 
@@ -1167,71 +1220,6 @@ msgid ""
 msgstr ""
 "Wybory dokonane podczas realizacji zmiany. Obowiązkowe odpowiedzi są "
 "sprawdzane przy wysyłaniu zmiany do weryfikacji."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Użyj polecenia drukowania przeglądarki (Ctrl+P), aby wydrukować lub zapisać "
-"jako PDF."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "status w chwili wydruku: %(status)s"
-
-msgid "Last updated"
-msgstr "Ostatnia aktualizacja"
-
-msgid "Decision"
-msgstr "Decyzja"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Odpowiedzi do zapisania podczas wykonania; już zapisane są wydrukowane. "
-"Następnie przepisz je do change online."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "tylko jeśli %(condition)s"
-
-msgid "(one or more)"
-msgstr "(jedna lub więcej)"
-
-msgid "Evidence / reason"
-msgstr "Dowód / powód"
-
-msgid "By"
-msgstr "Wykonał"
-
-msgid "verifier"
-msgstr "weryfikujący"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Zaznacz wynik każdego punktu, wpisz dowód (lub dlaczego nie dotyczy) i "
-"parafuj. Punkty już zapisane online są wydrukowane z wynikiem."
-
-msgid "Initials, date"
-msgstr "Parafa, data"
-
-msgid "Expected evidence"
-msgstr "Oczekiwany dowód"
-
-msgid "N/A"
-msgstr "N/D"
-
-msgid "Journal"
-msgstr "Dziennik"
-
-msgid "Entry"
-msgstr "Wpis"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Wydrukowano %(now)s przez %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Pusty formularz wniosku do wypełnienia na ekranie lub ręcznie"

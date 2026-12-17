@@ -13,6 +13,7 @@ from tenancy.models import Tenant
 from users.models import ObjectPermission
 from virtualization.models import Cluster, ClusterType, VirtualDisk, VirtualMachine
 
+from .pdf_utils import pdf_text
 from .test_workflow import CONFIG, WorkflowBase
 from netbox_change_workflow import answers, conditions, vm_resources, workflow
 from netbox_change_workflow.forms import ChangeForm
@@ -285,7 +286,7 @@ class ResourcesPanelTests(VMResourcesBase):
         page = self.client.get(change.get_absolute_url()).content.decode()
         self.assertIn('vCPU: 2 → 4', page)
         self.assertIn('at the request: 2 vCPU', page)
-        printed = self.client.get(change.get_absolute_url() + 'print/').content.decode()
+        printed = pdf_text(self.client.get(change.get_absolute_url() + 'print/').content)
         self.assertIn('at the request: 2 vCPU', printed)
         # applying is refused until the change is executing (no button, a reason instead)
         response = self.client.post(change.get_absolute_url() + 'resources/', follow=True)

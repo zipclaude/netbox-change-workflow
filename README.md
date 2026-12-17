@@ -44,11 +44,10 @@ executed, and the objects created or modified in it are linked to the change at 
   optionally email.
 - **Secret filter**: free text that looks like a credential (passwords, private
   keys, API tokens) is rejected; only references to a vault entry are accepted.
-- **Print**: three self-contained layouts, to print or save as PDF from the browser in
-  any state: *request and approval* (with signature lines, for a signed paper copy),
-  *execution worksheet* (the request plus the executor's questions and the checklist with
-  boxes, instructions and room for evidence, to work offline and copy the results into the
-  change afterwards) and *complete record* (everything, journal included, for the archive).
+- **PDF exports** of a change: *request and approval* (with signature lines),
+  *execution worksheet* (fillable, also to print and fill in by hand when working
+  offline) and *complete record* (journal included, for the archive); a fillable PDF
+  request form for each change template.
 - **Dashboard widget** "My changes": to approve, assigned to me, to verify, stalled.
 - **VM disks from the request**: a disk table in the request creates the virtual
   disks of the VM inside the change's branch.
@@ -318,22 +317,24 @@ assignee, urgency, impact, texts and the requester's answers of the change, to r
 rejected request with the missing parts. Execution data, checklist and history are not
 copied; the new change's journal names its source. It needs the requester role.
 
-### Printing
+### PDF exports of a change
 
-The **Print** menu of the change opens a self-contained page to print, or to save as PDF
-from the browser's print dialog, in any state. Each print shows the status when printed,
-who printed it and when.
+The **Export PDF** menu of the change produces a PDF in any state, with the status of the
+change when it was exported, who exported it and when, and page numbers.
 
 - **Request and approval**: change data, the requester's answers, description and plans,
   approvals and linked objects, with signature lines for requester and approver. For a
   paper copy to sign and file.
 - **Execution worksheet**: the request and approvals, then the executor's questions and
-  the checklist to fill in by hand: boxes for choices and outcomes, blank lines and table
-  grids for answers, the item instructions and expected evidence, and a column for
+  the checklist as fillable fields, to fill in on screen or on paper: radio buttons and
+  check boxes for choices and outcomes (done, N/A, failed), text fields and table grids for
+  answers and evidence, the item instructions and expected evidence, and a field for
   initials and date. Questions hidden by the request answers are left out; those that
-  depend on another executor answer are marked "only if …". Answers and items already
+  depend on another executor answer are marked "Only if …". Answers and items already
   recorded online are printed as recorded. For work done offline, to be copied into the
-  change afterwards.
+  change afterwards. Field names: `q.<code>` (as in the request form),
+  `item.<code>.outcome` (`done`, `na`, `failed`), `item.<code>.evidence`,
+  `item.<code>.by`, with "." in item codes replaced by "_".
 - **Complete record**: everything, execution data, checklist with evidence, closure
   summary and journal included. For the archive.
 

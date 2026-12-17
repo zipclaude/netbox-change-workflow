@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 14:39+0000\n"
+"POT-Creation-Date: 2026-12-17 15:18+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -123,6 +123,176 @@ msgstr ""
 "Větev patří ke změně {change}, která je ve stavu „{status}“: lze ji sloučit "
 "pouze během realizace změny."
 
+msgid "Request and approval"
+msgstr "Žádost a schválení"
+
+msgid "Execution worksheet"
+msgstr "Pracovní list provedení"
+
+msgid "Complete record"
+msgstr "Úplný záznam"
+
+msgid "Tenant"
+msgstr "Tenant"
+
+msgid "Ticket"
+msgstr "Tiket"
+
+msgid "Priority"
+msgstr "Priorita"
+
+msgid "urgency"
+msgstr "naléhavost"
+
+msgid "impact"
+msgstr "dopad"
+
+msgid "Requester"
+msgstr "Žadatel"
+
+msgid "Assignee"
+msgstr "Řešitel"
+
+msgid "Planned"
+msgstr "Plánováno"
+
+msgid "Created"
+msgstr "Vytvořen"
+
+msgid "Last updated"
+msgstr "Naposledy aktualizováno"
+
+msgid "Branch"
+msgstr "Větev"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "Impact analysis"
+msgstr "Analýza dopadu"
+
+msgid "Implementation plan"
+msgstr "Plán implementace"
+
+msgid "Rollback plan"
+msgstr "Plán vrácení zpět"
+
+msgid "Decision"
+msgstr "Rozhodnutí"
+
+msgid "Approver"
+msgstr "Schvalovatel"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Comment"
+msgstr "Komentář"
+
+msgid "Approvals"
+msgstr "Schválení"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Object"
+msgstr "Objekt"
+
+msgid "Role"
+msgstr "Role"
+
+msgid "Objects"
+msgstr "Objekty"
+
+msgid "Checklist"
+msgstr "Kontrolní seznam"
+
+msgid "Code"
+msgstr "Kód"
+
+msgid "Item"
+msgstr "Položka"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Evidence / reason"
+msgstr "Doklad / důvod"
+
+msgid "By"
+msgstr "Provedl"
+
+msgid "verifier"
+msgstr "ověřovatel"
+
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Zaškrtněte výsledek každé položky, zapište doklad (nebo proč se neuplatní) a"
+" parafujte. Položky již zaznamenané online jsou vytištěny s výsledkem."
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "N/A"
+msgstr "N/A"
+
+msgid "Failed"
+msgstr "Selhalo"
+
+msgid "Outcome"
+msgstr "Výsledek"
+
+msgid "Initials, date"
+msgstr "Parafa, datum"
+
+msgid "Expected evidence"
+msgstr "Očekávaný doklad"
+
+msgid "Execution data"
+msgstr "Údaje o realizaci"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Odpovědi k zapsání během provádění; již zaznamenané jsou vytištěny. Poté je "
+"přepište do online change."
+
+msgid "User"
+msgstr "Uživatel"
+
+msgid "Entry"
+msgstr "Záznam"
+
+msgid "Journal"
+msgstr "Deník"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "stav při tisku: %(status)s"
+
+msgid "Change data"
+msgstr "Údaje change"
+
+msgid "Request"
+msgstr "Požadavek"
+
+msgid "Closure summary"
+msgstr "Shrnutí uzavření"
+
+msgid "Executor"
+msgstr "Realizátor"
+
+msgid "Verifier"
+msgstr "Ověřovatel"
+
+#, python-format
+msgid "Printed on %(now)s by %(user)s"
+msgstr "Vytištěno %(now)s uživatelem %(user)s"
+
 msgid "Normal"
 msgstr "Normální"
 
@@ -162,26 +332,11 @@ msgstr "Úspěch"
 msgid "Failed (rolled back)"
 msgstr "Neúspěch (vráceno zpět)"
 
-msgid "Executor"
-msgstr "Realizátor"
-
-msgid "Verifier"
-msgstr "Ověřovatel"
-
-msgid "Requester"
-msgstr "Žadatel"
-
 msgid "To do"
 msgstr "K provedení"
 
-msgid "Done"
-msgstr "Hotovo"
-
 msgid "Not applicable"
 msgstr "Nevztahuje se"
-
-msgid "Failed"
-msgstr "Selhalo"
 
 msgctxt "urgency"
 msgid "Low"
@@ -222,9 +377,6 @@ msgstr "Nízká"
 msgid "Planning"
 msgstr "K plánování"
 
-msgid "Created"
-msgstr "Vytvořen"
-
 msgid "Modified"
 msgstr "Upraven"
 
@@ -243,9 +395,6 @@ msgstr "Dlouhý text"
 msgid "Number"
 msgstr "Číslo"
 
-msgid "Date"
-msgstr "Datum"
-
 msgid "Selection"
 msgstr "Výběr"
 
@@ -254,9 +403,6 @@ msgstr "Vícenásobný výběr"
 
 msgid "Urgency"
 msgstr "Naléhavost"
-
-msgid "Tenant"
-msgstr "Tenant"
 
 msgid "Site"
 msgstr "Lokalita"
@@ -270,17 +416,11 @@ msgstr "VLAN"
 msgid "Prefix"
 msgstr "Předpona"
 
-msgid "User"
-msgstr "Uživatel"
-
 msgid "Virtual machine"
 msgstr "Virtuální stroj"
 
 msgid "Table (repeated rows)"
 msgstr "Tabulka (opakované řádky)"
-
-msgid "Ticket"
-msgstr "Tiket"
 
 msgid "Impact"
 msgstr "Dopad"
@@ -327,14 +467,8 @@ msgstr "Vzor, kterému musí doklad odpovídat (Changes → Validátory dokladu)
 msgid "Template"
 msgstr "Šablona"
 
-msgid "Item"
-msgstr "Položka"
-
 msgid "Execution"
 msgstr "Realizace"
-
-msgid "Assignee"
-msgstr "Řešitel"
 
 msgid "Change"
 msgstr "Změna"
@@ -358,20 +492,11 @@ msgstr "Naklonováno z {change} ({status})."
 msgid "Attributes"
 msgstr "Atributy"
 
-msgid "Status"
-msgstr "Stav"
-
-msgid "Type"
-msgstr "Typ"
-
 msgid "Performer"
 msgstr "Realizátor"
 
 msgid "Evidence required"
 msgstr "Doklad vyžadován"
-
-msgid "Role"
-msgstr "Role"
 
 msgid "Choice list"
 msgstr "Seznam voleb"
@@ -412,17 +537,11 @@ msgstr "Odpověď"
 msgid "Position"
 msgstr "Pozice"
 
-msgid "Description"
-msgstr "Popis"
-
 msgid "Phase"
 msgstr "Fáze"
 
 msgid "Message"
 msgstr "Zpráva"
-
-msgid "Comment"
-msgstr "Komentář"
 
 msgid "Default: requester"
 msgstr "Výchozí: žadatel"
@@ -565,12 +684,6 @@ msgstr "tenant"
 
 msgid "ticket"
 msgstr "tiket"
-
-msgid "urgency"
-msgstr "naléhavost"
-
-msgid "impact"
-msgstr "dopad"
 
 msgid "planned start"
 msgstr "plánovaný začátek"
@@ -927,12 +1040,14 @@ msgstr "Název jako v NetBoxu"
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datum (RRRR-MM-DD)"
 
-msgid "Change request"
-msgstr "Žádost o change"
+msgid "Name"
+msgstr "Název"
 
-#, python-format
-msgid "Form generated on %(date)s"
-msgstr "Formulář vytvořen %(date)s"
+msgid "Signature"
+msgstr "Podpis"
+
+msgid "Signatures"
+msgstr "Podpisy"
 
 #, python-format
 msgid "Page %(page)s"
@@ -949,9 +1064,6 @@ msgstr ""
 "Vyplňte na obrazovce, nebo vytiskněte a vyplňte ručně. Povinné odpovědi jsou"
 " označeny *. Žádost se pak zadá do NetBoxu, který odpovědi zkontroluje."
 
-msgid "Change data"
-msgstr "Údaje change"
-
 msgid "Title"
 msgstr "Název"
 
@@ -961,26 +1073,12 @@ msgstr "Plánovaný začátek"
 msgid "Planned end"
 msgstr "Plánovaný konec"
 
-msgid "Impact analysis"
-msgstr "Analýza dopadu"
+msgid "Change request"
+msgstr "Žádost o change"
 
-msgid "Implementation plan"
-msgstr "Plán implementace"
-
-msgid "Rollback plan"
-msgstr "Plán vrácení zpět"
-
-msgid "Signatures"
-msgstr "Podpisy"
-
-msgid "Name"
-msgstr "Název"
-
-msgid "Signature"
-msgstr "Podpis"
-
-msgid "Approver"
-msgstr "Schvalovatel"
+#, python-format
+msgid "Form generated on %(date)s"
+msgstr "Formulář vytvořen %(date)s"
 
 msgid ""
 "This text looks like it contains a credential: write only a reference to the"
@@ -992,23 +1090,11 @@ msgstr ""
 msgid "Items"
 msgstr "Položky"
 
-msgid "Code"
-msgstr "Kód"
-
 msgid "Performed by"
 msgstr "Provádí"
 
 msgid "Evidence"
 msgstr "Doklad"
-
-msgid "Priority"
-msgstr "Priorita"
-
-msgid "Outcome"
-msgstr "Výsledek"
-
-msgid "Object"
-msgstr "Objekt"
 
 msgid "deleted"
 msgstr "smazáno"
@@ -1031,17 +1117,8 @@ msgstr "Nový koncept s údaji a odpověďmi této change"
 msgid "Clone"
 msgstr "Klonovat"
 
-msgid "Print"
-msgstr "Tisk"
-
-msgid "Request and approval"
-msgstr "Žádost a schválení"
-
-msgid "Execution worksheet"
-msgstr "Pracovní list provedení"
-
-msgid "Complete record"
-msgstr "Úplný záznam"
+msgid "Export PDF"
+msgstr "Exportovat PDF"
 
 msgid "Checklist item failed"
 msgstr "Položka kontrolního seznamu selhala"
@@ -1058,15 +1135,6 @@ msgstr "Pracovní postup"
 
 msgid "Required to reject, send back or cancel"
 msgstr "Povinné pro zamítnutí, vrácení nebo zrušení"
-
-msgid "Closure summary"
-msgstr "Shrnutí uzavření"
-
-msgid "Planned"
-msgstr "Plánováno"
-
-msgid "Branch"
-msgstr "Větev"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1127,20 +1195,8 @@ msgstr "Použít ve větvi"
 msgid "Applying again changes nothing; check the branch before merging it."
 msgstr "Opakované použití nic nezmění; před sloučením větev zkontrolujte."
 
-msgid "Approvals"
-msgstr "Schválení"
-
-msgid "Objects"
-msgstr "Objekty"
-
 msgid "Link object"
 msgstr "Připojit objekt"
-
-msgid "Request"
-msgstr "Požadavek"
-
-msgid "Execution data"
-msgstr "Údaje o realizaci"
 
 msgid "Edit"
 msgstr "Upravit"
@@ -1151,9 +1207,6 @@ msgstr "Vyplnit před ověřením:"
 msgid "Recorded by the executor while executing the change."
 msgstr "Zaznamenáno realizátorem během realizace změny."
 
-msgid "Checklist"
-msgstr "Kontrolní seznam"
-
 msgid "No checklist items"
 msgstr "Žádné položky kontrolního seznamu"
 
@@ -1163,70 +1216,6 @@ msgid ""
 msgstr ""
 "Volby provedené během realizace změny. Povinné odpovědi se kontrolují při "
 "odeslání změny k ověření."
-
-msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"Pro tisk nebo uložení do PDF použijte příkaz prohlížeče pro tisk (Ctrl+P)."
-
-#, python-format
-msgid "status when printed: %(status)s"
-msgstr "stav při tisku: %(status)s"
-
-msgid "Last updated"
-msgstr "Naposledy aktualizováno"
-
-msgid "Decision"
-msgstr "Rozhodnutí"
-
-msgid ""
-"Answers to record while executing; already recorded ones are printed. Copy "
-"them into the online change afterwards."
-msgstr ""
-"Odpovědi k zapsání během provádění; již zaznamenané jsou vytištěny. Poté je "
-"přepište do online change."
-
-#, python-format
-msgid "only if %(condition)s"
-msgstr "pouze pokud %(condition)s"
-
-msgid "(one or more)"
-msgstr "(jedna nebo více)"
-
-msgid "Evidence / reason"
-msgstr "Doklad / důvod"
-
-msgid "By"
-msgstr "Provedl"
-
-msgid "verifier"
-msgstr "ověřovatel"
-
-msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
-msgstr ""
-"Zaškrtněte výsledek každé položky, zapište doklad (nebo proč se neuplatní) a"
-" parafujte. Položky již zaznamenané online jsou vytištěny s výsledkem."
-
-msgid "Initials, date"
-msgstr "Parafa, datum"
-
-msgid "Expected evidence"
-msgstr "Očekávaný doklad"
-
-msgid "N/A"
-msgstr "N/A"
-
-msgid "Journal"
-msgstr "Deník"
-
-msgid "Entry"
-msgstr "Záznam"
-
-#, python-format
-msgid "Printed on %(now)s by %(user)s"
-msgstr "Vytištěno %(now)s uživatelem %(user)s"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "Prázdný formulář žádosti k vyplnění na obrazovce nebo ručně"
