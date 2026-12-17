@@ -37,6 +37,7 @@ from ..models import (
     ChecklistTemplateItem,
     ChoiceList,
     ChoiceListItem,
+    EvidenceValidator,
     TemplateQuestion,
 )
 
@@ -201,6 +202,14 @@ class ChecklistItemUpdateSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=ChecklistItemStatusChoices.values())
     evidence = serializers.CharField(required=False, allow_blank=True, default='')
     na_reason = serializers.CharField(required=False, allow_blank=True, default='')
+
+
+class EvidenceValidatorSerializer(NetBoxModelSerializer):
+    class Meta:
+        model = EvidenceValidator
+        fields = ('id', 'url', 'display_url', 'display', 'name', 'description', 'pattern', 'message', 'examples',
+                  'tags', 'custom_fields', 'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'name')
 
 
 class ChoiceListSerializer(NetBoxModelSerializer):

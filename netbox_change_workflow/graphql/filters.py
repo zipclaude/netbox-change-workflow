@@ -39,6 +39,7 @@ __all__ = (
     'ChecklistItemFilter',
     'ChecklistTemplateItemFilter',
     'ChoiceListFilter',
+    'EvidenceValidatorFilter',
     'ChoiceListItemFilter',
     'TemplateQuestionFilter',
 )
@@ -147,6 +148,11 @@ class ChangeObjectFilter(NetBoxModelFilter):
     role: BaseFilterLookup[Annotated['ChangeObjectRoleEnum', strawberry.lazy(ENUMS)]] | None = (
         strawberry_django.filter_field()
     )
+
+
+@strawberry_django.filter_type(models.EvidenceValidator, lookups=True)
+class EvidenceValidatorFilter(NetBoxModelFilter):
+    name: StrFilterLookup | None = strawberry_django.filter_field()
 
 
 @strawberry_django.filter_type(models.ChoiceList, lookups=True)

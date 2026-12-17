@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -319,6 +319,12 @@ msgstr "Ændringsskabelon"
 msgid "Default texts"
 msgstr "Standardtekster"
 
+msgid "Evidence validator"
+msgstr "Bevisvalidator"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "Mønster, som beviset skal matche (Changes → Bevisvalidatorer)"
+
 msgid "Template"
 msgstr "Skabelon"
 
@@ -408,6 +414,9 @@ msgstr "Beskrivelse"
 
 msgid "Phase"
 msgstr "Fase"
+
+msgid "Message"
+msgstr "Meddelelse"
 
 msgid "Comment"
 msgstr "Kommentar"
@@ -530,6 +539,14 @@ msgstr "tjeklisteskabelonpunkt"
 
 msgid "checklist template items"
 msgstr "tjeklisteskabelonpunkter"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Ukendt bevisvalidator \"{name}\": definer den under Changes → "
+"Bevisvalidatorer."
 
 msgid "status"
 msgstr "status"
@@ -656,6 +673,41 @@ msgstr "Objekter kan ikke knyttes til en ændring med endelig status."
 
 msgid "The object does not exist."
 msgstr "Objektet findes ikke."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "Bruges af tjeklistepunkterne, f.eks. \"hostname\""
+
+msgid "pattern"
+msgstr "mønster"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Regulært udtryk (Python); hele beviset skal matche det"
+
+msgid "message"
+msgstr "meddelelse"
+
+msgid "Shown when the evidence does not match"
+msgstr "Vises, når beviset ikke matcher"
+
+msgid "valid examples"
+msgstr "gyldige eksempler"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr "Ét pr. linje: hvert skal matche mønsteret, kontrolleres ved gemning"
+
+msgid "evidence validators"
+msgstr "bevisvalidatorer"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Bogstaver, cifre, \"_\" og \"-\", begyndende med et bogstav."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Ikke et gyldigt regulært udtryk: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Matcher ikke mønsteret: {examples}"
 
 msgid "choice list"
 msgstr "valgliste"
@@ -826,6 +878,9 @@ msgstr "Tjeklisteskabelonpunkter"
 msgid "Choice lists"
 msgstr "Valglister"
 
+msgid "Evidence validators"
+msgstr "Bevisvalidatorer"
+
 msgid "Change awaiting approval"
 msgstr "Ændring afventer godkendelse"
 
@@ -886,6 +941,9 @@ msgstr "Objekt"
 
 msgid "deleted"
 msgstr "slettet"
+
+msgid "Pattern"
+msgstr "Mønster"
 
 msgid "Values"
 msgstr "Værdier"
@@ -1092,9 +1150,6 @@ msgstr "Tjeklisteskabelonpunkt"
 msgid "Expected evidence"
 msgstr "Forventet bevis"
 
-msgid "Evidence validator"
-msgstr "Bevisvalidator"
-
 msgid "Not applicable when"
 msgstr "Ikke relevant når"
 
@@ -1106,6 +1161,19 @@ msgstr "Bruges af"
 
 msgid "Add value"
 msgstr "Tilføj værdi"
+
+msgid "Valid examples"
+msgstr "Gyldige eksempler"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Også defineret i pluginkonfigurationen (PLUGINS_CONFIG): %(names)s. Opret "
+"dem her med samme navn for at administrere dem på denne side; derefter kan "
+"konfigurationen ryddes op."
 
 msgid "N/A when"
 msgstr "N/A når"
@@ -1132,10 +1200,6 @@ msgstr "Seneste %(shown)s af %(total)s"
 msgid "all"
 msgstr "alle"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr "Ukendt bevisvalidator \"{name}\": kontrollér pluginkonfigurationen."
-
 msgid "The evidence does not match the required format."
 msgstr "Beviset har ikke det krævede format."
 
@@ -1148,6 +1212,13 @@ msgid ""
 msgstr ""
 "Import af en skabelon kræver tilladelse til at tilføje og ændre skabeloner, "
 "deres punkter og spørgsmål, valglister og deres værdier."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Filen definerer bevisvalidatorer: import kræver tilladelse til at tilføje og "
+"ændre dem."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

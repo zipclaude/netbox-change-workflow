@@ -20,7 +20,14 @@ from .choices import (
     QuestionTypeChoices,
 )
 from .conditions import referenced_code
-from .models import ChangeTemplate, ChecklistTemplateItem, ChoiceList, ChoiceListItem, TemplateQuestion
+from .models import (
+    ChangeTemplate,
+    ChecklistTemplateItem,
+    ChoiceList,
+    ChoiceListItem,
+    EvidenceValidator,
+    TemplateQuestion,
+)
 
 TEMPLATE_FIELDS = ('change_type', 'description', 'title_template', 'default_impact_analysis',
                    'default_implementation_plan', 'default_rollback_plan')
@@ -88,6 +95,9 @@ class TemplateImporter:
             raise TemplateImportError('"name" is required.')
         if spec.get('change_type', ChangeTypeChoices.NORMAL) not in ChangeTypeChoices.values():
             raise TemplateImportError(f'Invalid change_type: {spec.get("change_type")}')
+        for v in spec.get('validators', []):
+            if not isinstance(v, dict) or not v.get('name') or not v.get('pattern'):
+                raise TemplateImportError('Every validator needs "name" and "pattern".')
         codes = [i.get('code') for i in spec.get('items', [])]
         if not all(codes) or len(codes) != len(set(codes)):
             raise TemplateImportError('Every item needs a unique "code".')
@@ -139,6 +149,7 @@ class TemplateImporter:
         template.save()
         self.info(f'{"Created" if created else "Updated"} template "{template.name}"')
 
+        self.apply_validators(spec.get('validators', []))
         self.apply_lists(spec.get('lists', []))
         self.apply_questions(template, spec.get('questions', []), prune)
 
@@ -172,6 +183,31 @@ class TemplateImporter:
             ))
         self.success((', '.join(f'{v} {k}' for k, v in counts.items())))
         return template
+
+    def apply_validators(self, validators):
+        """Validators by name: created or updated (shared by all templates, never deleted here)."""
+        counts = {'created': 0, 'updated': 0, 'unchanged': 0}
+        for data in validators:
+            self.current = f'Validator "{data.get("name")}"'
+            wanted = {f: data.get(f, '') for f in ('pattern', 'message', 'examples', 'description')}
+            if isinstance(wanted['examples'], list):
+                wanted['examples'] = '\n'.join(wanted['examples'])
+            v = EvidenceValidator.objects.filter(name=data.get('name')).first()
+            if v is None:
+                v = EvidenceValidator(name=data.get('name'), **wanted)
+                counts['created'] += 1
+            elif any(getattr(v, f) != val for f, val in wanted.items()):
+                v.snapshot()
+                for f, val in wanted.items():
+                    setattr(v, f, val)
+                counts['updated'] += 1
+            else:
+                counts['unchanged'] += 1
+                continue
+            v.full_clean()
+            v.save()
+        if validators:
+            self.info('Validators: ' + ', '.join(f'{v} {k}' for k, v in counts.items()))
 
     def apply_lists(self, lists):
         for data in lists:

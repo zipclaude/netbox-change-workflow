@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -317,6 +317,12 @@ msgstr "変更テンプレート"
 msgid "Default texts"
 msgstr "デフォルトテキスト"
 
+msgid "Evidence validator"
+msgstr "エビデンスバリデータ"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "エビデンスが一致すべきパターン (Changes → エビデンスバリデータ)"
+
 msgid "Template"
 msgstr "テンプレート"
 
@@ -406,6 +412,9 @@ msgstr "説明"
 
 msgid "Phase"
 msgstr "フェーズ"
+
+msgid "Message"
+msgstr "メッセージ"
 
 msgid "Comment"
 msgstr "コメント"
@@ -526,6 +535,14 @@ msgstr "チェックリストテンプレート項目"
 
 msgid "checklist template items"
 msgstr "チェックリストテンプレート項目"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"不明なエビデンスバリデータ「{name}」です。Changes → エビデンスバリデータで定"
+"義してください。"
 
 msgid "status"
 msgstr "ステータス"
@@ -652,6 +669,42 @@ msgstr "最終状態の変更にはオブジェクトをリンクできません
 
 msgid "The object does not exist."
 msgstr "オブジェクトが存在しません。"
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "チェックリスト項目から参照されます (例: 「hostname」)"
+
+msgid "pattern"
+msgstr "パターン"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Python の正規表現。エビデンス全体が一致する必要があります"
+
+msgid "message"
+msgstr "メッセージ"
+
+msgid "Shown when the evidence does not match"
+msgstr "エビデンスが一致しないときに表示されます"
+
+msgid "valid examples"
+msgstr "有効な例"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr ""
+"1 行に 1 つ。それぞれパターンに一致する必要があり、保存時に確認されます"
+
+msgid "evidence validators"
+msgstr "エビデンスバリデータ"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "英字、数字、「_」、「-」で、英字で始めてください。"
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "有効な正規表現ではありません: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "パターンに一致しません: {examples}"
 
 msgid "choice list"
 msgstr "選択肢リスト"
@@ -817,6 +870,9 @@ msgstr "チェックリストテンプレート項目"
 msgid "Choice lists"
 msgstr "選択肢リスト"
 
+msgid "Evidence validators"
+msgstr "エビデンスバリデータ"
+
 msgid "Change awaiting approval"
 msgstr "承認待ちの変更"
 
@@ -877,6 +933,9 @@ msgstr "オブジェクト"
 
 msgid "deleted"
 msgstr "削除済み"
+
+msgid "Pattern"
+msgstr "パターン"
 
 msgid "Values"
 msgstr "値"
@@ -1083,9 +1142,6 @@ msgstr "チェックリストテンプレート項目"
 msgid "Expected evidence"
 msgstr "期待されるエビデンス"
 
-msgid "Evidence validator"
-msgstr "エビデンスバリデータ"
-
 msgid "Not applicable when"
 msgstr "該当なしとする条件"
 
@@ -1097,6 +1153,18 @@ msgstr "使用箇所"
 
 msgid "Add value"
 msgstr "値を追加"
+
+msgid "Valid examples"
+msgstr "有効な例"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"プラグイン設定 (PLUGINS_CONFIG) にも定義されています: %(names)s。このページで"
+"管理するには同じ名前でここに作成してください。その後、設定から削除できます。"
 
 msgid "N/A when"
 msgstr "該当なし条件"
@@ -1123,11 +1191,6 @@ msgstr "最新 %(shown)s 件 / 全 %(total)s 件"
 msgid "all"
 msgstr "すべて"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr ""
-"不明なエビデンスバリデータ「{name}」です。プラグイン設定を確認してください。"
-
 msgid "The evidence does not match the required format."
 msgstr "エビデンスが必要な形式と一致しません。"
 
@@ -1140,6 +1203,13 @@ msgid ""
 msgstr ""
 "テンプレートのインポートには、テンプレート、その項目と質問、選択肢リストとそ"
 "の値に対する追加と変更の権限が必要です。"
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"ファイルにエビデンスバリデータが定義されています。インポートには追加と変更の"
+"権限が必要です。"
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

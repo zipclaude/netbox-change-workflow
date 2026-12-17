@@ -147,6 +147,15 @@ class ChecklistTemplateItem(ChecklistItemFields, NetBoxModel):
         verbose_name = _('checklist template item')
         verbose_name_plural = _('checklist template items')
 
+    def clean(self):
+        super().clean()
+        if self.evidence_validator:
+            from .validators import get
+            if get(self.evidence_validator) is None:
+                raise ValidationError({'evidence_validator': _(
+                    'Unknown evidence validator "{name}": define it under Changes → Evidence validators.').format(
+                    name=self.evidence_validator)})
+
     def __str__(self):
         return f'{self.code} {self.title}'
 
@@ -463,6 +472,47 @@ class ChangeObject(NetBoxModel):
         if self.object is not None:
             self.object_repr = str(self.object)[:200]
         super().save(*args, **kwargs)
+
+
+class EvidenceValidator(NetBoxModel):
+    """
+    A named pattern for the evidence of checklist items (host names, VLAN names…), managed as data:
+    items refer to it by name. Validators in PLUGINS_CONFIG['evidence_validators'] still work;
+    one defined here with the same name takes precedence.
+    """
+    name = models.CharField(verbose_name=_('name'), max_length=50, unique=True,
+                            help_text=_('Referred to by the checklist items, e.g. "hostname"'))
+    pattern = models.TextField(verbose_name=_('pattern'),
+                               help_text=_('Python regular expression; the whole evidence must match it'))
+    message = models.CharField(verbose_name=_('message'), max_length=200, blank=True,
+                               help_text=_('Shown when the evidence does not match'))
+    examples = models.TextField(verbose_name=_('valid examples'), blank=True,
+                                help_text=_('One per line: each must match the pattern, checked on save'))
+    description = models.CharField(verbose_name=_('description'), max_length=200, blank=True)
+
+    class Meta:
+        ordering = ('name',)
+        verbose_name = _('evidence validator')
+        verbose_name_plural = _('evidence validators')
+
+    def __str__(self):
+        return self.name
+
+    def clean(self):
+        super().clean()
+        if self.name and not re.fullmatch(r'[A-Za-z][\w-]*', self.name):
+            raise ValidationError({'name': _('Letters, digits, "_" and "-", starting with a letter.')})
+        try:
+            compiled = re.compile(self.pattern)
+        except re.error as exc:
+            raise ValidationError({'pattern': _('Not a valid regular expression: {error}').format(error=exc)})
+        wrong = [e for e in self.example_list() if not compiled.fullmatch(e)]
+        if wrong:
+            raise ValidationError({'examples': _('Not matched by the pattern: {examples}').format(
+                examples=', '.join(wrong))})
+
+    def example_list(self):
+        return [line.strip() for line in self.examples.splitlines() if line.strip()]
 
 
 class ChoiceList(NetBoxModel):

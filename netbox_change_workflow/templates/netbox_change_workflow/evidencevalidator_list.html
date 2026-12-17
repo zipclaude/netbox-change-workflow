@@ -1,0 +1,14 @@
+{% extends 'generic/object_list.html' %}
+{% load i18n %}
+
+{% block content %}
+  {% if configured_validators %}
+    <div class="alert alert-info">
+      {% blocktrans trimmed with names=configured_validators|join:", " %}
+        Also defined in the plugin configuration (PLUGINS_CONFIG): {{ names }}. Create them here with the same name
+        to manage them from this page; the configuration can then be cleaned up.
+      {% endblocktrans %}
+    </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

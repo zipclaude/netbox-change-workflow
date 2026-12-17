@@ -13,6 +13,7 @@ from .types import (
     ChecklistTemplateItemType,
     ChoiceListItemType,
     ChoiceListType,
+    EvidenceValidatorType,
     TemplateQuestionType,
 )
 
@@ -36,6 +37,9 @@ class ChangeWorkflowQuery:
 
     change_object: ChangeObjectType = strawberry_django.field()
     change_object_list: list[ChangeObjectType] = strawberry_django.field()
+
+    evidence_validator: EvidenceValidatorType = strawberry_django.field()
+    evidence_validator_list: list[EvidenceValidatorType] = strawberry_django.field()
 
     choice_list: ChoiceListType = strawberry_django.field()
     choice_list_list: list[ChoiceListType] = strawberry_django.field()

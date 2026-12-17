@@ -3,8 +3,13 @@
 """REST and GraphQL API of the configuration models, with NetBox's standard API test cases."""
 from utilities.testing import APIViewTestCases
 
-from netbox_change_workflow.graphql.types import ChangeTemplateType, ChoiceListItemType, ChoiceListType
-from netbox_change_workflow.models import ChangeTemplate, ChoiceList, ChoiceListItem
+from netbox_change_workflow.graphql.types import (
+    ChangeTemplateType,
+    ChoiceListItemType,
+    ChoiceListType,
+    EvidenceValidatorType,
+)
+from netbox_change_workflow.models import ChangeTemplate, ChoiceList, ChoiceListItem, EvidenceValidator
 
 NAMESPACE = 'plugins-api:netbox_change_workflow'
 
@@ -47,6 +52,25 @@ class ChoiceListAPITest(APIViewTestCases.APIViewTestCase):
     @classmethod
     def setUpTestData(cls):
         ChoiceList.objects.bulk_create([ChoiceList(name=f'List {i}') for i in range(1, 4)])
+
+
+class EvidenceValidatorAPITest(APIViewTestCases.APIViewTestCase):
+    model = EvidenceValidator
+    view_namespace = NAMESPACE
+    type_class = EvidenceValidatorType
+    graphql_base_name = 'evidence_validator'
+    brief_fields = ['display', 'id', 'name', 'url']
+    create_data = [
+        {'name': 'v4', 'pattern': r'\d+'},
+        {'name': 'v5', 'pattern': '[a-z]+', 'examples': 'abc'},
+        {'name': 'v6', 'pattern': 'x', 'message': 'Only x'},
+    ]
+    bulk_update_data = {'description': 'Updated'}
+    bulk_update_invalid_data = {'pattern': '('}
+
+    @classmethod
+    def setUpTestData(cls):
+        EvidenceValidator.objects.bulk_create([EvidenceValidator(name=f'v{i}', pattern='.*') for i in range(1, 4)])
 
 
 class ChoiceListItemAPITest(APIViewTestCases.APIViewTestCase):

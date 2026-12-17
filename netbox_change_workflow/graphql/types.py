@@ -25,6 +25,7 @@ __all__ = (
     'ChecklistTemplateItemType',
     'ChoiceListItemType',
     'ChoiceListType',
+    'EvidenceValidatorType',
     'TemplateQuestionType',
 )
 
@@ -81,6 +82,12 @@ class ApprovalType(NetBoxObjectType):
 class ChangeObjectType(NetBoxObjectType):
     change: Annotated['ChangeType', strawberry.lazy(TYPES)] | None
     object_type: Annotated['ContentTypeType', strawberry.lazy('netbox.graphql.types')] | None
+
+
+@strawberry_django.type(models.EvidenceValidator, fields='__all__', filters=filters.EvidenceValidatorFilter,
+                        pagination=True)
+class EvidenceValidatorType(NetBoxObjectType):
+    pass
 
 
 @strawberry_django.type(models.ChoiceList, fields='__all__', filters=filters.ChoiceListFilter, pagination=True)

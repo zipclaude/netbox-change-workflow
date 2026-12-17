@@ -14,6 +14,7 @@ from .models import (
     ChecklistTemplateItem,
     ChoiceList,
     ChoiceListItem,
+    EvidenceValidator,
     TemplateQuestion,
 )
 
@@ -97,6 +98,16 @@ class ChangeObjectTable(NetBoxTable):
         if obj is None:
             return format_html('<span class="text-muted">{} ({})</span>', record.object_repr, _('deleted'))
         return format_html('<a href="{}">{}</a>', obj.get_absolute_url(), obj)
+
+
+class EvidenceValidatorTable(NetBoxTable):
+    name = tables.Column(linkify=True, verbose_name=_('Name'))
+    pattern = tables.Column(verbose_name=_('Pattern'), attrs={'td': {'class': 'font-monospace'}})
+
+    class Meta(NetBoxTable.Meta):
+        model = EvidenceValidator
+        fields = ('pk', 'id', 'name', 'description', 'pattern', 'message', 'examples', 'created', 'last_updated')
+        default_columns = ('name', 'description', 'message')
 
 
 class ChoiceListTable(NetBoxTable):

@@ -22,6 +22,7 @@ from ..models import (
     ChecklistTemplateItem,
     ChoiceList,
     ChoiceListItem,
+    EvidenceValidator,
     TemplateQuestion,
 )
 from ..roles import REQUESTER, in_role
@@ -155,6 +156,12 @@ class ChangeObjectViewSet(MainSchemaMixin, NetBoxModelViewSet):
         if instance.change.is_final:
             raise APIValidationError('Objects of a change in a final state cannot be unlinked.')
         super().perform_destroy(instance)
+
+
+class EvidenceValidatorViewSet(MainSchemaMixin, NetBoxModelViewSet):
+    queryset = EvidenceValidator.objects.all()
+    serializer_class = serializers.EvidenceValidatorSerializer
+    filterset_class = filtersets.EvidenceValidatorFilterSet
 
 
 class ChoiceListViewSet(MainSchemaMixin, NetBoxModelViewSet):

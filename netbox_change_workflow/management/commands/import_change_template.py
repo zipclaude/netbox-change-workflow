@@ -15,6 +15,9 @@ File format:
       "default_implementation_plan": "...",           (optional)
       "default_rollback_plan": "...",                 (optional)
       "title_template": "New VM – {A2} – {B3|short}",  (optional)
+      "validators": [                                 (optional; shared by all templates)
+        {"name": "hostname", "pattern": "[a-z][a-z0-9-]{2,14}", "message": "...", "examples": ["web01"]}
+      ],
       "lists": [                                      (optional; shared by all templates)
         {"name": "os", "description": "...", "values": ["Debian 13", {"value": "...", "comment": "..."}]}
       ],
@@ -37,7 +40,7 @@ File format:
 Items and questions are matched by code and positioned in file order; items and
 questions missing from the file are kept unless --prune is given. List values are
 matched by value; values missing from the file are deactivated (existing answers
-keep them). Existing changes are never touched: each change holds its own copy of
+keep them). Validators are matched by name and never deleted. Existing changes are never touched: each change holds its own copy of
 the checklist and its answers.
 """
 

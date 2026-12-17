@@ -50,6 +50,11 @@ menu = PluginMenu(
                 link_text=_('Choice lists'),
                 permissions=['netbox_change_workflow.view_choicelist'],
             ),
+            PluginMenuItem(
+                link='plugins:netbox_change_workflow:evidencevalidator_list',
+                link_text=_('Evidence validators'),
+                permissions=['netbox_change_workflow.view_evidencevalidator'],
+            ),
         )),
     ),
 )

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Russian\n"
@@ -321,6 +321,14 @@ msgstr "Шаблон изменения"
 msgid "Default texts"
 msgstr "Тексты по умолчанию"
 
+msgid "Evidence validator"
+msgstr "Валидатор подтверждения"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr ""
+"Шаблон, которому должно соответствовать подтверждение (Changes → Валидаторы "
+"подтверждения)"
+
 msgid "Template"
 msgstr "Шаблон"
 
@@ -410,6 +418,9 @@ msgstr "Описание"
 
 msgid "Phase"
 msgstr "Фаза"
+
+msgid "Message"
+msgstr "Сообщение"
 
 msgid "Comment"
 msgstr "Комментарий"
@@ -531,6 +542,14 @@ msgstr "пункт шаблона чек-листа"
 
 msgid "checklist template items"
 msgstr "пункты шаблона чек-листа"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Неизвестный валидатор подтверждения «{name}»: задайте его в Changes → "
+"Валидаторы подтверждения."
 
 msgid "status"
 msgstr "статус"
@@ -657,6 +676,44 @@ msgstr "К изменению в конечном статусе нельзя п
 
 msgid "The object does not exist."
 msgstr "Объект не существует."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "Используется пунктами чек-листа, напр. «hostname»"
+
+msgid "pattern"
+msgstr "шаблон"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr ""
+"Регулярное выражение Python; ему должно соответствовать всё подтверждение"
+
+msgid "message"
+msgstr "сообщение"
+
+msgid "Shown when the evidence does not match"
+msgstr "Показывается, если подтверждение не соответствует"
+
+msgid "valid examples"
+msgstr "допустимые примеры"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr ""
+"По одному в строке: каждый должен соответствовать шаблону, проверяется при "
+"сохранении"
+
+msgid "evidence validators"
+msgstr "валидаторы подтверждения"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Буквы, цифры, «_» и «-», начиная с буквы."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Недопустимое регулярное выражение: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Не соответствуют шаблону: {examples}"
 
 msgid "choice list"
 msgstr "список значений"
@@ -826,6 +883,9 @@ msgstr "Пункты шаблонов чек-листов"
 msgid "Choice lists"
 msgstr "Списки значений"
 
+msgid "Evidence validators"
+msgstr "Валидаторы подтверждения"
+
 msgid "Change awaiting approval"
 msgstr "Изменение ожидает утверждения"
 
@@ -886,6 +946,9 @@ msgstr "Объект"
 
 msgid "deleted"
 msgstr "удалён"
+
+msgid "Pattern"
+msgstr "Шаблон"
 
 msgid "Values"
 msgstr "Значения"
@@ -1093,9 +1156,6 @@ msgstr "Пункт шаблона чек-листа"
 msgid "Expected evidence"
 msgstr "Ожидаемое подтверждение"
 
-msgid "Evidence validator"
-msgstr "Валидатор подтверждения"
-
 msgid "Not applicable when"
 msgstr "Неприменимо, если"
 
@@ -1107,6 +1167,19 @@ msgstr "Используется в"
 
 msgid "Add value"
 msgstr "Добавить значение"
+
+msgid "Valid examples"
+msgstr "Допустимые примеры"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Также заданы в конфигурации плагина (PLUGINS_CONFIG): %(names)s. Создайте их "
+"здесь с тем же именем, чтобы управлять ими на этой странице; затем "
+"конфигурацию можно очистить."
 
 msgid "N/A when"
 msgstr "Н/П, если"
@@ -1133,11 +1206,6 @@ msgstr "Последние %(shown)s из %(total)s"
 msgid "all"
 msgstr "все"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr ""
-"Неизвестный валидатор подтверждения «{name}»: проверьте конфигурацию плагина."
-
 msgid "The evidence does not match the required format."
 msgstr "Подтверждение не соответствует требуемому формату."
 
@@ -1150,6 +1218,13 @@ msgid ""
 msgstr ""
 "Для импорта шаблона нужны права на добавление и изменение шаблонов, их "
 "пунктов и вопросов, списков значений и их элементов."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Файл задаёт валидаторы подтверждения: для импорта нужны права на их "
+"добавление и изменение."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

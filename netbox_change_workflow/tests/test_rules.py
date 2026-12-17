@@ -3,7 +3,7 @@
 """Pure rules: conditions, secret filter, evidence validators (no database)."""
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.test import SimpleTestCase, override_settings
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from netbox_change_workflow import conditions, secret_filter, validators
 
@@ -69,7 +69,7 @@ class SecretFilterTests(SimpleTestCase):
 
 
 @plugin_config(evidence_validators={'hostname': {'pattern': HOSTNAME, 'message': 'bad name'}})
-class EvidenceValidatorTests(SimpleTestCase):
+class EvidenceValidatorTests(TestCase):
     def test_full_match(self):
         for name, valid in (
             ('ab01srvweb', True), ('ab01vmdb-01', True), ('cd12swcore07', True),

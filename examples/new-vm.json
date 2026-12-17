@@ -6,6 +6,10 @@
   "default_impact_analysis": "New system: no impact on existing services.",
   "default_implementation_plan": "Create the VM in the change branch, install the OS, apply the baseline, enable monitoring and backup.",
   "default_rollback_plan": "Delete the VM and discard the branch.",
+  "validators": [
+    {"name": "hostname", "pattern": "[a-z][a-z0-9-]{2,14}", "message": "Not a valid host name (3-15 lowercase letters, digits, -)",
+     "examples": ["web01", "db-prod-02"], "description": "Host name of the new VM"}
+  ],
   "lists": [
     {"name": "Operating systems", "values": ["Debian 13", "Ubuntu 24.04 LTS", "Windows Server 2025"]},
     {"name": "Environments", "values": ["Production", "Test", "Development"]},

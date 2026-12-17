@@ -28,6 +28,7 @@ from .models import (
     ChecklistTemplateItem,
     ChoiceList,
     ChoiceListItem,
+    EvidenceValidator,
     TemplateQuestion,
 )
 from .roles import REQUESTER, in_role
@@ -139,8 +140,12 @@ class ChangeTemplateFileImportView(MainSchemaMixin, View):
             return self.render(request, form)
         importer = TemplateImporter()
         try:
-            template = importer.run(importer.load(form.cleaned_data['text']), prune=form.cleaned_data['prune'],
-                                    dry_run=form.cleaned_data['dry_run'])
+            spec = importer.load(form.cleaned_data['text'])
+            if spec.get('validators') and not request.user.has_perms([
+                    'netbox_change_workflow.add_evidencevalidator', 'netbox_change_workflow.change_evidencevalidator']):
+                raise TemplateImportError(_('The file defines evidence validators: importing it requires permission '
+                                            'to add and change them.'))
+            template = importer.run(spec, prune=form.cleaned_data['prune'], dry_run=form.cleaned_data['dry_run'])
         except (TemplateImportError, ValidationError) as exc:
             messages.error(request, _error_text(exc))
             return self.render(request, form, importer.messages)
@@ -499,6 +504,63 @@ class ChangeObjectBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
 #
 # Choice lists
 #
+
+@register_model_view(EvidenceValidator, 'list', path='', detail=False)
+class EvidenceValidatorListView(MainSchemaMixin, generic.ObjectListView):
+    queryset = EvidenceValidator.objects.all()
+    template_name = 'netbox_change_workflow/evidencevalidator_list.html'
+    actions = CONFIG_ACTIONS
+    table = tables.EvidenceValidatorTable
+    filterset = filtersets.EvidenceValidatorFilterSet
+    filterset_form = forms.EvidenceValidatorFilterForm
+
+    def get_extra_context(self, request):
+        from . import validators
+        defined = set(EvidenceValidator.objects.values_list('name', flat=True))
+        return {'configured_validators': sorted(set(validators.configured()) - defined)}
+
+
+@register_model_view(EvidenceValidator)
+class EvidenceValidatorView(MainSchemaMixin, generic.ObjectView):
+    queryset = EvidenceValidator.objects.all()
+
+    def get_extra_context(self, request, instance):
+        return {'items': ChecklistTemplateItem.objects.filter(evidence_validator=instance.name)
+                .select_related('template')}
+
+
+@register_model_view(EvidenceValidator, 'add', detail=False)
+@register_model_view(EvidenceValidator, 'edit')
+class EvidenceValidatorEditView(MainSchemaMixin, generic.ObjectEditView):
+    queryset = EvidenceValidator.objects.all()
+    form = forms.EvidenceValidatorForm
+
+
+@register_model_view(EvidenceValidator, 'delete')
+class EvidenceValidatorDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
+    queryset = EvidenceValidator.objects.all()
+
+
+@register_model_view(EvidenceValidator, 'bulk_import', path='import', detail=False)
+class EvidenceValidatorBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = EvidenceValidator.objects.all()
+    model_form = forms.EvidenceValidatorImportForm
+
+
+@register_model_view(EvidenceValidator, 'bulk_edit', path='edit', detail=False)
+class EvidenceValidatorBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = EvidenceValidator.objects.all()
+    filterset = filtersets.EvidenceValidatorFilterSet
+    table = tables.EvidenceValidatorTable
+    form = forms.EvidenceValidatorBulkEditForm
+
+
+@register_model_view(EvidenceValidator, 'bulk_delete', path='delete', detail=False)
+class EvidenceValidatorBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = EvidenceValidator.objects.all()
+    filterset = filtersets.EvidenceValidatorFilterSet
+    table = tables.EvidenceValidatorTable
+
 
 @register_model_view(ChoiceList, 'list', path='', detail=False)
 class ChoiceListListView(MainSchemaMixin, generic.ObjectListView):

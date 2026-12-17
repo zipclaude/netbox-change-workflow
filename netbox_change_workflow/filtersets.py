@@ -26,6 +26,7 @@ from .models import (
     ChecklistTemplateItem,
     ChoiceList,
     ChoiceListItem,
+    EvidenceValidator,
     TemplateQuestion,
 )
 
@@ -122,6 +123,19 @@ class ChangeObjectFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(object_repr__icontains=value) if value.strip() else queryset
+
+
+@register_filterset
+class EvidenceValidatorFilterSet(NetBoxModelFilterSet):
+    class Meta:
+        model = EvidenceValidator
+        fields = ('id', 'name')
+
+    def search(self, queryset, name, value):
+        if not value.strip():
+            return queryset
+        return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value)
+                               | Q(message__icontains=value))
 
 
 @register_filterset

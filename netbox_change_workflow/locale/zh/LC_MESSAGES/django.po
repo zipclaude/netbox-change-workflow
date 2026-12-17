@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -314,6 +314,12 @@ msgstr "变更模板"
 msgid "Default texts"
 msgstr "默认文本"
 
+msgid "Evidence validator"
+msgstr "证据验证器"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "证据必须匹配的模式（Changes → 证据验证器）"
+
 msgid "Template"
 msgstr "模板"
 
@@ -403,6 +409,9 @@ msgstr "描述"
 
 msgid "Phase"
 msgstr "阶段"
+
+msgid "Message"
+msgstr "消息"
 
 msgid "Comment"
 msgstr "评论"
@@ -523,6 +532,12 @@ msgstr "检查清单模板条目"
 
 msgid "checklist template items"
 msgstr "检查清单模板条目"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr "未知的证据验证器 “{name}”：请在 Changes → 证据验证器中定义。"
 
 msgid "status"
 msgstr "状态"
@@ -649,6 +664,41 @@ msgstr "无法将对象关联到处于最终状态的变更。"
 
 msgid "The object does not exist."
 msgstr "该对象不存在。"
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "由检查清单项引用，例如 “hostname”"
+
+msgid "pattern"
+msgstr "模式"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Python 正则表达式；整个证据必须与之匹配"
+
+msgid "message"
+msgstr "消息"
+
+msgid "Shown when the evidence does not match"
+msgstr "证据不匹配时显示"
+
+msgid "valid examples"
+msgstr "有效示例"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr "每行一个：每个都必须匹配模式，保存时检查"
+
+msgid "evidence validators"
+msgstr "证据验证器"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "字母、数字、“_” 和 “-”，以字母开头。"
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "不是有效的正则表达式：{error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "与模式不匹配：{examples}"
 
 msgid "choice list"
 msgstr "选项列表"
@@ -814,6 +864,9 @@ msgstr "检查清单模板条目"
 msgid "Choice lists"
 msgstr "选项列表"
 
+msgid "Evidence validators"
+msgstr "证据验证器"
+
 msgid "Change awaiting approval"
 msgstr "变更待审批"
 
@@ -872,6 +925,9 @@ msgstr "对象"
 
 msgid "deleted"
 msgstr "已删除"
+
+msgid "Pattern"
+msgstr "模式"
 
 msgid "Values"
 msgstr "值"
@@ -1071,9 +1127,6 @@ msgstr "检查清单模板条目"
 msgid "Expected evidence"
 msgstr "预期证据"
 
-msgid "Evidence validator"
-msgstr "证据验证器"
-
 msgid "Not applicable when"
 msgstr "不适用条件"
 
@@ -1085,6 +1138,18 @@ msgstr "使用者"
 
 msgid "Add value"
 msgstr "添加值"
+
+msgid "Valid examples"
+msgstr "有效示例"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"也在插件配置（PLUGINS_CONFIG）中定义：%(names)s。在此以相同名称创建即可在本页"
+"管理；之后可以清理配置。"
 
 msgid "N/A when"
 msgstr "不适用条件"
@@ -1111,10 +1176,6 @@ msgstr "最近 %(shown)s 条，共 %(total)s 条"
 msgid "all"
 msgstr "全部"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr "未知的证据验证器“{name}”：请检查插件配置。"
-
 msgid "The evidence does not match the required format."
 msgstr "证据不符合要求的格式。"
 
@@ -1125,6 +1186,11 @@ msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
 msgstr "导入模板需要对模板、其条目和问题、选项列表及其值的添加和修改权限。"
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr "文件定义了证据验证器：导入需要添加和修改它们的权限。"
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

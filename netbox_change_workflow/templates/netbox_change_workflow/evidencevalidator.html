@@ -1,0 +1,33 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row mb-3">
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Evidence validator" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Name" %}</th><td>{{ object.name }}</td></tr>
+          <tr><th scope="row">{% trans "Description" %}</th><td>{{ object.description|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Pattern" %}</th><td><code class="text-break">{{ object.pattern }}</code></td></tr>
+          <tr><th scope="row">{% trans "Message" %}</th><td>{{ object.message|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Valid examples" %}</th><td>{% for e in object.example_list %}<code>{{ e }}</code>{% if not forloop.last %}<br>{% endif %}{% empty %}{{ ''|placeholder }}{% endfor %}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/tags.html' %}
+    </div>
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Used by" %}</h2>
+        <table class="table table-hover">
+          {% for item in items %}
+            <tr><td><a href="{{ item.template.get_absolute_url }}">{{ item.template }}</a></td><td><a href="{{ item.get_absolute_url }}">{{ item.code }} {{ item.title }}</a></td></tr>
+          {% empty %}
+            <tr><td class="text-muted">{% trans "None" %}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

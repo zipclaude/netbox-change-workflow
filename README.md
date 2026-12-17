@@ -113,8 +113,9 @@ PLUGINS_CONFIG = {
         # requester = add/change, approver = approve, executor = execute, verifier = verify.
         'role_groups': {},  # e.g. {'approver': ['Change managers'], 'executor': ['Operators'], ...}
 
-        # Named evidence validators, referenced by checklist items (evidence_validator).
-        # The evidence must match the pattern (full match, surrounding blanks ignored).
+        # Evidence validators are managed in the UI (Changes → Evidence validators, see
+        # below). Validators defined here are still accepted; one with the same name in
+        # the UI takes precedence. Kept for compatibility with releases before 0.6.0.
         'evidence_validators': {},  # e.g. {'hostname': {'pattern': r'[a-z][a-z0-9-]{2,14}',
                                     #                    'message': 'Not a valid host name'}}
 
@@ -251,6 +252,27 @@ column to `add`, `extend`, `shrink` and `remove`. See `examples/vm-resources.jso
 
 GB are converted with NetBox's `RAM_BASE_UNIT` and `DISK_BASE_UNIT` (1000 by default;
 set 1024 if memory and disk sizes come from a hypervisor in MiB).
+
+### Evidence validators
+
+A checklist item can require its evidence to match a named pattern (host names, VLAN
+names…). Validators are data: **Changes → Evidence validators** (REST
+`/api/plugins/change-workflow/evidence-validators/`, GraphQL `evidence_validator_list`),
+so they change without touching `configuration.py` or restarting NetBox.
+
+- Fields: name (referred to by the items), pattern (Python regular expression; the whole
+  evidence must match, surrounding blanks ignored), message, valid examples (one per line,
+  each checked against the pattern on save) and description. The page of a validator lists
+  the items that use it.
+- Who may change them is decided by NetBox object permissions on *evidence validator*:
+  `setup_workflow_permissions` grants only *view* to the workflow roles, so by default only
+  superusers and whoever you give *add/change* can edit them.
+- An item can only name a validator that exists (the item form offers them as a list).
+- Template files may carry their validators in a `validators` section (matched by name,
+  never deleted); importing such a file from the UI requires permission to add and change
+  validators.
+- Validators still in `PLUGINS_CONFIG` keep working and are listed on the validators page;
+  to move one, create it in the UI with the same name, then remove it from the configuration.
 
 ### Bulk operations
 

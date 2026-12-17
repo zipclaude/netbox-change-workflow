@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -319,6 +319,12 @@ msgstr "Değişiklik şablonu"
 msgid "Default texts"
 msgstr "Varsayılan metinler"
 
+msgid "Evidence validator"
+msgstr "Kanıt doğrulayıcısı"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "Kanıtın uyması gereken desen (Changes → Kanıt doğrulayıcıları)"
+
 msgid "Template"
 msgstr "Şablon"
 
@@ -408,6 +414,9 @@ msgstr "Açıklama"
 
 msgid "Phase"
 msgstr "Faz"
+
+msgid "Message"
+msgstr "Mesaj"
 
 msgid "Comment"
 msgstr "Yorum"
@@ -529,6 +538,14 @@ msgstr "kontrol listesi şablonu maddesi"
 
 msgid "checklist template items"
 msgstr "kontrol listesi şablonu maddeleri"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Bilinmeyen kanıt doğrulayıcısı \"{name}\": Changes → Kanıt doğrulayıcıları "
+"altında tanımlayın."
 
 msgid "status"
 msgstr "durum"
@@ -655,6 +672,41 @@ msgstr "Son durumdaki bir değişikliğe nesne bağlanamaz."
 
 msgid "The object does not exist."
 msgstr "Nesne mevcut değil."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "Kontrol listesi maddeleri tarafından kullanılır, ör. \"hostname\""
+
+msgid "pattern"
+msgstr "desen"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Python düzenli ifadesi; kanıtın tamamı buna uymalıdır"
+
+msgid "message"
+msgstr "mesaj"
+
+msgid "Shown when the evidence does not match"
+msgstr "Kanıt uymadığında gösterilir"
+
+msgid "valid examples"
+msgstr "geçerli örnekler"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr "Satır başına bir tane: her biri desene uymalı, kaydederken denetlenir"
+
+msgid "evidence validators"
+msgstr "kanıt doğrulayıcıları"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Harf, rakam, \"_\" ve \"-\"; bir harfle başlamalı."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Geçerli bir düzenli ifade değil: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Desene uymuyor: {examples}"
 
 msgid "choice list"
 msgstr "seçenek listesi"
@@ -823,6 +875,9 @@ msgstr "Kontrol listesi şablonu maddeleri"
 msgid "Choice lists"
 msgstr "Seçenek listeleri"
 
+msgid "Evidence validators"
+msgstr "Kanıt doğrulayıcıları"
+
 msgid "Change awaiting approval"
 msgstr "Onay bekleyen değişiklik"
 
@@ -883,6 +938,9 @@ msgstr "Nesne"
 
 msgid "deleted"
 msgstr "silindi"
+
+msgid "Pattern"
+msgstr "Desen"
 
 msgid "Values"
 msgstr "Değerler"
@@ -1090,9 +1148,6 @@ msgstr "Kontrol listesi şablonu maddesi"
 msgid "Expected evidence"
 msgstr "Beklenen kanıt"
 
-msgid "Evidence validator"
-msgstr "Kanıt doğrulayıcısı"
-
 msgid "Not applicable when"
 msgstr "Uygulanamaz koşulu"
 
@@ -1104,6 +1159,19 @@ msgstr "Kullanan"
 
 msgid "Add value"
 msgstr "Değer ekle"
+
+msgid "Valid examples"
+msgstr "Geçerli örnekler"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Eklenti yapılandırmasında da tanımlı (PLUGINS_CONFIG): %(names)s. Bu "
+"sayfadan yönetmek için burada aynı adla oluşturun; ardından yapılandırma "
+"temizlenebilir."
 
 msgid "N/A when"
 msgstr "U/D koşulu"
@@ -1130,12 +1198,6 @@ msgstr "Son %(shown)s / %(total)s"
 msgid "all"
 msgstr "tümü"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr ""
-"Bilinmeyen kanıt doğrulayıcısı \"{name}\": eklenti yapılandırmasını kontrol "
-"edin."
-
 msgid "The evidence does not match the required format."
 msgstr "Kanıt gerekli biçime uymuyor."
 
@@ -1148,6 +1210,13 @@ msgid ""
 msgstr ""
 "Şablon içe aktarmak için şablonları, maddelerini ve sorularını, seçenek "
 "listelerini ve değerlerini ekleme ve değiştirme izni gerekir."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Dosya kanıt doğrulayıcıları tanımlıyor: içe aktarmak için bunları ekleme ve "
+"değiştirme izni gerekir."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: French\n"
@@ -321,6 +321,13 @@ msgstr "Modèle de changement"
 msgid "Default texts"
 msgstr "Textes par défaut"
 
+msgid "Evidence validator"
+msgstr "Validateur de preuve"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr ""
+"Motif auquel la preuve doit correspondre (Changes → Validateurs de preuve)"
+
 msgid "Template"
 msgstr "Modèle"
 
@@ -410,6 +417,9 @@ msgstr "Description"
 
 msgid "Phase"
 msgstr "Phase"
+
+msgid "Message"
+msgstr "Message"
 
 msgid "Comment"
 msgstr "Commentaire"
@@ -534,6 +544,14 @@ msgstr "élément de modèle de liste de contrôle"
 
 msgid "checklist template items"
 msgstr "éléments de modèle de liste de contrôle"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Validateur de preuve « {name} » inconnu : définissez-le dans Changes → "
+"Validateurs de preuve."
 
 msgid "status"
 msgstr "statut"
@@ -660,6 +678,42 @@ msgstr "Impossible de lier des objets à un changement dans un état final."
 
 msgid "The object does not exist."
 msgstr "L'objet n'existe pas."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "Utilisé par les éléments de la checklist, p. ex. « hostname »"
+
+msgid "pattern"
+msgstr "motif"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Expression régulière Python ; toute la preuve doit y correspondre"
+
+msgid "message"
+msgstr "message"
+
+msgid "Shown when the evidence does not match"
+msgstr "Affiché lorsque la preuve ne correspond pas"
+
+msgid "valid examples"
+msgstr "exemples valides"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr ""
+"Un par ligne : chacun doit correspondre au motif, vérifié à l'enregistrement"
+
+msgid "evidence validators"
+msgstr "validateurs de preuve"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Lettres, chiffres, « _ » et « - », en commençant par une lettre."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Expression régulière non valide : {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Ne correspondent pas au motif : {examples}"
 
 msgid "choice list"
 msgstr "liste de choix"
@@ -838,6 +892,9 @@ msgstr "Éléments des modèles de liste de contrôle"
 msgid "Choice lists"
 msgstr "Listes de choix"
 
+msgid "Evidence validators"
+msgstr "Validateurs de preuve"
+
 msgid "Change awaiting approval"
 msgstr "Changement en attente d'approbation"
 
@@ -898,6 +955,9 @@ msgstr "Objet"
 
 msgid "deleted"
 msgstr "supprimé"
+
+msgid "Pattern"
+msgstr "Motif"
 
 msgid "Values"
 msgstr "Valeurs"
@@ -1107,9 +1167,6 @@ msgstr "Élément de modèle de liste de contrôle"
 msgid "Expected evidence"
 msgstr "Preuve attendue"
 
-msgid "Evidence validator"
-msgstr "Validateur de preuve"
-
 msgid "Not applicable when"
 msgstr "Non applicable si"
 
@@ -1121,6 +1178,19 @@ msgstr "Utilisé par"
 
 msgid "Add value"
 msgstr "Ajouter une valeur"
+
+msgid "Valid examples"
+msgstr "Exemples valides"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Également définis dans la configuration du plugin (PLUGINS_CONFIG) : "
+"%(names)s. Créez-les ici avec le même nom pour les gérer depuis cette page ; "
+"la configuration pourra ensuite être nettoyée."
 
 msgid "N/A when"
 msgstr "N/A si"
@@ -1147,12 +1217,6 @@ msgstr "%(shown)s derniers sur %(total)s"
 msgid "all"
 msgstr "tous"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr ""
-"Validateur de preuve « {name} » inconnu : vérifiez la configuration du "
-"plugin."
-
 msgid "The evidence does not match the required format."
 msgstr "La preuve ne respecte pas le format requis."
 
@@ -1166,6 +1230,13 @@ msgstr ""
 "L’import d’un modèle nécessite les permissions d’ajout et de modification "
 "sur les modèles, leurs éléments et questions, les listes de choix et leurs "
 "valeurs."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Le fichier définit des validateurs de preuve : l'importer nécessite "
+"l'autorisation de les ajouter et de les modifier."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

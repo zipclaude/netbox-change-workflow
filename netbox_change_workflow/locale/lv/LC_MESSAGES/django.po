@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -319,6 +319,12 @@ msgstr "Izmaiņu pieprasījuma veidne"
 msgid "Default texts"
 msgstr "Noklusējuma teksti"
 
+msgid "Evidence validator"
+msgstr "Pierādījuma validators"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "Šablons, kam jāatbilst pierādījumam (Changes → Pierādījuma validatori)"
+
 msgid "Template"
 msgstr "Veidne"
 
@@ -408,6 +414,9 @@ msgstr "Apraksts"
 
 msgid "Phase"
 msgstr "Fāze"
+
+msgid "Message"
+msgstr "Ziņojums"
 
 msgid "Comment"
 msgstr "Komentārs"
@@ -531,6 +540,14 @@ msgstr "kontrolsaraksta veidnes vienums"
 
 msgid "checklist template items"
 msgstr "kontrolsaraksta veidnes vienumi"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Nezināms pierādījuma validators \"{name}\": definējiet to sadaļā Changes → "
+"Pierādījuma validatori."
 
 msgid "status"
 msgstr "statuss"
@@ -657,6 +674,41 @@ msgstr "Izmaiņu pieprasījumam galīgajā stāvoklī nevar piesaistīt objektus
 
 msgid "The object does not exist."
 msgstr "Objekts neeksistē."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "To izmanto kontrolsaraksta punkti, piem., \"hostname\""
+
+msgid "pattern"
+msgstr "šablons"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Python regulārā izteiksme; tai jāatbilst visam pierādījumam"
+
+msgid "message"
+msgstr "ziņojums"
+
+msgid "Shown when the evidence does not match"
+msgstr "Tiek parādīts, ja pierādījums neatbilst"
+
+msgid "valid examples"
+msgstr "derīgi piemēri"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr "Viens katrā rindā: katram jāatbilst šablonam, pārbauda saglabājot"
+
+msgid "evidence validators"
+msgstr "pierādījuma validatori"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Burti, cipari, \"_\" un \"-\", sākot ar burtu."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Nederīga regulārā izteiksme: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Neatbilst šablonam: {examples}"
 
 msgid "choice list"
 msgstr "izvēļu saraksts"
@@ -827,6 +879,9 @@ msgstr "Kontrolsarakstu veidņu vienumi"
 msgid "Choice lists"
 msgstr "Izvēļu saraksti"
 
+msgid "Evidence validators"
+msgstr "Pierādījuma validatori"
+
 msgid "Change awaiting approval"
 msgstr "Izmaiņu pieprasījums gaida apstiprinājumu"
 
@@ -887,6 +942,9 @@ msgstr "Objekts"
 
 msgid "deleted"
 msgstr "dzēsts"
+
+msgid "Pattern"
+msgstr "Šablons"
 
 msgid "Values"
 msgstr "Vērtības"
@@ -1095,9 +1153,6 @@ msgstr "Kontrolsaraksta veidnes vienums"
 msgid "Expected evidence"
 msgstr "Sagaidāmais pierādījums"
 
-msgid "Evidence validator"
-msgstr "Pierādījuma validators"
-
 msgid "Not applicable when"
 msgstr "Nav attiecināms, ja"
 
@@ -1109,6 +1164,19 @@ msgstr "Izmanto"
 
 msgid "Add value"
 msgstr "Pievienot vērtību"
+
+msgid "Valid examples"
+msgstr "Derīgi piemēri"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Definēti arī spraudņa konfigurācijā (PLUGINS_CONFIG): %(names)s. Izveidojiet "
+"tos šeit ar to pašu nosaukumu, lai pārvaldītu šajā lapā; pēc tam "
+"konfigurāciju var sakopt."
 
 msgid "N/A when"
 msgstr "N/A, ja"
@@ -1135,12 +1203,6 @@ msgstr "Pēdējie %(shown)s no %(total)s"
 msgid "all"
 msgstr "visi"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr ""
-"Nezināms pierādījuma validators \"{name}\": pārbaudiet spraudņa "
-"konfigurāciju."
-
 msgid "The evidence does not match the required format."
 msgstr "Pierādījums neatbilst nepieciešamajam formātam."
 
@@ -1153,6 +1215,13 @@ msgid ""
 msgstr ""
 "Veidnes importēšanai nepieciešamas atļaujas pievienot un mainīt veidnes, to "
 "vienumus un jautājumus, izvēļu sarakstus un to vērtības."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Failā ir definēti pierādījuma validatori: importēšanai vajag atļauju tos "
+"pievienot un mainīt."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

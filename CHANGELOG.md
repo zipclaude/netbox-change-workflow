@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+### Added
+
+- Evidence validators managed as data (Changes → Evidence validators): name, pattern,
+  message, valid examples checked on save, description; UI, REST and GraphQL API, search,
+  changelog. Editing them follows NetBox object permissions (view only for the workflow
+  roles). Migration 0007.
+- Template files: optional `validators` section, imported by name (never deleted); the UI
+  import requires permission to add and change validators when the file has one.
+
+### Changed
+
+- A checklist template item can only name a validator that exists; its form offers them as
+  a list. `PLUGINS_CONFIG['evidence_validators']` is still read, after the validators in the
+  database (same name: the database wins), and the validators page lists those still there.
+- The example template brings its `hostname` validator.
+
 ## [0.5.0] - 2026-12-17
 
 ### Added
@@ -120,7 +138,9 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.3.1...v0.3.2

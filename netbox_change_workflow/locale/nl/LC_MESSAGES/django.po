@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -320,6 +320,12 @@ msgstr "Changesjabloon"
 msgid "Default texts"
 msgstr "Standaardteksten"
 
+msgid "Evidence validator"
+msgstr "Bewijsvalidator"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "Patroon waaraan het bewijs moet voldoen (Changes → Bewijsvalidators)"
+
 msgid "Template"
 msgstr "Sjabloon"
 
@@ -409,6 +415,9 @@ msgstr "Omschrijving"
 
 msgid "Phase"
 msgstr "Fase"
+
+msgid "Message"
+msgstr "Melding"
 
 msgid "Comment"
 msgstr "Opmerking"
@@ -532,6 +541,14 @@ msgstr "checklistsjabloonitem"
 
 msgid "checklist template items"
 msgstr "checklistsjabloonitems"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Onbekende bewijsvalidator \"{name}\": definieer hem onder Changes → "
+"Bewijsvalidators."
 
 msgid "status"
 msgstr "status"
@@ -659,6 +676,42 @@ msgstr ""
 
 msgid "The object does not exist."
 msgstr "Het object bestaat niet."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "Gebruikt door de checklistitems, bijv. \"hostname\""
+
+msgid "pattern"
+msgstr "patroon"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Reguliere expressie (Python); het hele bewijs moet eraan voldoen"
+
+msgid "message"
+msgstr "melding"
+
+msgid "Shown when the evidence does not match"
+msgstr "Getoond als het bewijs niet overeenkomt"
+
+msgid "valid examples"
+msgstr "geldige voorbeelden"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr ""
+"Eén per regel: elk moet aan het patroon voldoen, gecontroleerd bij opslaan"
+
+msgid "evidence validators"
+msgstr "bewijsvalidators"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Letters, cijfers, \"_\" en \"-\", beginnend met een letter."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Geen geldige reguliere expressie: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Voldoen niet aan het patroon: {examples}"
 
 msgid "choice list"
 msgstr "keuzelijst"
@@ -832,6 +885,9 @@ msgstr "Checklistsjabloonitems"
 msgid "Choice lists"
 msgstr "Keuzelijsten"
 
+msgid "Evidence validators"
+msgstr "Bewijsvalidators"
+
 msgid "Change awaiting approval"
 msgstr "Change wacht op goedkeuring"
 
@@ -892,6 +948,9 @@ msgstr "Object"
 
 msgid "deleted"
 msgstr "verwijderd"
+
+msgid "Pattern"
+msgstr "Patroon"
 
 msgid "Values"
 msgstr "Waarden"
@@ -1100,9 +1159,6 @@ msgstr "Checklistsjabloonitem"
 msgid "Expected evidence"
 msgstr "Verwacht bewijs"
 
-msgid "Evidence validator"
-msgstr "Bewijsvalidator"
-
 msgid "Not applicable when"
 msgstr "Niet van toepassing als"
 
@@ -1114,6 +1170,19 @@ msgstr "Gebruikt door"
 
 msgid "Add value"
 msgstr "Waarde toevoegen"
+
+msgid "Valid examples"
+msgstr "Geldige voorbeelden"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Ook gedefinieerd in de pluginconfiguratie (PLUGINS_CONFIG): %(names)s. Maak "
+"ze hier aan met dezelfde naam om ze op deze pagina te beheren; daarna kan de "
+"configuratie worden opgeschoond."
 
 msgid "N/A when"
 msgstr "N.v.t. als"
@@ -1140,11 +1209,6 @@ msgstr "Laatste %(shown)s van %(total)s"
 msgid "all"
 msgstr "alle"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr ""
-"Onbekende bewijsvalidator \"{name}\": controleer de pluginconfiguratie."
-
 msgid "The evidence does not match the required format."
 msgstr "Het bewijs heeft niet het vereiste formaat."
 
@@ -1157,6 +1221,13 @@ msgid ""
 msgstr ""
 "Voor het importeren van een sjabloon zijn rechten nodig om sjablonen, hun "
 "items en vragen, keuzelijsten en hun waarden toe te voegen en te wijzigen."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Het bestand definieert bewijsvalidators: importeren vereist toestemming om "
+"ze toe te voegen en te wijzigen."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -316,6 +316,12 @@ msgstr "변경 템플릿"
 msgid "Default texts"
 msgstr "기본 텍스트"
 
+msgid "Evidence validator"
+msgstr "증적 검증기"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "증적이 일치해야 하는 패턴(Changes → 증적 검증기)"
+
 msgid "Template"
 msgstr "템플릿"
 
@@ -405,6 +411,9 @@ msgstr "설명"
 
 msgid "Phase"
 msgstr "단계"
+
+msgid "Message"
+msgstr "메시지"
 
 msgid "Comment"
 msgstr "코멘트"
@@ -525,6 +534,13 @@ msgstr "체크리스트 템플릿 항목"
 
 msgid "checklist template items"
 msgstr "체크리스트 템플릿 항목"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"알 수 없는 증적 검증기 \"{name}\": Changes → 증적 검증기에서 정의하세요."
 
 msgid "status"
 msgstr "상태"
@@ -651,6 +667,41 @@ msgstr "최종 상태의 변경에는 객체를 연결할 수 없습니다."
 
 msgid "The object does not exist."
 msgstr "객체가 존재하지 않습니다."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "체크리스트 항목에서 참조합니다(예: \"hostname\")"
+
+msgid "pattern"
+msgstr "패턴"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Python 정규식. 증적 전체가 일치해야 합니다"
+
+msgid "message"
+msgstr "메시지"
+
+msgid "Shown when the evidence does not match"
+msgstr "증적이 일치하지 않을 때 표시됩니다"
+
+msgid "valid examples"
+msgstr "유효한 예"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr "한 줄에 하나씩: 각각 패턴과 일치해야 하며 저장할 때 확인합니다"
+
+msgid "evidence validators"
+msgstr "증적 검증기"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "문자, 숫자, \"_\", \"-\"로 구성되며 문자로 시작해야 합니다."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "올바른 정규식이 아닙니다: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "패턴과 일치하지 않음: {examples}"
 
 msgid "choice list"
 msgstr "선택 목록"
@@ -816,6 +867,9 @@ msgstr "체크리스트 템플릿 항목"
 msgid "Choice lists"
 msgstr "선택 목록"
 
+msgid "Evidence validators"
+msgstr "증적 검증기"
+
 msgid "Change awaiting approval"
 msgstr "승인 대기 중인 변경"
 
@@ -876,6 +930,9 @@ msgstr "객체"
 
 msgid "deleted"
 msgstr "삭제됨"
+
+msgid "Pattern"
+msgstr "패턴"
 
 msgid "Values"
 msgstr "값"
@@ -1077,9 +1134,6 @@ msgstr "체크리스트 템플릿 항목"
 msgid "Expected evidence"
 msgstr "예상 증적"
 
-msgid "Evidence validator"
-msgstr "증적 검증기"
-
 msgid "Not applicable when"
 msgstr "해당 없음 조건"
 
@@ -1091,6 +1145,19 @@ msgstr "사용처"
 
 msgid "Add value"
 msgstr "값 추가"
+
+msgid "Valid examples"
+msgstr "유효한 예"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"플러그인 설정(PLUGINS_CONFIG)에도 정의되어 있습니다: %(names)s. 이 페이지에"
+"서 관리하려면 같은 이름으로 여기에 만드세요. 그런 다음 설정을 정리할 수 있습"
+"니다."
 
 msgid "N/A when"
 msgstr "해당 없음 조건"
@@ -1117,10 +1184,6 @@ msgstr "전체 %(total)s개 중 최근 %(shown)s개"
 msgid "all"
 msgstr "전체"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr "알 수 없는 증적 검증기 \"{name}\": 플러그인 설정을 확인하세요."
-
 msgid "The evidence does not match the required format."
 msgstr "증적이 요구되는 형식과 일치하지 않습니다."
 
@@ -1133,6 +1196,13 @@ msgid ""
 msgstr ""
 "템플릿을 가져오려면 템플릿, 그 항목과 질문, 선택 목록과 그 값에 대한 추가 및 "
 "변경 권한이 필요합니다."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"파일에 증적 검증기가 정의되어 있습니다. 가져오려면 추가 및 변경 권한이 필요합"
+"니다."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

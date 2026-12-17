@@ -32,7 +32,7 @@ from netbox_change_workflow import roles
 PREFIX = 'Change workflow – '
 APP = 'netbox_change_workflow'
 READ_MODELS = ('changetemplate', 'templatequestion', 'checklisttemplateitem', 'checklistitem', 'approval',
-               'choicelist', 'choicelistitem', 'changeobject')
+               'choicelist', 'choicelistitem', 'changeobject', 'evidencevalidator')
 ROLE_PERMISSIONS = {
     roles.REQUESTER: {'change': ['view', 'add', 'change']},
     roles.APPROVER: {'change': ['view', 'approve']},

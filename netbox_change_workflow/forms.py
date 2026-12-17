@@ -50,6 +50,7 @@ from .models import (
     ChecklistTemplateItem,
     ChoiceList,
     ChoiceListItem,
+    EvidenceValidator,
     TemplateQuestion,
 )
 
@@ -70,7 +71,21 @@ class ChangeTemplateForm(NetBoxModelForm):
                   'default_implementation_plan', 'default_rollback_plan', 'comments', 'tags')
 
 
-class ChecklistTemplateItemForm(NetBoxModelForm):
+class ValidatorChoiceMixin:
+    """The evidence validator of an item chosen among those defined (database and configuration)."""
+
+    def _validator_choices(self, required=False):
+        from . import validators
+        current = self.initial.get('evidence_validator') or getattr(self.instance, 'evidence_validator', '')
+        names = validators.names()
+        if current and current not in names:
+            names.append(current)  # kept so the form shows what is stored; clean() reports it
+        self.fields['evidence_validator'] = forms.ChoiceField(
+            label=_('Evidence validator'), required=required, choices=[('', '---------')] + [(n, n) for n in names],
+            help_text=_('Pattern the evidence must match (Changes → Evidence validators)'))
+
+
+class ChecklistTemplateItemForm(ValidatorChoiceMixin, NetBoxModelForm):
     template = DynamicModelChoiceField(label=_('Template'), queryset=ChangeTemplate.objects.all())
 
     fieldsets = (
@@ -85,6 +100,10 @@ class ChecklistTemplateItemForm(NetBoxModelForm):
             'template', 'phase', 'code', 'title', 'position', 'instructions', 'performer', 'evidence_required',
             'evidence_hint', 'evidence_validator', 'na_when', 'tags',
         )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._validator_choices()
 
 
 HTMX_RERENDER = {'hx-get': '.', 'hx-include': '#form_fields', 'hx-target': '#form_fields'}
@@ -359,6 +378,14 @@ class ChangeObjectFilterForm(NetBoxModelFilterSetForm):
     tag = TagFilterField(model)
 
 
+class EvidenceValidatorFilterForm(NetBoxModelFilterSetForm):
+    model = EvidenceValidator
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+    )
+    tag = TagFilterField(model)
+
+
 class ChoiceListFilterForm(NetBoxModelFilterSetForm):
     model = ChoiceList
     fieldsets = (
@@ -451,6 +478,17 @@ class ChangeObjectForm(NetBoxModelForm):
         return self.cleaned_data
 
 
+class EvidenceValidatorForm(NetBoxModelForm):
+    fieldsets = (FieldSet('name', 'description', 'pattern', 'message', 'examples', 'tags',
+                          name=_('Evidence validator')),)
+
+    class Meta:
+        model = EvidenceValidator
+        fields = ('name', 'description', 'pattern', 'message', 'examples', 'tags')
+        widgets = {'pattern': forms.Textarea(attrs={'rows': 3, 'class': 'font-monospace'}),
+                   'examples': forms.Textarea(attrs={'rows': 4})}
+
+
 class ChoiceListForm(NetBoxModelForm):
     fieldsets = (FieldSet('name', 'description', 'tags', name=_('Choice list')),)
 
@@ -541,6 +579,21 @@ class ChangeObjectBulkEditForm(NetBoxModelBulkEditForm):
     model = ChangeObject
     role = forms.ChoiceField(label=_('Role'), choices=add_blank_choice(ChangeObjectRoleChoices), required=False)
     fieldsets = (FieldSet('role'),)
+
+
+class EvidenceValidatorImportForm(NetBoxModelImportForm):
+
+    class Meta:
+        model = EvidenceValidator
+        fields = ('name', 'description', 'pattern', 'message', 'examples', 'tags')
+
+
+class EvidenceValidatorBulkEditForm(NetBoxModelBulkEditForm):
+    model = EvidenceValidator
+    description = forms.CharField(label=_('Description'), max_length=200, required=False)
+    message = forms.CharField(label=_('Message'), max_length=200, required=False)
+    fieldsets = (FieldSet('description', 'message'),)
+    nullable_fields = ('description', 'message')
 
 
 class ChoiceListImportForm(NetBoxModelImportForm):

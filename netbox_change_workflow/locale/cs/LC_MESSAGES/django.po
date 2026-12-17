@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:46+0000\n"
+"POT-Creation-Date: 2026-12-17 11:23+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -319,6 +319,12 @@ msgstr "Šablona změny"
 msgid "Default texts"
 msgstr "Výchozí texty"
 
+msgid "Evidence validator"
+msgstr "Validátor dokladu"
+
+msgid "Pattern the evidence must match (Changes → Evidence validators)"
+msgstr "Vzor, kterému musí doklad odpovídat (Changes → Validátory dokladu)"
+
 msgid "Template"
 msgstr "Šablona"
 
@@ -408,6 +414,9 @@ msgstr "Popis"
 
 msgid "Phase"
 msgstr "Fáze"
+
+msgid "Message"
+msgstr "Zpráva"
 
 msgid "Comment"
 msgstr "Komentář"
@@ -530,6 +539,14 @@ msgstr "položka šablony kontrolního seznamu"
 
 msgid "checklist template items"
 msgstr "položky šablony kontrolního seznamu"
+
+#, python-brace-format
+msgid ""
+"Unknown evidence validator \"{name}\": define it under Changes → Evidence "
+"validators."
+msgstr ""
+"Neznámý validátor dokladu „{name}“: definujte ho v Changes → Validátory "
+"dokladu."
 
 msgid "status"
 msgstr "stav"
@@ -656,6 +673,41 @@ msgstr "Ke změně v konečném stavu nelze připojit objekty."
 
 msgid "The object does not exist."
 msgstr "Objekt neexistuje."
+
+msgid "Referred to by the checklist items, e.g. \"hostname\""
+msgstr "Používají ho položky kontrolního seznamu, např. „hostname“"
+
+msgid "pattern"
+msgstr "vzor"
+
+msgid "Python regular expression; the whole evidence must match it"
+msgstr "Regulární výraz Pythonu; musí mu odpovídat celý doklad"
+
+msgid "message"
+msgstr "zpráva"
+
+msgid "Shown when the evidence does not match"
+msgstr "Zobrazí se, když doklad neodpovídá"
+
+msgid "valid examples"
+msgstr "platné příklady"
+
+msgid "One per line: each must match the pattern, checked on save"
+msgstr "Jeden na řádek: každý musí odpovídat vzoru, kontroluje se při uložení"
+
+msgid "evidence validators"
+msgstr "validátory dokladu"
+
+msgid "Letters, digits, \"_\" and \"-\", starting with a letter."
+msgstr "Písmena, číslice, „_“ a „-“, začínající písmenem."
+
+#, python-brace-format
+msgid "Not a valid regular expression: {error}"
+msgstr "Neplatný regulární výraz: {error}"
+
+#, python-brace-format
+msgid "Not matched by the pattern: {examples}"
+msgstr "Neodpovídají vzoru: {examples}"
 
 msgid "choice list"
 msgstr "seznam voleb"
@@ -825,6 +877,9 @@ msgstr "Položky šablon kontrolních seznamů"
 msgid "Choice lists"
 msgstr "Seznamy voleb"
 
+msgid "Evidence validators"
+msgstr "Validátory dokladu"
+
 msgid "Change awaiting approval"
 msgstr "Změna čeká na schválení"
 
@@ -885,6 +940,9 @@ msgstr "Objekt"
 
 msgid "deleted"
 msgstr "smazáno"
+
+msgid "Pattern"
+msgstr "Vzor"
 
 msgid "Values"
 msgstr "Hodnoty"
@@ -1091,9 +1149,6 @@ msgstr "Položka šablony kontrolního seznamu"
 msgid "Expected evidence"
 msgstr "Očekávaný doklad"
 
-msgid "Evidence validator"
-msgstr "Validátor dokladu"
-
 msgid "Not applicable when"
 msgstr "Nevztahuje se, když"
 
@@ -1105,6 +1160,19 @@ msgstr "Používá"
 
 msgid "Add value"
 msgstr "Přidat hodnotu"
+
+msgid "Valid examples"
+msgstr "Platné příklady"
+
+#, python-format
+msgid ""
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
+"configuration can then be cleaned up."
+msgstr ""
+"Definovány také v konfiguraci pluginu (PLUGINS_CONFIG): %(names)s. Vytvořte "
+"je zde se stejným názvem, abyste je spravovali na této stránce; pak lze "
+"konfiguraci pročistit."
 
 msgid "N/A when"
 msgstr "N/A, když"
@@ -1131,10 +1199,6 @@ msgstr "Posledních %(shown)s z %(total)s"
 msgid "all"
 msgstr "vše"
 
-#, python-brace-format
-msgid "Unknown evidence validator \"{name}\": check the plugin configuration."
-msgstr "Neznámý validátor dokladu „{name}“: zkontrolujte konfiguraci pluginu."
-
 msgid "The evidence does not match the required format."
 msgstr "Doklad neodpovídá požadovanému formátu."
 
@@ -1147,6 +1211,13 @@ msgid ""
 msgstr ""
 "Import šablony vyžaduje oprávnění přidávat a měnit šablony, jejich položky a "
 "otázky, seznamy voleb a jejich hodnoty."
+
+msgid ""
+"The file defines evidence validators: importing it requires permission to "
+"add and change them."
+msgstr ""
+"Soubor definuje validátory dokladu: import vyžaduje oprávnění je přidávat a "
+"měnit."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."

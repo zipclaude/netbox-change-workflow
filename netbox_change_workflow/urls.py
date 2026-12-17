@@ -16,6 +16,8 @@ urlpatterns = (
     path('changes/<int:pk>/', include(get_model_urls('netbox_change_workflow', 'change'))),
     path('change-objects/', include(get_model_urls('netbox_change_workflow', 'changeobject', detail=False))),
     path('change-objects/<int:pk>/', include(get_model_urls('netbox_change_workflow', 'changeobject'))),
+    path('evidence-validators/', include(get_model_urls('netbox_change_workflow', 'evidencevalidator', detail=False))),
+    path('evidence-validators/<int:pk>/', include(get_model_urls('netbox_change_workflow', 'evidencevalidator'))),
     path('choice-lists/', include(get_model_urls('netbox_change_workflow', 'choicelist', detail=False))),
     path('choice-lists/<int:pk>/', include(get_model_urls('netbox_change_workflow', 'choicelist'))),
     path('choice-list-items/', include(get_model_urls('netbox_change_workflow', 'choicelistitem', detail=False))),

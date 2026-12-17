@@ -3,5 +3,7 @@
   "changetemplate:list_objects_with_permission": 22,
   "choicelist:api_list_objects": 12,
   "choicelist:list_objects_with_permission": 21,
-  "choicelistitem:api_list_objects": 12
+  "choicelistitem:api_list_objects": 12,
+  "evidencevalidator:api_list_objects": 12,
+  "evidencevalidator:list_objects_with_permission": 19
 }
