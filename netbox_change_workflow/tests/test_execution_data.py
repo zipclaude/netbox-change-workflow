@@ -34,6 +34,45 @@ class ExecutionDataTests(WorkflowBase):
         workflow.transition(change, 'approve', self.admin1)
         return workflow.transition(change, 'start', self.admin1)
 
+    def test_print_layouts(self):
+        TemplateQuestion.objects.create(template=self.template, section='X', filled_by='executor', code='X4',
+                                        label='VMware tools', type='text', condition='X2 = VMware', position=13)
+        change = self.executing(E1='Yes', E2='Veeam')
+        url = reverse('plugins:netbox_change_workflow:change_print', args=[change.pk])
+        self.client.force_login(self.admin1)
+        full = self.client.get(url).content.decode()
+        self.assertIn('<h2>Journal</h2>', full)
+        self.assertNotIn('class="box"', full)
+        self.assertNotIn('<h2>Signatures</h2>', full)
+
+        request = self.client.get(url + '?mode=request').content.decode()
+        self.assertIn('<h2>Signatures</h2>', request)
+        self.assertIn('<h2>Approvals</h2>', request)
+        self.assertNotIn('<h2>Journal</h2>', request)
+        self.assertNotIn('<h2>Checklist', request)
+        self.assertNotIn('<h2>Execution data</h2>', request)
+
+        sheet = self.client.get(url + '?mode=worksheet').content.decode()
+        self.assertIn('<h2>Signatures</h2>', sheet)
+        self.assertNotIn('<h2>Journal</h2>', sheet)
+        self.assertIn('<span class="box"></span>Veeam', sheet)  # X1 shown: E1 = Yes
+        self.assertEqual(sheet.count('<div class="write"></div>'), 1 + 4 + 1)  # X2, X3 (long text), X4
+        self.assertIn('only if X2 = VMware', sheet)  # depends on an answer the paper will give
+        self.assertIn('<span class="box"></span>Done', sheet)
+        self.assertEqual(self.client.get(url + '?mode=bogus').content.decode().count('<h2>Journal</h2>'), 1)
+
+        # recorded answers are printed, and settle the conditions on them
+        change.answers = {**change.answers, 'X2': 'Hyper-V'}
+        change.save()
+        sheet = self.client.get(url + '?mode=worksheet').content.decode()
+        self.assertIn('Hyper-V', sheet)
+        self.assertNotIn('X4 VMware tools', sheet)
+        # questions hidden by the request answers are left out
+        other = self.executing(E1='No')
+        sheet = self.client.get(reverse('plugins:netbox_change_workflow:change_print', args=[other.pk]) +
+                                '?mode=worksheet').content.decode()
+        self.assertNotIn('Backup product', sheet)
+
     def test_request_form_shows_only_requester_questions(self):
         form = ChangeForm(instance=self.make_change(E1='Yes', E2='Veeam'))
         self.assertIn('q_E2', form.fields)

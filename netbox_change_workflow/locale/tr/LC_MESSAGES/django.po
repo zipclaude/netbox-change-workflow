@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -39,16 +39,15 @@ msgstr "Sütun {name}: tür text, integer, select veya disk olmalıdır."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Sütun {name}: disk sütunu için \"source\", yani bir sanal makine sorusunun "
 "kodu gerekir."
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
-msgstr ""
-"Sütun {name}: \"{key}\" diğer sütunları değer listeleriyle eşlemelidir."
+msgstr "Sütun {name}: \"{key}\" diğer sütunları değer listeleriyle eşlemelidir."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -118,8 +117,8 @@ msgstr "Talepten ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
 msgstr ""
 "Dal, durumu \"{status}\" olan {change} değişikliğine ait: yalnızca "
 "değişiklik uygulanırken birleştirilebilir."
@@ -461,8 +460,8 @@ msgid "title template"
 msgstr "başlık şablonu"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Boş bırakıldığında yanıtlardan oluşturulan başlık, örn. \"Yeni VM – {A2} – "
 "{B3|short} ({C1|short})\"; \"|short\" \" – \" öncesindeki metni tutar"
@@ -522,7 +521,8 @@ msgid ""
 "Condition on the request answers that makes the item not applicable (e.g. "
 "\"E1 = No\")"
 msgstr ""
-"Maddeyi uygulanamaz yapan, talep yanıtlarına ilişkin koşul (örn. \"E1 = No\")"
+"Maddeyi uygulanamaz yapan, talep yanıtlarına ilişkin koşul (örn. \"E1 = "
+"No\")"
 
 msgid "performed by"
 msgstr "gerçekleştiren"
@@ -753,8 +753,7 @@ msgstr "bölüm"
 
 msgid ""
 "Short identifier used in conditions and in the title template (e.g. \"B3\")"
-msgstr ""
-"Koşullarda ve başlık şablonunda kullanılan kısa tanımlayıcı (örn. \"B3\")"
+msgstr "Koşullarda ve başlık şablonunda kullanılan kısa tanımlayıcı (örn. \"B3\")"
 
 msgid "label"
 msgstr "etiket"
@@ -775,8 +774,8 @@ msgid "object filter"
 msgstr "nesne filtresi"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "NetBox nesneleri için: yalnızca başka bir sorunun yanıtıyla eşleşenler, ör. "
 "\"tenant_id=A2\" (birden çok ise virgülle ayrılır)"
@@ -785,13 +784,13 @@ msgid "table definition"
 msgstr "tablo tanımı"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"\"table\" soruları için: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" veya \"choices\", \"required\", \"suffix\", "
+"\"table\" soruları için: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" veya \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -820,8 +819,8 @@ msgid ""
 "The requester answers in the request; the executor records the choices made "
 "while executing"
 msgstr ""
-"Talep eden talepte yanıtlar; uygulayıcı uygulama sırasında yapılan seçimleri "
-"kaydeder"
+"Talep eden talepte yanıtlar; uygulayıcı uygulama sırasında yapılan seçimleri"
+" kaydeder"
 
 msgid "template question"
 msgstr "şablon sorusu"
@@ -845,8 +844,8 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"Koşul anlaşılamadı: \"CODE = değer\", \"CODE ≠ değer\", \"CODE empty\" (boş) "
-"veya \"CODE not empty\" (boş değil) kullanın."
+"Koşul anlaşılamadı: \"CODE = değer\", \"CODE ≠ değer\", \"CODE empty\" (boş)"
+" veya \"CODE not empty\" (boş değil) kullanın."
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "Uygulayıcı sorusu değişikliğin bir alanını dolduramaz."
@@ -903,8 +902,8 @@ msgid "Change cancelled"
 msgstr "Değişiklik iptal edildi"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Bu metin bir kimlik bilgisi içeriyor gibi görünüyor: yalnızca parola "
 "kasasındaki kayda bir referans yazın, sırrın kendisini asla yazmayın."
@@ -953,6 +952,25 @@ msgstr "Yalnızca şu durumda göster"
 
 msgid "Print"
 msgstr "Yazdır"
+
+msgid "Request and approval"
+msgstr "Talep ve onay"
+
+msgid "Execution worksheet"
+msgstr "Uygulama formu"
+
+msgid "Complete record"
+msgstr "Tam kayıt"
+
+msgid "Checklist item failed"
+msgstr "Kontrol listesi maddesi başarısız"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr ""
+"Change devam edemez: reddedin ya da yanlışlıkla işaretlendiyse o maddeyi "
+"düzeltin."
 
 msgid "Workflow"
 msgstr "İş akışı"
@@ -1079,6 +1097,10 @@ msgstr ""
 "Yazdırmak veya PDF olarak kaydetmek için tarayıcının yazdırma komutunu "
 "(Ctrl+P) kullanın."
 
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "yazdırma anındaki durum: %(status)s"
+
 msgid "Last updated"
 msgstr "Son güncelleme"
 
@@ -1087,6 +1109,20 @@ msgstr "Karar"
 
 msgid "Approver"
 msgstr "Onaylayan"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Uygulama sırasında kaydedilecek yanıtlar; kaydedilmiş olanlar basılıdır. "
+"Ardından bunları çevrimiçi change'e aktarın."
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "yalnızca %(condition)s ise"
+
+msgid "(one or more)"
+msgstr "(bir veya daha fazla)"
 
 msgid "Evidence / reason"
 msgstr "Kanıt / neden"
@@ -1097,11 +1133,34 @@ msgstr "Yapan"
 msgid "verifier"
 msgstr "doğrulayıcı"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Her maddenin sonucunu işaretleyin, kanıtı (veya neden uygulanmadığını) yazın"
+" ve paraflayın. Çevrimiçi kaydedilmiş maddeler sonuçlarıyla basılıdır."
+
+msgid "Initials, date"
+msgstr "Paraf, tarih"
+
+msgid "Expected evidence"
+msgstr "Beklenen kanıt"
+
+msgid "N/A"
+msgstr "U/D"
+
 msgid "Journal"
 msgstr "Günlük"
 
 msgid "Entry"
 msgstr "Kayıt"
+
+msgid "Signatures"
+msgstr "İmzalar"
+
+msgid "Signature"
+msgstr "İmza"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1129,9 +1188,9 @@ msgid ""
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
 "Bir JSON belirtiminden (<code>import_change_template</code> komutunun "
-"biçimi) talep soruları, seçenek listeleri ve kontrol listesiyle birlikte bir "
-"şablon oluşturur veya günceller. Sorular ve maddeler koda göre eşleştirilir; "
-"mevcut değişiklikler kendi kopyalarını korur ve etkilenmez."
+"biçimi) talep soruları, seçenek listeleri ve kontrol listesiyle birlikte bir"
+" şablon oluşturur veya günceller. Sorular ve maddeler koda göre "
+"eşleştirilir; mevcut değişiklikler kendi kopyalarını korur ve etkilenmez."
 
 msgid "Cancel"
 msgstr "İptal"
@@ -1144,9 +1203,6 @@ msgstr "Sonuç"
 
 msgid "Checklist template item"
 msgstr "Kontrol listesi şablonu maddesi"
-
-msgid "Expected evidence"
-msgstr "Beklenen kanıt"
 
 msgid "Not applicable when"
 msgstr "Uygulanamaz koşulu"
@@ -1165,8 +1221,8 @@ msgstr "Geçerli örnekler"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Eklenti yapılandırmasında da tanımlı (PLUGINS_CONFIG): %(names)s. Bu "
@@ -1175,9 +1231,6 @@ msgstr ""
 
 msgid "N/A when"
 msgstr "U/D koşulu"
-
-msgid "N/A"
-msgstr "U/D"
 
 msgid "automatic"
 msgstr "otomatik"
@@ -1256,7 +1309,8 @@ msgstr "Dalda uygulandı: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Uygulanacak bir şey yok: dal istenen kaynaklara zaten sahip."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Diskler, değişiklik uygulanırken bir uygulayıcı tarafından oluşturulabilir."
 
@@ -1360,9 +1414,11 @@ msgstr ""
 "Kaynaklar, değişiklik yürütülürken bir uygulayıcı tarafından uygulanabilir."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr ""
-"Değişikliğin hazır bir dala ihtiyacı var: kaynaklar onun içinde değiştirilir."
+"Değişikliğin hazır bir dala ihtiyacı var: kaynaklar onun içinde "
+"değiştirilir."
 
 #, python-brace-format
 msgid "You are not allowed to change {object}."
@@ -1508,6 +1564,14 @@ msgstr "Geçersiz durum."
 
 msgid "This checklist item cannot be updated now by you."
 msgstr "Bu kontrol listesi maddesini şu anda güncelleyemezsiniz."
+
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr ""
+"Kontrol listesi maddesi başarısız: {items}. Change devam edemez: reddedin ya"
+" da yanlışlıkla işaretlendiyse o maddeyi düzeltin."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Bu maddeyi yapıldı olarak işaretlemek için kanıt gerekir."

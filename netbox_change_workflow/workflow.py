@@ -55,14 +55,29 @@ class Transition:
     comment_required: bool = False
     types: tuple = (T.NORMAL, T.STANDARD, T.EMERGENCY)
     extra_fields: tuple = field(default=())
+    actions: object = None      # callable(change) -> actions, any of which allows it; default (permission,)
+
+    def allowed_actions(self, change):
+        return self.actions(change) if self.actions else (self.permission,)
+
+
+def _reject_actions(change):
+    """
+    Who may reject, by stage: approvers always; at the request, executors too when no approval is
+    due (standard and emergency changes); once approved, whoever works on the stage in progress.
+    """
+    if change.status == S.REQUESTED:
+        return ('approve',) if change.change_type == T.NORMAL else ('approve', 'execute')
+    return ('approve', 'verify' if change.status == S.VERIFYING else 'execute')
 
 
 TRANSITIONS = {t.name: t for t in (
     Transition('submit', _('Submit'), S.REQUESTED, 'change', (S.DRAFT,)),
     Transition('approve', _('Approve'), S.APPROVED, 'approve', (S.REQUESTED,), 'green',
                types=(T.NORMAL,)),
-    Transition('reject', _('Reject'), S.REJECTED, 'approve', (S.REQUESTED,), 'red',
-               comment_required=True, types=(T.NORMAL,)),
+    # Any stage after the request can be stopped at once, with the reason only.
+    Transition('reject', _('Reject'), S.REJECTED, 'approve', (S.REQUESTED, S.APPROVED, S.EXECUTING, S.VERIFYING),
+               'red', comment_required=True, actions=_reject_actions),
     # Emergency changes start at once and are approved afterwards, before closure.
     Transition('approve_late', _('Approve (retroactive)'), None, 'approve',
                (S.REQUESTED, S.EXECUTING, S.VERIFYING), 'green', types=(T.EMERGENCY,)),
@@ -85,11 +100,15 @@ def has_action(user, action, change):
     return user.has_perm(f'{APP}.{action}_change', obj=change) and in_role(user, ACTION_ROLE[action])
 
 
+def may(user, t, change):
+    return any(has_action(user, action, change) for action in t.allowed_actions(change))
+
+
 def available_transitions(change, user):
     """Transitions the user may attempt now (guards are evaluated on execution)."""
     return [
         t for t in TRANSITIONS.values()
-        if change.status in t.sources and change.change_type in t.types and has_action(user, t.permission, change)
+        if change.status in t.sources and change.change_type in t.types and may(user, t, change)
     ]
 
 
@@ -187,7 +206,7 @@ def transition(change, name, user, comment='', **data):
 
     with main_schema(), transaction.atomic():
         change = Change.objects.select_for_update().get(pk=change.pk)
-        if not has_action(user, t.permission, change):
+        if not may(user, t, change):
             raise PermissionDenied(_('You are not allowed to perform "{label}" on this change.').format(label=t.label))
         if change.status not in t.sources or change.change_type not in t.types:
             raise ValidationError(
@@ -206,7 +225,9 @@ def transition(change, name, user, comment='', **data):
         change.snapshot()
         old_status = change.get_status_display()
 
-        if name in ('approve', 'reject', 'approve_late'):
+        # A rejection is an approval decision only at the request, by an approver; later it is in the journal.
+        if name in ('approve', 'approve_late') or (
+                name == 'reject' and change.status == S.REQUESTED and has_action(user, 'approve', change)):
             Approval.objects.create(
                 change=change,
                 approver=user,
@@ -250,6 +271,14 @@ def can_update_item(item, user):
     return change.status == S.VERIFYING and has_action(user, 'verify', change)
 
 
+def blocking_failures(item):
+    """
+    Failed items that stop the others of the same performer: a failed check blocks the work
+    (only that item may still be corrected; the change is then rejected, or sent back by the verifier).
+    """
+    return list(item.change.checklist.filter(performer=item.performer, status=I.FAILED).exclude(pk=item.pk))
+
+
 def update_checklist_item(item, user, status, evidence='', na_reason=''):
     """Set the state of a checklist item. Raises PermissionDenied or ValidationError."""
     if status not in I.values():
@@ -261,6 +290,10 @@ def update_checklist_item(item, user, status, evidence='', na_reason=''):
         item = ChecklistItem.objects.select_for_update().select_related('change').get(pk=item.pk)
         if not can_update_item(item, user):
             raise PermissionDenied(_('This checklist item cannot be updated now by you.'))
+        if failed := blocking_failures(item):
+            raise ValidationError(_(
+                'Checklist item failed: {items}. The change cannot proceed: reject it, or correct that item if it '
+                'was marked by mistake.').format(items='; '.join(f'{i.code} {i.title}' for i in failed)))
         if status == I.DONE and item.evidence_required and not evidence:
             raise ValidationError(_('Evidence is required to mark this item as done.'))
         if status == I.DONE:

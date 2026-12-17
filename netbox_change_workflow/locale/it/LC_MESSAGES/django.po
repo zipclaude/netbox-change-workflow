@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Italian\n"
@@ -39,11 +39,11 @@ msgstr "Colonna {name}: il tipo deve essere text, integer, select o disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
-"Colonna {name}: una colonna disk richiede «source», il codice di una domanda "
-"di tipo macchina virtuale."
+"Colonna {name}: una colonna disk richiede «source», il codice di una domanda"
+" di tipo macchina virtuale."
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
@@ -118,8 +118,8 @@ msgstr "Dalla richiesta ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
 msgstr ""
 "Il branch appartiene a {change}, che è «{status}»: si può unire solo mentre "
 "il change è in esecuzione."
@@ -463,11 +463,11 @@ msgid "title template"
 msgstr "modello del titolo"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"Titolo generato dalle risposte se lasciato vuoto, es. «Nuova VM – {A2} – {B3|"
-"short} ({C1|short})»; «|short» tiene il testo prima di « – »"
+"Titolo generato dalle risposte se lasciato vuoto, es. «Nuova VM – {A2} – "
+"{B3|short} ({C1|short})»; «|short» tiene il testo prima di « – »"
 
 msgid "default impact analysis"
 msgstr "analisi d'impatto predefinita"
@@ -515,7 +515,8 @@ msgid "evidence validator"
 msgstr "validatore dell'evidenza"
 
 msgid "Name of a validator from the plugin configuration (e.g. \"hostname\")"
-msgstr "Nome di un validatore della configurazione del plugin (es. «hostname»)"
+msgstr ""
+"Nome di un validatore della configurazione del plugin (es. «hostname»)"
 
 msgid "not applicable when"
 msgstr "non applicabile se"
@@ -749,8 +750,8 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"Una tabella di modifiche ai dischi richiede una colonna «action» e «actions» "
-"che ne associ i valori a add, extend, shrink o remove."
+"Una tabella di modifiche ai dischi richiede una colonna «action» e «actions»"
+" che ne associ i valori a add, extend, shrink o remove."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "Una tabella di modifiche ai dischi richiede le colonne «disk» e «gb»."
@@ -783,8 +784,8 @@ msgid "object filter"
 msgstr "filtro sugli oggetti"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Per gli oggetti NetBox: solo quelli che corrispondono alla risposta a "
 "un'altra domanda, es. «tenant_id=A2» (più filtri separati da virgole)"
@@ -793,8 +794,8 @@ msgid "table definition"
 msgstr "definizione della tabella"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -912,8 +913,8 @@ msgid "Change cancelled"
 msgstr "Change annullato"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Questo testo sembra contenere una credenziale: scrivere solo il riferimento "
 "alla voce della cassaforte delle password, mai il segreto."
@@ -962,6 +963,25 @@ msgstr "Mostrata solo se"
 
 msgid "Print"
 msgstr "Stampa"
+
+msgid "Request and approval"
+msgstr "Richiesta e approvazione"
+
+msgid "Execution worksheet"
+msgstr "Scheda di esecuzione"
+
+msgid "Complete record"
+msgstr "Documento completo"
+
+msgid "Checklist item failed"
+msgstr "Controllo fallito"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr ""
+"La change non può proseguire: rigettala, oppure correggi quel punto se è "
+"stato segnato per errore."
 
 msgid "Workflow"
 msgstr "Workflow"
@@ -1086,6 +1106,10 @@ msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
 "Usa il comando di stampa del browser (Ctrl+P) per stampare o salvare in PDF."
 
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "stato alla stampa: %(status)s"
+
 msgid "Last updated"
 msgstr "Ultimo aggiornamento"
 
@@ -1094,6 +1118,20 @@ msgstr "Decisione"
 
 msgid "Approver"
 msgstr "Approvatore"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Risposte da registrare durante l'esecuzione; quelle già registrate sono "
+"stampate. Riportale poi nella change online."
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "solo se %(condition)s"
+
+msgid "(one or more)"
+msgstr "(una o più)"
 
 msgid "Evidence / reason"
 msgstr "Evidenza / motivo"
@@ -1104,11 +1142,34 @@ msgstr "Da"
 msgid "verifier"
 msgstr "verificatore"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Segna l'esito di ogni punto, scrivi l'evidenza (o perché non si applica) e "
+"sigla. I punti già registrati online sono stampati con il loro esito."
+
+msgid "Initials, date"
+msgstr "Sigla, data"
+
+msgid "Expected evidence"
+msgstr "Evidenza attesa"
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Journal"
 msgstr "Journal"
 
 msgid "Entry"
 msgstr "Voce"
+
+msgid "Signatures"
+msgstr "Firme"
+
+msgid "Signature"
+msgstr "Firma"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1153,9 +1214,6 @@ msgstr "Risultato"
 msgid "Checklist template item"
 msgstr "Voce del modello di checklist"
 
-msgid "Expected evidence"
-msgstr "Evidenza attesa"
-
 msgid "Not applicable when"
 msgstr "Non applicabile se"
 
@@ -1173,8 +1231,8 @@ msgstr "Esempi validi"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Definiti anche nella configurazione del plugin (PLUGINS_CONFIG): %(names)s. "
@@ -1183,9 +1241,6 @@ msgstr ""
 
 msgid "N/A when"
 msgstr "N/A se"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "automatic"
 msgstr "automatico"
@@ -1223,8 +1278,8 @@ msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
 msgstr ""
-"Il file definisce validatori dell'evidenza: per importarlo serve il permesso "
-"di aggiungerli e modificarli."
+"Il file definisce validatori dell'evidenza: per importarlo serve il permesso"
+" di aggiungerli e modificarli."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1244,8 +1299,8 @@ msgid ""
 "Execution data can be recorded only while the change is being executed, by "
 "whoever may execute it."
 msgstr ""
-"I dati di realizzazione si registrano solo mentre il change è in esecuzione, "
-"da parte di chi può eseguirlo."
+"I dati di realizzazione si registrano solo mentre il change è in esecuzione,"
+" da parte di chi può eseguirlo."
 
 msgid "Change updated."
 msgstr "Change aggiornato."
@@ -1265,7 +1320,8 @@ msgstr "Applicato nel branch: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Niente da applicare: il branch ha già le risorse richieste."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "I dischi li crea un esecutore mentre il change è in esecuzione."
 
 msgid ""
@@ -1366,9 +1422,11 @@ msgid ""
 msgstr "Le risorse le applica un esecutore mentre il change è in esecuzione."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr ""
-"Serve un branch pronto collegato al change: le risorse vengono modificate lì."
+"Serve un branch pronto collegato al change: le risorse vengono modificate "
+"lì."
 
 #, python-brace-format
 msgid "You are not allowed to change {object}."
@@ -1514,6 +1572,14 @@ msgstr "Stato non valido."
 
 msgid "This checklist item cannot be updated now by you."
 msgstr "In questo momento non puoi aggiornare questa voce."
+
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr ""
+"Controllo fallito: {items}. La change non può proseguire: rigettala, oppure "
+"correggi quel punto se è stato segnato per errore."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Per segnare la voce come fatta serve l'evidenza."

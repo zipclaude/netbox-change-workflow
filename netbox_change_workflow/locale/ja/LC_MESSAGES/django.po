@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -39,10 +39,9 @@ msgstr "列 {name}: 型は text、integer、select、disk のいずれかです�
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
-msgstr ""
-"列 {name}: disk 列には「source」(仮想マシンの質問のコード) が必要です。"
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
+msgstr "列 {name}: disk 列には「source」(仮想マシンの質問のコード) が必要です。"
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
@@ -116,11 +115,9 @@ msgstr "申請より ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
-msgstr ""
-"このブランチは {change} (「{status}」) に属しています。マージできるのは変更の"
-"実施中のみです。"
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
+msgstr "このブランチは {change} (「{status}」) に属しています。マージできるのは変更の実施中のみです。"
 
 msgid "Normal"
 msgstr "通常"
@@ -459,11 +456,11 @@ msgid "title template"
 msgstr "タイトルテンプレート"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"空欄の場合に回答から生成されるタイトル。例: 「新規 VM – {A2} – {B3|short} "
-"({C1|short})」。「|short」は「 – 」より前のテキストを残します"
+"空欄の場合に回答から生成されるタイトル。例: 「新規 VM – {A2} – {B3|short} ({C1|short})」。「|short」は「 –"
+" 」より前のテキストを残します"
 
 msgid "default impact analysis"
 msgstr "デフォルトの影響分析"
@@ -540,9 +537,7 @@ msgstr "チェックリストテンプレート項目"
 msgid ""
 "Unknown evidence validator \"{name}\": define it under Changes → Evidence "
 "validators."
-msgstr ""
-"不明なエビデンスバリデータ「{name}」です。Changes → エビデンスバリデータで定"
-"義してください。"
+msgstr "不明なエビデンスバリデータ「{name}」です。Changes → エビデンスバリデータで定義してください。"
 
 msgid "status"
 msgstr "ステータス"
@@ -689,8 +684,7 @@ msgid "valid examples"
 msgstr "有効な例"
 
 msgid "One per line: each must match the pattern, checked on save"
-msgstr ""
-"1 行に 1 つ。それぞれパターンに一致する必要があり、保存時に確認されます"
+msgstr "1 行に 1 つ。それぞれパターンに一致する必要があり、保存時に確認されます"
 
 msgid "evidence validators"
 msgstr "エビデンスバリデータ"
@@ -740,8 +734,7 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"ディスク変更の表には「action」列と、その値を add、extend、shrink、remove に対"
-"応付ける「actions」が必要です。"
+"ディスク変更の表には「action」列と、その値を add、extend、shrink、remove に対応付ける「actions」が必要です。"
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "ディスク変更の表には「disk」列と「gb」列が必要です。"
@@ -772,23 +765,21 @@ msgid "object filter"
 msgstr "オブジェクトフィルター"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
-msgstr ""
-"NetBox オブジェクト用: 別の質問の回答に一致するものだけ。例: 「tenant_id=A2」"
-"(複数はカンマ区切り)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
+msgstr "NetBox オブジェクト用: 別の質問の回答に一致するものだけ。例: 「tenant_id=A2」(複数はカンマ区切り)"
 
 msgid "table definition"
 msgstr "テーブル定義"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"「table」タイプの質問用: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" または \"choices\", \"required\", \"suffix\", "
+"「table」タイプの質問用: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" または \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -840,8 +831,8 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"条件を解釈できません: 「CODE = 値」、「CODE ≠ 値」、「CODE empty」(空) または"
-"「CODE not empty」(空でない) を使用してください。"
+"条件を解釈できません: 「CODE = 値」、「CODE ≠ 値」、「CODE empty」(空) または「CODE not empty」(空でない) "
+"を使用してください。"
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "実施者の質問で変更のフィールドを埋めることはできません。"
@@ -898,11 +889,9 @@ msgid "Change cancelled"
 msgstr "変更がキャンセルされました"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
-msgstr ""
-"このテキストには認証情報が含まれているようです。シークレットそのものではな"
-"く、パスワード保管庫のエントリへの参照のみを記入してください。"
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
+msgstr "このテキストには認証情報が含まれているようです。シークレットそのものではなく、パスワード保管庫のエントリへの参照のみを記入してください。"
 
 msgid "Name"
 msgstr "名前"
@@ -949,6 +938,23 @@ msgstr "表示条件"
 msgid "Print"
 msgstr "印刷"
 
+msgid "Request and approval"
+msgstr "申請と承認"
+
+msgid "Execution worksheet"
+msgstr "作業シート"
+
+msgid "Complete record"
+msgstr "完全な記録"
+
+msgid "Checklist item failed"
+msgstr "チェックリスト項目が失敗しました"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr "このチェンジは続行できません。却下するか、誤って記録した場合はその項目を修正してください。"
+
 msgid "Workflow"
 msgstr "ワークフロー"
 
@@ -970,8 +976,7 @@ msgid_plural "%(counter)s changes not merged yet"
 msgstr[0] "未マージの変更点が %(counter)s 件あります"
 
 msgid "activate the branch from the branch selector to work in it"
-msgstr ""
-"ブランチで作業するには、ブランチセレクタからブランチを有効にしてください"
+msgstr "ブランチで作業するには、ブランチセレクタからブランチを有効にしてください"
 
 msgid "Merged"
 msgstr "マージ済み"
@@ -1019,8 +1024,7 @@ msgid "Apply in the branch"
 msgstr "ブランチに適用"
 
 msgid "Applying again changes nothing; check the branch before merging it."
-msgstr ""
-"再度適用しても何も変わりません。マージする前にブランチを確認してください。"
+msgstr "再度適用しても何も変わりません。マージする前にブランチを確認してください。"
 
 msgid "Approvals"
 msgstr "承認"
@@ -1064,14 +1068,14 @@ msgstr "チェックリスト項目はありません"
 msgid ""
 "The choices made while executing the change. Required answers are checked "
 "when the change is sent to verification."
-msgstr ""
-"変更の実施中に行った選択です。必須の回答は、変更を検証へ送るときに確認されま"
-"す。"
+msgstr "変更の実施中に行った選択です。必須の回答は、変更を検証へ送るときに確認されます。"
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
-msgstr ""
-"ブラウザの印刷コマンド (Ctrl+P) を使用して、印刷または PDF として保存してくだ"
-"さい。"
+msgstr "ブラウザの印刷コマンド (Ctrl+P) を使用して、印刷または PDF として保存してください。"
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "印刷時の状態: %(status)s"
 
 msgid "Last updated"
 msgstr "最終更新"
@@ -1082,6 +1086,18 @@ msgstr "判断"
 msgid "Approver"
 msgstr "承認者"
 
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr "作業中に記録する回答です。記録済みのものは印刷されています。後でオンラインのチェンジに転記してください。"
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "%(condition)s の場合のみ"
+
+msgid "(one or more)"
+msgstr "(1つ以上)"
+
 msgid "Evidence / reason"
 msgstr "エビデンス / 理由"
 
@@ -1091,11 +1107,33 @@ msgstr "実施者"
 msgid "verifier"
 msgstr "検証者"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"各項目の結果に印を付け、エビデンス（または該当しない理由）を書き、イニシャルを記入してください。オンラインで記録済みの項目は結果とともに印刷されています。"
+
+msgid "Initials, date"
+msgstr "イニシャル・日付"
+
+msgid "Expected evidence"
+msgstr "期待されるエビデンス"
+
+msgid "N/A"
+msgstr "該当なし"
+
 msgid "Journal"
 msgstr "ジャーナル"
 
 msgid "Entry"
 msgstr "エントリ"
+
+msgid "Signatures"
+msgstr "署名"
+
+msgid "Signature"
+msgstr "署名"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1122,10 +1160,8 @@ msgid ""
 "<code>import_change_template</code> command). Questions and items are "
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
-"JSON 仕様 (<code>import_change_template</code> コマンドの形式) から、申請の質"
-"問、選択肢リスト、チェックリストを含むテンプレートを作成または更新します。質"
-"問と項目はコードで照合されます。既存の変更は独自のコピーを保持し、影響を受け"
-"ません。"
+"JSON 仕様 (<code>import_change_template</code> コマンドの形式) "
+"から、申請の質問、選択肢リスト、チェックリストを含むテンプレートを作成または更新します。質問と項目はコードで照合されます。既存の変更は独自のコピーを保持し、影響を受けません。"
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -1138,9 +1174,6 @@ msgstr "結果"
 
 msgid "Checklist template item"
 msgstr "チェックリストテンプレート項目"
-
-msgid "Expected evidence"
-msgstr "期待されるエビデンス"
 
 msgid "Not applicable when"
 msgstr "該当なしとする条件"
@@ -1159,18 +1192,15 @@ msgstr "有効な例"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"プラグイン設定 (PLUGINS_CONFIG) にも定義されています: %(names)s。このページで"
-"管理するには同じ名前でここに作成してください。その後、設定から削除できます。"
+"プラグイン設定 (PLUGINS_CONFIG) にも定義されています: "
+"%(names)s。このページで管理するには同じ名前でここに作成してください。その後、設定から削除できます。"
 
 msgid "N/A when"
 msgstr "該当なし条件"
-
-msgid "N/A"
-msgstr "該当なし"
 
 msgid "automatic"
 msgstr "自動"
@@ -1200,16 +1230,12 @@ msgstr "ファイルからインポート"
 msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
-msgstr ""
-"テンプレートのインポートには、テンプレート、その項目と質問、選択肢リストとそ"
-"の値に対する追加と変更の権限が必要です。"
+msgstr "テンプレートのインポートには、テンプレート、その項目と質問、選択肢リストとその値に対する追加と変更の権限が必要です。"
 
 msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
-msgstr ""
-"ファイルにエビデンスバリデータが定義されています。インポートには追加と変更の"
-"権限が必要です。"
+msgstr "ファイルにエビデンスバリデータが定義されています。インポートには追加と変更の権限が必要です。"
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1245,16 +1271,15 @@ msgid "Applied in the branch: {done}."
 msgstr "ブランチに適用しました: {done}。"
 
 msgid "Nothing to apply: the branch already has the requested resources."
-msgstr ""
-"適用するものはありません。ブランチには既に依頼されたリソースがあります。"
+msgstr "適用するものはありません。ブランチには既に依頼されたリソースがあります。"
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "ディスクは、変更の実施中に実施者が作成できます。"
 
 msgid ""
 "The change needs a branch that is ready: the disks are created inside it."
-msgstr ""
-"準備完了のブランチが変更に必要です。ディスクはそのブランチ内に作成されます。"
+msgstr "準備完了のブランチが変更に必要です。ディスクはそのブランチ内に作成されます。"
 
 msgid "The request has no disks."
 msgstr "申請にディスクがありません。"
@@ -1349,7 +1374,8 @@ msgid ""
 msgstr "リソースは、変更の実施中に実施者が適用できます。"
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "変更には準備済みのブランチが必要です。リソースはその中で変更されます。"
 
 #, python-brace-format
@@ -1391,8 +1417,7 @@ msgid "The VM no longer exists."
 msgstr "VM はもう存在しません。"
 
 msgid "netbox-branching is not installed: change the VM by hand."
-msgstr ""
-"netbox-branching がインストールされていません。VM を手動で変更してください。"
+msgstr "netbox-branching がインストールされていません。VM を手動で変更してください。"
 
 msgid "My changes"
 msgstr "自分の変更"
@@ -1498,6 +1523,13 @@ msgstr "無効なステータスです。"
 msgid "This checklist item cannot be updated now by you."
 msgstr "現在、このチェックリスト項目を更新することはできません。"
 
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr ""
+"チェックリスト項目が失敗しました: {items}。このチェンジは続行できません。却下するか、誤って記録した場合はその項目を修正してください。"
+
 msgid "Evidence is required to mark this item as done."
 msgstr "この項目を完了にするにはエビデンスが必要です。"
 
@@ -1536,6 +1568,4 @@ msgstr "不明なブランチ操作です。"
 
 #, python-brace-format
 msgid "Branch \"{name}\" merged: {count} objects linked to the change."
-msgstr ""
-"ブランチ「{name}」をマージしました: {count} 個のオブジェクトを変更にリンクし"
-"ました。"
+msgstr "ブランチ「{name}」をマージしました: {count} 個のオブジェクトを変更にリンクしました。"

@@ -170,6 +170,84 @@ class WorkflowTests(WorkflowBase):
         self.assertEqual(change.status, 'closed')
         self.assertEqual(change.approvals.count(), 1)
 
+    def test_reject_at_every_stage(self):
+        ot = ObjectType.objects.get_for_model(Change)
+        people = {}
+        for role, action in (('executor', 'execute'), ('verifier', 'verify')):
+            group = Group.objects.create(name=role)
+            people[role] = User.objects.create_user(username=role)
+            people[role].groups.add(group)
+            perm = ObjectPermission.objects.create(name=role, actions=['view', action])
+            perm.object_types.set([ot])
+            perm.users.add(people[role])
+        config = {**CONFIG, 'netbox_change_workflow': {**CONFIG['netbox_change_workflow'], 'role_groups': {
+            'approver': ['Admins'], 'executor': ['Admins', 'executor'], 'verifier': ['Admins', 'verifier']}}}
+
+        def can_reject(change, user):
+            return 'reject' in [t.name for t in workflow.available_transitions(change, user)]
+
+        with override_settings(PLUGINS_CONFIG=config):
+            for stage in ('requested', 'approved', 'executing', 'verifying'):
+                with self.subTest(stage=stage):
+                    change = self.make_change(E1='No')
+                    workflow.transition(change, 'submit', self.requester)
+                    if stage != 'requested':
+                        workflow.transition(change, 'approve', self.admin1)
+                    if stage in ('executing', 'verifying'):
+                        workflow.transition(change, 'start', self.admin1)
+                    if stage == 'verifying':
+                        workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'done')
+                        workflow.transition(change, 'to_verification', self.admin1)
+                    change.refresh_from_db()
+                    self.assertTrue(can_reject(change, self.admin2))  # approvers, always
+                    self.assertFalse(can_reject(change, self.requester))
+                    self.assertEqual(can_reject(change, people['executor']), stage in ('approved', 'executing'))
+                    self.assertEqual(can_reject(change, people['verifier']), stage == 'verifying')
+                    with self.assertRaises(ValidationError):  # the reason is required
+                        workflow.transition(change, 'reject', self.admin2)
+                    approvals = change.approvals.count()
+                    who = people['verifier'] if stage == 'verifying' else \
+                        people['executor'] if stage != 'requested' else self.admin2
+                    change = workflow.transition(change, 'reject', who, comment='Wrong tenant')
+                    self.assertEqual(change.status, 'rejected')
+                    # an approval decision only at the request; later stages leave it to the journal
+                    self.assertEqual(change.approvals.count(), approvals + (stage == 'requested'))
+                    self.assertFalse(workflow.available_transitions(change, self.admin2))
+            # standard changes need no approval: the executor may refuse them at the request
+            change = self.make_change(E1='No')
+            change.change_type = 'standard'
+            change.save()
+            workflow.transition(change, 'submit', self.requester)
+            change.refresh_from_db()
+            self.assertTrue(can_reject(change, people['executor']))
+            self.assertFalse(can_reject(change, people['verifier']))
+
+    def test_failed_check_stops_the_work(self):
+        # e.g. the request turns out incomplete at the first check of a standard change
+        ChecklistTemplateItem.objects.create(template=self.template, phase='P', code='1.2', title='Capacity',
+                                             performer='executor', position=1)
+        change = self.make_change(E1='No')
+        change.change_type = 'standard'
+        change.save()
+        workflow.transition(change, 'submit', self.requester)
+        workflow.transition(change, 'start_preauthorized', self.admin1)
+        workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'failed')
+        with self.assertRaisesMessage(ValidationError, 'cannot proceed'):
+            workflow.update_checklist_item(change.checklist.get(code='1.2'), self.admin1, 'done')
+        with self.assertRaises(ValidationError):  # nor can it go to verification
+            workflow.transition(change, 'to_verification', self.admin1)
+        self.client.force_login(self.admin1)
+        page = self.client.get(change.get_absolute_url())
+        self.assertContains(page, 'alert-danger')
+        self.assertContains(page, 'value="reject"')
+        # a mistake can be corrected: the failed item itself stays editable, and then the work goes on
+        workflow.update_checklist_item(change.checklist.get(code='1.1'), self.admin1, 'done')
+        workflow.update_checklist_item(change.checklist.get(code='1.2'), self.admin1, 'done')
+        workflow.update_checklist_item(change.checklist.get(code='1.2'), self.admin1, 'failed')
+        change = workflow.transition(change, 'reject', self.admin1, comment='Request incomplete')
+        self.assertEqual(change.status, 'rejected')
+        self.assertNotContains(self.client.get(change.get_absolute_url()), 'alert-danger')
+
     def test_role_members(self):
         self.assertEqual(set(roles.members(roles.APPROVER)), {self.admin1, self.admin2})
         self.assertFalse(roles.members(roles.REQUESTER).exists())  # no groups: no restriction, no recipients

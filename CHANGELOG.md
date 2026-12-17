@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-17
+
+### Added
+
+- Print layouts (Print menu on the change): *request and approval* with signature lines,
+  *execution worksheet* to fill in by hand (executor questions with boxes or blank lines,
+  checklist with instructions, expected evidence and outcome boxes; questions hidden by the
+  request left out, those depending on another executor answer marked "only if") and
+  *complete record* (the former print view). The print shows the status when printed and
+  page numbers where the browser supports them.
+
+### Changed
+
+- `reject` is available at every stage after the request (requested, approved, executing,
+  verifying) and for every change type, with the reason only: to approvers, and to whoever
+  works on the stage in progress. It records an approval decision only at the request;
+  later rejections are in the journal and are notified to the executors as well.
+- A failed checklist item blocks the other items of the same performer (the failed one can
+  still be corrected); the change page shows it with a hint to reject the change.
+
 ## [0.6.0] - 2026-12-17
 
 ### Added
@@ -138,7 +158,8 @@ First public release, for NetBox 4.7.
 - Translations for all the languages shipped with NetBox.
 - Tests based on NetBox's `utilities.testing` API, GraphQL and view test cases.
 
-[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/zipclaude/netbox-change-workflow/compare/v0.4.0...v0.4.1

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: German\n"
@@ -39,8 +39,8 @@ msgstr "Spalte {name}: Der Typ muss text, integer, select oder disk sein."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Spalte {name}: Eine disk-Spalte benötigt „source“, den Code einer Frage vom "
 "Typ virtuelle Maschine."
@@ -117,11 +117,11 @@ msgstr "Aus dem Antrag ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
 msgstr ""
-"Der Branch gehört zu {change} mit dem Status „{status}“: Er kann nur gemergt "
-"werden, während der Change ausgeführt wird."
+"Der Branch gehört zu {change} mit dem Status „{status}“: Er kann nur gemergt"
+" werden, während der Change ausgeführt wird."
 
 msgid "Normal"
 msgstr "Normal"
@@ -461,11 +461,11 @@ msgid "title template"
 msgstr "Titelvorlage"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"Aus den Antworten erzeugter Titel, wenn leer gelassen, z. B. „Neue VM – {A2} "
-"– {B3|short} ({C1|short})“; „|short“ behält den Text vor „ – “"
+"Aus den Antworten erzeugter Titel, wenn leer gelassen, z. B. „Neue VM – {A2}"
+" – {B3|short} ({C1|short})“; „|short“ behält den Text vor „ – “"
 
 msgid "default impact analysis"
 msgstr "Standard-Auswirkungsanalyse"
@@ -522,8 +522,8 @@ msgid ""
 "Condition on the request answers that makes the item not applicable (e.g. "
 "\"E1 = No\")"
 msgstr ""
-"Bedingung auf die Antragsantworten, die den Punkt nicht zutreffend macht (z. "
-"B. „E1 = No“)"
+"Bedingung auf die Antragsantworten, die den Punkt nicht zutreffend macht (z."
+" B. „E1 = No“)"
 
 msgid "performed by"
 msgstr "ausgeführt von"
@@ -682,7 +682,8 @@ msgid "pattern"
 msgstr "Muster"
 
 msgid "Python regular expression; the whole evidence must match it"
-msgstr "Regulärer Ausdruck (Python); der gesamte Nachweis muss ihm entsprechen"
+msgstr ""
+"Regulärer Ausdruck (Python); der gesamte Nachweis muss ihm entsprechen"
 
 msgid "message"
 msgstr "Meldung"
@@ -725,7 +726,8 @@ msgstr "Woher der Wert stammt, oder Notizen"
 
 msgid "Inactive values are no longer offered; existing answers keep them"
 msgstr ""
-"Inaktive Werte werden nicht mehr angeboten; bestehende Antworten behalten sie"
+"Inaktive Werte werden nicht mehr angeboten; bestehende Antworten behalten "
+"sie"
 
 msgid "choice list item"
 msgstr "Auswahllisteneintrag"
@@ -759,8 +761,8 @@ msgstr "Abschnitt"
 msgid ""
 "Short identifier used in conditions and in the title template (e.g. \"B3\")"
 msgstr ""
-"Kurzer Bezeichner, der in Bedingungen und in der Titelvorlage verwendet wird "
-"(z. B. „B3“)"
+"Kurzer Bezeichner, der in Bedingungen und in der Titelvorlage verwendet wird"
+" (z. B. „B3“)"
 
 msgid "label"
 msgstr "Label"
@@ -781,8 +783,8 @@ msgid "object filter"
 msgstr "Objektfilter"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Für NetBox-Objekte: nur die, die zur Antwort auf eine andere Frage passen, "
 "z. B. „tenant_id=A2“ (mehrere durch Kommas getrennt)"
@@ -791,8 +793,8 @@ msgid "table definition"
 msgstr "Tabellendefinition"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -914,8 +916,8 @@ msgid "Change cancelled"
 msgstr "Change storniert"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Dieser Text scheint Zugangsdaten zu enthalten: Geben Sie nur einen Verweis "
 "auf den Tresoreintrag an, niemals das Geheimnis selbst."
@@ -964,6 +966,25 @@ msgstr "Nur angezeigt, wenn"
 
 msgid "Print"
 msgstr "Drucken"
+
+msgid "Request and approval"
+msgstr "Antrag und Genehmigung"
+
+msgid "Execution worksheet"
+msgstr "Ausführungsblatt"
+
+msgid "Complete record"
+msgstr "Vollständiger Nachweis"
+
+msgid "Checklist item failed"
+msgstr "Checklistenpunkt fehlgeschlagen"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr ""
+"Die Change kann nicht fortgesetzt werden: Lehnen Sie sie ab oder korrigieren"
+" Sie den Punkt, falls er irrtümlich markiert wurde."
 
 msgid "Workflow"
 msgstr "Workflow"
@@ -1091,6 +1112,10 @@ msgstr ""
 "Verwenden Sie den Druckbefehl des Browsers (Strg+P), um zu drucken oder als "
 "PDF zu speichern."
 
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "Status beim Drucken: %(status)s"
+
 msgid "Last updated"
 msgstr "Zuletzt aktualisiert"
 
@@ -1099,6 +1124,20 @@ msgstr "Entscheidung"
 
 msgid "Approver"
 msgstr "Genehmiger"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Während der Ausführung zu erfassende Antworten; bereits erfasste sind "
+"gedruckt. Übertragen Sie sie danach in die Online-Change."
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "nur wenn %(condition)s"
+
+msgid "(one or more)"
+msgstr "(eine oder mehrere)"
 
 msgid "Evidence / reason"
 msgstr "Nachweis / Grund"
@@ -1109,11 +1148,35 @@ msgstr "Von"
 msgid "verifier"
 msgstr "Prüfer"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Kreuzen Sie das Ergebnis jedes Punkts an, notieren Sie den Nachweis (oder "
+"warum er nicht zutrifft) und zeichnen Sie ab. Bereits online erfasste Punkte"
+" sind mit ihrem Ergebnis gedruckt."
+
+msgid "Initials, date"
+msgstr "Kürzel, Datum"
+
+msgid "Expected evidence"
+msgstr "Erwarteter Nachweis"
+
+msgid "N/A"
+msgstr "N/A"
+
 msgid "Journal"
 msgstr "Journal"
 
 msgid "Entry"
 msgstr "Eintrag"
+
+msgid "Signatures"
+msgstr "Unterschriften"
+
+msgid "Signature"
+msgstr "Unterschrift"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1158,9 +1221,6 @@ msgstr "Ergebnis"
 msgid "Checklist template item"
 msgstr "Checklisten-Vorlagenpunkt"
 
-msgid "Expected evidence"
-msgstr "Erwarteter Nachweis"
-
 msgid "Not applicable when"
 msgstr "Nicht zutreffend, wenn"
 
@@ -1178,8 +1238,8 @@ msgstr "Gültige Beispiele"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Auch in der Plugin-Konfiguration (PLUGINS_CONFIG) definiert: %(names)s. "
@@ -1188,9 +1248,6 @@ msgstr ""
 
 msgid "N/A when"
 msgstr "N/A, wenn"
-
-msgid "N/A"
-msgstr "N/A"
 
 msgid "automatic"
 msgstr "automatisch"
@@ -1257,7 +1314,8 @@ msgid "Change updated."
 msgstr "Change aktualisiert."
 
 msgid "Objects of a change in a final state cannot be unlinked."
-msgstr "Objekte eines Change in einem Endstatus können nicht entknüpft werden."
+msgstr ""
+"Objekte eines Change in einem Endstatus können nicht entknüpft werden."
 
 #, python-brace-format
 msgid "Disks created: {created}; already present: {skipped}."
@@ -1271,7 +1329,8 @@ msgid "Nothing to apply: the branch already has the requested resources."
 msgstr ""
 "Nichts anzuwenden: Der Branch hat bereits die angeforderten Ressourcen."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Festplatten können von einem Ausführenden erstellt werden, während der "
 "Change ausgeführt wird."
@@ -1375,11 +1434,12 @@ msgid ""
 "The resources can be applied by an executor while the change is being "
 "executed."
 msgstr ""
-"Die Ressourcen kann ein Ausführender anwenden, während der Change ausgeführt "
-"wird."
+"Die Ressourcen kann ein Ausführender anwenden, während der Change ausgeführt"
+" wird."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr ""
 "Der Change benötigt einen bereiten Branch: Die Ressourcen werden darin "
 "geändert."
@@ -1529,6 +1589,15 @@ msgstr "Ungültiger Status."
 
 msgid "This checklist item cannot be updated now by you."
 msgstr "Sie können diesen Checklistenpunkt derzeit nicht aktualisieren."
+
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr ""
+"Checklistenpunkt fehlgeschlagen: {items}. Die Change kann nicht fortgesetzt "
+"werden: Lehnen Sie sie ab oder korrigieren Sie den Punkt, falls er "
+"irrtümlich markiert wurde."
 
 msgid "Evidence is required to mark this item as done."
 msgstr ""

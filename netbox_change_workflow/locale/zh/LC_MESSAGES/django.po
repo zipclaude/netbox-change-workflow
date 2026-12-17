@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -39,8 +39,8 @@ msgstr "列 {name}：类型必须为 text、integer、select 或 disk。"
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr "列 {name}：disk 列需要 “source”，即虚拟机问题的代码。"
 
 #, python-brace-format
@@ -115,8 +115,8 @@ msgstr "来自申请（{condition}）"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
 msgstr "该分支属于 {change}，其状态为“{status}”：只有在变更执行期间才能合并。"
 
 msgid "Normal"
@@ -456,11 +456,10 @@ msgid "title template"
 msgstr "标题模板"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"留空时根据答案生成的标题，例如“新虚拟机 – {A2} – {B3|short} ({C1|short})”；“|"
-"short”保留“ – ”之前的文本"
+"留空时根据答案生成的标题，例如“新虚拟机 – {A2} – {B3|short} ({C1|short})”；“|short”保留“ – ”之前的文本"
 
 msgid "default impact analysis"
 msgstr "默认影响分析"
@@ -733,9 +732,7 @@ msgstr "vCPU 和内存来自数字类型的问题。"
 msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
-msgstr ""
-"磁盘变更表需要 “action” 列，以及将其值映射到 add、extend、shrink 或 remove "
-"的 “actions”。"
+msgstr "磁盘变更表需要 “action” 列，以及将其值映射到 add、extend、shrink 或 remove 的 “actions”。"
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "磁盘变更表需要 “disk” 和 “gb” 列。"
@@ -766,23 +763,21 @@ msgid "object filter"
 msgstr "对象筛选"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
-msgstr ""
-"用于 NetBox 对象：仅限与另一个问题的回答匹配的对象，例如 “tenant_id=A2”（多个"
-"用逗号分隔）"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
+msgstr "用于 NetBox 对象：仅限与另一个问题的回答匹配的对象，例如 “tenant_id=A2”（多个用逗号分隔）"
 
 msgid "table definition"
 msgstr "表格定义"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"用于“table”类型的问题：{\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" 或 \"choices\", \"required\", \"suffix\", "
+"用于“table”类型的问题：{\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" 或 \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -834,8 +829,7 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"无法识别条件：请使用“CODE = 值”、“CODE ≠ 值”、“CODE empty”（为空）或“CODE "
-"not empty”（非空）。"
+"无法识别条件：请使用“CODE = 值”、“CODE ≠ 值”、“CODE empty”（为空）或“CODE not empty”（非空）。"
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "执行人问题不能填写变更的字段。"
@@ -892,8 +886,8 @@ msgid "Change cancelled"
 msgstr "变更已取消"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr "此文本似乎包含凭据：只填写密码库条目的引用，切勿填写密钥本身。"
 
 msgid "Name"
@@ -940,6 +934,23 @@ msgstr "显示条件"
 
 msgid "Print"
 msgstr "打印"
+
+msgid "Request and approval"
+msgstr "申请与审批"
+
+msgid "Execution worksheet"
+msgstr "执行工作单"
+
+msgid "Complete record"
+msgstr "完整记录"
+
+msgid "Checklist item failed"
+msgstr "检查项失败"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr "该变更无法继续：请驳回，或者如果该项是误标，请更正。"
 
 msgid "Workflow"
 msgstr "工作流"
@@ -1059,6 +1070,10 @@ msgstr "执行变更期间所做的选择。提交验证时会检查必填答案
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr "使用浏览器的打印命令（Ctrl+P）打印或保存为 PDF。"
 
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "打印时状态：%(status)s"
+
 msgid "Last updated"
 msgstr "最后更新"
 
@@ -1067,6 +1082,18 @@ msgstr "决定"
 
 msgid "Approver"
 msgstr "审批人"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr "执行期间需记录的答案；已记录的已打印。之后请将其录入在线变更。"
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "仅当 %(condition)s"
+
+msgid "(one or more)"
+msgstr "（一个或多个）"
 
 msgid "Evidence / reason"
 msgstr "证据 / 原因"
@@ -1077,11 +1104,32 @@ msgstr "操作人"
 msgid "verifier"
 msgstr "验证人"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr "勾选每项的结果，写下证据（或不适用的原因）并签名缩写。已在线记录的项目连同结果一起打印。"
+
+msgid "Initials, date"
+msgstr "签名缩写、日期"
+
+msgid "Expected evidence"
+msgstr "预期证据"
+
+msgid "N/A"
+msgstr "不适用"
+
 msgid "Journal"
 msgstr "日志"
 
 msgid "Entry"
 msgstr "条目"
+
+msgid "Signatures"
+msgstr "签名"
+
+msgid "Signature"
+msgstr "签名"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1108,9 +1156,8 @@ msgid ""
 "<code>import_change_template</code> command). Questions and items are "
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
-"根据 JSON 规范（<code>import_change_template</code> 命令的格式）创建或更新模"
-"板及其申请问题、选项列表和检查清单。问题和条目按代码匹配；现有变更保留各自的"
-"副本，不受影响。"
+"根据 JSON 规范（<code>import_change_template</code> "
+"命令的格式）创建或更新模板及其申请问题、选项列表和检查清单。问题和条目按代码匹配；现有变更保留各自的副本，不受影响。"
 
 msgid "Cancel"
 msgstr "取消"
@@ -1123,9 +1170,6 @@ msgstr "结果"
 
 msgid "Checklist template item"
 msgstr "检查清单模板条目"
-
-msgid "Expected evidence"
-msgstr "预期证据"
 
 msgid "Not applicable when"
 msgstr "不适用条件"
@@ -1144,18 +1188,13 @@ msgstr "有效示例"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
-msgstr ""
-"也在插件配置（PLUGINS_CONFIG）中定义：%(names)s。在此以相同名称创建即可在本页"
-"管理；之后可以清理配置。"
+msgstr "也在插件配置（PLUGINS_CONFIG）中定义：%(names)s。在此以相同名称创建即可在本页管理；之后可以清理配置。"
 
 msgid "N/A when"
 msgstr "不适用条件"
-
-msgid "N/A"
-msgstr "不适用"
 
 msgid "automatic"
 msgstr "自动"
@@ -1228,7 +1267,8 @@ msgstr "已在分支中应用：{done}。"
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "无需应用：分支已具有所请求的资源。"
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "磁盘可由执行人在变更执行期间创建。"
 
 msgid ""
@@ -1328,7 +1368,8 @@ msgid ""
 msgstr "资源可由执行人在变更执行期间应用。"
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "变更需要一个就绪的分支：资源在其中修改。"
 
 #, python-brace-format
@@ -1475,6 +1516,12 @@ msgstr "无效的状态。"
 
 msgid "This checklist item cannot be updated now by you."
 msgstr "你目前无法更新此检查清单条目。"
+
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr "检查项失败：{items}。该变更无法继续：请驳回，或者如果该项是误标，请更正。"
 
 msgid "Evidence is required to mark this item as done."
 msgstr "将此条目标记为已完成需要提供证据。"

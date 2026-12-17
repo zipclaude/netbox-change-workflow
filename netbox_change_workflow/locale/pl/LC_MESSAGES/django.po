@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Polish\n"
@@ -14,9 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
-"(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
-"n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -41,8 +39,8 @@ msgstr "Kolumna {name}: typ musi być text, integer, select lub disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Kolumna {name}: kolumna disk wymaga „source”, kodu pytania typu maszyna "
 "wirtualna."
@@ -120,11 +118,11 @@ msgstr "Z wniosku ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
 msgstr ""
-"Gałąź należy do zmiany {change}, która ma status „{status}”: można ją scalić "
-"tylko podczas realizacji zmiany."
+"Gałąź należy do zmiany {change}, która ma status „{status}”: można ją scalić"
+" tylko podczas realizacji zmiany."
 
 msgid "Normal"
 msgstr "Normalna"
@@ -463,8 +461,8 @@ msgid "title template"
 msgstr "szablon tytułu"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Tytuł generowany z odpowiedzi, gdy pole jest puste, np. \"Nowa VM – {A2} – "
 "{B3|short} ({C1|short})\"; \"|short\" zachowuje tekst przed \" – \""
@@ -695,7 +693,8 @@ msgid "valid examples"
 msgstr "poprawne przykłady"
 
 msgid "One per line: each must match the pattern, checked on save"
-msgstr "Jeden w wierszu: każdy musi pasować do wzorca, sprawdzane przy zapisie"
+msgstr ""
+"Jeden w wierszu: każdy musi pasować do wzorca, sprawdzane przy zapisie"
 
 msgid "evidence validators"
 msgstr "walidatory dowodu"
@@ -779,8 +778,8 @@ msgid "object filter"
 msgstr "filtr obiektów"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Dla obiektów NetBox: tylko te zgodne z odpowiedzią na inne pytanie, np. "
 "„tenant_id=A2” (kilka oddzielonych przecinkami)"
@@ -789,8 +788,8 @@ msgid "table definition"
 msgstr "definicja tabeli"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -907,8 +906,8 @@ msgid "Change cancelled"
 msgstr "Zmiana anulowana"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Ten tekst wygląda na zawierający dane uwierzytelniające: wpisz tylko "
 "odnośnik do wpisu w sejfie, nigdy samego sekretu."
@@ -957,6 +956,25 @@ msgstr "Wyświetlane tylko, jeśli"
 
 msgid "Print"
 msgstr "Drukuj"
+
+msgid "Request and approval"
+msgstr "Wniosek i zatwierdzenie"
+
+msgid "Execution worksheet"
+msgstr "Karta wykonania"
+
+msgid "Complete record"
+msgstr "Pełna dokumentacja"
+
+msgid "Checklist item failed"
+msgstr "Punkt listy kontrolnej nie powiódł się"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr ""
+"Change nie może być kontynuowana: odrzuć ją albo popraw ten punkt, jeśli "
+"oznaczono go przez pomyłkę."
 
 msgid "Workflow"
 msgstr "Przepływ pracy"
@@ -1084,6 +1102,10 @@ msgstr ""
 "Użyj polecenia drukowania przeglądarki (Ctrl+P), aby wydrukować lub zapisać "
 "jako PDF."
 
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "status w chwili wydruku: %(status)s"
+
 msgid "Last updated"
 msgstr "Ostatnia aktualizacja"
 
@@ -1092,6 +1114,20 @@ msgstr "Decyzja"
 
 msgid "Approver"
 msgstr "Zatwierdzający"
+
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Odpowiedzi do zapisania podczas wykonania; już zapisane są wydrukowane. "
+"Następnie przepisz je do change online."
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "tylko jeśli %(condition)s"
+
+msgid "(one or more)"
+msgstr "(jedna lub więcej)"
 
 msgid "Evidence / reason"
 msgstr "Dowód / powód"
@@ -1102,11 +1138,34 @@ msgstr "Wykonał"
 msgid "verifier"
 msgstr "weryfikujący"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Zaznacz wynik każdego punktu, wpisz dowód (lub dlaczego nie dotyczy) i "
+"parafuj. Punkty już zapisane online są wydrukowane z wynikiem."
+
+msgid "Initials, date"
+msgstr "Parafa, data"
+
+msgid "Expected evidence"
+msgstr "Oczekiwany dowód"
+
+msgid "N/A"
+msgstr "N/D"
+
 msgid "Journal"
 msgstr "Dziennik"
 
 msgid "Entry"
 msgstr "Wpis"
+
+msgid "Signatures"
+msgstr "Podpisy"
+
+msgid "Signature"
+msgstr "Podpis"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1150,9 +1209,6 @@ msgstr "Wynik"
 msgid "Checklist template item"
 msgstr "Punkt szablonu listy kontrolnej"
 
-msgid "Expected evidence"
-msgstr "Oczekiwany dowód"
-
 msgid "Not applicable when"
 msgstr "Nie dotyczy, gdy"
 
@@ -1170,8 +1226,8 @@ msgstr "Poprawne przykłady"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Zdefiniowane także w konfiguracji wtyczki (PLUGINS_CONFIG): %(names)s. "
@@ -1180,9 +1236,6 @@ msgstr ""
 
 msgid "N/A when"
 msgstr "N/D, gdy"
-
-msgid "N/A"
-msgstr "N/D"
 
 msgid "automatic"
 msgstr "automatycznie"
@@ -1220,8 +1273,8 @@ msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
 msgstr ""
-"Plik definiuje walidatory dowodu: import wymaga uprawnień do ich dodawania i "
-"zmiany."
+"Plik definiuje walidatory dowodu: import wymaga uprawnień do ich dodawania i"
+" zmiany."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1261,7 +1314,8 @@ msgstr "Zastosowano w gałęzi: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Nic do zastosowania: gałąź ma już żądane zasoby."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "Dyski może tworzyć wykonawca podczas realizacji zmiany."
 
 msgid ""
@@ -1361,7 +1415,8 @@ msgid ""
 msgstr "Zasoby może zastosować wykonawca podczas realizacji zmiany."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "Zmiana wymaga gotowej gałęzi: zasoby są zmieniane w niej."
 
 #, python-brace-format
@@ -1409,7 +1464,8 @@ msgid "My changes"
 msgstr "Moje zmiany"
 
 msgid "Changes to approve, assigned to me, to verify, and stalled ones"
-msgstr "Zmiany do zatwierdzenia, przypisane do mnie, do weryfikacji i utknięte"
+msgstr ""
+"Zmiany do zatwierdzenia, przypisane do mnie, do weryfikacji i utknięte"
 
 msgid "Stalled after (days)"
 msgstr "Utknięte po (dniach)"
@@ -1508,6 +1564,15 @@ msgstr "Nieprawidłowy status."
 
 msgid "This checklist item cannot be updated now by you."
 msgstr "Nie możesz teraz zaktualizować tego punktu listy kontrolnej."
+
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr ""
+"Punkt listy kontrolnej nie powiódł się: {items}. Change nie może być "
+"kontynuowana: odrzuć ją albo popraw ten punkt, jeśli oznaczono go przez "
+"pomyłkę."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Aby oznaczyć ten punkt jako wykonany, wymagany jest dowód."

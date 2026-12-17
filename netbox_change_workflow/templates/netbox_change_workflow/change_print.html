@@ -19,15 +19,38 @@
     .st-done { font-weight: bold; }
     .st-failed, .st-todo { color: #a00; font-weight: bold; }
     .noprint { margin-bottom: 1em; }
+    .noprint a { margin-right: 1em; }
+    .noprint a.current { font-weight: bold; text-decoration: none; color: #000; }
+    .kind { font-size: 11pt; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #333; }
+    .box { display: inline-block; width: .9em; height: .9em; border: 1px solid #000; vertical-align: -.1em; margin-right: .3em; }
+    .choice { display: inline-block; margin: 0 1.2em .2em 0; white-space: nowrap; }
+    .write { border-bottom: 1px dotted #555; height: 1.6em; }
+    td.fill { height: 3.2em; }
+    td.fill-tall { height: 5em; }
+    .instr { font-size: 8.5pt; color: #333; margin-top: .3em; }
+    .instr p { margin: .2em 0; }
+    table.sign td { height: 3.5em; }
+    table.sign th { width: 25%; }
+    @page { margin: 1.5cm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; } }
     @media print { .noprint { display: none; } body { margin: 0; } tr { page-break-inside: avoid; } }
   </style>
 </head>
 <body>
-  <p class="noprint muted small">{% trans "Use the browser's print command (Ctrl+P) to print or save as PDF." %}</p>
+  <div class="noprint small">
+    {% url 'plugins:netbox_change_workflow:change_print' pk=object.pk as print_url %}
+    <a href="{{ print_url }}?mode=request"{% if mode == 'request' %} class="current"{% endif %}>{% trans "Request and approval" %}</a>
+    <a href="{{ print_url }}?mode=worksheet"{% if mode == 'worksheet' %} class="current"{% endif %}>{% trans "Execution worksheet" %}</a>
+    <a href="{{ print_url }}"{% if mode == 'full' %} class="current"{% endif %}>{% trans "Complete record" %}</a>
+    <p class="muted">{% trans "Use the browser's print command (Ctrl+P) to print or save as PDF." %}</p>
+  </div>
 
+  <div class="kind">
+    {% if mode == 'request' %}{% trans "Request and approval" %}{% elif mode == 'worksheet' %}{% trans "Execution worksheet" %}{% else %}{% trans "Complete record" %}{% endif %}
+  </div>
   <h1>{{ object.number }} – {{ object.title }}</h1>
   <div class="muted">
-    {{ object.template }} · {{ object.get_change_type_display }} · {{ object.get_status_display }}
+    {{ object.template }} · {{ object.get_change_type_display }} ·
+    {% blocktrans with status=object.get_status_display %}status when printed: {{ status }}{% endblocktrans %}
     {% if object.outcome %}· {{ object.get_outcome_display }}{% endif %}
   </div>
 
@@ -56,18 +79,6 @@
     </table>
   {% endif %}
 
-  {% if execution_sections %}
-    <h2>{% trans "Execution data" %}</h2>
-    <table class="attrs">
-      {% for section, rows in execution_sections %}
-        <tr><th colspan="2">{{ section }}</th></tr>
-        {% for code, label, value in rows %}
-          <tr><td>{{ code }} {{ label }}</td><td>{{ value|linebreaksbr }}</td></tr>
-        {% endfor %}
-      {% endfor %}
-    </table>
-  {% endif %}
-
   <h2>{% trans "Description" %}</h2>
   {{ object.description|markdown|placeholder }}
   <h3>{% trans "Impact analysis" %}</h3>
@@ -87,49 +98,145 @@
     {% endfor %}
   </table>
 
-  <h2>{% trans "Checklist" %} ({{ checklist_complete }}/{{ checklist_total }})</h2>
-  {% for phase, items in phases.items %}
-    <h3>{{ phase }}</h3>
+  {% if mode != 'worksheet' %}
+    <h2>{% trans "Objects" %}</h2>
     <table>
-      <tr><th style="width:6%">{% trans "Code" %}</th><th style="width:30%">{% trans "Item" %}</th><th style="width:12%">{% trans "Status" %}</th><th>{% trans "Evidence / reason" %}</th><th style="width:20%">{% trans "By" %}</th></tr>
-      {% for item in items %}
-        <tr>
-          <td>{{ item.code }}</td>
-          <td>{{ item.title }}{% if item.performer == 'verifier' %} <span class="muted small">({% trans "verifier" %})</span>{% endif %}</td>
-          <td class="st-{{ item.status }}">{{ item.get_status_display }}</td>
-          <td>{% if item.status == 'na' %}{{ item.na_reason }}{% else %}{{ item.evidence|placeholder }}{% endif %}</td>
-          <td class="small">{% if item.done_by %}{{ item.done_by }}<br>{{ item.done_at|isodatetime }}{% endif %}</td>
-        </tr>
+      <tr><th>{% trans "Type" %}</th><th>{% trans "Object" %}</th><th>{% trans "Role" %}</th></tr>
+      {% for link in linked_objects %}
+        <tr><td>{{ link.object_type.name }}</td><td>{{ link.object_repr }}</td><td>{{ link.get_role_display }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">{% trans "None" %}</td></tr>
       {% endfor %}
     </table>
-  {% empty %}
-    <p class="muted">{% trans "No checklist items" %}</p>
-  {% endfor %}
-
-  <h2>{% trans "Objects" %}</h2>
-  <table>
-    <tr><th>{% trans "Type" %}</th><th>{% trans "Object" %}</th><th>{% trans "Role" %}</th></tr>
-    {% for link in linked_objects %}
-      <tr><td>{{ link.object_type.name }}</td><td>{{ link.object_repr }}</td><td>{{ link.get_role_display }}</td></tr>
-    {% empty %}
-      <tr><td colspan="3" class="muted">{% trans "None" %}</td></tr>
-    {% endfor %}
-  </table>
-
-  {% if object.closure_summary %}
-    <h2>{% trans "Closure summary" %}</h2>
-    {{ object.closure_summary|markdown }}
   {% endif %}
 
-  <h2>{% trans "Journal" %}</h2>
-  <table>
-    <tr><th style="width:18%">{% trans "Date" %}</th><th style="width:15%">{% trans "User" %}</th><th>{% trans "Entry" %}</th></tr>
-    {% for j in journal %}
-      <tr><td>{{ j.created|isodatetime }}</td><td>{{ j.created_by|placeholder }}</td><td>{{ j.comments|markdown }}</td></tr>
+  {% if mode == 'full' and execution_sections %}
+    <h2>{% trans "Execution data" %}</h2>
+    <table class="attrs">
+      {% for section, rows in execution_sections %}
+        <tr><th colspan="2">{{ section }}</th></tr>
+        {% for code, label, value in rows %}
+          <tr><td>{{ code }} {{ label }}</td><td>{{ value|linebreaksbr }}</td></tr>
+        {% endfor %}
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  {% if mode == 'worksheet' and worksheet_sections %}
+    <h2>{% trans "Execution data" %}</h2>
+    <p class="muted small">{% trans "Answers to record while executing; already recorded ones are printed. Copy them into the online change afterwards." %}</p>
+    <table class="attrs">
+      {% for section, entries in worksheet_sections %}
+        <tr><th colspan="2">{{ section }}</th></tr>
+        {% for e in entries %}
+          <tr>
+            <td>
+              {{ e.code }} {{ e.label }}{% if e.required %} *{% endif %}
+              {% if e.condition %}<div class="muted small">{% blocktrans with condition=e.condition %}only if {{ condition }}{% endblocktrans %}</div>{% endif %}
+              {% if e.help_text %}<div class="muted small">{{ e.help_text }}</div>{% endif %}
+            </td>
+            <td>
+              {% if e.value is not None %}
+                {{ e.value|linebreaksbr }}
+              {% elif e.choices %}
+                {% for c in e.choices %}<span class="choice"><span class="box"></span>{{ c }}</span>{% endfor %}
+                {% if e.multiple %}<div class="muted small">{% trans "(one or more)" %}</div>{% endif %}
+              {% elif e.table %}
+                <table>
+                  <tr><th></th>{% for c in e.table.columns %}<th>{{ c }}</th>{% endfor %}</tr>
+                  {% for r in e.table.rows %}
+                    <tr><td class="small">{{ r }}</td>{% for c in e.table.columns %}<td class="fill"></td>{% endfor %}</tr>
+                  {% endfor %}
+                </table>
+              {% else %}
+                {% for i in e.lines %}<div class="write"></div>{% endfor %}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  {% if mode == 'full' %}
+    <h2>{% trans "Checklist" %} ({{ checklist_complete }}/{{ checklist_total }})</h2>
+    {% for phase, items in phases.items %}
+      <h3>{{ phase }}</h3>
+      <table>
+        <tr><th style="width:6%">{% trans "Code" %}</th><th style="width:30%">{% trans "Item" %}</th><th style="width:12%">{% trans "Status" %}</th><th>{% trans "Evidence / reason" %}</th><th style="width:20%">{% trans "By" %}</th></tr>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.code }}</td>
+            <td>{{ item.title }}{% if item.performer == 'verifier' %} <span class="muted small">({% trans "verifier" %})</span>{% endif %}</td>
+            <td class="st-{{ item.status }}">{{ item.get_status_display }}</td>
+            <td>{% if item.status == 'na' %}{{ item.na_reason }}{% else %}{{ item.evidence|placeholder }}{% endif %}</td>
+            <td class="small">{% if item.done_by %}{{ item.done_by }}<br>{{ item.done_at|isodatetime }}{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </table>
     {% empty %}
-      <tr><td colspan="3" class="muted">{% trans "None" %}</td></tr>
+      <p class="muted">{% trans "No checklist items" %}</p>
     {% endfor %}
-  </table>
+  {% elif mode == 'worksheet' %}
+    <h2>{% trans "Checklist" %}</h2>
+    <p class="muted small">{% trans "Tick the outcome of each item, write the evidence (or why it does not apply) and initial it. Items already recorded online are printed with their outcome." %}</p>
+    {% for phase, items in phases.items %}
+      <h3>{{ phase }}</h3>
+      <table>
+        <tr><th style="width:6%">{% trans "Code" %}</th><th style="width:34%">{% trans "Item" %}</th><th style="width:13%">{% trans "Outcome" %}</th><th>{% trans "Evidence / reason" %}</th><th style="width:14%">{% trans "Initials, date" %}</th></tr>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.code }}</td>
+            <td>
+              {{ item.title }}{% if item.performer == 'verifier' %} <span class="muted small">({% trans "verifier" %})</span>{% endif %}
+              {% if item.instructions %}<div class="instr">{{ item.instructions|markdown }}</div>{% endif %}
+              {% if item.evidence_hint %}<div class="muted small">{% trans "Expected evidence" %}: {{ item.evidence_hint }}{% if item.evidence_required %} *{% endif %}</div>{% endif %}
+            </td>
+            {% if item.status == 'todo' %}
+              <td class="small"><span class="choice"><span class="box"></span>{% trans "Done" %}</span><br><span class="choice"><span class="box"></span>{% trans "N/A" %}</span><br><span class="choice"><span class="box"></span>{% trans "Failed" %}</span></td>
+              <td class="{% if item.evidence_required %}fill-tall{% else %}fill{% endif %}"></td>
+              <td></td>
+            {% else %}
+              <td class="st-{{ item.status }}">{{ item.get_status_display }}</td>
+              <td>{% if item.status == 'na' %}{{ item.na_reason }}{% else %}{{ item.evidence|placeholder }}{% endif %}</td>
+              <td class="small">{% if item.done_by %}{{ item.done_by }}<br>{{ item.done_at|isodatetime }}{% endif %}</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </table>
+    {% empty %}
+      <p class="muted">{% trans "No checklist items" %}</p>
+    {% endfor %}
+  {% endif %}
+
+  {% if mode == 'full' %}
+    {% if object.closure_summary %}
+      <h2>{% trans "Closure summary" %}</h2>
+      {{ object.closure_summary|markdown }}
+    {% endif %}
+
+    <h2>{% trans "Journal" %}</h2>
+    <table>
+      <tr><th style="width:18%">{% trans "Date" %}</th><th style="width:15%">{% trans "User" %}</th><th>{% trans "Entry" %}</th></tr>
+      {% for j in journal %}
+        <tr><td>{{ j.created|isodatetime }}</td><td>{{ j.created_by|placeholder }}</td><td>{{ j.comments|markdown }}</td></tr>
+      {% empty %}
+        <tr><td colspan="3" class="muted">{% trans "None" %}</td></tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <h2>{% trans "Signatures" %}</h2>
+    <table class="sign">
+      <tr><th>{% trans "Role" %}</th><th>{% trans "Name" %}</th><th>{% trans "Date" %}</th><th>{% trans "Signature" %}</th></tr>
+      {% if mode == 'request' %}
+        <tr><td>{% trans "Requester" %}</td><td>{{ object.requester }}</td><td></td><td></td></tr>
+        <tr><td>{% trans "Approver" %}</td><td>{% for a in approvals %}{% if a.decision == 'approved' %}{{ a.approver }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}</td><td></td><td></td></tr>
+      {% else %}
+        <tr><td>{% trans "Executor" %}</td><td>{{ object.assignee|default:"" }}</td><td></td><td></td></tr>
+        <tr><td>{% trans "Verifier" %}</td><td></td><td></td><td></td></tr>
+      {% endif %}
+    </table>
+  {% endif %}
 
   <p class="muted small">{% blocktrans with now=now|isodatetime user=request.user %}Printed on {{ now }} by {{ user }}{% endblocktrans %}</p>
 </body>

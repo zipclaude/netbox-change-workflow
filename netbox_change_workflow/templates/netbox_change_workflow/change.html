@@ -14,13 +14,29 @@
 {% endblock subtitle %}
 
 {% block extra_controls %}
-  <a href="{% url 'plugins:netbox_change_workflow:change_print' pk=object.pk %}" class="btn btn-outline-secondary"
-     target="_blank" rel="noopener">
-    <i class="mdi mdi-printer"></i> {% trans "Print" %}
-  </a>
+  {% url 'plugins:netbox_change_workflow:change_print' pk=object.pk as print_url %}
+  <div class="dropdown">
+    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
+      <i class="mdi mdi-printer"></i> {% trans "Print" %}
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="{{ print_url }}?mode=request" target="_blank" rel="noopener">{% trans "Request and approval" %}</a></li>
+      <li><a class="dropdown-item" href="{{ print_url }}?mode=worksheet" target="_blank" rel="noopener">{% trans "Execution worksheet" %}</a></li>
+      <li><a class="dropdown-item" href="{{ print_url }}" target="_blank" rel="noopener">{% trans "Complete record" %}</a></li>
+    </ul>
+  </div>
 {% endblock extra_controls %}
 
 {% block content %}
+  {% if failed_items %}
+    <div class="alert alert-danger" role="alert">
+      <i class="mdi mdi-alert-octagon"></i>
+      {% trans "Checklist item failed" %}:
+      {% for i in failed_items %}<strong>{{ i.code }} {{ i.title }}</strong>{% if not forloop.last %}; {% endif %}{% endfor %}.
+      {% trans "The change cannot proceed: reject it, or correct that item if it was marked by mistake." %}
+    </div>
+  {% endif %}
   {% if transitions %}
     <div class="row mb-3">
       <div class="col col-12">

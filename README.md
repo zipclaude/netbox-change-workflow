@@ -28,6 +28,11 @@ executed, and the objects created or modified in it are linked to the change at 
 - **Workflow**: `draft → requested → approved → executing → verifying → closed`,
   plus `rejected` and `cancelled`. Emergency changes are approved retroactively.
   Whoever executed checklist items cannot verify the change (four-eyes principle).
+  A change can be rejected at any stage after the request, with the reason only: by
+  approvers, and by whoever works on the stage in progress (executors while it is approved
+  or executing, and at the request of standard and emergency changes; verifiers while
+  verifying). A failed checklist item stops the other items of the same performer until
+  it is corrected or the change is rejected.
 - **Roles**: requester, approver, executor and verifier, mapped to NetBox groups in
   the plugin configuration, on top of NetBox object permissions with the custom
   actions `approve`, `execute` and `verify`.
@@ -38,8 +43,11 @@ executed, and the objects created or modified in it are linked to the change at 
   optionally email.
 - **Secret filter**: free text that looks like a credential (passwords, private
   keys, API tokens) is rejected; only references to a vault entry are accepted.
-- **Print view**: a self-contained record of the change (checklist with evidence,
-  approvals, objects, journal) for audits.
+- **Print**: three self-contained layouts, to print or save as PDF from the browser in
+  any state: *request and approval* (with signature lines, for a signed paper copy),
+  *execution worksheet* (the request plus the executor's questions and the checklist with
+  boxes, instructions and room for evidence, to work offline and copy the results into the
+  change afterwards) and *complete record* (everything, journal included, for the archive).
 - **Dashboard widget** "My changes": to approve, assigned to me, to verify, stalled.
 - **VM disks from the request**: a disk table in the request creates the virtual
   disks of the VM inside the change's branch.
@@ -54,7 +62,7 @@ executed, and the objects created or modified in it are linked to the change at 
 
 | NetBox version | Plugin version |
 |----------------|----------------|
-| 4.7.x          | 0.3.x          |
+| 4.7.x          | 0.3.x – 0.7.x  |
 
 Python 3.12 or later. No dependencies beyond NetBox; netbox-branching (1.2 or later)
 is optional.
@@ -273,6 +281,48 @@ so they change without touching `configuration.py` or restarting NetBox.
   validators.
 - Validators still in `PLUGINS_CONFIG` keep working and are listed on the validators page;
   to move one, create it in the UI with the same name, then remove it from the configuration.
+
+### Rejecting a change and failed checks
+
+**Reject** stops a change at any stage after the request (requested, approved,
+executing, verifying), for every change type. The only input is the reason, in the
+comment field of the Workflow panel. Who may reject:
+
+| Stage | Who |
+|-------|-----|
+| Requested | approvers; for standard and emergency changes (no prior approval) also executors |
+| Approved, Executing | approvers and executors |
+| Verifying | approvers and verifiers |
+
+A rejection at the request is recorded as an approval decision; later ones are recorded
+in the journal. Requester, assignee and whoever executed checklist items are notified.
+A rejected change is final. Anything already done in the infrastructure or merged from
+the branch is not undone: describe it in the reason, or open a new change to roll it back.
+
+A checklist item marked **Failed** stops the work: the other items of the same performer
+can no longer be updated (so the change cannot go to verification, or be closed), and
+the change page shows which item failed. The failed item itself can still be corrected
+if it was marked by mistake; otherwise reject the change. A failed verifier item does not
+block the executor after **Send back**.
+
+### Printing
+
+The **Print** menu of the change opens a self-contained page to print, or to save as PDF
+from the browser's print dialog, in any state. Each print shows the status when printed,
+who printed it and when.
+
+- **Request and approval**: change data, the requester's answers, description and plans,
+  approvals and linked objects, with signature lines for requester and approver. For a
+  paper copy to sign and file.
+- **Execution worksheet**: the request and approvals, then the executor's questions and
+  the checklist to fill in by hand: boxes for choices and outcomes, blank lines and table
+  grids for answers, the item instructions and expected evidence, and a column for
+  initials and date. Questions hidden by the request answers are left out; those that
+  depend on another executor answer are marked "only if …". Answers and items already
+  recorded online are printed as recorded. For work done offline, to be copied into the
+  change afterwards.
+- **Complete record**: everything, execution data, checklist with evidence, closure
+  summary and journal included. For the archive.
 
 ### Bulk operations
 

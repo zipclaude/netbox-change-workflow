@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 11:23+0000\n"
+"POT-Creation-Date: 2026-12-17 13:55+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Ukrainian\n"
@@ -14,10 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
-"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
-"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
-"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -42,15 +39,16 @@ msgstr "Стовпець {name}: тип має бути text, integer, select а
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Стовпець {name}: для стовпця disk потрібен «source» — код питання про "
 "віртуальну машину."
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
-msgstr "Стовпець {name}: «{key}» має зіставляти іншим стовпцям списки значень."
+msgstr ""
+"Стовпець {name}: «{key}» має зіставляти іншим стовпцям списки значень."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -120,8 +118,8 @@ msgstr "Із запиту ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed."
 msgstr ""
 "Гілка належить до {change} у статусі «{status}»: її можна злити, лише поки "
 "зміна виконується."
@@ -465,8 +463,8 @@ msgid "title template"
 msgstr "шаблон заголовка"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Заголовок, що формується з відповідей, якщо поле порожнє, напр. «Нова ВМ – "
 "{A2} – {B3|short} ({C1|short})»; «|short» залишає текст до « – »"
@@ -783,8 +781,8 @@ msgid "object filter"
 msgstr "фільтр об'єктів"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Для об'єктів NetBox: лише ті, що відповідають відповіді на інше питання, "
 "напр. «tenant_id=A2» (кілька — через кому)"
@@ -793,13 +791,13 @@ msgid "table definition"
 msgstr "визначення таблиці"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"Для питань типу «table»: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" або \"choices\", \"required\", \"suffix\", "
+"Для питань типу «table»: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" або \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -911,8 +909,8 @@ msgid "Change cancelled"
 msgstr "Зміну скасовано"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Схоже, цей текст містить облікові дані: вказуйте лише посилання на запис у "
 "сховищі паролів, але ніколи не сам секрет."
@@ -961,6 +959,25 @@ msgstr "Показувати, лише якщо"
 
 msgid "Print"
 msgstr "Друк"
+
+msgid "Request and approval"
+msgstr "Запит і затвердження"
+
+msgid "Execution worksheet"
+msgstr "Аркуш виконання"
+
+msgid "Complete record"
+msgstr "Повний запис"
+
+msgid "Checklist item failed"
+msgstr "Пункт чек-листа не виконано"
+
+msgid ""
+"The change cannot proceed: reject it, or correct that item if it was marked "
+"by mistake."
+msgstr ""
+"Change не може продовжуватися: відхиліть її або виправте цей пункт, якщо "
+"його позначено помилково."
 
 msgid "Workflow"
 msgstr "Робочий процес"
@@ -1034,7 +1051,8 @@ msgid "Apply in the branch"
 msgstr "Застосувати в гілці"
 
 msgid "Applying again changes nothing; check the branch before merging it."
-msgstr "Повторне застосування нічого не змінює; перевірте гілку перед злиттям."
+msgstr ""
+"Повторне застосування нічого не змінює; перевірте гілку перед злиттям."
 
 msgid "Approvals"
 msgstr "Затвердження"
@@ -1084,8 +1102,12 @@ msgstr ""
 
 msgid "Use the browser's print command (Ctrl+P) to print or save as PDF."
 msgstr ""
-"Скористайтеся командою друку браузера (Ctrl+P), щоб надрукувати або зберегти "
-"в PDF."
+"Скористайтеся командою друку браузера (Ctrl+P), щоб надрукувати або зберегти"
+" в PDF."
+
+#, python-format
+msgid "status when printed: %(status)s"
+msgstr "статус на момент друку: %(status)s"
 
 msgid "Last updated"
 msgstr "Останнє оновлення"
@@ -1096,6 +1118,20 @@ msgstr "Рішення"
 msgid "Approver"
 msgstr "Затверджувач"
 
+msgid ""
+"Answers to record while executing; already recorded ones are printed. Copy "
+"them into the online change afterwards."
+msgstr ""
+"Відповіді, які слід записати під час виконання; уже внесені надруковано. "
+"Потім перенесіть їх в онлайн-change."
+
+#, python-format
+msgid "only if %(condition)s"
+msgstr "лише якщо %(condition)s"
+
+msgid "(one or more)"
+msgstr "(один або кілька)"
+
 msgid "Evidence / reason"
 msgstr "Підтвердження / причина"
 
@@ -1105,11 +1141,35 @@ msgstr "Ким"
 msgid "verifier"
 msgstr "перевіряльник"
 
+msgid ""
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr ""
+"Позначте результат кожного пункту, запишіть підтвердження (або чому він не "
+"застосовний) і поставте ініціали. Пункти, уже внесені онлайн, надруковано з "
+"результатом."
+
+msgid "Initials, date"
+msgstr "Ініціали, дата"
+
+msgid "Expected evidence"
+msgstr "Очікуване підтвердження"
+
+msgid "N/A"
+msgstr "Н/З"
+
 msgid "Journal"
 msgstr "Журнал"
 
 msgid "Entry"
 msgstr "Запис"
+
+msgid "Signatures"
+msgstr "Підписи"
+
+msgid "Signature"
+msgstr "Підпис"
 
 #, python-format
 msgid "Printed on %(now)s by %(user)s"
@@ -1137,9 +1197,9 @@ msgid ""
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
 "Створює або оновлює шаблон із запитаннями заявки, списками значень і чек-"
-"листом за специфікацією JSON (формат команди <code>import_change_template</"
-"code>). Запитання та пункти зіставляються за кодом; наявні зміни зберігають "
-"власну копію і не змінюються."
+"листом за специфікацією JSON (формат команди "
+"<code>import_change_template</code>). Запитання та пункти зіставляються за "
+"кодом; наявні зміни зберігають власну копію і не змінюються."
 
 msgid "Cancel"
 msgstr "Скасувати"
@@ -1152,9 +1212,6 @@ msgstr "Результат"
 
 msgid "Checklist template item"
 msgstr "Пункт шаблону чек-листа"
-
-msgid "Expected evidence"
-msgstr "Очікуване підтвердження"
 
 msgid "Not applicable when"
 msgstr "Не застосовується, якщо"
@@ -1173,19 +1230,16 @@ msgstr "Допустимі приклади"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"Також визначені в конфігурації плагіна (PLUGINS_CONFIG): %(names)s. Створіть "
-"їх тут із тією самою назвою, щоб керувати ними на цій сторінці; потім "
+"Також визначені в конфігурації плагіна (PLUGINS_CONFIG): %(names)s. Створіть"
+" їх тут із тією самою назвою, щоб керувати ними на цій сторінці; потім "
 "конфігурацію можна очистити."
 
 msgid "N/A when"
 msgstr "Н/З, якщо"
-
-msgid "N/A"
-msgstr "Н/З"
 
 msgid "automatic"
 msgstr "автоматично"
@@ -1244,8 +1298,8 @@ msgid ""
 "Execution data can be recorded only while the change is being executed, by "
 "whoever may execute it."
 msgstr ""
-"Дані виконання можна фіксувати лише під час виконання зміни, і лише тим, хто "
-"може її виконувати."
+"Дані виконання можна фіксувати лише під час виконання зміни, і лише тим, хто"
+" може її виконувати."
 
 msgid "Change updated."
 msgstr "Зміну оновлено."
@@ -1264,7 +1318,8 @@ msgstr "Застосовано в гілці: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Нічого застосовувати: у гілці вже є запитані ресурси."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "Диски може створювати виконавець, поки зміна виконується."
 
 msgid ""
@@ -1364,7 +1419,8 @@ msgid ""
 msgstr "Ресурси застосовує виконавець під час виконання зміни."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "Зміні потрібна готова гілка: ресурси змінюються в ній."
 
 #, python-brace-format
@@ -1511,6 +1567,14 @@ msgstr "Недійсний статус."
 
 msgid "This checklist item cannot be updated now by you."
 msgstr "Зараз ви не можете оновити цей пункт чек-листа."
+
+#, python-brace-format
+msgid ""
+"Checklist item failed: {items}. The change cannot proceed: reject it, or "
+"correct that item if it was marked by mistake."
+msgstr ""
+"Пункт чек-листа не виконано: {items}. Change не може продовжуватися: "
+"відхиліть її або виправте цей пункт, якщо його позначено помилково."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Щоб позначити пункт як виконаний, потрібне підтвердження."

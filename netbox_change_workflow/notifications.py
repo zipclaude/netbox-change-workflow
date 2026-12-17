@@ -130,7 +130,7 @@ def notify_transition(change, name, actor, executors=(), comment=''):
     elif name in ('approve', 'approve_late'):
         notify(change, APPROVED, people, actor, comment)
     elif name == 'reject':
-        notify(change, REJECTED, people, actor, comment)
+        notify(change, REJECTED, [*people, *executor_users], actor, comment)
     elif name == 'to_verification':
         notify(change, VERIFICATION_REQUESTED, [u for u in verifiers if u.pk not in executors], actor, comment)
     elif name == 'send_back':
