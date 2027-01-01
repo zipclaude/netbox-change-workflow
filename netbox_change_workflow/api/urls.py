@@ -18,5 +18,8 @@ router.register('evidence-validators', views.EvidenceValidatorViewSet)
 router.register('choice-lists', views.ChoiceListViewSet)
 router.register('choice-list-items', views.ChoiceListItemViewSet)
 router.register('questions', views.TemplateQuestionViewSet)
+router.register('applications', views.ApplicationViewSet)
+router.register('application-installations', views.ApplicationInstallationViewSet)
+router.register('suppliers', views.SupplierViewSet)
 
 urlpatterns = router.urls

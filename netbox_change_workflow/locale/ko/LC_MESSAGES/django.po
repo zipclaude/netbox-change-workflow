@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -39,8 +39,8 @@ msgstr "열 {name}: 유형은 text, integer, select 또는 disk여야 합니다.
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr "열 {name}: disk 열에는 \"source\"(가상 머신 질문의 코드)가 필요합니다."
 
 #, python-brace-format
@@ -109,17 +109,110 @@ msgstr "이 질문은 요청자가 답합니다."
 msgid "A table answer must be a list of rows."
 msgstr "테이블 답변은 행 목록이어야 합니다."
 
+msgid "The applications must be a list."
+msgstr "애플리케이션은 목록이어야 합니다."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "요청에서 ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier}은(는) 다음의 공급업체입니다: {applications}."
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Supplier"
+msgstr "공급업체"
+
+msgid "Used by"
+msgstr "사용처"
+
+msgid "Support channel"
+msgstr "지원 채널"
+
+msgid "Support end date"
+msgstr "지원 종료일"
+
+msgid "Update channel"
+msgstr "업데이트 채널"
+
+msgid "Internal contact"
+msgstr "내부 담당자"
+
+msgid "Description"
+msgstr "설명"
+
+msgid "No applications in the table yet."
+msgstr "표에 아직 애플리케이션이 없습니다."
+
+msgid "Not in the list? Add an application"
+msgstr "목록에 없습니까? 애플리케이션 추가"
+
+msgid "It is added to the applications when the change is approved."
+msgstr "변경이 승인되면 애플리케이션에 추가됩니다."
+
+msgid "All tenants"
+msgstr "모든 테넌트"
+
+msgid "Only the tenant of this request"
+msgstr "이 요청의 테넌트만"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name}이(가) 두 번 이상 입력되었습니다."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name}은(는) 이 테넌트에서 사용할 수 있는 애플리케이션이 아닙니다."
+
+msgid "New application"
+msgstr "새 애플리케이션"
+
+msgid "The name of the new application is required."
+msgstr "새 애플리케이션의 이름은 필수입니다."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: 텍스트가 {limit}자를 초과합니다."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: 자격 증명처럼 보이는 텍스트가 있습니다."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: 지원 종료일은 YYYY-MM-DD 형식이어야 합니다."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: 먼저 요청의 테넌트를 선택하십시오."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name}은(는) 이미 애플리케이션에 있습니다. 목록에서 선택하십시오."
+
+msgid "added by this change"
+msgstr "이 변경으로 추가됨"
+
+msgid "to be added"
+msgstr "추가 예정"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "공급업체 추가됨: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "애플리케이션 추가됨: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
 msgstr ""
-"이 브랜치는 \"{status}\" 상태인 {change}에 속합니다. 변경이 실행 중이거나 일"
-"시 중단된 동안에만 병합할 수 있습니다."
+"이 브랜치는 \"{status}\" 상태인 {change}에 속합니다. 변경이 실행 중이거나 일시 중단된 동안에만 병합할 수 있습니다."
 
 msgid "Request and approval"
 msgstr "요청 및 승인"
@@ -162,9 +255,6 @@ msgstr "최종 수정"
 
 msgid "Branch"
 msgstr "브랜치"
-
-msgid "Description"
-msgstr "설명"
 
 msgid "Impact analysis"
 msgstr "영향 분석"
@@ -230,11 +320,12 @@ msgid "verifier"
 msgstr "검증자"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
-"각 항목의 결과에 표시하고 증적(또는 해당 없음 사유)을 적은 뒤 이니셜을 기입하"
-"세요. 온라인에 이미 기록된 항목은 결과와 함께 인쇄되어 있습니다."
+"각 항목의 결과에 표시하고 증적(또는 해당 없음 사유)을 적은 뒤 이니셜을 기입하세요. 온라인에 이미 기록된 항목은 결과와 함께 인쇄되어"
+" 있습니다."
 
 msgid "Done"
 msgstr "완료"
@@ -260,9 +351,7 @@ msgstr "실행 데이터"
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
-msgstr ""
-"실행 중에 기록할 답변입니다. 이미 기록된 답변은 인쇄되어 있습니다. 나중에 온"
-"라인 변경에 옮겨 적으세요."
+msgstr "실행 중에 기록할 답변입니다. 이미 기록된 답변은 인쇄되어 있습니다. 나중에 온라인 변경에 옮겨 적으세요."
 
 msgid "User"
 msgstr "사용자"
@@ -452,6 +541,9 @@ msgstr "가상 머신"
 msgid "Table (repeated rows)"
 msgstr "테이블 (반복 행)"
 
+msgid "Applications"
+msgstr "애플리케이션"
+
 msgid "Impact"
 msgstr "영향도"
 
@@ -540,6 +632,12 @@ msgstr "선택 목록"
 msgid "Active"
 msgstr "활성"
 
+msgid "Application"
+msgstr "애플리케이션"
+
+msgid "Support ends by"
+msgstr "지원 종료 기한"
+
 msgid "Filled in by"
 msgstr "작성자"
 
@@ -563,6 +661,17 @@ msgstr "객체를 정확히 하나만 선택하세요."
 
 msgid "Value"
 msgstr "값"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr "한 테넌트 전용 애플리케이션에만 해당: 해당 테넌트의 요청에만 표시됩니다"
+
+msgid "Support"
+msgstr "지원"
+
+msgid "Application installation"
+msgstr "애플리케이션 설치"
 
 msgid "Question"
 msgstr "질문"
@@ -625,11 +734,11 @@ msgid "title template"
 msgstr "제목 템플릿"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"비워 두면 답변에서 생성되는 제목입니다. 예: \"새 VM – {A2} – {B3|short} ({C1|"
-"short})\"; \"|short\"는 \" – \" 앞의 텍스트만 유지합니다"
+"비워 두면 답변에서 생성되는 제목입니다. 예: \"새 VM – {A2} – {B3|short} ({C1|short})\"; "
+"\"|short\"는 \" – \" 앞의 텍스트만 유지합니다"
 
 msgid "default impact analysis"
 msgstr "기본 영향 분석"
@@ -691,23 +800,20 @@ msgid "requirement"
 msgstr "필수 여부"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
-msgstr ""
-"필수 항목은 검증 전에 완료해야 합니다. 선택 항목은 완료하지 않아도 됩니다. 비"
-"활성화된 항목은 새 변경에 복사되지 않습니다"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
+msgstr "필수 항목은 검증 전에 완료해야 합니다. 선택 항목은 완료하지 않아도 됩니다. 비활성화된 항목은 새 변경에 복사되지 않습니다"
 
 msgid "effect on the next items"
 msgstr "다음 항목에 미치는 영향"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
-"하드: 완료될 때까지 다음 항목이 대기합니다. 소프트: 완료되거나 사유와 함께 해"
-"당 없음으로 표시될 때까지 대기합니다. 연기 가능: 사유와 함께 연기할 수 있으"
-"며 다른 항목이 기다리지 않습니다"
+"하드: 완료될 때까지 다음 항목이 대기합니다. 소프트: 완료되거나 사유와 함께 해당 없음으로 표시될 때까지 대기합니다. 연기 가능: "
+"사유와 함께 연기할 수 있으며 다른 항목이 기다리지 않습니다"
 
 msgid ""
 "Codes of items to complete, or of questions to answer, before this item "
@@ -733,8 +839,7 @@ msgstr "체크리스트 템플릿 항목"
 msgid ""
 "Unknown evidence validator \"{name}\": define it under Changes → Evidence "
 "validators."
-msgstr ""
-"알 수 없는 증적 검증기 \"{name}\": Changes → 증적 검증기에서 정의하세요."
+msgstr "알 수 없는 증적 검증기 \"{name}\": Changes → 증적 검증기에서 정의하세요."
 
 msgid "The next items cannot wait for an optional item."
 msgstr "다음 항목은 선택 항목을 기다릴 수 없습니다."
@@ -928,6 +1033,78 @@ msgstr "선택 목록 항목"
 msgid "choice list items"
 msgstr "선택 목록 항목"
 
+msgid "A supplier with this name already exists."
+msgstr "같은 이름의 공급업체가 이미 있습니다."
+
+msgid "supplier"
+msgstr "공급업체"
+
+msgid "suppliers"
+msgstr "공급업체"
+
+msgid "supplier type"
+msgstr "공급업체 유형"
+
+msgid "supplier ID"
+msgstr "공급업체 ID"
+
+msgid "support channel"
+msgstr "지원 채널"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "지원을 요청하는 포털, 이메일 또는 전화"
+
+msgid "support end date"
+msgstr "지원 종료일"
+
+msgid "update channel"
+msgstr "업데이트 채널"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "업데이트와 취약점이 공지되는 곳"
+
+msgid "internal contact"
+msgstr "내부 담당자"
+
+msgid "Who follows the application in the organization"
+msgstr "조직에서 애플리케이션을 담당하는 사람"
+
+msgid "This tenant already has an application with this name."
+msgstr "이 테넌트에는 같은 이름의 애플리케이션이 이미 있습니다."
+
+msgid "An application with this name already exists."
+msgstr "같은 이름의 애플리케이션이 이미 있습니다."
+
+msgid "application"
+msgstr "애플리케이션"
+
+msgid "applications"
+msgstr "애플리케이션"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "{date}에 지원 종료"
+
+msgid "virtual machine"
+msgstr "가상 머신"
+
+msgid "The change that installed it"
+msgstr "설치한 변경"
+
+msgid "The application is already installed on this VM."
+msgstr "애플리케이션이 이 VM에 이미 설치되어 있습니다."
+
+msgid "application installation"
+msgstr "애플리케이션 설치"
+
+msgid "application installations"
+msgstr "애플리케이션 설치"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr "{application}은(는) {tenant} 전용이며 VM은 다른 테넌트에 속합니다."
+
 msgid "The disks of the VM come from a table question."
 msgstr "VM 디스크는 테이블 질문에서 가져옵니다."
 
@@ -941,8 +1118,8 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"디스크 변경 표에는 \"action\" 열과 그 값을 add, extend, shrink 또는 remove에 "
-"매핑하는 \"actions\"가 필요합니다."
+"디스크 변경 표에는 \"action\" 열과 그 값을 add, extend, shrink 또는 remove에 매핑하는 "
+"\"actions\"가 필요합니다."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "디스크 변경 표에는 \"disk\"와 \"gb\" 열이 필요합니다."
@@ -973,23 +1150,21 @@ msgid "object filter"
 msgstr "개체 필터"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
-msgstr ""
-"NetBox 개체용: 다른 질문의 답변과 일치하는 개체만, 예: \"tenant_id=A2\"(여러 "
-"개는 쉼표로 구분)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
+msgstr "NetBox 개체용: 다른 질문의 답변과 일치하는 개체만, 예: \"tenant_id=A2\"(여러 개는 쉼표로 구분)"
 
 msgid "table definition"
 msgstr "테이블 정의"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"\"table\" 질문의 경우: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" 또는 \"choices\", \"required\", \"suffix\", "
+"\"table\" 질문의 경우: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" 또는 \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1034,6 +1209,9 @@ msgstr "NetBox 개체 질문만 필터링할 수 있습니다."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "\"필드=코드\" 형식을 사용하세요(예: \"tenant_id=A2\")."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "애플리케이션은 테넌트로만 필터링할 수 있습니다: \"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "선택 질문에는 선택 목록 또는 인라인 선택지가 필요합니다."
 
@@ -1041,8 +1219,8 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"조건을 이해할 수 없습니다. \"CODE = 값\", \"CODE ≠ 값\", \"CODE empty\"(비어 "
-"있음) 또는 \"CODE not empty\"(비어 있지 않음)를 사용하세요."
+"조건을 이해할 수 없습니다. \"CODE = 값\", \"CODE ≠ 값\", \"CODE empty\"(비어 있음) 또는 \"CODE "
+"not empty\"(비어 있지 않음)를 사용하세요."
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "실행자 질문은 변경의 필드를 채울 수 없습니다."
@@ -1055,6 +1233,12 @@ msgstr "변경"
 
 msgid "Linked objects"
 msgstr "연결된 객체"
+
+msgid "Installations"
+msgstr "설치"
+
+msgid "Suppliers"
+msgstr "공급업체"
 
 msgid "Configuration"
 msgstr "설정"
@@ -1112,14 +1296,16 @@ msgstr "%(condition)s인 경우에만"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "종이에서는 선택한 값을 적으세요(목록 \"%(list)s\")."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr "이름은 NetBox 애플리케이션과 동일하게; 새 항목은 공급업체, 지원 채널과 종료일, 업데이트 채널, 내부 담당자도 기재"
+
 msgid "Name as in NetBox"
 msgstr "NetBox에서의 이름"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "날짜(YYYY-MM-DD)"
-
-msgid "Name"
-msgstr "이름"
 
 msgid "Signature"
 msgstr "서명"
@@ -1136,10 +1322,11 @@ msgstr "변경 요청서"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
-"화면에서 입력하거나 인쇄해서 손으로 작성하세요. 필수 답변은 *로 표시되어 있습"
-"니다. 요청은 이후 NetBox에 입력되며, 그곳에서 답변이 검사됩니다."
+"화면에서 입력하거나 인쇄해서 손으로 작성하세요. 필수 답변은 *로 표시되어 있습니다. 요청은 이후 NetBox에 입력되며, 그곳에서 "
+"답변이 검사됩니다."
 
 msgid "Title"
 msgstr "제목"
@@ -1158,11 +1345,9 @@ msgid "Form generated on %(date)s"
 msgstr "양식 생성일 %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
-msgstr ""
-"이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정보 자체가 아니라 비밀번호 "
-"보관소 항목에 대한 참조만 작성하세요."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
+msgstr "이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정보 자체가 아니라 비밀번호 보관소 항목에 대한 참조만 작성하세요."
 
 msgid "Items"
 msgstr "항목"
@@ -1188,6 +1373,15 @@ msgstr "레이블"
 msgid "Shown only if"
 msgstr "표시 조건"
 
+msgid "Expired"
+msgstr "만료됨"
+
+msgid "Virtual machines"
+msgstr "가상 머신"
+
+msgid "Add a virtual machine"
+msgstr "가상 머신 추가"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "이 변경의 데이터와 답변으로 만든 새 초안"
 
@@ -1203,15 +1397,19 @@ msgstr "체크리스트 항목 실패"
 msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
-msgstr ""
-"다음 단계가 차단되었습니다. 변경을 반려하거나, 잘못 표시했다면 해당 항목을 수"
-"정하세요."
+msgstr "다음 단계가 차단되었습니다. 변경을 반려하거나, 잘못 표시했다면 해당 항목을 수정하세요."
 
 msgid "Deferred items, to complete before the verification"
 msgstr "연기된 항목, 검증 전에 완료해야 함"
 
 msgid "Workflow"
 msgstr "워크플로"
+
+msgid "The approval also adds these applications"
+msgstr "승인하면 다음 애플리케이션도 추가됩니다"
+
+msgid "new supplier"
+msgstr "새 공급업체"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "거부, 일시 중단, 반려 또는 취소 시 필수"
@@ -1297,9 +1495,7 @@ msgstr "체크리스트 항목 없음"
 msgid ""
 "The choices made while executing the change. Required answers are checked "
 "when the change is sent to verification."
-msgstr ""
-"변경을 실행하는 동안 내린 선택입니다. 필수 답변은 변경을 검증 요청할 때 확인"
-"됩니다."
+msgstr "변경을 실행하는 동안 내린 선택입니다. 필수 답변은 변경을 검증 요청할 때 확인됩니다."
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "화면이나 손으로 작성하는 빈 요청서"
@@ -1328,9 +1524,8 @@ msgid ""
 "<code>import_change_template</code> command). Questions and items are "
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
-"JSON 명세(<code>import_change_template</code> 명령의 형식)에서 요청 질문, 선"
-"택 목록, 체크리스트를 포함한 템플릿을 생성하거나 업데이트합니다. 질문과 항목"
-"은 코드로 일치시키며, 기존 변경은 자체 사본을 유지하고 영향을 받지 않습니다."
+"JSON 명세(<code>import_change_template</code> 명령의 형식)에서 요청 질문, 선택 목록, 체크리스트를 "
+"포함한 템플릿을 생성하거나 업데이트합니다. 질문과 항목은 코드로 일치시키며, 기존 변경은 자체 사본을 유지하고 영향을 받지 않습니다."
 
 msgid "Cancel"
 msgstr "취소"
@@ -1353,9 +1548,6 @@ msgstr "의존 대상"
 msgid "Instructions"
 msgstr "지침"
 
-msgid "Used by"
-msgstr "사용처"
-
 msgid "Add value"
 msgstr "값 추가"
 
@@ -1364,13 +1556,15 @@ msgstr "유효한 예"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"플러그인 설정(PLUGINS_CONFIG)에도 정의되어 있습니다: %(names)s. 이 페이지에"
-"서 관리하려면 같은 이름으로 여기에 만드세요. 그런 다음 설정을 정리할 수 있습"
-"니다."
+"플러그인 설정(PLUGINS_CONFIG)에도 정의되어 있습니다: %(names)s. 이 페이지에서 관리하려면 같은 이름으로 여기에 "
+"만드세요. 그런 다음 설정을 정리할 수 있습니다."
+
+msgid "Add an application"
+msgstr "애플리케이션 추가"
 
 msgid "N/A when"
 msgstr "해당 없음 조건"
@@ -1415,16 +1609,12 @@ msgstr "파일에서 가져오기"
 msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
-msgstr ""
-"템플릿을 가져오려면 템플릿, 그 항목과 질문, 선택 목록과 그 값에 대한 추가 및 "
-"변경 권한이 필요합니다."
+msgstr "템플릿을 가져오려면 템플릿, 그 항목과 질문, 선택 목록과 그 값에 대한 추가 및 변경 권한이 필요합니다."
 
 msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
-msgstr ""
-"파일에 증적 검증기가 정의되어 있습니다. 가져오려면 추가 및 변경 권한이 필요합"
-"니다."
+msgstr "파일에 증적 검증기가 정의되어 있습니다. 가져오려면 추가 및 변경 권한이 필요합니다."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1443,8 +1633,7 @@ msgstr "요청자 그룹만 변경을 생성할 수 있습니다."
 msgid ""
 "Execution data can be recorded only while the change is being executed, by "
 "whoever may execute it."
-msgstr ""
-"실행 데이터는 변경이 실행 중일 때 실행 권한이 있는 사람만 기록할 수 있습니다."
+msgstr "실행 데이터는 변경이 실행 중일 때 실행 권한이 있는 사람만 기록할 수 있습니다."
 
 msgid "Change updated."
 msgstr "변경이 업데이트되었습니다."
@@ -1463,13 +1652,13 @@ msgstr "브랜치에 적용됨: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "적용할 항목이 없습니다. 브랜치에 이미 요청된 리소스가 있습니다."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "디스크는 변경이 실행 중일 때 실행자가 생성할 수 있습니다."
 
 msgid ""
 "The change needs a branch that is ready: the disks are created inside it."
-msgstr ""
-"변경에 준비된 브랜치가 필요합니다. 디스크는 해당 브랜치 안에 생성됩니다."
+msgstr "변경에 준비된 브랜치가 필요합니다. 디스크는 해당 브랜치 안에 생성됩니다."
 
 msgid "The request has no disks."
 msgstr "요청에 디스크가 없습니다."
@@ -1482,8 +1671,7 @@ msgstr "이 VM의 가상 디스크를 생성할 권한이 없습니다."
 
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
-msgstr ""
-"브랜치 \"{branch}\"에서 요청을 바탕으로 {vm}의 디스크를 생성함: {disks}"
+msgstr "브랜치 \"{branch}\"에서 요청을 바탕으로 {vm}의 디스크를 생성함: {disks}"
 
 #, python-brace-format
 msgid "The VM already has {count} vCPU."
@@ -1565,7 +1753,8 @@ msgid ""
 msgstr "리소스는 변경이 실행되는 동안 실행자가 적용할 수 있습니다."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "변경에는 준비된 브랜치가 필요합니다. 리소스는 그 안에서 변경됩니다."
 
 #, python-brace-format
@@ -1604,8 +1793,7 @@ msgid ""
 "\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
 "its size in the branch by hand."
 msgstr ""
-"\"{disk}\"이(가) 요청 이후 변경되었습니다({before} GB, 현재 {now} GB). 브랜치"
-"에서 크기를 직접 설정하세요."
+"\"{disk}\"이(가) 요청 이후 변경되었습니다({before} GB, 현재 {now} GB). 브랜치에서 크기를 직접 설정하세요."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1725,6 +1913,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "\"{label}\"에는 코멘트가 필요합니다."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "애플리케이션 설치됨: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "이전 종료: {closure}"
 
@@ -1737,10 +1929,11 @@ msgstr "지금은 이 체크리스트 항목을 업데이트할 수 없습니다
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"이전 단계의 체크리스트 항목 실패: {items}. 다음 단계가 차단되었습니다. 변경"
-"을 반려하거나, 잘못 표시했다면 해당 항목을 수정하세요."
+"이전 단계의 체크리스트 항목 실패: {items}. 다음 단계가 차단되었습니다. 변경을 반려하거나, 잘못 표시했다면 해당 항목을 "
+"수정하세요."
 
 #, python-brace-format
 msgid "To complete first: {items}."

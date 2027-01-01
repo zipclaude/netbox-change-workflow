@@ -14,6 +14,8 @@ from netbox.api.viewsets import NetBoxModelViewSet, NetBoxReadOnlyModelViewSet
 from .. import filtersets, vm_disks, workflow
 from ..branching import MainSchemaMixin, get_branch
 from ..models import (
+    Application,
+    ApplicationInstallation,
     Approval,
     Change,
     ChangeObject,
@@ -23,6 +25,7 @@ from ..models import (
     ChoiceList,
     ChoiceListItem,
     EvidenceValidator,
+    Supplier,
     TemplateQuestion,
 )
 from ..roles import REQUESTER, in_role
@@ -183,3 +186,21 @@ class TemplateQuestionViewSet(MainSchemaMixin, NetBoxModelViewSet):
     queryset = TemplateQuestion.objects.select_related('template', 'choice_list')
     serializer_class = serializers.TemplateQuestionSerializer
     filterset_class = filtersets.TemplateQuestionFilterSet
+
+
+class SupplierViewSet(MainSchemaMixin, NetBoxModelViewSet):
+    queryset = Supplier.objects.all()
+    serializer_class = serializers.SupplierSerializer
+    filterset_class = filtersets.SupplierFilterSet
+
+
+class ApplicationViewSet(MainSchemaMixin, NetBoxModelViewSet):
+    queryset = Application.objects.select_related('tenant', 'supplier_type')
+    serializer_class = serializers.ApplicationSerializer
+    filterset_class = filtersets.ApplicationFilterSet
+
+
+class ApplicationInstallationViewSet(MainSchemaMixin, NetBoxModelViewSet):
+    queryset = ApplicationInstallation.objects.select_related('application', 'virtual_machine', 'change')
+    serializer_class = serializers.ApplicationInstallationSerializer
+    filterset_class = filtersets.ApplicationInstallationFilterSet

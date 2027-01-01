@@ -8,6 +8,7 @@ from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from tenancy.models import Tenant
 from utilities.filtersets import register_filterset
+from virtualization.models import VirtualMachine
 
 from .choices import (
     ChangeObjectRoleChoices,
@@ -18,6 +19,8 @@ from .choices import (
     LevelChoices,
 )
 from .models import (
+    Application,
+    ApplicationInstallation,
     Approval,
     Change,
     ChangeObject,
@@ -27,6 +30,7 @@ from .models import (
     ChoiceList,
     ChoiceListItem,
     EvidenceValidator,
+    Supplier,
     TemplateQuestion,
 )
 
@@ -177,3 +181,47 @@ class TemplateQuestionFilterSet(NetBoxModelFilterSet):
         if not value.strip():
             return queryset
         return queryset.filter(Q(label__icontains=value) | Q(code__icontains=value) | Q(section__icontains=value))
+
+
+@register_filterset
+class SupplierFilterSet(NetBoxModelFilterSet):
+    class Meta:
+        model = Supplier
+        fields = ('id', 'name')
+
+    def search(self, queryset, name, value):
+        if not value.strip():
+            return queryset
+        return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value))
+
+
+@register_filterset
+class ApplicationFilterSet(NetBoxModelFilterSet):
+    tenant_id = django_filters.ModelMultipleChoiceFilter(queryset=Tenant.objects.all(), null_value=None,
+                                                         null_label='None')
+
+    class Meta:
+        model = Application
+        fields = ('id', 'name', 'supplier_id', 'supplier_name', 'support_end', 'internal_contact', 'is_active')
+
+    def search(self, queryset, name, value):
+        if not value.strip():
+            return queryset
+        return queryset.filter(Q(name__icontains=value) | Q(description__icontains=value)
+                               | Q(supplier_name__icontains=value) | Q(internal_contact__icontains=value))
+
+
+@register_filterset
+class ApplicationInstallationFilterSet(NetBoxModelFilterSet):
+    application_id = django_filters.ModelMultipleChoiceFilter(queryset=Application.objects.all())
+    virtual_machine_id = django_filters.ModelMultipleChoiceFilter(queryset=VirtualMachine.objects.all())
+    change_id = django_filters.ModelMultipleChoiceFilter(queryset=Change.objects.all())
+
+    class Meta:
+        model = ApplicationInstallation
+        fields = ('id',)
+
+    def search(self, queryset, name, value):
+        if not value.strip():
+            return queryset
+        return queryset.filter(Q(application__name__icontains=value) | Q(virtual_machine__name__icontains=value))

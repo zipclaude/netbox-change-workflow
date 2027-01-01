@@ -206,6 +206,7 @@ class QuestionTypeChoices(ChoiceSet):
     USER = 'user'
     VIRTUAL_MACHINE = 'virtual_machine'
     TABLE = 'table'
+    APPLICATIONS = 'applications'
 
     CHOICES = [
         (TEXT, _('Short text')),
@@ -223,6 +224,7 @@ class QuestionTypeChoices(ChoiceSet):
         (USER, _('User')),
         (VIRTUAL_MACHINE, _('Virtual machine')),
         (TABLE, _('Table (repeated rows)')),
+        (APPLICATIONS, _('Applications')),
     ]
 
     OBJECT_TYPES = {

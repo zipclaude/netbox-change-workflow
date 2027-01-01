@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        netbox-version: ["v4.7.7"]
+        netbox-version: ["v4.7.8"]
         python-version: ["3.12", "3.13"]
     services:
       redis:
@@ -65,3 +65,11 @@ jobs:
       - name: Run the tests
         working-directory: netbox/netbox
         run: python manage.py test netbox_change_workflow.tests -v 2
+
+      - name: Run the tests of the applications with netbox-lifecycle
+        working-directory: netbox/netbox
+        env:
+          EXTRA_PLUGINS: netbox_lifecycle
+        run: |
+          pip install netbox-lifecycle
+          python manage.py test netbox_change_workflow.tests.test_applications

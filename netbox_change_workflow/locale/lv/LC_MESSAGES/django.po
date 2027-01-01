@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
-"2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -40,8 +39,8 @@ msgstr "Kolonna {name}: tipam jābūt text, integer, select vai disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Kolonna {name}: disk kolonnai nepieciešams \"source\" – virtuālās mašīnas "
 "jautājuma kods."
@@ -112,14 +111,109 @@ msgstr "Uz šo jautājumu atbild pieprasītājs."
 msgid "A table answer must be a list of rows."
 msgstr "Tabulas atbildei jābūt rindu sarakstam."
 
+msgid "The applications must be a list."
+msgstr "Lietotnēm jābūt sarakstam."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "No pieprasījuma ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} ir piegādātājs šīm lietotnēm: {applications}."
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Supplier"
+msgstr "Piegādātājs"
+
+msgid "Used by"
+msgstr "Izmanto"
+
+msgid "Support channel"
+msgstr "Atbalsta kanāls"
+
+msgid "Support end date"
+msgstr "Atbalsta beigu datums"
+
+msgid "Update channel"
+msgstr "Atjauninājumu kanāls"
+
+msgid "Internal contact"
+msgstr "Iekšējā kontaktpersona"
+
+msgid "Description"
+msgstr "Apraksts"
+
+msgid "No applications in the table yet."
+msgstr "Tabulā vēl nav nevienas lietotnes."
+
+msgid "Not in the list? Add an application"
+msgstr "Nav sarakstā? Pievienot lietotni"
+
+msgid "It is added to the applications when the change is approved."
+msgstr ""
+"Tā tiek pievienota lietotnēm, kad izmaiņu pieprasījums ir apstiprināts."
+
+msgid "All tenants"
+msgstr "Visi īrnieki"
+
+msgid "Only the tenant of this request"
+msgstr "Tikai šī pieprasījuma īrnieks"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} ir ievadīts vairāk nekā vienu reizi."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} nav šim īrniekam pieejama lietotne."
+
+msgid "New application"
+msgstr "Jauna lietotne"
+
+msgid "The name of the new application is required."
+msgstr "Jaunās lietotnes nosaukums ir obligāts."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: teksts garāks par {limit} rakstzīmēm."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: teksts izskatās pēc piekļuves datiem."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: atbalsta beigu datumam jābūt formātā GGGG-MM-DD."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: vispirms izvēlieties pieprasījuma īrnieku."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} jau ir starp lietotnēm: izvēlieties to no saraksta."
+
+msgid "added by this change"
+msgstr "pievienota ar šo izmaiņu pieprasījumu"
+
+msgid "to be added"
+msgstr "jāpievieno"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "Piegādātājs pievienots: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "Lietotne pievienota: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
 msgstr ""
 "Zars pieder izmaiņai {change}, kuras statuss ir \"{status}\": to var "
 "sapludināt tikai tad, kad izmaiņa tiek izpildīta vai ir apturēta."
@@ -165,9 +259,6 @@ msgstr "Pēdējo reizi atjaunināts"
 
 msgid "Branch"
 msgstr "Atzars"
-
-msgid "Description"
-msgstr "Apraksts"
 
 msgid "Impact analysis"
 msgstr "Ietekmes analīze"
@@ -233,8 +324,9 @@ msgid "verifier"
 msgstr "pārbaudītājs"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
 "Atzīmējiet katra punkta rezultātu, ierakstiet pierādījumu (vai kāpēc tas "
 "neattiecas) un parakstieties ar iniciāļiem. Tiešsaistē jau ierakstītie "
@@ -265,8 +357,8 @@ msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
 msgstr ""
-"Atbildes, kas jāpieraksta izpildes laikā; jau ierakstītās ir izdrukātas. Pēc "
-"tam pārnesiet tās tiešsaistes change."
+"Atbildes, kas jāpieraksta izpildes laikā; jau ierakstītās ir izdrukātas. Pēc"
+" tam pārnesiet tās tiešsaistes change."
 
 msgid "User"
 msgstr "Lietotājs"
@@ -456,6 +548,9 @@ msgstr "Virtuālā mašīna"
 msgid "Table (repeated rows)"
 msgstr "Tabula (atkārtotas rindas)"
 
+msgid "Applications"
+msgstr "Lietotnes"
+
 msgid "Impact"
 msgstr "Ietekme"
 
@@ -496,7 +591,8 @@ msgid "Evidence validator"
 msgstr "Pierādījuma validators"
 
 msgid "Pattern the evidence must match (Changes → Evidence validators)"
-msgstr "Šablons, kam jāatbilst pierādījumam (Changes → Pierādījuma validatori)"
+msgstr ""
+"Šablons, kam jāatbilst pierādījumam (Changes → Pierādījuma validatori)"
 
 msgid "Template"
 msgstr "Veidne"
@@ -544,6 +640,12 @@ msgstr "Izvēļu saraksts"
 msgid "Active"
 msgstr "Aktīvs"
 
+msgid "Application"
+msgstr "Lietotne"
+
+msgid "Support ends by"
+msgstr "Atbalsts beidzas līdz"
+
 msgid "Filled in by"
 msgstr "Aizpilda"
 
@@ -567,6 +669,19 @@ msgstr "Izvēlieties tieši vienu objektu."
 
 msgid "Value"
 msgstr "Vērtība"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr ""
+"Tikai vienam īrniekam paredzētai lietotnei: to piedāvā tikai šī īrnieka "
+"pieprasījumos"
+
+msgid "Support"
+msgstr "Atbalsts"
+
+msgid "Application installation"
+msgstr "Lietotnes instalācija"
 
 msgid "Question"
 msgstr "Jautājums"
@@ -629,8 +744,8 @@ msgid "title template"
 msgstr "nosaukuma veidne"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Nosaukums, kas tiek ģenerēts no atbildēm, ja atstāts tukšs, piem., \"Jauna "
 "VM – {A2} – {B3|short} ({C1|short})\"; \"|short\" saglabā tekstu pirms \" – "
@@ -698,8 +813,8 @@ msgid "requirement"
 msgstr "obligātums"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
 msgstr ""
 "Obligātie punkti jāpabeidz pirms pārbaudes; neobligātie var palikt "
 "neizpildīti; atspējotie netiek kopēti jaunās izmaiņās"
@@ -708,8 +823,8 @@ msgid "effect on the next items"
 msgstr "ietekme uz nākamajiem punktiem"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
 "Stingri: nākamie punkti gaida, līdz tas ir izpildīts. Elastīgi: līdz tas ir "
@@ -939,6 +1054,79 @@ msgstr "izvēļu saraksta vienums"
 msgid "choice list items"
 msgstr "izvēļu saraksta vienumi"
 
+msgid "A supplier with this name already exists."
+msgstr "Piegādātājs ar šādu nosaukumu jau pastāv."
+
+msgid "supplier"
+msgstr "piegādātājs"
+
+msgid "suppliers"
+msgstr "piegādātāji"
+
+msgid "supplier type"
+msgstr "piegādātāja veids"
+
+msgid "supplier ID"
+msgstr "piegādātāja ID"
+
+msgid "support channel"
+msgstr "atbalsta kanāls"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "Portāls, e-pasts vai tālrunis atbalsta pieprasīšanai"
+
+msgid "support end date"
+msgstr "atbalsta beigu datums"
+
+msgid "update channel"
+msgstr "atjauninājumu kanāls"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "Kur tiek paziņoti atjauninājumi un ievainojamības"
+
+msgid "internal contact"
+msgstr "iekšējā kontaktpersona"
+
+msgid "Who follows the application in the organization"
+msgstr "Kas organizācijā pārzina lietotni"
+
+msgid "This tenant already has an application with this name."
+msgstr "Šim īrniekam jau ir lietotne ar šādu nosaukumu."
+
+msgid "An application with this name already exists."
+msgstr "Lietotne ar šādu nosaukumu jau pastāv."
+
+msgid "application"
+msgstr "lietotne"
+
+msgid "applications"
+msgstr "lietotnes"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "atbalsts beidzās {date}"
+
+msgid "virtual machine"
+msgstr "virtuālā mašīna"
+
+msgid "The change that installed it"
+msgstr "Izmaiņu pieprasījums, kas to instalēja"
+
+msgid "The application is already installed on this VM."
+msgstr "Lietotne šajā VM jau ir instalēta."
+
+msgid "application installation"
+msgstr "lietotnes instalācija"
+
+msgid "application installations"
+msgstr "lietotņu instalācijas"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr ""
+"{application} ir paredzēta īrniekam {tenant}, bet VM pieder citam īrniekam."
+
 msgid "The disks of the VM come from a table question."
 msgstr "VM diski tiek ņemti no tabulas jautājuma."
 
@@ -986,8 +1174,8 @@ msgid "object filter"
 msgstr "objektu filtrs"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "NetBox objektiem: tikai tie, kas atbilst atbildei uz citu jautājumu, piem., "
 "\"tenant_id=A2\" (vairāki, atdalīti ar komatiem)"
@@ -996,8 +1184,8 @@ msgid "table definition"
 msgstr "tabulas definīcija"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1049,6 +1237,9 @@ msgstr "Filtrēt var tikai jautājumus par NetBox objektiem."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "Izmantojiet \"lauks=KODS\", piem., \"tenant_id=A2\"."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "Lietotnes var filtrēt tikai pēc īrnieka: \"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Izvēlei nepieciešams izvēļu saraksts vai tieši norādītas izvēles."
 
@@ -1070,6 +1261,12 @@ msgstr "Izmaiņu pieprasījumi"
 
 msgid "Linked objects"
 msgstr "Piesaistītie objekti"
+
+msgid "Installations"
+msgstr "Instalācijas"
+
+msgid "Suppliers"
+msgstr "Piegādātāji"
 
 msgid "Configuration"
 msgstr "Konfigurācija"
@@ -1127,14 +1324,18 @@ msgstr "Tikai ja %(condition)s"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "Uz papīra: ierakstiet izvēlēto vērtību (saraksts “%(list)s”)."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr ""
+"Nosaukumi kā NetBox lietotnēs; jaunai arī piegādātājs, atbalsta kanāls un "
+"beigu datums, atjauninājumu kanāls, iekšējā kontaktpersona"
+
 msgid "Name as in NetBox"
 msgstr "Nosaukums kā NetBox"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datums (GGGG-MM-DD)"
-
-msgid "Name"
-msgstr "Nosaukums"
 
 msgid "Signature"
 msgstr "Paraksts"
@@ -1151,10 +1352,12 @@ msgstr "Change pieprasījuma veidlapa"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
 "Aizpildiet ekrānā vai izdrukājiet un aizpildiet ar roku. Obligātās atbildes "
-"ir atzīmētas ar *. Pēc tam pieprasījumu ievada NetBox, kas pārbauda atbildes."
+"ir atzīmētas ar *. Pēc tam pieprasījumu ievada NetBox, kas pārbauda "
+"atbildes."
 
 msgid "Title"
 msgstr "Nosaukums"
@@ -1173,8 +1376,8 @@ msgid "Form generated on %(date)s"
 msgstr "Veidlapa izveidota %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Šķiet, ka šis teksts satur akreditācijas datus: norādiet tikai atsauci uz "
 "ierakstu glabātuvē, nekad pašu noslēpumu."
@@ -1203,6 +1406,15 @@ msgstr "Etiķete"
 msgid "Shown only if"
 msgstr "Rādīt tikai, ja"
 
+msgid "Expired"
+msgstr "Beidzies"
+
+msgid "Virtual machines"
+msgstr "Virtuālās mašīnas"
+
+msgid "Add a virtual machine"
+msgstr "Pievienot virtuālo mašīnu"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "Jauns melnraksts ar šīs change datiem un atbildēm"
 
@@ -1219,14 +1431,20 @@ msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
 msgstr ""
-"Nākamās fāzes ir bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas "
-"atzīmēts kļūdas pēc."
+"Nākamās fāzes ir bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas"
+" atzīmēts kļūdas pēc."
 
 msgid "Deferred items, to complete before the verification"
 msgstr "Atliktie punkti, kas jāpabeidz pirms pārbaudes"
 
 msgid "Workflow"
 msgstr "Darbplūsma"
+
+msgid "The approval also adds these applications"
+msgstr "Apstiprinājums pievieno arī šīs lietotnes"
+
+msgid "new supplier"
+msgstr "jauns piegādātājs"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "Obligāts, lai noraidītu, apturētu, nosūtītu atpakaļ vai atceltu"
@@ -1374,9 +1592,6 @@ msgstr "Atkarīgs no"
 msgid "Instructions"
 msgstr "Instrukcijas"
 
-msgid "Used by"
-msgstr "Izmanto"
-
 msgid "Add value"
 msgstr "Pievienot vērtību"
 
@@ -1385,13 +1600,16 @@ msgstr "Derīgi piemēri"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"Definēti arī spraudņa konfigurācijā (PLUGINS_CONFIG): %(names)s. Izveidojiet "
-"tos šeit ar to pašu nosaukumu, lai pārvaldītu šajā lapā; pēc tam "
+"Definēti arī spraudņa konfigurācijā (PLUGINS_CONFIG): %(names)s. Izveidojiet"
+" tos šeit ar to pašu nosaukumu, lai pārvaldītu šajā lapā; pēc tam "
 "konfigurāciju var sakopt."
+
+msgid "Add an application"
+msgstr "Pievienot lietotni"
 
 msgid "N/A when"
 msgstr "N/A, ja"
@@ -1485,7 +1703,8 @@ msgstr "Lietots atzarā: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Nav ko lietot: atzarā jau ir pieprasītie resursi."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "Diskus var izveidot izpildītājs izmaiņu pieprasījuma izpildes laikā."
 
 msgid ""
@@ -1587,7 +1806,8 @@ msgid ""
 msgstr "Resursus var lietot izpildītājs, kamēr izmaiņas tiek izpildītas."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "Izmaiņām nepieciešams gatavs atzars: resursi tiek mainīti tajā."
 
 #, python-brace-format
@@ -1749,6 +1969,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "Darbībai \"{label}\" nepieciešams komentārs."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "Lietotne instalēta: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "Iepriekšējā slēgšana: {closure}"
 
@@ -1761,11 +1985,12 @@ msgstr "Jūs šobrīd nevarat atjaunināt šo kontrolsaraksta vienumu."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"Kontrolsaraksta punkts iepriekšējā fāzē neizdevās: {items}. Nākamās fāzes ir "
-"bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas atzīmēts kļūdas "
-"pēc."
+"Kontrolsaraksta punkts iepriekšējā fāzē neizdevās: {items}. Nākamās fāzes ir"
+" bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas atzīmēts kļūdas"
+" pēc."
 
 #, python-brace-format
 msgid "To complete first: {items}."

@@ -3,7 +3,7 @@
 
 from netbox.plugins import PluginConfig
 
-__version__ = '0.8.0'
+__version__ = '0.8.1'
 
 
 class ChangeWorkflowConfig(PluginConfig):
@@ -33,6 +33,9 @@ class ChangeWorkflowConfig(PluginConfig):
         'email_notifications': False,
         # custom fields of virtual disks filled when the disks are created from the request (see vm_disks.py)
         'virtual_disk_fields': {},
+        # table of the suppliers of the applications, "app.model"; None: the vendors of netbox-lifecycle when
+        # that plugin is installed, otherwise the suppliers of this plugin (see applications.py)
+        'supplier_model': None,
     }
 
     def ready(self):
@@ -47,6 +50,9 @@ class ChangeWorkflowConfig(PluginConfig):
 
         from .branching import register_branch_hooks
         register_branch_hooks()
+
+        from .applications import register_signals
+        register_signals()
 
         from . import widgets  # noqa: F401  (dashboard widget registration)
 

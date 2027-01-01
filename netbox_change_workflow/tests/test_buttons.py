@@ -21,7 +21,7 @@ from netbox_change_workflow.models import (
 
 BROKEN = re.compile(r'(?:href|action|formaction)="(?:[^"]*/)?None[/"?]')
 LISTS = ('changetemplate', 'checklisttemplateitem', 'change', 'changeobject', 'choicelist', 'choicelistitem',
-         'templatequestion', 'evidencevalidator')
+         'templatequestion', 'evidencevalidator', 'application', 'applicationinstallation', 'supplier')
 
 
 @override_settings(EXEMPT_VIEW_PERMISSIONS=['*'], LOGIN_REQUIRED=True)

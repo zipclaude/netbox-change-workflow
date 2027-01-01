@@ -56,6 +56,13 @@
         <div class="card">
           <h2 class="card-header">{% trans "Workflow" %}</h2>
           <div class="card-body">
+            {% if pending_applications %}
+              <div class="alert alert-info" role="alert">
+                <i class="mdi mdi-application-plus-outline"></i>
+                <div>{% trans "The approval also adds these applications" %}:
+                {% for a in pending_applications %}<strong>{{ a.name }}</strong>{% if a.supplier %} ({{ a.supplier }}{% if a.new_supplier %}, {% trans "new supplier" %}{% endif %}){% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}.</div>
+              </div>
+            {% endif %}
             <form method="post" action="{% url 'plugins:netbox_change_workflow:change_transition' pk=object.pk %}">
               {% csrf_token %}
               <div class="row g-2">

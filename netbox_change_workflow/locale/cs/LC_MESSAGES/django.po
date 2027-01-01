@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
-"<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -40,8 +39,8 @@ msgstr "Sloupec {name}: typ musí být text, integer, select nebo disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Sloupec {name}: sloupec disk vyžaduje „source“, kód otázky typu virtuální "
 "stroj."
@@ -112,14 +111,108 @@ msgstr "Na tuto otázku odpovídá žadatel."
 msgid "A table answer must be a list of rows."
 msgstr "Odpověď typu tabulka musí být seznam řádků."
 
+msgid "The applications must be a list."
+msgstr "Aplikace musí být seznam."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "Z požadavku ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} je dodavatelem: {applications}."
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Supplier"
+msgstr "Dodavatel"
+
+msgid "Used by"
+msgstr "Používá"
+
+msgid "Support channel"
+msgstr "Kanál podpory"
+
+msgid "Support end date"
+msgstr "Datum konce podpory"
+
+msgid "Update channel"
+msgstr "Kanál aktualizací"
+
+msgid "Internal contact"
+msgstr "Interní kontakt"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "No applications in the table yet."
+msgstr "V tabulce zatím nejsou žádné aplikace."
+
+msgid "Not in the list? Add an application"
+msgstr "Není v seznamu? Přidat aplikaci"
+
+msgid "It is added to the applications when the change is approved."
+msgstr "K aplikacím se přidá po schválení změny."
+
+msgid "All tenants"
+msgstr "Všichni tenanti"
+
+msgid "Only the tenant of this request"
+msgstr "Pouze tenant tohoto požadavku"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} je zadáno více než jednou."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} není aplikace dostupná pro tohoto tenanta."
+
+msgid "New application"
+msgstr "Nová aplikace"
+
+msgid "The name of the new application is required."
+msgstr "Název nové aplikace je povinný."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: text je delší než {limit} znaků."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: text vypadá jako přihlašovací údaj."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: datum konce podpory musí být RRRR-MM-DD."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: nejprve vyberte tenanta požadavku."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} již mezi aplikacemi je: vyberte ji ze seznamu."
+
+msgid "added by this change"
+msgstr "přidáno touto změnou"
+
+msgid "to be added"
+msgstr "k přidání"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "Dodavatel přidán: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "Aplikace přidána: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
 msgstr ""
 "Větev patří ke změně {change}, která je ve stavu \"{status}\": sloučit ji "
 "lze, jen když se změna provádí nebo je pozastavena."
@@ -165,9 +258,6 @@ msgstr "Naposledy aktualizováno"
 
 msgid "Branch"
 msgstr "Větev"
-
-msgid "Description"
-msgstr "Popis"
 
 msgid "Impact analysis"
 msgstr "Analýza dopadu"
@@ -233,11 +323,12 @@ msgid "verifier"
 msgstr "ověřovatel"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
-"Zaškrtněte výsledek každé položky, zapište doklad (nebo proč se neuplatní) a "
-"parafujte. Položky již zaznamenané online jsou vytištěny s výsledkem."
+"Zaškrtněte výsledek každé položky, zapište doklad (nebo proč se neuplatní) a"
+" parafujte. Položky již zaznamenané online jsou vytištěny s výsledkem."
 
 msgid "Done"
 msgstr "Hotovo"
@@ -455,6 +546,9 @@ msgstr "Virtuální stroj"
 msgid "Table (repeated rows)"
 msgstr "Tabulka (opakované řádky)"
 
+msgid "Applications"
+msgstr "Aplikace"
+
 msgid "Impact"
 msgstr "Dopad"
 
@@ -543,6 +637,12 @@ msgstr "Seznam voleb"
 msgid "Active"
 msgstr "Aktivní"
 
+msgid "Application"
+msgstr "Aplikace"
+
+msgid "Support ends by"
+msgstr "Podpora končí do"
+
 msgid "Filled in by"
 msgstr "Vyplňuje"
 
@@ -566,6 +666,19 @@ msgstr "Vyberte právě jeden objekt."
 
 msgid "Value"
 msgstr "Hodnota"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr ""
+"Pouze pro aplikaci vyhrazenou jednomu tenantovi: nabízí se jen v jeho "
+"požadavcích"
+
+msgid "Support"
+msgstr "Podpora"
+
+msgid "Application installation"
+msgstr "Instalace aplikace"
 
 msgid "Question"
 msgstr "Otázka"
@@ -628,11 +741,11 @@ msgid "title template"
 msgstr "šablona názvu"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"Název vygenerovaný z odpovědí, pokud zůstane prázdný, např. \"Nový VM – {A2} "
-"– {B3|short} ({C1|short})\"; \"|short\" ponechá text před \" – \""
+"Název vygenerovaný z odpovědí, pokud zůstane prázdný, např. \"Nový VM – {A2}"
+" – {B3|short} ({C1|short})\"; \"|short\" ponechá text před \" – \""
 
 msgid "default impact analysis"
 msgstr "výchozí analýza dopadu"
@@ -696,8 +809,8 @@ msgid "requirement"
 msgstr "povinnost"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
 msgstr ""
 "Povinné položky musí být dokončeny před ověřením; volitelné mohou zůstat "
 "nesplněné; vypnuté se do nových změn nekopírují"
@@ -706,8 +819,8 @@ msgid "effect on the next items"
 msgstr "vliv na další položky"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
 "Pevně: další položky čekají, dokud není hotová. Volně: dokud není hotová "
@@ -937,6 +1050,78 @@ msgstr "položka seznamu voleb"
 msgid "choice list items"
 msgstr "položky seznamu voleb"
 
+msgid "A supplier with this name already exists."
+msgstr "Dodavatel s tímto názvem již existuje."
+
+msgid "supplier"
+msgstr "dodavatel"
+
+msgid "suppliers"
+msgstr "dodavatelé"
+
+msgid "supplier type"
+msgstr "typ dodavatele"
+
+msgid "supplier ID"
+msgstr "ID dodavatele"
+
+msgid "support channel"
+msgstr "kanál podpory"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "Portál, e-mail nebo telefon, kde se žádá o podporu"
+
+msgid "support end date"
+msgstr "datum konce podpory"
+
+msgid "update channel"
+msgstr "kanál aktualizací"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "Kde se oznamují aktualizace a zranitelnosti"
+
+msgid "internal contact"
+msgstr "interní kontakt"
+
+msgid "Who follows the application in the organization"
+msgstr "Kdo má aplikaci v organizaci na starosti"
+
+msgid "This tenant already has an application with this name."
+msgstr "Tento tenant již má aplikaci s tímto názvem."
+
+msgid "An application with this name already exists."
+msgstr "Aplikace s tímto názvem již existuje."
+
+msgid "application"
+msgstr "aplikace"
+
+msgid "applications"
+msgstr "aplikace"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "podpora skončila {date}"
+
+msgid "virtual machine"
+msgstr "virtuální stroj"
+
+msgid "The change that installed it"
+msgstr "Změna, která ji nainstalovala"
+
+msgid "The application is already installed on this VM."
+msgstr "Aplikace je na tomto VM již nainstalována."
+
+msgid "application installation"
+msgstr "instalace aplikace"
+
+msgid "application installations"
+msgstr "instalace aplikací"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr "{application} je vyhrazena pro {tenant}, VM patří jinému tenantovi."
+
 msgid "The disks of the VM come from a table question."
 msgstr "Disky VM pocházejí z otázky typu tabulka."
 
@@ -950,8 +1135,8 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"Tabulka změn disků vyžaduje sloupec „action“ a „actions“, které přiřadí jeho "
-"hodnoty k add, extend, shrink nebo remove."
+"Tabulka změn disků vyžaduje sloupec „action“ a „actions“, které přiřadí jeho"
+" hodnoty k add, extend, shrink nebo remove."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "Tabulka změn disků vyžaduje sloupce „disk“ a „gb“."
@@ -983,8 +1168,8 @@ msgid "object filter"
 msgstr "filtr objektů"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Pro objekty NetBoxu: jen ty, které odpovídají odpovědi na jinou otázku, "
 "např. „tenant_id=A2“ (více oddělených čárkami)"
@@ -993,8 +1178,8 @@ msgid "table definition"
 msgstr "definice tabulky"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1046,6 +1231,9 @@ msgstr "Filtrovat lze jen otázky na objekty NetBoxu."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "Použijte „pole=KÓD“, např. „tenant_id=A2“."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "Aplikace lze filtrovat pouze podle tenanta: \"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Výběr potřebuje seznam voleb nebo přímo zadané volby."
 
@@ -1067,6 +1255,12 @@ msgstr "Změny"
 
 msgid "Linked objects"
 msgstr "Připojené objekty"
+
+msgid "Installations"
+msgstr "Instalace"
+
+msgid "Suppliers"
+msgstr "Dodavatelé"
 
 msgid "Configuration"
 msgstr "Konfigurace"
@@ -1124,14 +1318,18 @@ msgstr "Pouze pokud %(condition)s"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "Na papíře: napište zvolenou hodnotu (seznam „%(list)s“)."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr ""
+"Názvy jako v aplikacích NetBoxu; u nové také dodavatel, kanál a datum konce "
+"podpory, kanál aktualizací, interní kontakt"
+
 msgid "Name as in NetBox"
 msgstr "Název jako v NetBoxu"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datum (RRRR-MM-DD)"
-
-msgid "Name"
-msgstr "Název"
 
 msgid "Signature"
 msgstr "Podpis"
@@ -1148,10 +1346,11 @@ msgstr "Formulář žádosti o change"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
-"Vyplňte na obrazovce, nebo vytiskněte a vyplňte ručně. Povinné odpovědi jsou "
-"označeny *. Žádost se pak zadá do NetBoxu, který odpovědi zkontroluje."
+"Vyplňte na obrazovce, nebo vytiskněte a vyplňte ručně. Povinné odpovědi jsou"
+" označeny *. Žádost se pak zadá do NetBoxu, který odpovědi zkontroluje."
 
 msgid "Title"
 msgstr "Název"
@@ -1170,11 +1369,11 @@ msgid "Form generated on %(date)s"
 msgstr "Formulář vytvořen %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
-"Tento text zřejmě obsahuje přihlašovací údaj: uveďte pouze odkaz na záznam v "
-"trezoru, nikdy samotné tajemství."
+"Tento text zřejmě obsahuje přihlašovací údaj: uveďte pouze odkaz na záznam v"
+" trezoru, nikdy samotné tajemství."
 
 msgid "Items"
 msgstr "Položky"
@@ -1200,6 +1399,15 @@ msgstr "Popisek"
 msgid "Shown only if"
 msgstr "Zobrazit pouze pokud"
 
+msgid "Expired"
+msgstr "Vypršelo"
+
+msgid "Virtual machines"
+msgstr "Virtuální stroje"
+
+msgid "Add a virtual machine"
+msgstr "Přidat virtuální stroj"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "Nový koncept s údaji a odpověďmi této change"
 
@@ -1224,6 +1432,12 @@ msgstr "Odložené položky, které je třeba dokončit před ověřením"
 
 msgid "Workflow"
 msgstr "Pracovní postup"
+
+msgid "The approval also adds these applications"
+msgstr "Schválení přidá také tyto aplikace"
+
+msgid "new supplier"
+msgstr "nový dodavatel"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "Povinné pro zamítnutí, pozastavení, vrácení nebo zrušení"
@@ -1345,8 +1559,8 @@ msgid ""
 msgstr ""
 "Vytvoří nebo aktualizuje šablonu s otázkami požadavku, seznamy voleb a "
 "kontrolním seznamem podle specifikace JSON (formát příkazu "
-"<code>import_change_template</code>). Otázky a položky se párují podle kódu; "
-"existující změny si ponechávají vlastní kopii a nemění se."
+"<code>import_change_template</code>). Otázky a položky se párují podle kódu;"
+" existující změny si ponechávají vlastní kopii a nemění se."
 
 msgid "Cancel"
 msgstr "Zrušit"
@@ -1369,9 +1583,6 @@ msgstr "Závisí na"
 msgid "Instructions"
 msgstr "Instrukce"
 
-msgid "Used by"
-msgstr "Používá"
-
 msgid "Add value"
 msgstr "Přidat hodnotu"
 
@@ -1380,13 +1591,16 @@ msgstr "Platné příklady"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Definovány také v konfiguraci pluginu (PLUGINS_CONFIG): %(names)s. Vytvořte "
 "je zde se stejným názvem, abyste je spravovali na této stránce; pak lze "
 "konfiguraci pročistit."
+
+msgid "Add an application"
+msgstr "Přidat aplikaci"
 
 msgid "N/A when"
 msgstr "N/A, když"
@@ -1432,8 +1646,8 @@ msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
 msgstr ""
-"Import šablony vyžaduje oprávnění přidávat a měnit šablony, jejich položky a "
-"otázky, seznamy voleb a jejich hodnoty."
+"Import šablony vyžaduje oprávnění přidávat a měnit šablony, jejich položky a"
+" otázky, seznamy voleb a jejich hodnoty."
 
 msgid ""
 "The file defines evidence validators: importing it requires permission to "
@@ -1480,7 +1694,8 @@ msgstr "Použito ve větvi: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Není co použít: větev už má požadované prostředky."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "Disky může vytvořit realizátor během realizace změny."
 
 msgid ""
@@ -1580,7 +1795,8 @@ msgid ""
 msgstr "Prostředky může použít realizátor, když se změna provádí."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "Změna potřebuje připravenou větev: prostředky se mění v ní."
 
 #, python-brace-format
@@ -1740,6 +1956,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "Pro „{label}“ je vyžadován komentář."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "Aplikace nainstalována: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "Předchozí uzavření: {closure}"
 
@@ -1752,7 +1972,8 @@ msgstr "Tuto položku kontrolního seznamu nyní nemůžete aktualizovat."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
 "Položka kontrolního seznamu v dřívější fázi selhala: {items}. Další fáze "
 "jsou zablokované: zamítněte change, nebo opravte tu položku, pokud byla "

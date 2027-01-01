@@ -219,6 +219,10 @@ def question_flowables(q, prefix='q', show_condition=True):
             field = DropDown(name, options, default)
             notes.append(_('On paper: write the chosen value (list "%(list)s").') % {
                 'list': t(q.choice_list.name if q.choice_list_id else q.code)})
+    elif q.type == Q.APPLICATIONS:
+        notes.append(_('Names as in the applications of NetBox; for a new one also supplier, support channel and end '
+                       'date, update channel, internal contact'))
+        field = TextField(name, height=LONG_H, multiline=True, tooltip=q.label)
     elif q.type == Q.LONGTEXT:
         field = TextField(name, default, height=LONG_H, multiline=True, tooltip=q.label)
     else:

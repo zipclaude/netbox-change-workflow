@@ -19,7 +19,7 @@ from django.utils.translation import gettext_lazy as _
 from extras.choices import JournalEntryKindChoices
 from extras.models import JournalEntry
 
-from . import secret_filter, validators
+from . import applications, secret_filter, validators
 from .branching import BRANCH_MERGED, Branch, change_of_branch, get_branch, main_schema
 from .choices import (
     ApprovalDecisionChoices,
@@ -249,6 +249,9 @@ def transition(change, name, user, comment='', **data):
                 decision=ApprovalDecisionChoices.REJECTED if name == 'reject' else ApprovalDecisionChoices.APPROVED,
                 comment=comment,
             )
+        # Who approves the change approves its new applications too; a standard change is approved beforehand.
+        added = applications.add_proposed(change) if name in ('approve', 'approve_late') or (
+            name == 'start_preauthorized' and change.change_type == T.STANDARD) else []
         if name == 'close':
             change.outcome = data['outcome']
             change.closure_summary = data['closure_summary'].strip()
@@ -263,6 +266,9 @@ def transition(change, name, user, comment='', **data):
         if target:
             change.status = target
         change.save()
+        if name == 'close':
+            added += [_('Application installed: {installation}').format(installation=i)
+                      for i in applications.record_installations(change)]
 
         if target:
             text = f'**{t.label}**: {old_status} → {change.get_status_display()}'
@@ -270,6 +276,8 @@ def transition(change, name, user, comment='', **data):
             text = f'**{t.label}**'
         if comment:
             text += f'\n\n{comment}'
+        if added:
+            text += '\n\n' + '\n'.join(f'- {line}' for line in added)
         if previous_closure:
             text += '\n\n' + _('Previous closure: {closure}').format(closure=previous_closure)
         kind = {
@@ -498,6 +506,9 @@ def link_branch_objects(change, branch, user=None):
             link.role = role
             link.save()
         linked += created
+    lines = ['- ' + _('Application installed: {installation}').format(installation=i)
+             for i in applications.record_installations(change)]
+    installed = '\n\n' + '\n'.join(lines) if lines else ''
     _journal(change, user, _('Branch "{name}" merged: {count} objects linked to the change.').format(
-        name=branch.name, count=linked), JournalEntryKindChoices.KIND_SUCCESS)
+        name=branch.name, count=linked) + installed, JournalEntryKindChoices.KIND_SUCCESS)
     return linked

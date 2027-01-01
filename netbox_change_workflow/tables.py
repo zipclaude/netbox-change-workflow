@@ -8,6 +8,8 @@ from django.utils.translation import gettext_lazy as _
 from netbox.tables import NetBoxTable, columns
 
 from .models import (
+    Application,
+    ApplicationInstallation,
     Change,
     ChangeObject,
     ChangeTemplate,
@@ -15,6 +17,7 @@ from .models import (
     ChoiceList,
     ChoiceListItem,
     EvidenceValidator,
+    Supplier,
     TemplateQuestion,
 )
 
@@ -157,3 +160,43 @@ class TemplateQuestionTable(NetBoxTable):
                   'object_filter', 'required', 'default', 'condition', 'target')
         default_columns = ('section', 'code', 'label', 'filled_by', 'type', 'choice_list', 'required', 'condition',
                            'target')
+
+
+class SupplierTable(NetBoxTable):
+    name = tables.Column(linkify=True, verbose_name=_('Name'))
+
+    class Meta(NetBoxTable.Meta):
+        model = Supplier
+        fields = ('pk', 'id', 'name', 'description', 'comments', 'created', 'last_updated')
+        default_columns = ('name', 'description')
+
+
+class ApplicationTable(NetBoxTable):
+    name = tables.Column(linkify=True, verbose_name=_('Name'))
+    supplier = tables.Column(accessor='supplier_name', verbose_name=_('Supplier'))
+    tenant = tables.Column(linkify=True, verbose_name=_('Tenant'))
+    support_end = columns.DateColumn(verbose_name=_('Support end date'))
+    is_active = columns.BooleanColumn(verbose_name=_('Active'))
+    tags = columns.TagColumn(url_name='plugins:netbox_change_workflow:application_list')
+
+    class Meta(NetBoxTable.Meta):
+        model = Application
+        fields = ('pk', 'id', 'name', 'description', 'supplier', 'tenant', 'support_channel', 'support_end',
+                  'update_channel', 'internal_contact', 'is_active', 'comments', 'tags', 'created', 'last_updated')
+        default_columns = ('name', 'supplier', 'tenant', 'support_channel', 'support_end', 'internal_contact',
+                           'is_active')
+
+
+class ApplicationInstallationTable(NetBoxTable):
+    application = tables.Column(linkify=True, verbose_name=_('Application'))
+    virtual_machine = tables.Column(linkify=True, verbose_name=_('Virtual machine'))
+    status = columns.ChoiceFieldColumn(accessor='virtual_machine__status', verbose_name=_('Status'),
+                                       color=lambda record: record.virtual_machine.get_status_color())
+    tenant = tables.Column(accessor='virtual_machine__tenant', linkify=True, verbose_name=_('Tenant'))
+    change = tables.Column(linkify=True, verbose_name=_('Change'))
+    actions = columns.ActionsColumn(actions=('edit', 'delete'))
+
+    class Meta(NetBoxTable.Meta):
+        model = ApplicationInstallation
+        fields = ('pk', 'id', 'application', 'virtual_machine', 'status', 'tenant', 'change', 'created')
+        default_columns = ('application', 'virtual_machine', 'status', 'tenant', 'change')

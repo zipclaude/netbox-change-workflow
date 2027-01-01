@@ -1,0 +1,51 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+{% load render_table from django_tables2 %}
+{% load i18n %}
+
+{% block content %}
+  <div class="row mb-3">
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Application" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Name" %}</th><td>{{ object.name }}</td></tr>
+          <tr><th scope="row">{% trans "Description" %}</th><td>{{ object.description|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Supplier" %}</th><td>{% if object.supplier %}{{ object.supplier|linkify }}{% else %}{{ object.supplier_name|placeholder }}{% endif %}</td></tr>
+          <tr><th scope="row">{% trans "Tenant" %}</th><td>{% if object.tenant %}{{ object.tenant|linkify }}{% else %}{% trans "All tenants" %}{% endif %}</td></tr>
+          <tr><th scope="row">{% trans "Active" %}</th><td>{% checkmark object.is_active %}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/tags.html' %}
+    </div>
+    <div class="col col-md-6">
+      <div class="card">
+        <h2 class="card-header">{% trans "Support" %}</h2>
+        <table class="table table-hover attr-table">
+          <tr><th scope="row">{% trans "Support channel" %}</th><td>{{ object.support_channel|placeholder|urlize }}</td></tr>
+          <tr><th scope="row">{% trans "Support end date" %}</th><td>{{ object.support_end|isodate|placeholder }}{% if object.support_expired %} <span class="badge text-bg-red">{% trans "Expired" %}</span>{% endif %}</td></tr>
+          <tr><th scope="row">{% trans "Update channel" %}</th><td>{{ object.update_channel|placeholder|urlize }}</td></tr>
+          <tr><th scope="row">{% trans "Internal contact" %}</th><td>{{ object.internal_contact|placeholder }}</td></tr>
+        </table>
+      </div>
+      {% include 'inc/panels/custom_fields.html' %}
+      {% include 'inc/panels/comments.html' %}
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col col-12">
+      <div class="card">
+        <h2 class="card-header">
+          {% trans "Virtual machines" %}
+          {% if perms.netbox_change_workflow.add_applicationinstallation %}
+            <div class="card-actions">
+              <a href="{% url 'plugins:netbox_change_workflow:applicationinstallation_add' %}?application={{ object.pk }}&return_url={{ object.get_absolute_url }}"
+                 class="btn btn-ghost-primary btn-sm"><i class="mdi mdi-plus-thick"></i> {% trans "Add a virtual machine" %}</a>
+            </div>
+          {% endif %}
+        </h2>
+        {% render_table installations_table 'inc/table.html' %}
+      </div>
+    </div>
+  </div>
+{% endblock %}

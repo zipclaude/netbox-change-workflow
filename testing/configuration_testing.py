@@ -36,5 +36,7 @@ API_TOKEN_PEPPERS = {1: 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012
 
 PLUGINS = [
     'netbox_branching',
+    # e.g. EXTRA_PLUGINS=netbox_lifecycle, to test the supplier table of another plugin
+    *filter(None, os.environ.get('EXTRA_PLUGINS', '').split(',')),
     'netbox_change_workflow',
 ]

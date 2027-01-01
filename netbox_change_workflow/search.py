@@ -3,7 +3,16 @@
 
 from netbox.search import SearchIndex
 
-from .models import Change, ChangeTemplate, ChecklistTemplateItem, ChoiceList, EvidenceValidator, TemplateQuestion
+from .models import (
+    Application,
+    Change,
+    ChangeTemplate,
+    ChecklistTemplateItem,
+    ChoiceList,
+    EvidenceValidator,
+    Supplier,
+    TemplateQuestion,
+)
 
 
 class ChangeIndex(SearchIndex):
@@ -62,5 +71,25 @@ class EvidenceValidatorIndex(SearchIndex):
     )
 
 
+class SupplierIndex(SearchIndex):
+    model = Supplier
+    fields = (
+        ('name', 100),
+        ('description', 500),
+        ('comments', 5000),
+    )
+
+
+class ApplicationIndex(SearchIndex):
+    model = Application
+    fields = (
+        ('name', 100),
+        ('supplier_name', 300),
+        ('description', 500),
+        ('comments', 5000),
+    )
+    display_attrs = ('supplier_name', 'tenant')
+
+
 indexes = [ChangeIndex, ChangeTemplateIndex, ChecklistTemplateItemIndex, TemplateQuestionIndex, ChoiceListIndex,
-           EvidenceValidatorIndex]
+           EvidenceValidatorIndex, ApplicationIndex, SupplierIndex]

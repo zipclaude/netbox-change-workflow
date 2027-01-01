@@ -7,7 +7,9 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
+from django.db.models.functions import Lower
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from netbox.models import NetBoxModel
@@ -31,6 +33,8 @@ from .choices import (
 )
 
 __all__ = (
+    'Application',
+    'ApplicationInstallation',
     'Approval',
     'Change',
     'ChangeObject',
@@ -40,6 +44,7 @@ __all__ = (
     'TemplateQuestion',
     'ChecklistItem',
     'ChecklistTemplateItem',
+    'Supplier',
 )
 
 
@@ -619,6 +624,142 @@ class ChoiceListItem(NetBoxModel):
         return self.choice_list.get_absolute_url()
 
 
+class Supplier(NetBoxModel):
+    """
+    Supplier of applications. Used only when no other plugin holds the suppliers
+    (see applications.supplier_model).
+    """
+    name = models.CharField(verbose_name=_('name'), max_length=100)
+    description = models.CharField(verbose_name=_('description'), max_length=200, blank=True)
+    comments = models.TextField(verbose_name=_('comments'), blank=True)
+
+    class Meta:
+        ordering = ('name',)
+        constraints = (
+            models.UniqueConstraint(Lower('name'), name='%(app_label)s_%(class)s_unique_name',
+                                    violation_error_message=_('A supplier with this name already exists.')),
+        )
+        verbose_name = _('supplier')
+        verbose_name_plural = _('suppliers')
+
+    def __str__(self):
+        return self.name
+
+
+class Application(NetBoxModel):
+    """An application installed on the systems, beyond what the support of the operating system covers."""
+    name = models.CharField(verbose_name=_('name'), max_length=100)
+    description = models.CharField(verbose_name=_('description'), max_length=200, blank=True)
+    # The supplier table may belong to another plugin: no foreign key, see applications.py
+    supplier_type = models.ForeignKey(to='contenttypes.ContentType', on_delete=models.SET_NULL, related_name='+',
+                                      blank=True, null=True, editable=False, verbose_name=_('supplier type'))
+    supplier_id = models.PositiveBigIntegerField(verbose_name=_('supplier ID'), blank=True, null=True,
+                                                 editable=False)
+    supplier = GenericForeignKey(ct_field='supplier_type', fk_field='supplier_id')
+    supplier_name = models.CharField(verbose_name=_('supplier'), max_length=200, blank=True, editable=False)
+    tenant = models.ForeignKey(
+        to='tenancy.Tenant',
+        on_delete=models.PROTECT,
+        related_name='+',
+        blank=True,
+        null=True,
+        verbose_name=_('tenant'),
+        help_text=_('Only for an application dedicated to one tenant: it is offered only for its requests'),
+    )
+    support_channel = models.CharField(verbose_name=_('support channel'), max_length=200, blank=True,
+                                       help_text=_('Portal, e-mail or phone where support is requested'))
+    support_end = models.DateField(verbose_name=_('support end date'), blank=True, null=True)
+    update_channel = models.CharField(verbose_name=_('update channel'), max_length=200, blank=True,
+                                      help_text=_('Where updates and vulnerabilities are announced'))
+    internal_contact = models.CharField(verbose_name=_('internal contact'), max_length=200, blank=True,
+                                        help_text=_('Who follows the application in the organization'))
+    is_active = models.BooleanField(verbose_name=_('active'), default=True,
+                                    help_text=_('Inactive values are no longer offered; existing answers keep them'))
+    comments = models.TextField(verbose_name=_('comments'), blank=True)
+
+    clone_fields = ('tenant', 'support_channel', 'update_channel', 'internal_contact')
+    TEXT_FIELDS = ('description', 'support_channel', 'update_channel', 'internal_contact', 'comments')
+
+    class Meta:
+        ordering = ('name', 'pk')
+        constraints = (
+            models.UniqueConstraint(Lower('name'), 'tenant', name='%(app_label)s_%(class)s_unique_name_tenant',
+                                    violation_error_message=_('This tenant already has an application with this '
+                                                              'name.')),
+            models.UniqueConstraint(Lower('name'), condition=models.Q(tenant=None),
+                                    name='%(app_label)s_%(class)s_unique_name',
+                                    violation_error_message=_('An application with this name already exists.')),
+        )
+        indexes = (models.Index(fields=('supplier_type', 'supplier_id')),)
+        verbose_name = _('application')
+        verbose_name_plural = _('applications')
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def support_expired(self):
+        return self.support_end is not None and self.support_end < timezone.localdate()
+
+    @property
+    def label(self):
+        """Text in the request form: name, supplier and whether the support has ended."""
+        text = ' – '.join(filter(None, (self.name, self.supplier_name)))
+        if self.support_expired:
+            text += ' (' + _('support ended on {date}').format(date=self.support_end.isoformat()) + ')'
+        return text
+
+    def clean(self):
+        super().clean()
+        from .secret_filter import check_fields
+        check_fields(self, self.TEXT_FIELDS)
+
+    def save(self, *args, **kwargs):
+        if self.supplier is not None:
+            self.supplier_name = str(self.supplier)[:200]
+        elif not self.supplier_id:
+            self.supplier_name = ''
+        super().save(*args, **kwargs)
+
+
+class ApplicationInstallation(NetBoxModel):
+    """A virtual machine an application is installed on."""
+    application = models.ForeignKey(to=Application, on_delete=models.CASCADE, related_name='installations',
+                                    verbose_name=_('application'))
+    # No constraint and no cascade in the database: a VM deleted inside a branch is still there in main,
+    # where these records live. They are removed when the VM is deleted in main (see applications.py).
+    virtual_machine = models.ForeignKey(to='virtualization.VirtualMachine', on_delete=models.DO_NOTHING,
+                                        db_constraint=False, related_name='+', verbose_name=_('virtual machine'))
+    change = models.ForeignKey(to=Change, on_delete=models.SET_NULL, related_name='+', blank=True, null=True,
+                               editable=False, verbose_name=_('change'),
+                               help_text=_('The change that installed it'))
+
+    class Meta:
+        ordering = ('application', 'pk')
+        constraints = (
+            models.UniqueConstraint(fields=('application', 'virtual_machine'),
+                                    name='%(app_label)s_%(class)s_unique',
+                                    violation_error_message=_('The application is already installed on this VM.')),
+        )
+        verbose_name = _('application installation')
+        verbose_name_plural = _('application installations')
+
+    def __str__(self):
+        return f'{self.application} → {self.virtual_machine}'
+
+    def get_absolute_url(self):
+        return self.application.get_absolute_url()
+
+    def clean(self):
+        super().clean()
+        if self.application_id and self.virtual_machine_id:
+            dedicated, tenant = self.application.tenant_id, self.virtual_machine.tenant_id
+            if dedicated and tenant and dedicated != tenant:
+                raise ValidationError({'virtual_machine': _(
+                    '{application} is dedicated to {tenant}, the VM belongs to another tenant.').format(
+                        application=self.application, tenant=self.application.tenant)})
+
+
 CODE_RE = re.compile(r'[A-Za-z]\w*')
 _FILTER_RE = re.compile(r'^\s*(?P<field>[a-z][a-z0-9_]*)\s*=\s*(?P<code>[A-Za-z]\w*)\s*$')
 
@@ -724,10 +865,14 @@ class TemplateQuestion(NetBoxModel):
         if self.code and not CODE_RE.fullmatch(self.code):
             raise ValidationError({'code': _('Letters, digits and "_", starting with a letter (e.g. "B3").')})
         if self.object_filter:
-            if self.type not in QuestionTypeChoices.OBJECT_TYPES:
+            if self.type not in (*QuestionTypeChoices.OBJECT_TYPES, QuestionTypeChoices.APPLICATIONS):
                 raise ValidationError({'object_filter': _('Only NetBox object questions can be filtered.')})
             if parse_object_filter(self.object_filter) is None:
                 raise ValidationError({'object_filter': _('Use "field=CODE", e.g. "tenant_id=A2".')})
+            if self.type == QuestionTypeChoices.APPLICATIONS and \
+                    [f for f, _code in parse_object_filter(self.object_filter)] != ['tenant_id']:
+                raise ValidationError({'object_filter': _('The applications can be filtered only by tenant: '
+                                                          '"tenant_id=CODE".')})
         if error := target_error(self.target, self.type, self.table):
             raise ValidationError({'target': error})
         if self.type in QuestionTypeChoices.CHOICE_TYPES and not (self.choice_list_id or self.choices.strip()):

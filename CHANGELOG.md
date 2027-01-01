@@ -6,6 +6,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.1] - 2027-01-01
+
+### Added
+
+- **Applications** table: name, supplier, support channel, support end date, channel of the
+  updates, internal contact and, when dedicated to one customer, the tenant. Lists, forms,
+  bulk operations, search, REST and GraphQL like the other tables.
+- Question type `applications`: the requester picks the applications (those dedicated to a
+  tenant only for that tenant, with the object filter `tenant_id=CODE`) or describes a
+  missing one, which the approval of the change adds to the table with its supplier.
+- **Installations**: the virtual machines of each application, on the application page, and a
+  panel with the applications on the VM page. Recorded when the branch of the change is merged
+  or the change is closed; by hand or with a bulk import for existing VMs.
+- **Suppliers**: the vendors of netbox-lifecycle when that plugin is installed, a local table
+  otherwise; setting `supplier_model` for another table, command `move_suppliers`.
+
+### Changed
+
+- `setup_workflow_permissions` also grants `view` on applications, suppliers and
+  netbox-lifecycle vendors: run it again after the upgrade.
+- Tested with NetBox 4.7.8. Migration 0010.
+
 ## [0.8.0] - 2027-01-01
 
 ### Added

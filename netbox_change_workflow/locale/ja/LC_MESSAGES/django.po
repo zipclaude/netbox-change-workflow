@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Japanese\n"
@@ -39,10 +39,9 @@ msgstr "列 {name}: 型は text、integer、select、disk のいずれかです�
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
-msgstr ""
-"列 {name}: disk 列には「source」(仮想マシンの質問のコード) が必要です。"
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
+msgstr "列 {name}: disk 列には「source」(仮想マシンの質問のコード) が必要です。"
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
@@ -110,17 +109,109 @@ msgstr "この質問には申請者が回答します。"
 msgid "A table answer must be a list of rows."
 msgstr "テーブルの回答は行のリストである必要があります。"
 
+msgid "The applications must be a list."
+msgstr "アプリケーションはリストでなければなりません。"
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "申請より ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} は次のアプリケーションの供給元です: {applications}。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Supplier"
+msgstr "供給元"
+
+msgid "Used by"
+msgstr "使用箇所"
+
+msgid "Support channel"
+msgstr "サポート窓口"
+
+msgid "Support end date"
+msgstr "サポート終了日"
+
+msgid "Update channel"
+msgstr "更新情報の入手先"
+
+msgid "Internal contact"
+msgstr "社内担当者"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "No applications in the table yet."
+msgstr "表にアプリケーションはまだありません。"
+
+msgid "Not in the list? Add an application"
+msgstr "リストにない場合はアプリケーションを追加"
+
+msgid "It is added to the applications when the change is approved."
+msgstr "変更が承認されるとアプリケーションに追加されます。"
+
+msgid "All tenants"
+msgstr "すべてのテナント"
+
+msgid "Only the tenant of this request"
+msgstr "この申請のテナントのみ"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} が複数回入力されています。"
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} はこのテナントで利用できるアプリケーションではありません。"
+
+msgid "New application"
+msgstr "新しいアプリケーション"
+
+msgid "The name of the new application is required."
+msgstr "新しいアプリケーションの名前は必須です。"
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: テキストが {limit} 文字を超えています。"
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: 認証情報のように見えるテキストがあります。"
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: サポート終了日は YYYY-MM-DD 形式で入力してください。"
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: 先に申請のテナントを選択してください。"
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} は既にアプリケーションにあります。リストから選択してください。"
+
+msgid "added by this change"
+msgstr "この変更で追加"
+
+msgid "to be added"
+msgstr "追加予定"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "供給元を追加しました: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "アプリケーションを追加しました: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
-msgstr ""
-"このブランチは {change} (ステータス「{status}」) に属しています。変更の実施中"
-"または中断中にのみマージできます。"
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
+msgstr "このブランチは {change} (ステータス「{status}」) に属しています。変更の実施中または中断中にのみマージできます。"
 
 msgid "Request and approval"
 msgstr "申請と承認"
@@ -163,9 +254,6 @@ msgstr "最終更新"
 
 msgid "Branch"
 msgstr "ブランチ"
-
-msgid "Description"
-msgstr "説明"
 
 msgid "Impact analysis"
 msgstr "影響分析"
@@ -231,12 +319,11 @@ msgid "verifier"
 msgstr "検証者"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
-"各項目の結果に印を付け、エビデンス（または該当しない理由）を書き、イニシャル"
-"を記入してください。オンラインで記録済みの項目は結果とともに印刷されていま"
-"す。"
+"各項目の結果に印を付け、エビデンス（または該当しない理由）を書き、イニシャルを記入してください。オンラインで記録済みの項目は結果とともに印刷されています。"
 
 msgid "Done"
 msgstr "完了"
@@ -262,9 +349,7 @@ msgstr "実施データ"
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
-msgstr ""
-"作業中に記録する回答です。記録済みのものは印刷されています。後でオンラインの"
-"チェンジに転記してください。"
+msgstr "作業中に記録する回答です。記録済みのものは印刷されています。後でオンラインのチェンジに転記してください。"
 
 msgid "User"
 msgstr "ユーザ"
@@ -454,6 +539,9 @@ msgstr "仮想マシン"
 msgid "Table (repeated rows)"
 msgstr "テーブル (繰り返し行)"
 
+msgid "Applications"
+msgstr "アプリケーション"
+
 msgid "Impact"
 msgstr "影響度"
 
@@ -542,6 +630,12 @@ msgstr "選択肢リスト"
 msgid "Active"
 msgstr "有効"
 
+msgid "Application"
+msgstr "アプリケーション"
+
+msgid "Support ends by"
+msgstr "サポート終了期限"
+
 msgid "Filled in by"
 msgstr "記入者"
 
@@ -565,6 +659,17 @@ msgstr "オブジェクトを 1 つだけ選択してください。"
 
 msgid "Value"
 msgstr "値"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr "1 つのテナント専用のアプリケーションの場合のみ: そのテナントの申請にだけ表示されます"
+
+msgid "Support"
+msgstr "サポート"
+
+msgid "Application installation"
+msgstr "アプリケーションのインストール"
 
 msgid "Question"
 msgstr "質問"
@@ -627,11 +732,11 @@ msgid "title template"
 msgstr "タイトルテンプレート"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"空欄の場合に回答から生成されるタイトル。例: 「新規 VM – {A2} – {B3|short} "
-"({C1|short})」。「|short」は「 – 」より前のテキストを残します"
+"空欄の場合に回答から生成されるタイトル。例: 「新規 VM – {A2} – {B3|short} ({C1|short})」。「|short」は「 –"
+" 」より前のテキストを残します"
 
 msgid "default impact analysis"
 msgstr "デフォルトの影響分析"
@@ -693,29 +798,25 @@ msgid "requirement"
 msgstr "必須区分"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
-msgstr ""
-"必須項目は検証前に完了する必要があります。任意項目は未実施のままでもかまいま"
-"せん。無効な項目は新しい変更にコピーされません"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
+msgstr "必須項目は検証前に完了する必要があります。任意項目は未実施のままでもかまいません。無効な項目は新しい変更にコピーされません"
 
 msgid "effect on the next items"
 msgstr "後続項目への影響"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
-"ハード: 完了するまで後続項目は待機します。ソフト: 完了するか、理由を付けて該"
-"当なしとするまで待機します。延期可能: 理由を付けて延期でき、後続項目は待機し"
-"ません"
+"ハード: 完了するまで後続項目は待機します。ソフト: 完了するか、理由を付けて該当なしとするまで待機します。延期可能: "
+"理由を付けて延期でき、後続項目は待機しません"
 
 msgid ""
 "Codes of items to complete, or of questions to answer, before this item "
 "(e.g. \"3.1, R1\")"
-msgstr ""
-"この項目の前に完了する項目、または回答する質問のコード (例: \"3.1, R1\")"
+msgstr "この項目の前に完了する項目、または回答する質問のコード (例: \"3.1, R1\")"
 
 msgid "performed by"
 msgstr "実施担当"
@@ -736,9 +837,7 @@ msgstr "チェックリストテンプレート項目"
 msgid ""
 "Unknown evidence validator \"{name}\": define it under Changes → Evidence "
 "validators."
-msgstr ""
-"不明なエビデンスバリデータ「{name}」です。Changes → エビデンスバリデータで定"
-"義してください。"
+msgstr "不明なエビデンスバリデータ「{name}」です。Changes → エビデンスバリデータで定義してください。"
 
 msgid "The next items cannot wait for an optional item."
 msgstr "後続項目は任意項目を待つことはできません。"
@@ -895,8 +994,7 @@ msgid "valid examples"
 msgstr "有効な例"
 
 msgid "One per line: each must match the pattern, checked on save"
-msgstr ""
-"1 行に 1 つ。それぞれパターンに一致する必要があり、保存時に確認されます"
+msgstr "1 行に 1 つ。それぞれパターンに一致する必要があり、保存時に確認されます"
 
 msgid "evidence validators"
 msgstr "エビデンスバリデータ"
@@ -933,6 +1031,78 @@ msgstr "選択肢リスト項目"
 msgid "choice list items"
 msgstr "選択肢リスト項目"
 
+msgid "A supplier with this name already exists."
+msgstr "この名前の供給元は既に存在します。"
+
+msgid "supplier"
+msgstr "供給元"
+
+msgid "suppliers"
+msgstr "供給元"
+
+msgid "supplier type"
+msgstr "供給元の種別"
+
+msgid "supplier ID"
+msgstr "供給元 ID"
+
+msgid "support channel"
+msgstr "サポート窓口"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "サポートを依頼するポータル、メールまたは電話"
+
+msgid "support end date"
+msgstr "サポート終了日"
+
+msgid "update channel"
+msgstr "更新情報の入手先"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "更新と脆弱性が告知される場所"
+
+msgid "internal contact"
+msgstr "社内担当者"
+
+msgid "Who follows the application in the organization"
+msgstr "組織内でアプリケーションを担当する人"
+
+msgid "This tenant already has an application with this name."
+msgstr "このテナントには同じ名前のアプリケーションが既にあります。"
+
+msgid "An application with this name already exists."
+msgstr "この名前のアプリケーションは既に存在します。"
+
+msgid "application"
+msgstr "アプリケーション"
+
+msgid "applications"
+msgstr "アプリケーション"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "サポート終了日 {date}"
+
+msgid "virtual machine"
+msgstr "仮想マシン"
+
+msgid "The change that installed it"
+msgstr "インストールした変更"
+
+msgid "The application is already installed on this VM."
+msgstr "アプリケーションはこの VM に既にインストールされています。"
+
+msgid "application installation"
+msgstr "アプリケーションのインストール"
+
+msgid "application installations"
+msgstr "アプリケーションのインストール"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr "{application} は {tenant} 専用ですが、VM は別のテナントに属しています。"
+
 msgid "The disks of the VM come from a table question."
 msgstr "VM のディスクはテーブル型の質問から取得されます。"
 
@@ -946,8 +1116,7 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"ディスク変更の表には「action」列と、その値を add、extend、shrink、remove に対"
-"応付ける「actions」が必要です。"
+"ディスク変更の表には「action」列と、その値を add、extend、shrink、remove に対応付ける「actions」が必要です。"
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "ディスク変更の表には「disk」列と「gb」列が必要です。"
@@ -978,23 +1147,21 @@ msgid "object filter"
 msgstr "オブジェクトフィルター"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
-msgstr ""
-"NetBox オブジェクト用: 別の質問の回答に一致するものだけ。例: 「tenant_id=A2」"
-"(複数はカンマ区切り)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
+msgstr "NetBox オブジェクト用: 別の質問の回答に一致するものだけ。例: 「tenant_id=A2」(複数はカンマ区切り)"
 
 msgid "table definition"
 msgstr "テーブル定義"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"「table」タイプの質問用: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" または \"choices\", \"required\", \"suffix\", "
+"「table」タイプの質問用: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" または \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1039,6 +1206,9 @@ msgstr "フィルターできるのは NetBox オブジェクトの質問だけ�
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "「フィールド=コード」の形式で指定してください (例: 「tenant_id=A2」)。"
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "アプリケーションはテナントでのみ絞り込めます: \"tenant_id=CODE\"。"
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "選択には選択肢リストまたはインラインの選択肢が必要です。"
 
@@ -1046,8 +1216,8 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"条件を解釈できません: 「CODE = 値」、「CODE ≠ 値」、「CODE empty」(空) または"
-"「CODE not empty」(空でない) を使用してください。"
+"条件を解釈できません: 「CODE = 値」、「CODE ≠ 値」、「CODE empty」(空) または「CODE not empty」(空でない) "
+"を使用してください。"
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "実施者の質問で変更のフィールドを埋めることはできません。"
@@ -1060,6 +1230,12 @@ msgstr "変更"
 
 msgid "Linked objects"
 msgstr "リンクされたオブジェクト"
+
+msgid "Installations"
+msgstr "インストール"
+
+msgid "Suppliers"
+msgstr "供給元"
 
 msgid "Configuration"
 msgstr "設定"
@@ -1117,14 +1293,16 @@ msgstr "%(condition)s の場合のみ"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "紙の場合: 選んだ値を記入してください (リスト「%(list)s」)。"
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr "名前は NetBox のアプリケーションのとおり。新しいものは供給元、サポート窓口と終了日、更新情報の入手先、社内担当者も記入"
+
 msgid "Name as in NetBox"
 msgstr "NetBox での名前"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "日付 (YYYY-MM-DD)"
-
-msgid "Name"
-msgstr "名前"
 
 msgid "Signature"
 msgstr "署名"
@@ -1141,10 +1319,10 @@ msgstr "チェンジ申請書"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
-"画面で入力するか、印刷して手書きで記入してください。必須の回答には * が付いて"
-"います。申請はその後 NetBox に入力され、回答が確認されます。"
+"画面で入力するか、印刷して手書きで記入してください。必須の回答には * が付いています。申請はその後 NetBox に入力され、回答が確認されます。"
 
 msgid "Title"
 msgstr "タイトル"
@@ -1163,11 +1341,9 @@ msgid "Form generated on %(date)s"
 msgstr "フォーム作成日 %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
-msgstr ""
-"このテキストには認証情報が含まれているようです。シークレットそのものではな"
-"く、パスワード保管庫のエントリへの参照のみを記入してください。"
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
+msgstr "このテキストには認証情報が含まれているようです。シークレットそのものではなく、パスワード保管庫のエントリへの参照のみを記入してください。"
 
 msgid "Items"
 msgstr "項目"
@@ -1193,6 +1369,15 @@ msgstr "ラベル"
 msgid "Shown only if"
 msgstr "表示条件"
 
+msgid "Expired"
+msgstr "期限切れ"
+
+msgid "Virtual machines"
+msgstr "仮想マシン"
+
+msgid "Add a virtual machine"
+msgstr "仮想マシンを追加"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "このチェンジのデータと回答を使った新しい下書き"
 
@@ -1208,15 +1393,19 @@ msgstr "チェックリスト項目が失敗しました"
 msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
-msgstr ""
-"以降のフェーズはブロックされています。チェンジを却下するか、誤って記録した場"
-"合はその項目を修正してください。"
+msgstr "以降のフェーズはブロックされています。チェンジを却下するか、誤って記録した場合はその項目を修正してください。"
 
 msgid "Deferred items, to complete before the verification"
 msgstr "延期された項目 (検証前に完了が必要)"
 
 msgid "Workflow"
 msgstr "ワークフロー"
+
+msgid "The approval also adds these applications"
+msgstr "承認すると次のアプリケーションも追加されます"
+
+msgid "new supplier"
+msgstr "新しい供給元"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "却下、中断、差し戻し、取り消しには必須"
@@ -1227,8 +1416,7 @@ msgid_plural "%(counter)s changes not merged yet"
 msgstr[0] "未マージの変更点が %(counter)s 件あります"
 
 msgid "activate the branch from the branch selector to work in it"
-msgstr ""
-"ブランチで作業するには、ブランチセレクタからブランチを有効にしてください"
+msgstr "ブランチで作業するには、ブランチセレクタからブランチを有効にしてください"
 
 msgid "Merged"
 msgstr "マージ済み"
@@ -1283,8 +1471,7 @@ msgid "Apply in the branch"
 msgstr "ブランチに適用"
 
 msgid "Applying again changes nothing; check the branch before merging it."
-msgstr ""
-"再度適用しても何も変わりません。マージする前にブランチを確認してください。"
+msgstr "再度適用しても何も変わりません。マージする前にブランチを確認してください。"
 
 msgid "Link object"
 msgstr "オブジェクトをリンク"
@@ -1304,9 +1491,7 @@ msgstr "チェックリスト項目はありません"
 msgid ""
 "The choices made while executing the change. Required answers are checked "
 "when the change is sent to verification."
-msgstr ""
-"変更の実施中に行った選択です。必須の回答は、変更を検証へ送るときに確認されま"
-"す。"
+msgstr "変更の実施中に行った選択です。必須の回答は、変更を検証へ送るときに確認されます。"
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "画面または手書きで記入する空の申請書"
@@ -1335,10 +1520,8 @@ msgid ""
 "<code>import_change_template</code> command). Questions and items are "
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
-"JSON 仕様 (<code>import_change_template</code> コマンドの形式) から、申請の質"
-"問、選択肢リスト、チェックリストを含むテンプレートを作成または更新します。質"
-"問と項目はコードで照合されます。既存の変更は独自のコピーを保持し、影響を受け"
-"ません。"
+"JSON 仕様 (<code>import_change_template</code> コマンドの形式) "
+"から、申請の質問、選択肢リスト、チェックリストを含むテンプレートを作成または更新します。質問と項目はコードで照合されます。既存の変更は独自のコピーを保持し、影響を受けません。"
 
 msgid "Cancel"
 msgstr "キャンセル"
@@ -1361,9 +1544,6 @@ msgstr "依存先"
 msgid "Instructions"
 msgstr "手順"
 
-msgid "Used by"
-msgstr "使用箇所"
-
 msgid "Add value"
 msgstr "値を追加"
 
@@ -1372,12 +1552,15 @@ msgstr "有効な例"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"プラグイン設定 (PLUGINS_CONFIG) にも定義されています: %(names)s。このページで"
-"管理するには同じ名前でここに作成してください。その後、設定から削除できます。"
+"プラグイン設定 (PLUGINS_CONFIG) にも定義されています: "
+"%(names)s。このページで管理するには同じ名前でここに作成してください。その後、設定から削除できます。"
+
+msgid "Add an application"
+msgstr "アプリケーションを追加"
 
 msgid "N/A when"
 msgstr "該当なし条件"
@@ -1422,16 +1605,12 @@ msgstr "ファイルからインポート"
 msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
-msgstr ""
-"テンプレートのインポートには、テンプレート、その項目と質問、選択肢リストとそ"
-"の値に対する追加と変更の権限が必要です。"
+msgstr "テンプレートのインポートには、テンプレート、その項目と質問、選択肢リストとその値に対する追加と変更の権限が必要です。"
 
 msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
-msgstr ""
-"ファイルにエビデンスバリデータが定義されています。インポートには追加と変更の"
-"権限が必要です。"
+msgstr "ファイルにエビデンスバリデータが定義されています。インポートには追加と変更の権限が必要です。"
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1467,16 +1646,15 @@ msgid "Applied in the branch: {done}."
 msgstr "ブランチに適用しました: {done}。"
 
 msgid "Nothing to apply: the branch already has the requested resources."
-msgstr ""
-"適用するものはありません。ブランチには既に依頼されたリソースがあります。"
+msgstr "適用するものはありません。ブランチには既に依頼されたリソースがあります。"
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "ディスクは、変更の実施中に実施者が作成できます。"
 
 msgid ""
 "The change needs a branch that is ready: the disks are created inside it."
-msgstr ""
-"準備完了のブランチが変更に必要です。ディスクはそのブランチ内に作成されます。"
+msgstr "準備完了のブランチが変更に必要です。ディスクはそのブランチ内に作成されます。"
 
 msgid "The request has no disks."
 msgstr "申請にディスクがありません。"
@@ -1571,7 +1749,8 @@ msgid ""
 msgstr "リソースは、変更の実施中に実施者が適用できます。"
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "変更には準備済みのブランチが必要です。リソースはその中で変更されます。"
 
 #, python-brace-format
@@ -1609,9 +1788,7 @@ msgstr "ブランチの VM にディスク「{disk}」はありません。"
 msgid ""
 "\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
 "its size in the branch by hand."
-msgstr ""
-"\"{disk}\" は申請後に変更されています ({before} GB、現在 {now} GB)。ブランチ"
-"でサイズを手動で設定してください。"
+msgstr "\"{disk}\" は申請後に変更されています ({before} GB、現在 {now} GB)。ブランチでサイズを手動で設定してください。"
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1621,8 +1798,7 @@ msgid "The VM no longer exists."
 msgstr "VM はもう存在しません。"
 
 msgid "netbox-branching is not installed: change the VM by hand."
-msgstr ""
-"netbox-branching がインストールされていません。VM を手動で変更してください。"
+msgstr "netbox-branching がインストールされていません。VM を手動で変更してください。"
 
 msgid "My changes"
 msgstr "自分の変更"
@@ -1732,6 +1908,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "「{label}」にはコメントが必要です。"
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "アプリケーションをインストールしました: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "前回の終了: {closure}"
 
@@ -1744,11 +1924,11 @@ msgstr "現在、このチェックリスト項目を更新することはでき
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
-"前のフェーズでチェックリスト項目が失敗しました: {items}。以降のフェーズはブ"
-"ロックされています。チェンジを却下するか、誤って記録した場合はその項目を修正"
-"してください。"
+"前のフェーズでチェックリスト項目が失敗しました: "
+"{items}。以降のフェーズはブロックされています。チェンジを却下するか、誤って記録した場合はその項目を修正してください。"
 
 #, python-brace-format
 msgid "To complete first: {items}."
@@ -1804,6 +1984,4 @@ msgstr "不明なブランチ操作です。"
 
 #, python-brace-format
 msgid "Branch \"{name}\" merged: {count} objects linked to the change."
-msgstr ""
-"ブランチ「{name}」をマージしました: {count} 個のオブジェクトを変更にリンクし"
-"ました。"
+msgstr "ブランチ「{name}」をマージしました: {count} 個のオブジェクトを変更にリンクしました。"

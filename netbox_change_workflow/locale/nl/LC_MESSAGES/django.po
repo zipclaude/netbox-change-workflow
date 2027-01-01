@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -39,8 +39,8 @@ msgstr "Kolom {name}: het type moet text, integer, select of disk zijn."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Kolom {name}: een disk-kolom heeft \"source\" nodig, de code van een vraag "
 "van het type virtuele machine."
@@ -113,17 +113,113 @@ msgstr "Deze vraag wordt beantwoord door de aanvrager."
 msgid "A table answer must be a list of rows."
 msgstr "Een tabelantwoord moet een lijst met rijen zijn."
 
+msgid "The applications must be a list."
+msgstr "De applicaties moeten een lijst zijn."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "Uit de aanvraag ({condition})"
 
 #, python-brace-format
-msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} is de leverancier van: {applications}."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Supplier"
+msgstr "Leverancier"
+
+msgid "Used by"
+msgstr "Gebruikt door"
+
+msgid "Support channel"
+msgstr "Ondersteuningskanaal"
+
+msgid "Support end date"
+msgstr "Einddatum ondersteuning"
+
+msgid "Update channel"
+msgstr "Updatekanaal"
+
+msgid "Internal contact"
+msgstr "Intern contact"
+
+msgid "Description"
+msgstr "Omschrijving"
+
+msgid "No applications in the table yet."
+msgstr "Nog geen applicaties in de tabel."
+
+msgid "Not in the list? Add an application"
+msgstr "Niet in de lijst? Voeg een applicatie toe"
+
+msgid "It is added to the applications when the change is approved."
 msgstr ""
-"De branch hoort bij {change}, met status \"{status}\": hij kan alleen worden "
-"samengevoegd terwijl de change wordt uitgevoerd of is opgeschort."
+"Deze wordt aan de applicaties toegevoegd wanneer de change wordt "
+"goedgekeurd."
+
+msgid "All tenants"
+msgstr "Alle tenants"
+
+msgid "Only the tenant of this request"
+msgstr "Alleen de tenant van deze aanvraag"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} is meer dan eens ingevoerd."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} is geen applicatie die voor deze tenant beschikbaar is."
+
+msgid "New application"
+msgstr "Nieuwe applicatie"
+
+msgid "The name of the new application is required."
+msgstr "De naam van de nieuwe applicatie is verplicht."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: tekst langer dan {limit} tekens."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: een tekst lijkt op inloggegevens."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: de einddatum van de ondersteuning moet JJJJ-MM-DD zijn."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: kies eerst de tenant van de aanvraag."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} staat al bij de applicaties: kies deze uit de lijst."
+
+msgid "added by this change"
+msgstr "toegevoegd door deze change"
+
+msgid "to be added"
+msgstr "toe te voegen"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "Leverancier toegevoegd: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "Applicatie toegevoegd: {name}"
+
+#, python-brace-format
+msgid ""
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
+msgstr ""
+"De branch hoort bij {change}, met status \"{status}\": hij kan alleen worden"
+" samengevoegd terwijl de change wordt uitgevoerd of is opgeschort."
 
 msgid "Request and approval"
 msgstr "Aanvraag en goedkeuring"
@@ -166,9 +262,6 @@ msgstr "Laatst bijgewerkt"
 
 msgid "Branch"
 msgstr "Branch"
-
-msgid "Description"
-msgstr "Omschrijving"
 
 msgid "Impact analysis"
 msgstr "Impactanalyse"
@@ -234,8 +327,9 @@ msgid "verifier"
 msgstr "controleur"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
 "Vink het resultaat van elk punt aan, noteer het bewijs (of waarom het niet "
 "van toepassing is) en paraaf. Punten die al online zijn vastgelegd, staan "
@@ -457,6 +551,9 @@ msgstr "Virtuele machine"
 msgid "Table (repeated rows)"
 msgstr "Tabel (herhaalde rijen)"
 
+msgid "Applications"
+msgstr "Applicaties"
+
 msgid "Impact"
 msgstr "Impact"
 
@@ -545,6 +642,12 @@ msgstr "Keuzelijst"
 msgid "Active"
 msgstr "Actief"
 
+msgid "Application"
+msgstr "Applicatie"
+
+msgid "Support ends by"
+msgstr "Ondersteuning eindigt uiterlijk"
+
 msgid "Filled in by"
 msgstr "Ingevuld door"
 
@@ -568,6 +671,19 @@ msgstr "Kies precies één object."
 
 msgid "Value"
 msgstr "Waarde"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr ""
+"Alleen voor een applicatie van één tenant: wordt alleen bij diens aanvragen "
+"aangeboden"
+
+msgid "Support"
+msgstr "Ondersteuning"
+
+msgid "Application installation"
+msgstr "Applicatie-installatie"
 
 msgid "Question"
 msgstr "Vraag"
@@ -630,8 +746,8 @@ msgid "title template"
 msgstr "titelsjabloon"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Titel die uit de antwoorden wordt gegenereerd als het veld leeg is, bijv. "
 "\"Nieuwe VM – {A2} – {B3|short} ({C1|short})\"; \"|short\" behoudt de tekst "
@@ -692,15 +808,15 @@ msgid ""
 "Condition on the request answers that makes the item not applicable (e.g. "
 "\"E1 = No\")"
 msgstr ""
-"Voorwaarde op de antwoorden van de aanvraag die het item niet van toepassing "
-"maakt (bijv. \"E1 = Nee\")"
+"Voorwaarde op de antwoorden van de aanvraag die het item niet van toepassing"
+" maakt (bijv. \"E1 = Nee\")"
 
 msgid "requirement"
 msgstr "verplichting"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
 msgstr ""
 "Verplichte items moeten vóór de verificatie voltooid zijn; optionele mogen "
 "open blijven; uitgeschakelde worden niet naar nieuwe changes gekopieerd"
@@ -709,13 +825,13 @@ msgid "effect on the next items"
 msgstr "effect op de volgende items"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
 "Hard: de volgende items wachten tot het gedaan is. Zacht: tot het gedaan is "
-"of met reden als niet van toepassing is gemarkeerd. Uitstelbaar: het kan met "
-"reden worden uitgesteld en niets wacht erop"
+"of met reden als niet van toepassing is gemarkeerd. Uitstelbaar: het kan met"
+" reden worden uitgesteld en niets wacht erop"
 
 msgid ""
 "Codes of items to complete, or of questions to answer, before this item "
@@ -934,14 +1050,87 @@ msgstr "Waar de waarde vandaan komt, of opmerkingen"
 
 msgid "Inactive values are no longer offered; existing answers keep them"
 msgstr ""
-"Inactieve waarden worden niet meer aangeboden; bestaande antwoorden behouden "
-"ze"
+"Inactieve waarden worden niet meer aangeboden; bestaande antwoorden behouden"
+" ze"
 
 msgid "choice list item"
 msgstr "keuzelijstitem"
 
 msgid "choice list items"
 msgstr "keuzelijstitems"
+
+msgid "A supplier with this name already exists."
+msgstr "Er bestaat al een leverancier met deze naam."
+
+msgid "supplier"
+msgstr "leverancier"
+
+msgid "suppliers"
+msgstr "leveranciers"
+
+msgid "supplier type"
+msgstr "type leverancier"
+
+msgid "supplier ID"
+msgstr "ID van de leverancier"
+
+msgid "support channel"
+msgstr "ondersteuningskanaal"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "Portaal, e-mail of telefoon voor ondersteuningsvragen"
+
+msgid "support end date"
+msgstr "einddatum ondersteuning"
+
+msgid "update channel"
+msgstr "updatekanaal"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "Waar updates en kwetsbaarheden worden aangekondigd"
+
+msgid "internal contact"
+msgstr "intern contact"
+
+msgid "Who follows the application in the organization"
+msgstr "Wie de applicatie binnen de organisatie beheert"
+
+msgid "This tenant already has an application with this name."
+msgstr "Deze tenant heeft al een applicatie met deze naam."
+
+msgid "An application with this name already exists."
+msgstr "Er bestaat al een applicatie met deze naam."
+
+msgid "application"
+msgstr "applicatie"
+
+msgid "applications"
+msgstr "applicaties"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "ondersteuning beëindigd op {date}"
+
+msgid "virtual machine"
+msgstr "virtuele machine"
+
+msgid "The change that installed it"
+msgstr "De change die deze heeft geïnstalleerd"
+
+msgid "The application is already installed on this VM."
+msgstr "De applicatie is al op deze VM geïnstalleerd."
+
+msgid "application installation"
+msgstr "applicatie-installatie"
+
+msgid "application installations"
+msgstr "applicatie-installaties"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr ""
+"{application} is bestemd voor {tenant}, de VM hoort bij een andere tenant."
 
 msgid "The disks of the VM come from a table question."
 msgstr "De schijven van de VM komen uit een tabelvraag."
@@ -960,8 +1149,7 @@ msgstr ""
 "\"actions\" die de waarden koppelt aan add, extend, shrink of remove."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
-msgstr ""
-"Een tabel met schijfwijzigingen heeft de kolommen \"disk\" en \"gb\" nodig."
+msgstr "Een tabel met schijfwijzigingen heeft de kolommen \"disk\" en \"gb\" nodig."
 
 msgid "section"
 msgstr "sectie"
@@ -991,23 +1179,23 @@ msgid "object filter"
 msgstr "objectfilter"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
-"Voor NetBox-objecten: alleen die overeenkomen met het antwoord op een andere "
-"vraag, bijv. \"tenant_id=A2\" (meerdere gescheiden door komma's)"
+"Voor NetBox-objecten: alleen die overeenkomen met het antwoord op een andere"
+" vraag, bijv. \"tenant_id=A2\" (meerdere gescheiden door komma's)"
 
 msgid "table definition"
 msgstr "tabeldefinitie"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"Voor \"tabel\"-vragen: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" of \"choices\", \"required\", \"suffix\", "
+"Voor \"tabel\"-vragen: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" of \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1036,8 +1224,8 @@ msgid ""
 "The requester answers in the request; the executor records the choices made "
 "while executing"
 msgstr ""
-"De aanvrager antwoordt in de aanvraag; de uitvoerder legt de keuzes vast die "
-"tijdens de uitvoering zijn gemaakt"
+"De aanvrager antwoordt in de aanvraag; de uitvoerder legt de keuzes vast die"
+" tijdens de uitvoering zijn gemaakt"
 
 msgid "template question"
 msgstr "sjabloonvraag"
@@ -1054,6 +1242,10 @@ msgstr "Alleen vragen naar NetBox-objecten kunnen worden gefilterd."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "Gebruik \"veld=CODE\", bijv. \"tenant_id=A2\"."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr ""
+"De applicaties kunnen alleen op tenant worden gefilterd: \"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Een keuze heeft een keuzelijst of inline keuzes nodig."
 
@@ -1069,13 +1261,20 @@ msgstr "Een vraag van de uitvoerder kan geen veld van de change invullen."
 
 msgid "A requester question cannot depend on an executor question."
 msgstr ""
-"Een vraag van de aanvrager kan niet afhangen van een vraag van de uitvoerder."
+"Een vraag van de aanvrager kan niet afhangen van een vraag van de "
+"uitvoerder."
 
 msgid "Changes"
 msgstr "Changes"
 
 msgid "Linked objects"
 msgstr "Gekoppelde objecten"
+
+msgid "Installations"
+msgstr "Installaties"
+
+msgid "Suppliers"
+msgstr "Leveranciers"
 
 msgid "Configuration"
 msgstr "Configuratie"
@@ -1133,14 +1332,18 @@ msgstr "Alleen als %(condition)s"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "Op papier: schrijf de gekozen waarde (lijst \"%(list)s\")."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr ""
+"Namen zoals bij de applicaties in NetBox; voor een nieuwe ook leverancier, "
+"ondersteuningskanaal en -einddatum, updatekanaal, intern contact"
+
 msgid "Name as in NetBox"
 msgstr "Naam zoals in NetBox"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datum (JJJJ-MM-DD)"
-
-msgid "Name"
-msgstr "Naam"
 
 msgid "Signature"
 msgstr "Handtekening"
@@ -1157,7 +1360,8 @@ msgstr "Change-aanvraagformulier"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
 "Vul in op het scherm, of druk af en vul met de hand in. Verplichte "
 "antwoorden zijn gemarkeerd met *. De aanvraag wordt daarna in NetBox "
@@ -1180,8 +1384,8 @@ msgid "Form generated on %(date)s"
 msgstr "Formulier gegenereerd op %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Deze tekst lijkt een inloggegeven te bevatten: noteer alleen een verwijzing "
 "naar het item in de wachtwoordkluis, nooit het geheim zelf."
@@ -1210,6 +1414,15 @@ msgstr "Label"
 msgid "Shown only if"
 msgstr "Alleen getoond als"
 
+msgid "Expired"
+msgstr "Verlopen"
+
+msgid "Virtual machines"
+msgstr "Virtuele machines"
+
+msgid "Add a virtual machine"
+msgstr "Voeg een virtuele machine toe"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "Nieuw concept met de gegevens en antwoorden van deze change"
 
@@ -1226,14 +1439,20 @@ msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
 msgstr ""
-"De volgende fasen zijn geblokkeerd: wijs de change af, of corrigeer dat punt "
-"als het per vergissing is gemarkeerd."
+"De volgende fasen zijn geblokkeerd: wijs de change af, of corrigeer dat punt"
+" als het per vergissing is gemarkeerd."
 
 msgid "Deferred items, to complete before the verification"
 msgstr "Uitgestelde items, te voltooien vóór de verificatie"
 
 msgid "Workflow"
 msgstr "Workflow"
+
+msgid "The approval also adds these applications"
+msgstr "De goedkeuring voegt ook deze applicaties toe"
+
+msgid "new supplier"
+msgstr "nieuwe leverancier"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr ""
@@ -1360,7 +1579,8 @@ msgstr ""
 "Maakt of werkt een sjabloon bij met de aanvraagvragen, keuzelijsten en "
 "checklist uit een JSON-specificatie (het formaat van de opdracht "
 "<code>import_change_template</code>). Vragen en items worden op code "
-"gekoppeld; bestaande changes houden hun eigen kopie en worden niet gewijzigd."
+"gekoppeld; bestaande changes houden hun eigen kopie en worden niet "
+"gewijzigd."
 
 msgid "Cancel"
 msgstr "Annuleren"
@@ -1383,9 +1603,6 @@ msgstr "Hangt af van"
 msgid "Instructions"
 msgstr "Instructies"
 
-msgid "Used by"
-msgstr "Gebruikt door"
-
 msgid "Add value"
 msgstr "Waarde toevoegen"
 
@@ -1394,13 +1611,16 @@ msgstr "Geldige voorbeelden"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Ook gedefinieerd in de pluginconfiguratie (PLUGINS_CONFIG): %(names)s. Maak "
-"ze hier aan met dezelfde naam om ze op deze pagina te beheren; daarna kan de "
-"configuratie worden opgeschoond."
+"ze hier aan met dezelfde naam om ze op deze pagina te beheren; daarna kan de"
+" configuratie worden opgeschoond."
+
+msgid "Add an application"
+msgstr "Voeg een applicatie toe"
 
 msgid "N/A when"
 msgstr "N.v.t. als"
@@ -1495,7 +1715,8 @@ msgstr "Toegepast in de branch: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Niets toe te passen: de branch heeft de aangevraagde resources al."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Schijven kunnen door een uitvoerder worden aangemaakt terwijl de change "
 "wordt uitgevoerd."
@@ -1519,7 +1740,8 @@ msgstr ""
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr ""
-"Schijven aangemaakt uit de aanvraag in branch \"{branch}\" voor {vm}: {disks}"
+"Schijven aangemaakt uit de aanvraag in branch \"{branch}\" voor {vm}: "
+"{disks}"
 
 #, python-brace-format
 msgid "The VM already has {count} vCPU."
@@ -1603,7 +1825,8 @@ msgstr ""
 "wordt uitgevoerd."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr ""
 "De change heeft een gereedstaande branch nodig: de resources worden daarin "
 "gewijzigd."
@@ -1767,6 +1990,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "Voor \"{label}\" is een opmerking verplicht."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "Applicatie geïnstalleerd: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "Vorige afsluiting: {closure}"
 
@@ -1779,11 +2006,12 @@ msgstr "Je kunt dit checklistitem op dit moment niet bijwerken."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
 "Checklistpunt mislukt in een eerdere fase: {items}. De volgende fasen zijn "
-"geblokkeerd: wijs de change af, of corrigeer dat punt als het per vergissing "
-"is gemarkeerd."
+"geblokkeerd: wijs de change af, of corrigeer dat punt als het per vergissing"
+" is gemarkeerd."
 
 #, python-brace-format
 msgid "To complete first: {items}."
@@ -1843,5 +2071,4 @@ msgstr "Onbekende branchactie."
 
 #, python-brace-format
 msgid "Branch \"{name}\" merged: {count} objects linked to the change."
-msgstr ""
-"Branch \"{name}\" samengevoegd: {count} objecten aan de change gekoppeld."
+msgstr "Branch \"{name}\" samengevoegd: {count} objecten aan de change gekoppeld."

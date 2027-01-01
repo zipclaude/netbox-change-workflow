@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Flavio Visentin
 
+from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
@@ -11,8 +12,10 @@ from netbox.api.serializers import NetBoxModelSerializer
 from tenancy.api.serializers import TenantSerializer
 from tenancy.models import Tenant
 from users.api.serializers_.users import UserSerializer
+from virtualization.api.serializers import VirtualMachineSerializer
 
 from .. import answers as answer_logic
+from ..applications import supplier_model
 from ..choices import (
     ApprovalDecisionChoices,
     BindingChoices,
@@ -31,6 +34,8 @@ from ..choices import (
 )
 from ..constants import LINKABLE_MODELS
 from ..models import (
+    Application,
+    ApplicationInstallation,
     Approval,
     Change,
     ChangeObject,
@@ -40,6 +45,7 @@ from ..models import (
     ChoiceList,
     ChoiceListItem,
     EvidenceValidator,
+    Supplier,
     TemplateQuestion,
 )
 
@@ -253,3 +259,46 @@ class TemplateQuestionSerializer(NetBoxModelSerializer):
                   'choice_list', 'choices', 'object_filter', 'table', 'required', 'default', 'condition', 'target', 'position', 'tags', 'custom_fields',
                   'created', 'last_updated')
         brief_fields = ('id', 'url', 'display', 'code', 'label')
+
+
+class SupplierSerializer(NetBoxModelSerializer):
+    class Meta:
+        model = Supplier
+        fields = ('id', 'url', 'display_url', 'display', 'name', 'description', 'comments', 'tags', 'custom_fields',
+                  'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'name', 'description')
+
+
+class ApplicationSerializer(NetBoxModelSerializer):
+    tenant = TenantSerializer(nested=True, required=False, allow_null=True)
+    supplier_type = ContentTypeField(read_only=True)
+    supplier_id = serializers.IntegerField(
+        required=False, allow_null=True, help_text='ID in the supplier table in use (see "supplier_type")')
+    supplier_name = serializers.CharField(read_only=True)
+
+    class Meta:
+        model = Application
+        fields = ('id', 'url', 'display_url', 'display', 'name', 'description', 'supplier_type', 'supplier_id',
+                  'supplier_name', 'tenant', 'support_channel', 'support_end', 'update_channel', 'internal_contact',
+                  'is_active', 'comments', 'tags', 'custom_fields', 'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'name', 'description')
+
+    def validate(self, data):
+        if 'supplier_id' in data:
+            pk, model = data['supplier_id'], supplier_model()
+            if pk is not None and not model.objects.filter(pk=pk).exists():
+                raise serializers.ValidationError({'supplier_id': f'Not found in {model._meta.label}.'})
+            data['supplier_type'] = ContentType.objects.get_for_model(model) if pk is not None else None
+        return super().validate(data)
+
+
+class ApplicationInstallationSerializer(NetBoxModelSerializer):
+    application = ApplicationSerializer(nested=True)
+    virtual_machine = VirtualMachineSerializer(nested=True)
+    change = ChangeSerializer(nested=True, read_only=True)
+
+    class Meta:
+        model = ApplicationInstallation
+        fields = ('id', 'url', 'display', 'application', 'virtual_machine', 'change', 'tags', 'custom_fields',
+                  'created', 'last_updated')
+        brief_fields = ('id', 'url', 'display', 'application', 'virtual_machine')

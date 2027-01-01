@@ -14,8 +14,9 @@ from django.views.generic import View
 from netbox.object_actions import AddObject, BulkDelete, BulkEdit, BulkExport, BulkImport, ObjectAction
 from netbox.views import generic
 from utilities.views import register_model_view
+from virtualization.models import VirtualMachine
 
-from . import answers, branching, filtersets, forms, tables, vm_disks, vm_resources, workflow
+from . import answers, applications, branching, filtersets, forms, tables, vm_disks, vm_resources, workflow
 from .branching import MainSchemaMixin
 from .choices import (
     BindingChoices,
@@ -28,6 +29,8 @@ from .choices import (
 from .choices import ChangeStatusChoices as ChangeStatus
 from .choices import ChecklistItemStatusChoices as I
 from .models import (
+    Application,
+    ApplicationInstallation,
     Change,
     ChangeObject,
     ChangeTemplate,
@@ -36,6 +39,7 @@ from .models import (
     ChoiceList,
     ChoiceListItem,
     EvidenceValidator,
+    Supplier,
     TemplateQuestion,
 )
 from .roles import REQUESTER, in_role
@@ -349,6 +353,7 @@ class ChangeView(MainSchemaMixin, generic.ObjectView):
             **checklist_context(instance, request.user),
             **execution_context(instance, request.user),
             'answer_sections': answer_sections(instance),
+            'pending_applications': applications.pending(instance) if not instance.is_final else [],
             'transitions': workflow.available_transitions(instance, request.user),
             'can_clone': request.user.has_perm('netbox_change_workflow.add_change') and in_role(request.user, REQUESTER),
             'approvals': instance.approvals.select_related('approver'),
@@ -825,3 +830,163 @@ class ChangeResourcesView(MainSchemaMixin, View):
             else:
                 messages.info(request, _('Nothing to apply: the branch already has the requested resources.'))
         return redirect(change.get_absolute_url())
+
+
+#
+# Applications and their suppliers
+#
+
+@register_model_view(Application, 'list', path='', detail=False)
+class ApplicationListView(MainSchemaMixin, generic.ObjectListView):
+    queryset = Application.objects.select_related('tenant')
+    actions = CONFIG_ACTIONS
+    table = tables.ApplicationTable
+    filterset = filtersets.ApplicationFilterSet
+    filterset_form = forms.ApplicationFilterForm
+
+
+@register_model_view(Application)
+class ApplicationView(MainSchemaMixin, generic.ObjectView):
+    queryset = Application.objects.all()
+
+    def get_extra_context(self, request, instance):
+        table = tables.ApplicationInstallationTable(
+            installations(request.user).filter(application=instance).order_by('virtual_machine__name'),
+            exclude=('application',))
+        table.configure(request)
+        return {'installations_table': table}
+
+
+@register_model_view(Application, 'add', detail=False)
+@register_model_view(Application, 'edit')
+class ApplicationEditView(MainSchemaMixin, generic.ObjectEditView):
+    queryset = Application.objects.all()
+    form = forms.ApplicationForm
+
+
+@register_model_view(Application, 'delete')
+class ApplicationDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
+    queryset = Application.objects.all()
+
+
+@register_model_view(Application, 'bulk_import', path='import', detail=False)
+class ApplicationBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = Application.objects.all()
+    model_form = forms.ApplicationImportForm
+
+
+@register_model_view(Application, 'bulk_edit', path='edit', detail=False)
+class ApplicationBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = Application.objects.all()
+    filterset = filtersets.ApplicationFilterSet
+    table = tables.ApplicationTable
+    form = forms.ApplicationBulkEditForm
+
+
+@register_model_view(Application, 'bulk_delete', path='delete', detail=False)
+class ApplicationBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = Application.objects.all()
+    filterset = filtersets.ApplicationFilterSet
+    table = tables.ApplicationTable
+
+
+#
+# Suppliers (used when no other plugin holds them)
+#
+
+@register_model_view(Supplier, 'list', path='', detail=False)
+class SupplierListView(MainSchemaMixin, generic.ObjectListView):
+    queryset = Supplier.objects.all()
+    actions = CONFIG_ACTIONS
+    table = tables.SupplierTable
+    filterset = filtersets.SupplierFilterSet
+    filterset_form = forms.SupplierFilterForm
+
+
+@register_model_view(Supplier)
+class SupplierView(MainSchemaMixin, generic.ObjectView):
+    queryset = Supplier.objects.all()
+
+    def get_extra_context(self, request, instance):
+        return {'applications': Application.objects.filter(
+            supplier_type__app_label='netbox_change_workflow', supplier_type__model='supplier',
+            supplier_id=instance.pk)}
+
+
+@register_model_view(Supplier, 'add', detail=False)
+@register_model_view(Supplier, 'edit')
+class SupplierEditView(MainSchemaMixin, generic.ObjectEditView):
+    queryset = Supplier.objects.all()
+    form = forms.SupplierForm
+
+
+@register_model_view(Supplier, 'delete')
+class SupplierDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
+    queryset = Supplier.objects.all()
+
+
+@register_model_view(Supplier, 'bulk_import', path='import', detail=False)
+class SupplierBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = Supplier.objects.all()
+    model_form = forms.SupplierImportForm
+
+
+@register_model_view(Supplier, 'bulk_edit', path='edit', detail=False)
+class SupplierBulkEditView(MainSchemaMixin, generic.BulkEditView):
+    queryset = Supplier.objects.all()
+    filterset = filtersets.SupplierFilterSet
+    table = tables.SupplierTable
+    form = forms.SupplierBulkEditForm
+
+
+@register_model_view(Supplier, 'bulk_delete', path='delete', detail=False)
+class SupplierBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = Supplier.objects.all()
+    filterset = filtersets.SupplierFilterSet
+    table = tables.SupplierTable
+
+
+#
+# Installations: the virtual machines of each application
+#
+
+def installations(user):
+    """Installations whose application and virtual machine the user may see."""
+    return ApplicationInstallation.objects.restrict(user, 'view').filter(
+        application__in=Application.objects.restrict(user, 'view'),
+        virtual_machine__in=VirtualMachine.objects.restrict(user, 'view'),
+    ).select_related('application', 'virtual_machine__tenant', 'change')
+
+
+@register_model_view(ApplicationInstallation, 'list', path='', detail=False)
+class ApplicationInstallationListView(MainSchemaMixin, generic.ObjectListView):
+    queryset = ApplicationInstallation.objects.select_related('application', 'virtual_machine__tenant', 'change')
+    actions = (AddObject, BulkImport, BulkExport, BulkDelete)
+    table = tables.ApplicationInstallationTable
+    filterset = filtersets.ApplicationInstallationFilterSet
+    filterset_form = forms.ApplicationInstallationFilterForm
+
+
+@register_model_view(ApplicationInstallation, 'add', detail=False)
+@register_model_view(ApplicationInstallation, 'edit')
+class ApplicationInstallationEditView(MainSchemaMixin, generic.ObjectEditView):
+    queryset = ApplicationInstallation.objects.all()
+    form = forms.ApplicationInstallationForm
+
+
+@register_model_view(ApplicationInstallation, 'delete')
+class ApplicationInstallationDeleteView(MainSchemaMixin, generic.ObjectDeleteView):
+    queryset = ApplicationInstallation.objects.all()
+
+
+@register_model_view(ApplicationInstallation, 'bulk_import', path='import', detail=False)
+class ApplicationInstallationBulkImportView(MainSchemaMixin, generic.BulkImportView):
+    queryset = ApplicationInstallation.objects.all()
+    model_form = forms.ApplicationInstallationImportForm
+
+
+@register_model_view(ApplicationInstallation, 'bulk_delete', path='delete', detail=False)
+class ApplicationInstallationBulkDeleteView(MainSchemaMixin, generic.BulkDeleteView):
+    queryset = ApplicationInstallation.objects.select_related('application', 'virtual_machine')
+    filterset = filtersets.ApplicationInstallationFilterSet
+    table = tables.ApplicationInstallationTable

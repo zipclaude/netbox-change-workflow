@@ -53,13 +53,17 @@ suspended, and the objects created or modified in it are linked to the change at
   offline) and *complete record* (journal included, for the archive); a fillable PDF
   request form for each change template.
 - **Dashboard widget** "My changes": to approve, assigned to me, to verify, stalled.
+- **Applications**: a table of the applications installed on the systems (supplier, support
+  channel and end date, internal contact, dedicated tenant). The requester picks them, or
+  describes a missing one, which the approval of the change adds to the table. Each
+  application lists the virtual machines it is installed on, and each VM its applications.
 - **VM disks from the request**: a disk table in the request creates the virtual
   disks of the VM inside the change's branch.
 - **Resources of an existing VM**: a request picks a VM and asks for vCPUs, memory
   and disk changes (add, extend, shrink, remove); it is checked against the VM, and
   an executor applies it inside the change's branch.
-- **REST and GraphQL APIs** for changes, checklists, approvals, linked objects, templates, questions
-  and choice lists; workflow transitions through the REST API.
+- **REST and GraphQL APIs** for changes, checklists, approvals, linked objects, templates, questions,
+  choice lists, applications and suppliers; workflow transitions through the REST API.
 - Translated into all the languages shipped with NetBox.
 
 ## Compatibility
@@ -145,6 +149,10 @@ PLUGINS_CONFIG = {
         # Missing custom fields are skipped. Defaults:
         'virtual_disk_fields': {'system': 'system_disk', 'type': 'disk_type',
                                 'connection': 'disk_connection', 'usage': 'disk_usage'},
+
+        # Table of the suppliers of the applications, as "app.model" (it needs a "name" field).
+        # None: the vendors of netbox-lifecycle if installed, else the plugin's own suppliers.
+        'supplier_model': None,
     },
 }
 ```
@@ -191,6 +199,44 @@ selector reads the other field directly, and the server checks it again).
 Answers are stored in the change, validated by the API as well, and can fill change
 fields (tenant, ticket, urgency, impact) and the title (`title_template`, with `{A1}`
 or `{A1|short}`). They can be changed until the change is approved.
+
+### Applications
+
+**Changes → Applications** lists the applications installed on the systems beyond what the
+support of the operating system covers: name, supplier, support channel, support end date,
+channel of the updates, internal contact and, for an application dedicated to one customer,
+its tenant.
+
+A question of type `applications` lets the requester pick one or more of them. With the
+object filter `tenant_id=A2` it offers the general applications plus those dedicated to the
+tenant answered in A2; without it, only the general ones. Inactive applications are not
+offered, and those whose support has ended are marked.
+
+When an application is missing, the requester describes it in the same question. The
+approver sees its data in the request, and the approval of the change adds it to the table,
+together with its supplier if that is new; a rejected request adds nothing. Approvers do
+not need the permission to add applications: approving the change is enough. Emergency
+changes add them with the retroactive approval, standard changes, approved beforehand, when
+they start.
+
+Questions that make sense only with applications, such as who looks after them, can use the
+condition `B5 not empty`; `B5 = <name>` holds when that application is among the chosen ones.
+
+**Installations** link applications and virtual machines: the application page lists its VMs,
+the VM page has an "Applications" panel. They are recorded by the change: when its branch is
+merged, the applications of the request are linked to the VMs it created; at the closure, to
+the VMs linked by hand as created, or else to the VM to modify. For the existing VMs add them
+by hand or with a bulk import (**Changes → Installations**; columns `application` and
+`virtual_machine`, or `virtual_machine.id` when names are repeated). Deleting a VM removes its
+installations, once the branch that deletes it is merged.
+
+**Suppliers** have their own table only when no other plugin holds them: if
+[netbox-lifecycle](https://github.com/DanSheps/netbox-lifecycle) is installed its vendors
+are used, and the local table disappears from the menu. The `supplier_model` setting
+chooses another table, e.g. `dcim.manufacturer`. There is no database dependency on
+the other plugin; a supplier in use cannot be deleted. After installing
+netbox-lifecycle or changing the setting, `manage.py move_suppliers` points the existing
+applications to the new table.
 
 ### Execution data
 
@@ -430,13 +476,18 @@ Changes cannot be imported or bulk edited: they move only through the workflow.
 |---------|---------|
 | `import_change_template FILE [--prune] [--dry-run]` | Create or update a template, its questions, choice lists and checklist from a JSON file. The format is documented in the command; see [examples/new-vm.json](examples/new-vm.json). The same import is available in the UI: **Changes → Change templates → Import from file**. |
 | `setup_workflow_permissions [--dry-run] [--no-lookups]` | Create or update the object permissions "Change workflow – <role>" for the groups in `role_groups`. |
+| `move_suppliers [--dry-run]` | Point the applications to the supplier table in use, matching the suppliers by name and creating the missing ones. |
 | `cleanup_before_uninstall [--dry-run]` | Delete the notifications, subscriptions, bookmarks, journal entries, tags and permissions that point to plugin objects. Run it before `migrate netbox_change_workflow zero` when uninstalling: otherwise NetBox pages listing those records fail. |
 
 ### REST API
 
 Endpoints under `/api/plugins/change-workflow/`: changes, checklist items, approvals,
-change objects, templates, template items, questions, choice lists and choice list
-items. Workflow actions on a change:
+change objects, templates, template items, questions, choice lists, choice list items,
+applications, application installations and suppliers. In `answers`, an `applications` question takes a list of IDs and
+`{"proposal": {"name": "…", "supplier": "…", "dedicated": "yes", "support_channel": "…",
+"support_end": "YYYY-MM-DD", "update_channel": "…", "internal_contact": "…",
+"description": "…"}}` for the ones to add. An application is written with the `supplier_id`
+of the supplier table in use. Workflow actions on a change:
 
 - `POST changes/{id}/transition/` `{"transition": "submit", "comment": "…"}`; transitions:
   `submit`, `approve`, `reject`, `approve_late` (emergency), `start`, `start_preauthorized`
@@ -452,7 +503,8 @@ items. Workflow actions on a change:
 All plugin models are available in NetBox's GraphQL API (`/graphql/`), with filters,
 subject to the user's object permissions: `change`, `change_list`, `change_template`,
 `change_template_list`, `checklist_item`, `approval`, `change_object`, `choice_list`,
-`template_question` and their `_list` variants. A change also exposes `number` and
+`template_question`, `application`, `application_installation`,
+`supplier` and their `_list` variants. A change also exposes `number` and
 `priority`. Example:
 
 ```graphql

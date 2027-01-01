@@ -15,8 +15,11 @@ if TYPE_CHECKING:
     from netbox.graphql.types import ContentTypeType
     from tenancy.graphql.types import TenantType
     from users.graphql.types import UserType
+    from virtualization.graphql.types import VirtualMachineType
 
 __all__ = (
+    'ApplicationInstallationType',
+    'ApplicationType',
     'ApprovalType',
     'ChangeObjectType',
     'ChangeTemplateType',
@@ -26,6 +29,7 @@ __all__ = (
     'ChoiceListItemType',
     'ChoiceListType',
     'EvidenceValidatorType',
+    'SupplierType',
     'TemplateQuestionType',
 )
 
@@ -106,3 +110,23 @@ class ChoiceListItemType(NetBoxObjectType):
 class TemplateQuestionType(NetBoxObjectType):
     template: Annotated['ChangeTemplateType', strawberry.lazy(TYPES)] | None
     choice_list: Annotated['ChoiceListType', strawberry.lazy(TYPES)] | None
+
+
+@strawberry_django.type(models.Supplier, fields='__all__', filters=filters.SupplierFilter, pagination=True)
+class SupplierType(NetBoxObjectType):
+    pass
+
+
+@strawberry_django.type(models.Application, fields='__all__', filters=filters.ApplicationFilter, pagination=True)
+class ApplicationType(NetBoxObjectType):
+    tenant: Annotated['TenantType', strawberry.lazy('tenancy.graphql.types')] | None
+    supplier_type: Annotated['ContentTypeType', strawberry.lazy('netbox.graphql.types')] | None
+    installations: list[Annotated['ApplicationInstallationType', strawberry.lazy(TYPES)]]
+
+
+@strawberry_django.type(models.ApplicationInstallation, fields='__all__', filters=filters.ApplicationInstallationFilter,
+                        pagination=True)
+class ApplicationInstallationType(NetBoxObjectType):
+    application: Annotated['ApplicationType', strawberry.lazy(TYPES)] | None
+    virtual_machine: Annotated['VirtualMachineType', strawberry.lazy('virtualization.graphql.types')] | None
+    change: Annotated['ChangeType', strawberry.lazy(TYPES)] | None

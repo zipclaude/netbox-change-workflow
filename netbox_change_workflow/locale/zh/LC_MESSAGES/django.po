@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -39,8 +39,8 @@ msgstr "列 {name}：类型必须为 text、integer、select 或 disk。"
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr "列 {name}：disk 列需要 “source”，即虚拟机问题的代码。"
 
 #, python-brace-format
@@ -109,16 +109,109 @@ msgstr "此问题由申请人回答。"
 msgid "A table answer must be a list of rows."
 msgstr "表格答案必须是行的列表。"
 
+msgid "The applications must be a list."
+msgstr "应用程序必须是列表。"
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "来自申请（{condition}）"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} 是以下应用程序的供应商：{applications}。"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Supplier"
+msgstr "供应商"
+
+msgid "Used by"
+msgstr "使用者"
+
+msgid "Support channel"
+msgstr "支持渠道"
+
+msgid "Support end date"
+msgstr "支持结束日期"
+
+msgid "Update channel"
+msgstr "更新渠道"
+
+msgid "Internal contact"
+msgstr "内部联系人"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "No applications in the table yet."
+msgstr "表中还没有应用程序。"
+
+msgid "Not in the list? Add an application"
+msgstr "列表中没有？添加应用程序"
+
+msgid "It is added to the applications when the change is approved."
+msgstr "变更获批后会添加到应用程序中。"
+
+msgid "All tenants"
+msgstr "所有租户"
+
+msgid "Only the tenant of this request"
+msgstr "仅限此申请的租户"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} 输入了多次。"
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} 不是此租户可用的应用程序。"
+
+msgid "New application"
+msgstr "新应用程序"
+
+msgid "The name of the new application is required."
+msgstr "必须填写新应用程序的名称。"
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}：文本超过 {limit} 个字符。"
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}：有文本疑似凭据。"
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}：支持结束日期必须为 YYYY-MM-DD。"
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}：请先选择申请的租户。"
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} 已在应用程序中：请从列表中选择。"
+
+msgid "added by this change"
+msgstr "由此变更添加"
+
+msgid "to be added"
+msgstr "待添加"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "已添加供应商：{name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "已添加应用程序：{name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
-msgstr ""
-"该分支属于 {change},其状态为\"{status}\":仅可在变更执行中或暂停时合并。"
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
+msgstr "该分支属于 {change},其状态为\"{status}\":仅可在变更执行中或暂停时合并。"
 
 msgid "Request and approval"
 msgstr "申请与审批"
@@ -161,9 +254,6 @@ msgstr "最后更新"
 
 msgid "Branch"
 msgstr "分支"
-
-msgid "Description"
-msgstr "描述"
 
 msgid "Impact analysis"
 msgstr "影响分析"
@@ -229,11 +319,10 @@ msgid "verifier"
 msgstr "验证人"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
-msgstr ""
-"勾选每项的结果，写下证据（或不适用的原因）并签名缩写。已在线记录的项目连同结"
-"果一起打印。"
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
+msgstr "勾选每项的结果，写下证据（或不适用的原因）并签名缩写。已在线记录的项目连同结果一起打印。"
 
 msgid "Done"
 msgstr "已完成"
@@ -449,6 +538,9 @@ msgstr "虚拟机"
 msgid "Table (repeated rows)"
 msgstr "表格（重复行）"
 
+msgid "Applications"
+msgstr "应用程序"
+
 msgid "Impact"
 msgstr "影响程度"
 
@@ -537,6 +629,12 @@ msgstr "选项列表"
 msgid "Active"
 msgstr "启用"
 
+msgid "Application"
+msgstr "应用程序"
+
+msgid "Support ends by"
+msgstr "支持结束不晚于"
+
 msgid "Filled in by"
 msgstr "填写人"
 
@@ -560,6 +658,17 @@ msgstr "请只选择一个对象。"
 
 msgid "Value"
 msgstr "值"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr "仅用于某一租户专用的应用程序：只在该租户的申请中提供"
+
+msgid "Support"
+msgstr "支持"
+
+msgid "Application installation"
+msgstr "应用程序安装"
 
 msgid "Question"
 msgstr "问题"
@@ -622,11 +731,10 @@ msgid "title template"
 msgstr "标题模板"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"留空时根据答案生成的标题，例如“新虚拟机 – {A2} – {B3|short} ({C1|short})”；“|"
-"short”保留“ – ”之前的文本"
+"留空时根据答案生成的标题，例如“新虚拟机 – {A2} – {B3|short} ({C1|short})”；“|short”保留“ – ”之前的文本"
 
 msgid "default impact analysis"
 msgstr "默认影响分析"
@@ -688,21 +796,18 @@ msgid "requirement"
 msgstr "必需性"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
-msgstr ""
-"必需项目必须在验证前完成;可选项目可以不做;已禁用的项目不会复制到新的变更"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
+msgstr "必需项目必须在验证前完成;可选项目可以不做;已禁用的项目不会复制到新的变更"
 
 msgid "effect on the next items"
 msgstr "对后续项目的影响"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
-msgstr ""
-"硬:后续项目须等待其完成。软:须等待其完成或注明原因标记为不适用。可推迟:可注明"
-"原因推迟,后续项目无需等待"
+msgstr "硬:后续项目须等待其完成。软:须等待其完成或注明原因标记为不适用。可推迟:可注明原因推迟,后续项目无需等待"
 
 msgid ""
 "Codes of items to complete, or of questions to answer, before this item "
@@ -922,6 +1027,78 @@ msgstr "选项列表条目"
 msgid "choice list items"
 msgstr "选项列表条目"
 
+msgid "A supplier with this name already exists."
+msgstr "已存在同名供应商。"
+
+msgid "supplier"
+msgstr "供应商"
+
+msgid "suppliers"
+msgstr "供应商"
+
+msgid "supplier type"
+msgstr "供应商类型"
+
+msgid "supplier ID"
+msgstr "供应商 ID"
+
+msgid "support channel"
+msgstr "支持渠道"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "请求支持的门户、电子邮件或电话"
+
+msgid "support end date"
+msgstr "支持结束日期"
+
+msgid "update channel"
+msgstr "更新渠道"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "发布更新和漏洞信息的位置"
+
+msgid "internal contact"
+msgstr "内部联系人"
+
+msgid "Who follows the application in the organization"
+msgstr "组织中负责该应用程序的人员"
+
+msgid "This tenant already has an application with this name."
+msgstr "此租户已有同名应用程序。"
+
+msgid "An application with this name already exists."
+msgstr "已存在同名应用程序。"
+
+msgid "application"
+msgstr "应用程序"
+
+msgid "applications"
+msgstr "应用程序"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "支持已于 {date} 结束"
+
+msgid "virtual machine"
+msgstr "虚拟机"
+
+msgid "The change that installed it"
+msgstr "安装它的变更"
+
+msgid "The application is already installed on this VM."
+msgstr "该应用程序已安装在此虚拟机上。"
+
+msgid "application installation"
+msgstr "应用程序安装"
+
+msgid "application installations"
+msgstr "应用程序安装"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr "{application} 专用于 {tenant}，而该虚拟机属于其他租户。"
+
 msgid "The disks of the VM come from a table question."
 msgstr "虚拟机的磁盘来自表格类问题。"
 
@@ -934,9 +1111,7 @@ msgstr "vCPU 和内存来自数字类型的问题。"
 msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
-msgstr ""
-"磁盘变更表需要 “action” 列，以及将其值映射到 add、extend、shrink 或 remove "
-"的 “actions”。"
+msgstr "磁盘变更表需要 “action” 列，以及将其值映射到 add、extend、shrink 或 remove 的 “actions”。"
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "磁盘变更表需要 “disk” 和 “gb” 列。"
@@ -967,23 +1142,21 @@ msgid "object filter"
 msgstr "对象筛选"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
-msgstr ""
-"用于 NetBox 对象：仅限与另一个问题的回答匹配的对象，例如 “tenant_id=A2”（多个"
-"用逗号分隔）"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
+msgstr "用于 NetBox 对象：仅限与另一个问题的回答匹配的对象，例如 “tenant_id=A2”（多个用逗号分隔）"
 
 msgid "table definition"
 msgstr "表格定义"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"用于“table”类型的问题：{\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" 或 \"choices\", \"required\", \"suffix\", "
+"用于“table”类型的问题：{\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" 或 \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1028,6 +1201,9 @@ msgstr "只有 NetBox 对象类型的问题可以筛选。"
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "请使用 “字段=代码”，例如 “tenant_id=A2”。"
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "应用程序只能按租户筛选：\"tenant_id=CODE\"。"
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "单选题需要选项列表或内联选项。"
 
@@ -1035,8 +1211,7 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"无法识别条件：请使用“CODE = 值”、“CODE ≠ 值”、“CODE empty”（为空）或“CODE "
-"not empty”（非空）。"
+"无法识别条件：请使用“CODE = 值”、“CODE ≠ 值”、“CODE empty”（为空）或“CODE not empty”（非空）。"
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "执行人问题不能填写变更的字段。"
@@ -1049,6 +1224,12 @@ msgstr "变更"
 
 msgid "Linked objects"
 msgstr "关联的对象"
+
+msgid "Installations"
+msgstr "安装"
+
+msgid "Suppliers"
+msgstr "供应商"
 
 msgid "Configuration"
 msgstr "配置"
@@ -1106,14 +1287,16 @@ msgstr "仅当 %(condition)s"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "纸质填写：请写下所选值（列表“%(list)s”）。"
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr "名称与 NetBox 中的应用程序一致；新应用程序还需填写供应商、支持渠道和结束日期、更新渠道、内部联系人"
+
 msgid "Name as in NetBox"
 msgstr "与 NetBox 中的名称一致"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "日期（YYYY-MM-DD）"
-
-msgid "Name"
-msgstr "名称"
 
 msgid "Signature"
 msgstr "签名"
@@ -1130,10 +1313,9 @@ msgstr "变更申请表"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
-msgstr ""
-"可在屏幕上填写，或打印后手工填写。必填项标有 *。之后将申请录入 NetBox，由其检"
-"查答案。"
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
+msgstr "可在屏幕上填写，或打印后手工填写。必填项标有 *。之后将申请录入 NetBox，由其检查答案。"
 
 msgid "Title"
 msgstr "标题"
@@ -1152,8 +1334,8 @@ msgid "Form generated on %(date)s"
 msgstr "表单生成于 %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr "此文本似乎包含凭据：只填写密码库条目的引用，切勿填写密钥本身。"
 
 msgid "Items"
@@ -1180,6 +1362,15 @@ msgstr "标签"
 msgid "Shown only if"
 msgstr "显示条件"
 
+msgid "Expired"
+msgstr "已过期"
+
+msgid "Virtual machines"
+msgstr "虚拟机"
+
+msgid "Add a virtual machine"
+msgstr "添加虚拟机"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "使用此变更的数据和答案的新草稿"
 
@@ -1202,6 +1393,12 @@ msgstr "已推迟的项目,须在验证前完成"
 
 msgid "Workflow"
 msgstr "工作流"
+
+msgid "The approval also adds these applications"
+msgstr "批准后还会添加这些应用程序"
+
+msgid "new supplier"
+msgstr "新供应商"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "拒绝、暂停、退回或取消时必填"
@@ -1316,9 +1513,8 @@ msgid ""
 "<code>import_change_template</code> command). Questions and items are "
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
-"根据 JSON 规范（<code>import_change_template</code> 命令的格式）创建或更新模"
-"板及其申请问题、选项列表和检查清单。问题和条目按代码匹配；现有变更保留各自的"
-"副本，不受影响。"
+"根据 JSON 规范（<code>import_change_template</code> "
+"命令的格式）创建或更新模板及其申请问题、选项列表和检查清单。问题和条目按代码匹配；现有变更保留各自的副本，不受影响。"
 
 msgid "Cancel"
 msgstr "取消"
@@ -1341,9 +1537,6 @@ msgstr "依赖于"
 msgid "Instructions"
 msgstr "说明"
 
-msgid "Used by"
-msgstr "使用者"
-
 msgid "Add value"
 msgstr "添加值"
 
@@ -1352,12 +1545,13 @@ msgstr "有效示例"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
-msgstr ""
-"也在插件配置（PLUGINS_CONFIG）中定义：%(names)s。在此以相同名称创建即可在本页"
-"管理；之后可以清理配置。"
+msgstr "也在插件配置（PLUGINS_CONFIG）中定义：%(names)s。在此以相同名称创建即可在本页管理；之后可以清理配置。"
+
+msgid "Add an application"
+msgstr "添加应用程序"
 
 msgid "N/A when"
 msgstr "不适用条件"
@@ -1445,7 +1639,8 @@ msgstr "已在分支中应用：{done}。"
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "无需应用：分支已具有所请求的资源。"
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "磁盘可由执行人在变更执行期间创建。"
 
 msgid ""
@@ -1545,7 +1740,8 @@ msgid ""
 msgstr "资源可由执行人在变更执行期间应用。"
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "变更需要一个就绪的分支：资源在其中修改。"
 
 #, python-brace-format
@@ -1583,9 +1779,7 @@ msgstr "分支中的虚拟机没有磁盘 “{disk}”。"
 msgid ""
 "\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
 "its size in the branch by hand."
-msgstr ""
-"\"{disk}\" 自请求以来已更改({before} GB,现为 {now} GB):请在分支中手动设置其大"
-"小。"
+msgstr "\"{disk}\" 自请求以来已更改({before} GB,现为 {now} GB):请在分支中手动设置其大小。"
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1705,6 +1899,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "“{label}”需要填写评论。"
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "已安装应用程序：{installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "上次关闭：{closure}"
 
@@ -1717,10 +1915,9 @@ msgstr "你目前无法更新此检查清单条目。"
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
-msgstr ""
-"前一阶段的检查项失败：{items}。后续阶段已被阻止：请驳回该变更，或者如果该项是"
-"误标，请更正。"
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
+msgstr "前一阶段的检查项失败：{items}。后续阶段已被阻止：请驳回该变更，或者如果该项是误标，请更正。"
 
 #, python-brace-format
 msgid "To complete first: {items}."

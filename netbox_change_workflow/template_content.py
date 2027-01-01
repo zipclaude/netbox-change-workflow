@@ -5,6 +5,7 @@ from django.contrib.contenttypes.models import ContentType
 
 from netbox.plugins import PluginTemplateExtension
 
+from .branching import main_schema
 from .constants import LINKABLE_MODEL_LABELS, LINKABLE_MODELS
 from .models import Change, ChangeObject
 
@@ -42,4 +43,19 @@ class LinkedChangesPanel(PluginTemplateExtension):
         })
 
 
-template_extensions = [LinkedChangesPanel]
+class ApplicationsPanel(PluginTemplateExtension):
+    """"Applications" panel on the virtual machines."""
+    models = ['virtualization.virtualmachine']
+
+    def right_page(self):
+        from .views import installations
+        user = self.context['request'].user
+        if not user.has_perm('netbox_change_workflow.view_application'):
+            return ''
+        with main_schema():
+            rows = list(installations(user).filter(
+                virtual_machine_id=self.context['object'].pk).order_by('application__name'))
+        return self.render('netbox_change_workflow/inc/applications_panel.html', extra_context={'installations': rows})
+
+
+template_extensions = [LinkedChangesPanel, ApplicationsPanel]

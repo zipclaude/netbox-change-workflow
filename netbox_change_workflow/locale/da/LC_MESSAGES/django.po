@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -39,11 +39,11 @@ msgstr "Kolonne {name}: typen skal være text, integer, select eller disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
-"Kolonne {name}: en disk-kolonne kræver \"source\", koden for et spørgsmål om "
-"en virtuel maskine."
+"Kolonne {name}: en disk-kolonne kræver \"source\", koden for et spørgsmål om"
+" en virtuel maskine."
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
@@ -112,14 +112,108 @@ msgstr "Dette spørgsmål besvares af anmoderen."
 msgid "A table answer must be a list of rows."
 msgstr "Et tabelsvar skal være en liste af rækker."
 
+msgid "The applications must be a list."
+msgstr "Applikationerne skal være en liste."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "Fra anmodningen ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} er leverandør af: {applications}."
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Supplier"
+msgstr "Leverandør"
+
+msgid "Used by"
+msgstr "Bruges af"
+
+msgid "Support channel"
+msgstr "Supportkanal"
+
+msgid "Support end date"
+msgstr "Slutdato for support"
+
+msgid "Update channel"
+msgstr "Opdateringskanal"
+
+msgid "Internal contact"
+msgstr "Intern kontakt"
+
+msgid "Description"
+msgstr "Beskrivelse"
+
+msgid "No applications in the table yet."
+msgstr "Der er endnu ingen applikationer i tabellen."
+
+msgid "Not in the list? Add an application"
+msgstr "Ikke på listen? Tilføj en applikation"
+
+msgid "It is added to the applications when the change is approved."
+msgstr "Den føjes til applikationerne, når ændringen godkendes."
+
+msgid "All tenants"
+msgstr "Alle lejere"
+
+msgid "Only the tenant of this request"
+msgstr "Kun lejeren i denne anmodning"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} er angivet mere end én gang."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} er ikke en applikation, der er tilgængelig for denne lejer."
+
+msgid "New application"
+msgstr "Ny applikation"
+
+msgid "The name of the new application is required."
+msgstr "Navnet på den nye applikation er påkrævet."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: teksten er længere end {limit} tegn."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: en tekst ligner loginoplysninger."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: slutdatoen for support skal være ÅÅÅÅ-MM-DD."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: vælg først lejeren for anmodningen."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} findes allerede blandt applikationerne: vælg den på listen."
+
+msgid "added by this change"
+msgstr "tilføjet af denne ændring"
+
+msgid "to be added"
+msgstr "skal tilføjes"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "Leverandør tilføjet: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "Applikation tilføjet: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
 msgstr ""
 "Branchen tilhører {change}, som er \"{status}\": den kan kun flettes, mens "
 "ændringen udføres eller er sat på pause."
@@ -165,9 +259,6 @@ msgstr "Senest opdateret"
 
 msgid "Branch"
 msgstr "Branch"
-
-msgid "Description"
-msgstr "Beskrivelse"
 
 msgid "Impact analysis"
 msgstr "Konsekvensanalyse"
@@ -233,12 +324,13 @@ msgid "verifier"
 msgstr "kontrollant"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
-"Afkryds resultatet for hvert punkt, skriv beviset (eller hvorfor det ikke er "
-"relevant) og sæt initialer. Punkter, der allerede er registreret online, er "
-"udskrevet med deres resultat."
+"Afkryds resultatet for hvert punkt, skriv beviset (eller hvorfor det ikke er"
+" relevant) og sæt initialer. Punkter, der allerede er registreret online, er"
+" udskrevet med deres resultat."
 
 msgid "Done"
 msgstr "Udført"
@@ -265,8 +357,8 @@ msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
 msgstr ""
-"Svar, der skal noteres under udførelsen; allerede registrerede er udskrevet. "
-"Overfør dem bagefter til den online change."
+"Svar, der skal noteres under udførelsen; allerede registrerede er udskrevet."
+" Overfør dem bagefter til den online change."
 
 msgid "User"
 msgstr "Bruger"
@@ -456,6 +548,9 @@ msgstr "Virtuel maskine"
 msgid "Table (repeated rows)"
 msgstr "Tabel (gentagne rækker)"
 
+msgid "Applications"
+msgstr "Applikationer"
+
 msgid "Impact"
 msgstr "Påvirkning"
 
@@ -544,6 +639,12 @@ msgstr "Valgliste"
 msgid "Active"
 msgstr "Aktiv"
 
+msgid "Application"
+msgstr "Applikation"
+
+msgid "Support ends by"
+msgstr "Support slutter senest"
+
 msgid "Filled in by"
 msgstr "Udfyldes af"
 
@@ -567,6 +668,19 @@ msgstr "Vælg præcis ét objekt."
 
 msgid "Value"
 msgstr "Værdi"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr ""
+"Kun for en applikation, der er dedikeret til én lejer: den tilbydes kun i "
+"lejerens anmodninger"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Application installation"
+msgstr "Applikationsinstallation"
 
 msgid "Question"
 msgstr "Spørgsmål"
@@ -629,8 +743,8 @@ msgid "title template"
 msgstr "titelskabelon"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Titel, der genereres ud fra svarene, hvis feltet er tomt, f.eks. \"Ny VM – "
 "{A2} – {B3|short} ({C1|short})\"; \"|short\" beholder teksten før \" – \""
@@ -697,8 +811,8 @@ msgid "requirement"
 msgstr "krav"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
 msgstr ""
 "Obligatoriske punkter skal være færdige før verificeringen; valgfrie kan "
 "forblive åbne; deaktiverede kopieres ikke til nye ændringer"
@@ -707,8 +821,8 @@ msgid "effect on the next items"
 msgstr "virkning på de næste punkter"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
 "Hård: de næste punkter venter, til det er udført. Blød: til det er udført "
@@ -929,13 +1043,87 @@ msgid "Where the value comes from, or notes"
 msgstr "Hvor værdien kommer fra, eller noter"
 
 msgid "Inactive values are no longer offered; existing answers keep them"
-msgstr "Inaktive værdier tilbydes ikke længere; eksisterende svar beholder dem"
+msgstr ""
+"Inaktive værdier tilbydes ikke længere; eksisterende svar beholder dem"
 
 msgid "choice list item"
 msgstr "valglistepunkt"
 
 msgid "choice list items"
 msgstr "valglistepunkter"
+
+msgid "A supplier with this name already exists."
+msgstr "Der findes allerede en leverandør med dette navn."
+
+msgid "supplier"
+msgstr "leverandør"
+
+msgid "suppliers"
+msgstr "leverandører"
+
+msgid "supplier type"
+msgstr "leverandørtype"
+
+msgid "supplier ID"
+msgstr "leverandør-ID"
+
+msgid "support channel"
+msgstr "supportkanal"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "Portal, e-mail eller telefon, hvor der anmodes om support"
+
+msgid "support end date"
+msgstr "slutdato for support"
+
+msgid "update channel"
+msgstr "opdateringskanal"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "Hvor opdateringer og sårbarheder annonceres"
+
+msgid "internal contact"
+msgstr "intern kontakt"
+
+msgid "Who follows the application in the organization"
+msgstr "Hvem der følger applikationen i organisationen"
+
+msgid "This tenant already has an application with this name."
+msgstr "Denne lejer har allerede en applikation med dette navn."
+
+msgid "An application with this name already exists."
+msgstr "Der findes allerede en applikation med dette navn."
+
+msgid "application"
+msgstr "applikation"
+
+msgid "applications"
+msgstr "applikationer"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "support udløb den {date}"
+
+msgid "virtual machine"
+msgstr "virtuel maskine"
+
+msgid "The change that installed it"
+msgstr "Ændringen, der installerede den"
+
+msgid "The application is already installed on this VM."
+msgstr "Applikationen er allerede installeret på denne VM."
+
+msgid "application installation"
+msgstr "applikationsinstallation"
+
+msgid "application installations"
+msgstr "applikationsinstallationer"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr ""
+"{application} er dedikeret til {tenant}, VM'en tilhører en anden lejer."
 
 msgid "The disks of the VM come from a table question."
 msgstr "VM'ens diske kommer fra et tabelspørgsmål."
@@ -984,8 +1172,8 @@ msgid "object filter"
 msgstr "objektfilter"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "For NetBox-objekter: kun dem, der passer til svaret på et andet spørgsmål, "
 "f.eks. \"tenant_id=A2\" (flere adskilt af kommaer)"
@@ -994,13 +1182,13 @@ msgid "table definition"
 msgstr "tabeldefinition"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"For \"tabel\"-spørgsmål: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" eller \"choices\", \"required\", \"suffix\", "
+"For \"tabel\"-spørgsmål: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" eller \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1047,6 +1235,9 @@ msgstr "Kun spørgsmål om NetBox-objekter kan filtreres."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "Brug \"felt=KODE\", f.eks. \"tenant_id=A2\"."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "Applikationerne kan kun filtreres efter lejer: \"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Et valg kræver en valgliste eller direkte angivne valg."
 
@@ -1069,6 +1260,12 @@ msgstr "Ændringer"
 
 msgid "Linked objects"
 msgstr "Tilknyttede objekter"
+
+msgid "Installations"
+msgstr "Installationer"
+
+msgid "Suppliers"
+msgstr "Leverandører"
 
 msgid "Configuration"
 msgstr "Konfiguration"
@@ -1126,14 +1323,18 @@ msgstr "Kun hvis %(condition)s"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "På papir: skriv den valgte værdi (liste \"%(list)s\")."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr ""
+"Navne som i NetBox' applikationer; for en ny også leverandør, supportkanal "
+"og slutdato, opdateringskanal, intern kontakt"
+
 msgid "Name as in NetBox"
 msgstr "Navn som i NetBox"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "Dato (ÅÅÅÅ-MM-DD)"
-
-msgid "Name"
-msgstr "Navn"
 
 msgid "Signature"
 msgstr "Underskrift"
@@ -1150,7 +1351,8 @@ msgstr "Change-anmodningsformular"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
 "Udfyld på skærmen, eller udskriv og udfyld i hånden. Obligatoriske svar er "
 "markeret med *. Anmodningen indtastes derefter i NetBox, som kontrollerer "
@@ -1173,8 +1375,8 @@ msgid "Form generated on %(date)s"
 msgstr "Formular genereret %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Denne tekst ser ud til at indeholde en adgangsoplysning: skriv kun en "
 "henvisning til posten i adgangskodeboksen, aldrig selve hemmeligheden."
@@ -1203,6 +1405,15 @@ msgstr "Mærke"
 msgid "Shown only if"
 msgstr "Vises kun hvis"
 
+msgid "Expired"
+msgstr "Udløbet"
+
+msgid "Virtual machines"
+msgstr "Virtuelle maskiner"
+
+msgid "Add a virtual machine"
+msgstr "Tilføj en virtuel maskine"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "Nyt udkast med data og svar fra denne change"
 
@@ -1227,6 +1438,12 @@ msgstr "Udskudte punkter, der skal færdiggøres før verificeringen"
 
 msgid "Workflow"
 msgstr "Workflow"
+
+msgid "The approval also adds these applications"
+msgstr "Godkendelsen tilføjer også disse applikationer"
+
+msgid "new supplier"
+msgstr "ny leverandør"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "Kræves for at afvise, sætte på pause, sende tilbage eller annullere"
@@ -1293,7 +1510,8 @@ msgid "Apply in the branch"
 msgstr "Anvend i branchen"
 
 msgid "Applying again changes nothing; check the branch before merging it."
-msgstr "At anvende igen ændrer intet; kontrollér branchen, før du fletter den."
+msgstr ""
+"At anvende igen ændrer intet; kontrollér branchen, før du fletter den."
 
 msgid "Link object"
 msgstr "Tilknyt objekt"
@@ -1371,9 +1589,6 @@ msgstr "Afhænger af"
 msgid "Instructions"
 msgstr "Instruktioner"
 
-msgid "Used by"
-msgstr "Bruges af"
-
 msgid "Add value"
 msgstr "Tilføj værdi"
 
@@ -1382,13 +1597,16 @@ msgstr "Gyldige eksempler"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Også defineret i pluginkonfigurationen (PLUGINS_CONFIG): %(names)s. Opret "
 "dem her med samme navn for at administrere dem på denne side; derefter kan "
 "konfigurationen ryddes op."
+
+msgid "Add an application"
+msgstr "Tilføj en applikation"
 
 msgid "N/A when"
 msgstr "N/A når"
@@ -1441,8 +1659,8 @@ msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
 msgstr ""
-"Filen definerer bevisvalidatorer: import kræver tilladelse til at tilføje og "
-"ændre dem."
+"Filen definerer bevisvalidatorer: import kræver tilladelse til at tilføje og"
+" ændre dem."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1470,7 +1688,8 @@ msgstr "Ændring opdateret."
 
 msgid "Objects of a change in a final state cannot be unlinked."
 msgstr ""
-"Tilknytningen af objekter til en ændring med endelig status kan ikke fjernes."
+"Tilknytningen af objekter til en ændring med endelig status kan ikke "
+"fjernes."
 
 #, python-brace-format
 msgid "Disks created: {created}; already present: {skipped}."
@@ -1483,7 +1702,8 @@ msgstr "Anvendt i branchen: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Intet at anvende: branchen har allerede de ønskede ressourcer."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr "Diske kan oprettes af en udfører, mens ændringen udføres."
 
 msgid ""
@@ -1501,8 +1721,7 @@ msgstr "Du har ikke tilladelse til at oprette virtuelle diske til denne VM."
 
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
-msgstr ""
-"Diske oprettet ud fra anmodningen i branch \"{branch}\" til {vm}: {disks}"
+msgstr "Diske oprettet ud fra anmodningen i branch \"{branch}\" til {vm}: {disks}"
 
 #, python-brace-format
 msgid "The VM already has {count} vCPU."
@@ -1584,7 +1803,8 @@ msgid ""
 msgstr "Ressourcerne kan anvendes af en udfører, mens ændringen udføres."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr "Ændringen kræver en klar branch: ressourcerne ændres i den."
 
 #, python-brace-format
@@ -1640,7 +1860,8 @@ msgid "My changes"
 msgstr "Mine ændringer"
 
 msgid "Changes to approve, assigned to me, to verify, and stalled ones"
-msgstr "Ændringer til godkendelse, tildelt mig, til verifikation og gået i stå"
+msgstr ""
+"Ændringer til godkendelse, tildelt mig, til verifikation og gået i stå"
 
 msgid "Stalled after (days)"
 msgstr "Gået i stå efter (dage)"
@@ -1744,6 +1965,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "En kommentar er påkrævet for \"{label}\"."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "Applikation installeret: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "Tidligere afslutning: {closure}"
 
@@ -1756,11 +1981,12 @@ msgstr "Du kan ikke opdatere dette tjeklistepunkt lige nu."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
 "Tjeklistepunkt mislykkedes i en tidligere fase: {items}. De følgende faser "
-"er blokeret: afvis changen, eller ret punktet, hvis det blev markeret ved en "
-"fejl."
+"er blokeret: afvis changen, eller ret punktet, hvis det blev markeret ved en"
+" fejl."
 
 #, python-brace-format
 msgid "To complete first: {items}."

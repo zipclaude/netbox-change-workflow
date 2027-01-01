@@ -5,6 +5,25 @@ from django.utils.translation import gettext_lazy as _
 
 from netbox.plugins import PluginMenu, PluginMenuButton, PluginMenuItem
 
+from .applications import uses_local_suppliers
+
+
+def _item(model, text):
+    return PluginMenuItem(
+        link=f'plugins:netbox_change_workflow:{model}_list',
+        link_text=text,
+        permissions=[f'netbox_change_workflow.view_{model}'],
+        buttons=(
+            PluginMenuButton(
+                link=f'plugins:netbox_change_workflow:{model}_add',
+                title=_('Add'),
+                icon_class='mdi mdi-plus-thick',
+                permissions=[f'netbox_change_workflow.add_{model}'],
+            ),
+        ),
+    )
+
+
 menu = PluginMenu(
     label=_('Changes'),
     icon_class='mdi mdi-clipboard-check-outline',
@@ -28,6 +47,12 @@ menu = PluginMenu(
                 link_text=_('Linked objects'),
                 permissions=['netbox_change_workflow.view_changeobject'],
             ),
+        )),
+        (_('Applications'), (
+            _item('application', _('Applications')),
+            _item('applicationinstallation', _('Installations')),
+            # not shown when the suppliers are in the table of another plugin
+            *((_item('supplier', _('Suppliers')),) if uses_local_suppliers() else ()),
         )),
         (_('Configuration'), (
             PluginMenuItem(

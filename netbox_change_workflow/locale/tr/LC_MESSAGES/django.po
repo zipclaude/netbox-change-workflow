@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Turkish\n"
@@ -39,16 +39,15 @@ msgstr "Sütun {name}: tür text, integer, select veya disk olmalıdır."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Sütun {name}: disk sütunu için \"source\", yani bir sanal makine sorusunun "
 "kodu gerekir."
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
-msgstr ""
-"Sütun {name}: \"{key}\" diğer sütunları değer listeleriyle eşlemelidir."
+msgstr "Sütun {name}: \"{key}\" diğer sütunları değer listeleriyle eşlemelidir."
 
 #, python-brace-format
 msgid "Column {name}: a select needs \"choices\" or \"list\"."
@@ -112,14 +111,108 @@ msgstr "Bu soruyu talep eden yanıtlar."
 msgid "A table answer must be a list of rows."
 msgstr "Tablo yanıtı bir satır listesi olmalıdır."
 
+msgid "The applications must be a list."
+msgstr "Uygulamalar bir liste olmalıdır."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "Talepten ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} şunların tedarikçisidir: {applications}."
+
+msgid "Name"
+msgstr "İsim"
+
+msgid "Supplier"
+msgstr "Tedarikçi"
+
+msgid "Used by"
+msgstr "Kullanan"
+
+msgid "Support channel"
+msgstr "Destek kanalı"
+
+msgid "Support end date"
+msgstr "Destek bitiş tarihi"
+
+msgid "Update channel"
+msgstr "Güncelleme kanalı"
+
+msgid "Internal contact"
+msgstr "İç sorumlu"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "No applications in the table yet."
+msgstr "Tabloda henüz uygulama yok."
+
+msgid "Not in the list? Add an application"
+msgstr "Listede yok mu? Uygulama ekleyin"
+
+msgid "It is added to the applications when the change is approved."
+msgstr "Değişiklik onaylandığında uygulamalara eklenir."
+
+msgid "All tenants"
+msgstr "Tüm kiracılar"
+
+msgid "Only the tenant of this request"
+msgstr "Yalnızca bu talebin kiracısı"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} birden fazla kez girildi."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} bu kiracı için kullanılabilir bir uygulama değil."
+
+msgid "New application"
+msgstr "Yeni uygulama"
+
+msgid "The name of the new application is required."
+msgstr "Yeni uygulamanın adı zorunludur."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: metin {limit} karakterden uzun."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: bir metin kimlik bilgisine benziyor."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: destek bitiş tarihi YYYY-AA-GG biçiminde olmalıdır."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: önce talebin kiracısını seçin."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr "{name} zaten uygulamalar arasında: listeden seçin."
+
+msgid "added by this change"
+msgstr "bu değişiklikle eklendi"
+
+msgid "to be added"
+msgstr "eklenecek"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "Tedarikçi eklendi: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "Uygulama eklendi: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
 msgstr ""
 "Dal, durumu \"{status}\" olan {change} değişikliğine ait: yalnızca "
 "değişiklik yürütülürken ya da askıdayken birleştirilebilir."
@@ -165,9 +258,6 @@ msgstr "Son güncelleme"
 
 msgid "Branch"
 msgstr "Dal"
-
-msgid "Description"
-msgstr "Açıklama"
 
 msgid "Impact analysis"
 msgstr "Etki analizi"
@@ -233,11 +323,12 @@ msgid "verifier"
 msgstr "doğrulayıcı"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
-"Her maddenin sonucunu işaretleyin, kanıtı (veya neden uygulanmadığını) yazın "
-"ve paraflayın. Çevrimiçi kaydedilmiş maddeler sonuçlarıyla basılıdır."
+"Her maddenin sonucunu işaretleyin, kanıtı (veya neden uygulanmadığını) yazın"
+" ve paraflayın. Çevrimiçi kaydedilmiş maddeler sonuçlarıyla basılıdır."
 
 msgid "Done"
 msgstr "Yapıldı"
@@ -455,6 +546,9 @@ msgstr "Sanal makine"
 msgid "Table (repeated rows)"
 msgstr "Tablo (tekrarlanan satırlar)"
 
+msgid "Applications"
+msgstr "Uygulamalar"
+
 msgid "Impact"
 msgstr "Etki"
 
@@ -543,6 +637,12 @@ msgstr "Seçenek listesi"
 msgid "Active"
 msgstr "Aktif"
 
+msgid "Application"
+msgstr "Uygulama"
+
+msgid "Support ends by"
+msgstr "Desteğin en geç bitişi"
+
 msgid "Filled in by"
 msgstr "Dolduran"
 
@@ -566,6 +666,19 @@ msgstr "Tam olarak bir nesne seçin."
 
 msgid "Value"
 msgstr "Değer"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr ""
+"Yalnızca tek bir kiracıya ayrılmış uygulama için: sadece onun taleplerinde "
+"sunulur"
+
+msgid "Support"
+msgstr "Destek"
+
+msgid "Application installation"
+msgstr "Uygulama kurulumu"
 
 msgid "Question"
 msgstr "Soru"
@@ -628,8 +741,8 @@ msgid "title template"
 msgstr "başlık şablonu"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Boş bırakıldığında yanıtlardan oluşturulan başlık, örn. \"Yeni VM – {A2} – "
 "{B3|short} ({C1|short})\"; \"|short\" \" – \" öncesindeki metni tutar"
@@ -689,14 +802,15 @@ msgid ""
 "Condition on the request answers that makes the item not applicable (e.g. "
 "\"E1 = No\")"
 msgstr ""
-"Maddeyi uygulanamaz yapan, talep yanıtlarına ilişkin koşul (örn. \"E1 = No\")"
+"Maddeyi uygulanamaz yapan, talep yanıtlarına ilişkin koşul (örn. \"E1 = "
+"No\")"
 
 msgid "requirement"
 msgstr "zorunluluk"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
 msgstr ""
 "Zorunlu maddeler doğrulamadan önce tamamlanmalıdır; isteğe bağlı olanlar "
 "yapılmadan kalabilir; devre dışı olanlar yeni değişikliklere kopyalanmaz"
@@ -705,13 +819,13 @@ msgid "effect on the next items"
 msgstr "sonraki maddelere etkisi"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
-"Katı: sonraki maddeler bu madde yapılana kadar bekler. Esnek: yapılana ya da "
-"gerekçeyle uygulanamaz olarak işaretlenene kadar. Ertelenebilir: gerekçeyle "
-"ertelenebilir ve hiçbir şey onu beklemez"
+"Katı: sonraki maddeler bu madde yapılana kadar bekler. Esnek: yapılana ya da"
+" gerekçeyle uygulanamaz olarak işaretlenene kadar. Ertelenebilir: gerekçeyle"
+" ertelenebilir ve hiçbir şey onu beklemez"
 
 msgid ""
 "Codes of items to complete, or of questions to answer, before this item "
@@ -935,6 +1049,80 @@ msgstr "seçenek listesi değeri"
 msgid "choice list items"
 msgstr "seçenek listesi değerleri"
 
+msgid "A supplier with this name already exists."
+msgstr "Bu ada sahip bir tedarikçi zaten var."
+
+msgid "supplier"
+msgstr "tedarikçi"
+
+msgid "suppliers"
+msgstr "tedarikçiler"
+
+msgid "supplier type"
+msgstr "tedarikçi türü"
+
+msgid "supplier ID"
+msgstr "tedarikçi kimliği"
+
+msgid "support channel"
+msgstr "destek kanalı"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "Destek istenen portal, e-posta veya telefon"
+
+msgid "support end date"
+msgstr "destek bitiş tarihi"
+
+msgid "update channel"
+msgstr "güncelleme kanalı"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "Güncellemelerin ve güvenlik açıklarının duyurulduğu yer"
+
+msgid "internal contact"
+msgstr "iç sorumlu"
+
+msgid "Who follows the application in the organization"
+msgstr "Kuruluşta uygulamayla ilgilenen kişi"
+
+msgid "This tenant already has an application with this name."
+msgstr "Bu kiracının bu ada sahip bir uygulaması zaten var."
+
+msgid "An application with this name already exists."
+msgstr "Bu ada sahip bir uygulama zaten var."
+
+msgid "application"
+msgstr "uygulama"
+
+msgid "applications"
+msgstr "uygulamalar"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "destek {date} tarihinde sona erdi"
+
+msgid "virtual machine"
+msgstr "sanal makine"
+
+msgid "The change that installed it"
+msgstr "Uygulamayı kuran değişiklik"
+
+msgid "The application is already installed on this VM."
+msgstr "Uygulama bu sanal makinede zaten kurulu."
+
+msgid "application installation"
+msgstr "uygulama kurulumu"
+
+msgid "application installations"
+msgstr "uygulama kurulumları"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr ""
+"{application}, {tenant} kiracısına ayrılmıştır; sanal makine başka bir "
+"kiracıya ait."
+
 msgid "The disks of the VM come from a table question."
 msgstr "VM diskleri bir tablo sorusundan gelir."
 
@@ -959,8 +1147,7 @@ msgstr "bölüm"
 
 msgid ""
 "Short identifier used in conditions and in the title template (e.g. \"B3\")"
-msgstr ""
-"Koşullarda ve başlık şablonunda kullanılan kısa tanımlayıcı (örn. \"B3\")"
+msgstr "Koşullarda ve başlık şablonunda kullanılan kısa tanımlayıcı (örn. \"B3\")"
 
 msgid "label"
 msgstr "etiket"
@@ -981,8 +1168,8 @@ msgid "object filter"
 msgstr "nesne filtresi"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "NetBox nesneleri için: yalnızca başka bir sorunun yanıtıyla eşleşenler, ör. "
 "\"tenant_id=A2\" (birden çok ise virgülle ayrılır)"
@@ -991,13 +1178,13 @@ msgid "table definition"
 msgstr "tablo tanımı"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"\"table\" soruları için: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" veya \"choices\", \"required\", \"suffix\", "
+"\"table\" soruları için: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" veya \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1026,8 +1213,8 @@ msgid ""
 "The requester answers in the request; the executor records the choices made "
 "while executing"
 msgstr ""
-"Talep eden talepte yanıtlar; uygulayıcı uygulama sırasında yapılan seçimleri "
-"kaydeder"
+"Talep eden talepte yanıtlar; uygulayıcı uygulama sırasında yapılan seçimleri"
+" kaydeder"
 
 msgid "template question"
 msgstr "şablon sorusu"
@@ -1044,6 +1231,9 @@ msgstr "Yalnızca NetBox nesnesi soruları filtrelenebilir."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "\"alan=KOD\" kullanın, ör. \"tenant_id=A2\"."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr "Uygulamalar yalnızca kiracıya göre filtrelenebilir: \"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr "Bir seçim için seçenek listesi veya satır içi seçenekler gerekir."
 
@@ -1051,8 +1241,8 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"Koşul anlaşılamadı: \"CODE = değer\", \"CODE ≠ değer\", \"CODE empty\" (boş) "
-"veya \"CODE not empty\" (boş değil) kullanın."
+"Koşul anlaşılamadı: \"CODE = değer\", \"CODE ≠ değer\", \"CODE empty\" (boş)"
+" veya \"CODE not empty\" (boş değil) kullanın."
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "Uygulayıcı sorusu değişikliğin bir alanını dolduramaz."
@@ -1065,6 +1255,12 @@ msgstr "Değişiklikler"
 
 msgid "Linked objects"
 msgstr "Bağlı nesneler"
+
+msgid "Installations"
+msgstr "Kurulumlar"
+
+msgid "Suppliers"
+msgstr "Tedarikçiler"
 
 msgid "Configuration"
 msgstr "Yapılandırma"
@@ -1122,14 +1318,18 @@ msgstr "Yalnızca %(condition)s ise"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "Kâğıtta: seçilen değeri yazın (\"%(list)s\" listesi)."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr ""
+"Adlar NetBox uygulamalarındaki gibi; yeni bir uygulama için ayrıca "
+"tedarikçi, destek kanalı ve bitiş tarihi, güncelleme kanalı, iç sorumlu"
+
 msgid "Name as in NetBox"
 msgstr "NetBox'taki ad"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "Tarih (YYYY-AA-GG)"
-
-msgid "Name"
-msgstr "İsim"
 
 msgid "Signature"
 msgstr "İmza"
@@ -1146,7 +1346,8 @@ msgstr "Change talep formu"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
 "Ekranda doldurun ya da yazdırıp elle doldurun. Zorunlu yanıtlar * ile "
 "işaretlidir. Talep daha sonra yanıtları denetleyen NetBox'a girilir."
@@ -1168,8 +1369,8 @@ msgid "Form generated on %(date)s"
 msgstr "Form oluşturma tarihi: %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Bu metin bir kimlik bilgisi içeriyor gibi görünüyor: yalnızca parola "
 "kasasındaki kayda bir referans yazın, sırrın kendisini asla yazmayın."
@@ -1198,6 +1399,15 @@ msgstr "Etiket"
 msgid "Shown only if"
 msgstr "Yalnızca şu durumda göster"
 
+msgid "Expired"
+msgstr "Süresi doldu"
+
+msgid "Virtual machines"
+msgstr "Sanal makineler"
+
+msgid "Add a virtual machine"
+msgstr "Sanal makine ekle"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "Bu change'in verileri ve yanıtlarıyla yeni taslak"
 
@@ -1222,6 +1432,12 @@ msgstr "Ertelenen maddeler, doğrulamadan önce tamamlanacak"
 
 msgid "Workflow"
 msgstr "İş akışı"
+
+msgid "The approval also adds these applications"
+msgstr "Onay şu uygulamaları da ekler"
+
+msgid "new supplier"
+msgstr "yeni tedarikçi"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "Reddetmek, askıya almak, geri göndermek veya iptal etmek için gerekli"
@@ -1342,9 +1558,9 @@ msgid ""
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
 "Bir JSON belirtiminden (<code>import_change_template</code> komutunun "
-"biçimi) talep soruları, seçenek listeleri ve kontrol listesiyle birlikte bir "
-"şablon oluşturur veya günceller. Sorular ve maddeler koda göre eşleştirilir; "
-"mevcut değişiklikler kendi kopyalarını korur ve etkilenmez."
+"biçimi) talep soruları, seçenek listeleri ve kontrol listesiyle birlikte bir"
+" şablon oluşturur veya günceller. Sorular ve maddeler koda göre "
+"eşleştirilir; mevcut değişiklikler kendi kopyalarını korur ve etkilenmez."
 
 msgid "Cancel"
 msgstr "İptal"
@@ -1367,9 +1583,6 @@ msgstr "Bağlı olduğu"
 msgid "Instructions"
 msgstr "Talimatlar"
 
-msgid "Used by"
-msgstr "Kullanan"
-
 msgid "Add value"
 msgstr "Değer ekle"
 
@@ -1378,13 +1591,16 @@ msgstr "Geçerli örnekler"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Eklenti yapılandırmasında da tanımlı (PLUGINS_CONFIG): %(names)s. Bu "
 "sayfadan yönetmek için burada aynı adla oluşturun; ardından yapılandırma "
 "temizlenebilir."
+
+msgid "Add an application"
+msgstr "Uygulama ekle"
 
 msgid "N/A when"
 msgstr "U/D koşulu"
@@ -1478,7 +1694,8 @@ msgstr "Dalda uygulandı: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Uygulanacak bir şey yok: dal istenen kaynaklara zaten sahip."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Diskler, değişiklik uygulanırken bir uygulayıcı tarafından oluşturulabilir."
 
@@ -1582,9 +1799,11 @@ msgstr ""
 "Kaynaklar, değişiklik yürütülürken bir uygulayıcı tarafından uygulanabilir."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr ""
-"Değişikliğin hazır bir dala ihtiyacı var: kaynaklar onun içinde değiştirilir."
+"Değişikliğin hazır bir dala ihtiyacı var: kaynaklar onun içinde "
+"değiştirilir."
 
 #, python-brace-format
 msgid "You are not allowed to change {object}."
@@ -1743,6 +1962,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "\"{label}\" işlemi için yorum zorunludur."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "Uygulama kuruldu: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "Önceki kapanış: {closure}"
 
@@ -1755,7 +1978,8 @@ msgstr "Bu kontrol listesi maddesini şu anda güncelleyemezsiniz."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
 "Önceki bir aşamada kontrol listesi maddesi başarısız: {items}. Sonraki "
 "aşamalar engellendi: change'i reddedin ya da yanlışlıkla işaretlendiyse o "

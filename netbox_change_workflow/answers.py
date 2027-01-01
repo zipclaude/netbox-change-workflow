@@ -10,7 +10,7 @@ Questions are answered by the requester (the request, until approval) or by the 
 
 Stored format (Change.answers): {code: value} for the visible questions only, where
 value is a string, an integer, an ISO date, a list of strings (multiple selection) or
-{"id": pk, "display": "..."} for NetBox objects (the display text keeps the answer
+{"id": pk, "display": "..."} for NetBox objects (for applications a list, see applications.py; the display text keeps the answer
 readable after the object is renamed or deleted). A virtual machine also keeps
 "resources": its vCPUs, memory and disks when the answer was saved, so the approver
 sees what the request starts from.
@@ -28,7 +28,7 @@ from django.utils.translation import gettext as _
 from utilities.forms.fields import DynamicModelChoiceField
 from utilities.forms.widgets import DatePicker
 
-from . import secret_filter
+from . import applications, secret_filter
 from .choices import ChecklistItemStatusChoices as I
 from .choices import ImpactChoices, LevelChoices, QuestionTargetChoices
 from .choices import QuestionFilledByChoices as F
@@ -66,16 +66,25 @@ def object_id(value):
         return None
 
 
+def tenant_code(question):
+    """Code of the tenant question an applications question refers to ("tenant_id=A2"), or None."""
+    from .models import parse_object_filter
+    return dict(parse_object_filter(question.object_filter) or []).get('tenant_id') if question.object_filter else None
+
+
 def controlling_codes(questions):
     """
     Codes whose answer changes the form, which must then re-render: those referenced by a
-    condition, virtual machines (their resources are shown) and the sources of disk columns.
+    condition, virtual machines (their resources are shown), the sources of disk columns and the
+    tenant the applications are offered for.
     """
     codes = {referenced_code(q.condition) for q in questions if q.condition}
     codes |= {q.code for q in questions if q.type == Q.VIRTUAL_MACHINE}
     for q in questions:
         if q.type == Q.TABLE:
             codes |= {c.get('source') for c in (q.table or {}).get('columns', []) if isinstance(c, dict)}
+        if q.type == Q.APPLICATIONS:
+            codes.add(tenant_code(q))
     return codes - {None}
 
 
@@ -419,6 +428,10 @@ def build_field(question, current=None, raw=None):
                    if isinstance(c, dict) and c.get('type') == 'disk'}
         return TableField(question.table, current=current if isinstance(current, list) else (), options=options,
                           **common)
+    if t == Q.APPLICATIONS:
+        code = tenant_code(question)
+        return applications.ApplicationsField(
+            tenant_id=object_id(raw.get(code)) if code else None, with_tenant=bool(code), current=current, **common)
     raise ValueError(f'Unknown question type {t}')
 
 
@@ -485,6 +498,8 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
         raise ValidationError(_('Answers must be an object {code: value}.'))
     questions = list(template.questions.select_related('choice_list'))
     known = {q.code for q in questions}
+    data = {**data, **{q.code: applications.entries(data[q.code]) for q in questions
+                       if q.type == Q.APPLICATIONS and isinstance(data.get(q.code), list)}}
     errors = {code: _('Unknown question.') for code in data if code not in known}
     kept = other_answers(template, stored, filled_by)
     own = {q.code for q in questions if q.filled_by == filled_by}
@@ -500,6 +515,9 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
         if q.type == Q.TABLE and raw is not None and not isinstance(raw, list):
             errors[q.code] = _('A table answer must be a list of rows.')
             continue
+        if q.type == Q.APPLICATIONS and raw is not None and not isinstance(raw, list):
+            errors[q.code] = _('The applications must be a list.')
+            continue
         if isinstance(raw, dict):
             raw = raw.get('id')
         field = build_field(q, stored.get(q.code), context)
@@ -508,7 +526,7 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
         if filled_by == F.EXECUTOR:  # recorded a bit at a time: the required ones are checked at the verification
             field.required = False
         try:
-            empty = [] if q.type in (Q.MULTISELECT, Q.TABLE) else ''
+            empty = [] if q.type in (Q.MULTISELECT, Q.TABLE, Q.APPLICATIONS) else ''
             value = field.clean(raw if raw is not None else empty)
             if q.type in Q.OBJECT_TYPES and (error := object_filter_error(q, value, context)):
                 raise ValidationError(error)
@@ -531,6 +549,9 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
 # ---------------------------------------------------------------- effects on the change
 
 def display(value, question=None):
+    if applications.is_answer(value):
+        return '\n'.join(applications.display_lines(value)) if question is not None else \
+            ', '.join(applications.display_lines(value, names_only=True))
     if isinstance(value, list) and value and all(isinstance(r, dict) and 'display' not in r for r in value):
         return '\n'.join(table_lines(question, value))
     if isinstance(value, dict):

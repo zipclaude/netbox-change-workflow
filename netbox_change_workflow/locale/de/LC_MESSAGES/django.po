@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:32+0000\n"
+"POT-Creation-Date: 2027-01-01 22:20+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: German\n"
@@ -39,8 +39,8 @@ msgstr "Spalte {name}: Der Typ muss text, integer, select oder disk sein."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine "
-"question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine"
+" question."
 msgstr ""
 "Spalte {name}: Eine disk-Spalte benötigt „source“, den Code einer Frage vom "
 "Typ virtuelle Maschine."
@@ -111,14 +111,110 @@ msgstr "Diese Frage beantwortet der Antragsteller."
 msgid "A table answer must be a list of rows."
 msgstr "Eine Tabellenantwort muss eine Liste von Zeilen sein."
 
+msgid "The applications must be a list."
+msgstr "Die Anwendungen müssen eine Liste sein."
+
 #, python-brace-format
 msgid "From the request ({condition})"
 msgstr "Aus dem Antrag ({condition})"
 
 #, python-brace-format
+msgid "{supplier} is the supplier of: {applications}."
+msgstr "{supplier} ist der Lieferant von: {applications}."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Supplier"
+msgstr "Lieferant"
+
+msgid "Used by"
+msgstr "Verwendet von"
+
+msgid "Support channel"
+msgstr "Supportkanal"
+
+msgid "Support end date"
+msgstr "Supportende"
+
+msgid "Update channel"
+msgstr "Updatekanal"
+
+msgid "Internal contact"
+msgstr "Interner Ansprechpartner"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "No applications in the table yet."
+msgstr "Noch keine Anwendungen in der Tabelle."
+
+msgid "Not in the list? Add an application"
+msgstr "Nicht in der Liste? Anwendung hinzufügen"
+
+msgid "It is added to the applications when the change is approved."
+msgstr ""
+"Sie wird mit der Genehmigung des Changes zu den Anwendungen hinzugefügt."
+
+msgid "All tenants"
+msgstr "Alle Mandanten"
+
+msgid "Only the tenant of this request"
+msgstr "Nur der Mandant dieses Antrags"
+
+#, python-brace-format
+msgid "{name} is entered more than once."
+msgstr "{name} ist mehrfach eingetragen."
+
+#, python-brace-format
+msgid "{name} is not an application available for this tenant."
+msgstr "{name} ist keine für diesen Mandanten verfügbare Anwendung."
+
+msgid "New application"
+msgstr "Neue Anwendung"
+
+msgid "The name of the new application is required."
+msgstr "Der Name der neuen Anwendung ist erforderlich."
+
+#, python-brace-format
+msgid "{name}: text longer than {limit} characters."
+msgstr "{name}: Text länger als {limit} Zeichen."
+
+#, python-brace-format
+msgid "{name}: a text looks like a credential."
+msgstr "{name}: Ein Text sieht wie Zugangsdaten aus."
+
+#, python-brace-format
+msgid "{name}: the support end date must be YYYY-MM-DD."
+msgstr "{name}: Das Supportende muss das Format JJJJ-MM-TT haben."
+
+#, python-brace-format
+msgid "{name}: choose the tenant of the request first."
+msgstr "{name}: Wählen Sie zuerst den Mandanten des Antrags."
+
+#, python-brace-format
+msgid "{name} is already among the applications: choose it from the list."
+msgstr ""
+"{name} ist bereits unter den Anwendungen: Wählen Sie sie aus der Liste."
+
+msgid "added by this change"
+msgstr "durch diesen Change hinzugefügt"
+
+msgid "to be added"
+msgstr "hinzuzufügen"
+
+#, python-brace-format
+msgid "Supplier added: {name}"
+msgstr "Lieferant hinzugefügt: {name}"
+
+#, python-brace-format
+msgid "Application added: {name}"
+msgstr "Anwendung hinzugefügt: {name}"
+
+#, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only "
-"while the change is being executed or is suspended."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only"
+" while the change is being executed or is suspended."
 msgstr ""
 "Der Branch gehört zu {change} mit dem Status \"{status}\": Er kann nur "
 "zusammengeführt werden, während der Change ausgeführt wird oder ausgesetzt "
@@ -165,9 +261,6 @@ msgstr "Zuletzt aktualisiert"
 
 msgid "Branch"
 msgstr "Branch"
-
-msgid "Description"
-msgstr "Beschreibung"
 
 msgid "Impact analysis"
 msgstr "Auswirkungsanalyse"
@@ -233,12 +326,13 @@ msgid "verifier"
 msgstr "Prüfer"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply) "
-"and initial it. Items already recorded online are printed with their outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply)"
+" and initial it. Items already recorded online are printed with their "
+"outcome."
 msgstr ""
 "Kreuzen Sie das Ergebnis jedes Punkts an, notieren Sie den Nachweis (oder "
-"warum er nicht zutrifft) und zeichnen Sie ab. Bereits online erfasste Punkte "
-"sind mit ihrem Ergebnis gedruckt."
+"warum er nicht zutrifft) und zeichnen Sie ab. Bereits online erfasste Punkte"
+" sind mit ihrem Ergebnis gedruckt."
 
 msgid "Done"
 msgstr "Erledigt"
@@ -456,6 +550,9 @@ msgstr "Virtuelle Maschine"
 msgid "Table (repeated rows)"
 msgstr "Tabelle (wiederholte Zeilen)"
 
+msgid "Applications"
+msgstr "Anwendungen"
+
 msgid "Impact"
 msgstr "Auswirkung"
 
@@ -545,6 +642,12 @@ msgstr "Auswahlliste"
 msgid "Active"
 msgstr "Aktiv"
 
+msgid "Application"
+msgstr "Anwendung"
+
+msgid "Support ends by"
+msgstr "Support endet bis"
+
 msgid "Filled in by"
 msgstr "Ausgefüllt von"
 
@@ -568,6 +671,19 @@ msgstr "Wählen Sie genau ein Objekt aus."
 
 msgid "Value"
 msgstr "Wert"
+
+msgid ""
+"Only for an application dedicated to one tenant: it is offered only for its "
+"requests"
+msgstr ""
+"Nur für eine Anwendung, die einem Mandanten gehört: Sie wird nur in dessen "
+"Anträgen angeboten"
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Application installation"
+msgstr "Anwendungsinstallation"
 
 msgid "Question"
 msgstr "Frage"
@@ -630,11 +746,11 @@ msgid "title template"
 msgstr "Titelvorlage"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
-"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
+"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"Aus den Antworten erzeugter Titel, wenn leer gelassen, z. B. „Neue VM – {A2} "
-"– {B3|short} ({C1|short})“; „|short“ behält den Text vor „ – “"
+"Aus den Antworten erzeugter Titel, wenn leer gelassen, z. B. „Neue VM – {A2}"
+" – {B3|short} ({C1|short})“; „|short“ behält den Text vor „ – “"
 
 msgid "default impact analysis"
 msgstr "Standard-Auswirkungsanalyse"
@@ -691,15 +807,15 @@ msgid ""
 "Condition on the request answers that makes the item not applicable (e.g. "
 "\"E1 = No\")"
 msgstr ""
-"Bedingung auf die Antragsantworten, die den Punkt nicht zutreffend macht (z. "
-"B. „E1 = No“)"
+"Bedingung auf die Antragsantworten, die den Punkt nicht zutreffend macht (z."
+" B. „E1 = No“)"
 
 msgid "requirement"
 msgstr "Verbindlichkeit"
 
 msgid ""
-"Mandatory items must be completed before the verification; optional ones can "
-"be left undone; disabled ones are not copied to new changes"
+"Mandatory items must be completed before the verification; optional ones can"
+" be left undone; disabled ones are not copied to new changes"
 msgstr ""
 "Verpflichtende Punkte müssen vor der Prüfung abgeschlossen sein; optionale "
 "können offen bleiben; deaktivierte werden nicht in neue Changes übernommen"
@@ -708,14 +824,14 @@ msgid "effect on the next items"
 msgstr "Wirkung auf die folgenden Punkte"
 
 msgid ""
-"Hard: the next items wait until it is done. Soft: until it is done or marked "
-"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"Hard: the next items wait until it is done. Soft: until it is done or marked"
+" as not applicable, with a reason. Deferrable: it can be postponed, with a "
 "reason, and nothing waits for it"
 msgstr ""
 "Hart: Die folgenden Punkte warten, bis er erledigt ist. Weich: bis er "
 "erledigt oder mit Begründung als nicht zutreffend markiert ist. "
-"Aufschiebbar: Er kann mit Begründung verschoben werden und nichts wartet auf "
-"ihn"
+"Aufschiebbar: Er kann mit Begründung verschoben werden und nichts wartet auf"
+" ihn"
 
 msgid ""
 "Codes of items to complete, or of questions to answer, before this item "
@@ -891,7 +1007,8 @@ msgid "pattern"
 msgstr "Muster"
 
 msgid "Python regular expression; the whole evidence must match it"
-msgstr "Regulärer Ausdruck (Python); der gesamte Nachweis muss ihm entsprechen"
+msgstr ""
+"Regulärer Ausdruck (Python); der gesamte Nachweis muss ihm entsprechen"
 
 msgid "message"
 msgstr "Meldung"
@@ -934,13 +1051,86 @@ msgstr "Woher der Wert stammt, oder Notizen"
 
 msgid "Inactive values are no longer offered; existing answers keep them"
 msgstr ""
-"Inaktive Werte werden nicht mehr angeboten; bestehende Antworten behalten sie"
+"Inaktive Werte werden nicht mehr angeboten; bestehende Antworten behalten "
+"sie"
 
 msgid "choice list item"
 msgstr "Auswahllisteneintrag"
 
 msgid "choice list items"
 msgstr "Auswahllisteneinträge"
+
+msgid "A supplier with this name already exists."
+msgstr "Ein Lieferant mit diesem Namen existiert bereits."
+
+msgid "supplier"
+msgstr "Lieferant"
+
+msgid "suppliers"
+msgstr "Lieferanten"
+
+msgid "supplier type"
+msgstr "Lieferantentyp"
+
+msgid "supplier ID"
+msgstr "Lieferanten-ID"
+
+msgid "support channel"
+msgstr "Supportkanal"
+
+msgid "Portal, e-mail or phone where support is requested"
+msgstr "Portal, E-Mail oder Telefon für Supportanfragen"
+
+msgid "support end date"
+msgstr "Supportende"
+
+msgid "update channel"
+msgstr "Updatekanal"
+
+msgid "Where updates and vulnerabilities are announced"
+msgstr "Wo Updates und Schwachstellen angekündigt werden"
+
+msgid "internal contact"
+msgstr "Interner Ansprechpartner"
+
+msgid "Who follows the application in the organization"
+msgstr "Wer die Anwendung in der Organisation betreut"
+
+msgid "This tenant already has an application with this name."
+msgstr "Dieser Mandant hat bereits eine Anwendung mit diesem Namen."
+
+msgid "An application with this name already exists."
+msgstr "Eine Anwendung mit diesem Namen existiert bereits."
+
+msgid "application"
+msgstr "Anwendung"
+
+msgid "applications"
+msgstr "Anwendungen"
+
+#, python-brace-format
+msgid "support ended on {date}"
+msgstr "Support beendet am {date}"
+
+msgid "virtual machine"
+msgstr "Virtuelle Maschine"
+
+msgid "The change that installed it"
+msgstr "Der Change, der sie installiert hat"
+
+msgid "The application is already installed on this VM."
+msgstr "Die Anwendung ist auf dieser VM bereits installiert."
+
+msgid "application installation"
+msgstr "Anwendungsinstallation"
+
+msgid "application installations"
+msgstr "Anwendungsinstallationen"
+
+#, python-brace-format
+msgid ""
+"{application} is dedicated to {tenant}, the VM belongs to another tenant."
+msgstr "{application} gehört zu {tenant}, die VM zu einem anderen Mandanten."
 
 msgid "The disks of the VM come from a table question."
 msgstr "Die Festplatten der VM stammen aus einer Tabellenfrage."
@@ -968,8 +1158,8 @@ msgstr "Abschnitt"
 msgid ""
 "Short identifier used in conditions and in the title template (e.g. \"B3\")"
 msgstr ""
-"Kurzer Bezeichner, der in Bedingungen und in der Titelvorlage verwendet wird "
-"(z. B. „B3“)"
+"Kurzer Bezeichner, der in Bedingungen und in der Titelvorlage verwendet wird"
+" (z. B. „B3“)"
 
 msgid "label"
 msgstr "Label"
@@ -990,8 +1180,8 @@ msgid "object filter"
 msgstr "Objektfilter"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g. "
-"\"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g."
+" \"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Für NetBox-Objekte: nur die, die zur Antwort auf eine andere Frage passen, "
 "z. B. „tenant_id=A2“ (mehrere durch Kommas getrennt)"
@@ -1000,8 +1190,8 @@ msgid "table definition"
 msgstr "Tabellendefinition"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
-"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
+"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1054,6 +1244,11 @@ msgstr "Nur Fragen zu NetBox-Objekten können gefiltert werden."
 msgid "Use \"field=CODE\", e.g. \"tenant_id=A2\"."
 msgstr "Verwenden Sie „feld=CODE“, z. B. „tenant_id=A2“."
 
+msgid "The applications can be filtered only by tenant: \"tenant_id=CODE\"."
+msgstr ""
+"Die Anwendungen können nur nach Mandant gefiltert werden: "
+"\"tenant_id=CODE\"."
+
 msgid "A selection needs a choice list or inline choices."
 msgstr ""
 "Eine Auswahl benötigt eine Auswahlliste oder direkt angegebene "
@@ -1079,6 +1274,12 @@ msgstr "Changes"
 
 msgid "Linked objects"
 msgstr "Verknüpfte Objekte"
+
+msgid "Installations"
+msgstr "Installationen"
+
+msgid "Suppliers"
+msgstr "Lieferanten"
 
 msgid "Configuration"
 msgstr "Konfiguration"
@@ -1136,14 +1337,18 @@ msgstr "Nur wenn %(condition)s"
 msgid "On paper: write the chosen value (list \"%(list)s\")."
 msgstr "Auf Papier: den gewählten Wert eintragen (Liste „%(list)s“)."
 
+msgid ""
+"Names as in the applications of NetBox; for a new one also supplier, support"
+" channel and end date, update channel, internal contact"
+msgstr ""
+"Namen wie bei den Anwendungen in NetBox; für eine neue auch Lieferant, "
+"Supportkanal und Supportende, Updatekanal, interner Ansprechpartner"
+
 msgid "Name as in NetBox"
 msgstr "Name wie in NetBox"
 
 msgid "Date (YYYY-MM-DD)"
 msgstr "Datum (JJJJ-MM-TT)"
-
-msgid "Name"
-msgstr "Name"
 
 msgid "Signature"
 msgstr "Unterschrift"
@@ -1160,7 +1365,8 @@ msgstr "Change-Antragsformular"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are checked."
+"with *. The request is then entered in NetBox, where the answers are "
+"checked."
 msgstr ""
 "Am Bildschirm ausfüllen oder ausdrucken und von Hand ausfüllen. "
 "Pflichtangaben sind mit * markiert. Der Antrag wird anschließend in NetBox "
@@ -1183,8 +1389,8 @@ msgid "Form generated on %(date)s"
 msgstr "Formular erstellt am %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the "
-"vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the"
+" vault entry, never the secret."
 msgstr ""
 "Dieser Text scheint Zugangsdaten zu enthalten: Geben Sie nur einen Verweis "
 "auf den Tresoreintrag an, niemals das Geheimnis selbst."
@@ -1213,6 +1419,15 @@ msgstr "Label"
 msgid "Shown only if"
 msgstr "Nur angezeigt, wenn"
 
+msgid "Expired"
+msgstr "Abgelaufen"
+
+msgid "Virtual machines"
+msgstr "Virtuelle Maschinen"
+
+msgid "Add a virtual machine"
+msgstr "Virtuelle Maschine hinzufügen"
+
 msgid "New draft with the data and the answers of this change"
 msgstr "Neuer Entwurf mit den Daten und Antworten dieser Change"
 
@@ -1237,6 +1452,12 @@ msgstr "Zurückgestellte Punkte, vor der Prüfung abzuschließen"
 
 msgid "Workflow"
 msgstr "Workflow"
+
+msgid "The approval also adds these applications"
+msgstr "Die Genehmigung fügt auch diese Anwendungen hinzu"
+
+msgid "new supplier"
+msgstr "neuer Lieferant"
 
 msgid "Required to reject, suspend, send back or cancel"
 msgstr "Erforderlich zum Ablehnen, Aussetzen, Zurückgeben oder Abbrechen"
@@ -1386,9 +1607,6 @@ msgstr "Hängt ab von"
 msgid "Instructions"
 msgstr "Anweisungen"
 
-msgid "Used by"
-msgstr "Verwendet von"
-
 msgid "Add value"
 msgstr "Wert hinzufügen"
 
@@ -1397,13 +1615,16 @@ msgstr "Gültige Beispiele"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
-"them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
+" them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Auch in der Plugin-Konfiguration (PLUGINS_CONFIG) definiert: %(names)s. "
 "Legen Sie sie hier mit demselben Namen an, um sie auf dieser Seite zu "
 "verwalten; danach kann die Konfiguration bereinigt werden."
+
+msgid "Add an application"
+msgstr "Anwendung hinzufügen"
 
 msgid "N/A when"
 msgstr "N/A, wenn"
@@ -1485,7 +1706,8 @@ msgid "Change updated."
 msgstr "Change aktualisiert."
 
 msgid "Objects of a change in a final state cannot be unlinked."
-msgstr "Objekte eines Change in einem Endstatus können nicht entknüpft werden."
+msgstr ""
+"Objekte eines Change in einem Endstatus können nicht entknüpft werden."
 
 #, python-brace-format
 msgid "Disks created: {created}; already present: {skipped}."
@@ -1499,7 +1721,8 @@ msgid "Nothing to apply: the branch already has the requested resources."
 msgstr ""
 "Nichts anzuwenden: Der Branch hat bereits die angeforderten Ressourcen."
 
-msgid "Disks can be created by an executor while the change is being executed."
+msgid ""
+"Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Festplatten können von einem Ausführenden erstellt werden, während der "
 "Change ausgeführt wird."
@@ -1603,11 +1826,12 @@ msgid ""
 "The resources can be applied by an executor while the change is being "
 "executed."
 msgstr ""
-"Die Ressourcen kann ein Ausführender anwenden, während der Change ausgeführt "
-"wird."
+"Die Ressourcen kann ein Ausführender anwenden, während der Change ausgeführt"
+" wird."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside it."
+"The change needs a branch that is ready: the resources are changed inside "
+"it."
 msgstr ""
 "Der Change benötigt einen bereiten Branch: Die Ressourcen werden darin "
 "geändert."
@@ -1648,8 +1872,8 @@ msgid ""
 "\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
 "its size in the branch by hand."
 msgstr ""
-"\"{disk}\" hat sich seit der Anfrage geändert ({before} GB, jetzt {now} GB): "
-"Größe im Branch von Hand setzen."
+"\"{disk}\" hat sich seit der Anfrage geändert ({before} GB, jetzt {now} GB):"
+" Größe im Branch von Hand setzen."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1770,6 +1994,10 @@ msgid "A comment is required for \"{label}\"."
 msgstr "Für „{label}“ ist ein Kommentar erforderlich."
 
 #, python-brace-format
+msgid "Application installed: {installation}"
+msgstr "Anwendung installiert: {installation}"
+
+#, python-brace-format
 msgid "Previous closure: {closure}"
 msgstr "Vorheriger Abschluss: {closure}"
 
@@ -1782,7 +2010,8 @@ msgstr "Sie können diesen Checklistenpunkt derzeit nicht aktualisieren."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by mistake."
+"blocked: reject the change, or correct that item if it was marked by "
+"mistake."
 msgstr ""
 "Checklistenpunkt in einer früheren Phase fehlgeschlagen: {items}. Die "
 "folgenden Phasen sind gesperrt: Lehnen Sie die Change ab oder korrigieren "
@@ -1800,7 +2029,8 @@ msgstr "Zum Zurückstellen dieses Punktes ist ein Grund erforderlich."
 
 msgid "This item is binding: it cannot be marked as not applicable."
 msgstr ""
-"Dieser Punkt ist bindend: Er kann nicht als nicht zutreffend markiert werden."
+"Dieser Punkt ist bindend: Er kann nicht als nicht zutreffend markiert "
+"werden."
 
 msgid "Evidence is required to mark this item as done."
 msgstr ""

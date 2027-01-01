@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Flavio Visentin
 
+from datetime import date
 from typing import TYPE_CHECKING, Annotated
 
 import strawberry
 import strawberry_django
 from strawberry import ID
-from strawberry_django import BaseFilterLookup, FilterLookup, StrFilterLookup
+from strawberry_django import BaseFilterLookup, DateFilterLookup, FilterLookup, StrFilterLookup
 
 from netbox.graphql.filters import NetBoxModelFilter
 
@@ -16,6 +17,7 @@ if TYPE_CHECKING:
     from core.graphql.filters import ContentTypeFilter
     from tenancy.graphql.filters import TenantFilter
     from users.graphql.filters import UserFilter
+    from virtualization.graphql.filters import VirtualMachineFilter
 
     from .enums import (
         ApprovalDecisionEnum,
@@ -44,6 +46,9 @@ __all__ = (
     'EvidenceValidatorFilter',
     'ChoiceListItemFilter',
     'TemplateQuestionFilter',
+    'ApplicationFilter',
+    'ApplicationInstallationFilter',
+    'SupplierFilter',
 )
 
 ENUMS = 'netbox_change_workflow.graphql.enums'
@@ -199,3 +204,30 @@ class TemplateQuestionFilter(NetBoxModelFilter):
     )
     choice_list: Annotated['ChoiceListFilter', strawberry.lazy(FILTERS)] | None = strawberry_django.filter_field()
     choice_list_id: ID | None = strawberry_django.filter_field()
+
+
+@strawberry_django.filter_type(models.Supplier, lookups=True)
+class SupplierFilter(NetBoxModelFilter):
+    name: StrFilterLookup | None = strawberry_django.filter_field()
+
+
+@strawberry_django.filter_type(models.Application, lookups=True)
+class ApplicationFilter(NetBoxModelFilter):
+    name: StrFilterLookup | None = strawberry_django.filter_field()
+    supplier_name: StrFilterLookup | None = strawberry_django.filter_field()
+    tenant: Annotated['TenantFilter', strawberry.lazy('tenancy.graphql.filters')] | None = (
+        strawberry_django.filter_field()
+    )
+    tenant_id: ID | None = strawberry_django.filter_field()
+    support_end: DateFilterLookup[date] | None = strawberry_django.filter_field()
+    is_active: FilterLookup[bool] | None = strawberry_django.filter_field()
+
+
+@strawberry_django.filter_type(models.ApplicationInstallation, lookups=True)
+class ApplicationInstallationFilter(NetBoxModelFilter):
+    application: Annotated['ApplicationFilter', strawberry.lazy(FILTERS)] | None = strawberry_django.filter_field()
+    application_id: ID | None = strawberry_django.filter_field()
+    virtual_machine: Annotated['VirtualMachineFilter', strawberry.lazy('virtualization.graphql.filters')] | None = (
+        strawberry_django.filter_field()
+    )
+    virtual_machine_id: ID | None = strawberry_django.filter_field()

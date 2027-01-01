@@ -8,7 +8,7 @@ for larger changes, so the design can be discussed.
 The tests run inside a NetBox checkout, with PostgreSQL and Redis:
 
 ```shell
-git clone --branch v4.7.7 https://github.com/netbox-community/netbox.git
+git clone --branch v4.7.8 https://github.com/netbox-community/netbox.git
 python3 -m venv venv
 venv/bin/pip install -r netbox/requirements.txt tblib netboxlabs-netbox-branching pypdf
 venv/bin/pip install -e /path/to/netbox-change-workflow

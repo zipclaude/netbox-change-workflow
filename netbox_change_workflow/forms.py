@@ -26,10 +26,10 @@ from utilities.forms.fields import (
 )
 from utilities.forms.rendering import FieldSet
 from utilities.forms.utils import get_field_value
-from utilities.forms.widgets import BulkEditNullBooleanSelect, DateTimePicker
+from utilities.forms.widgets import BulkEditNullBooleanSelect, DatePicker, DateTimePicker
 from virtualization.models import Cluster, VirtualMachine
 
-from . import answers, secret_filter, vm_resources
+from . import answers, applications, secret_filter, vm_resources
 from .answers import TENANT_CONTEXT
 from .choices import (
     BindingChoices,
@@ -46,6 +46,8 @@ from .choices import (
 )
 from .constants import LINKABLE_MODELS
 from .models import (
+    Application,
+    ApplicationInstallation,
     Change,
     ChangeObject,
     ChangeTemplate,
@@ -53,6 +55,7 @@ from .models import (
     ChoiceList,
     ChoiceListItem,
     EvidenceValidator,
+    Supplier,
     TemplateQuestion,
 )
 
@@ -126,6 +129,11 @@ class QuestionFieldsMixin:
             if rows := answers.rows_from(source, self.add_prefix(name) if self.is_bound else name):
                 return rows
             return None if self.is_bound else stored.get(question.code)
+        if question.type == QuestionTypeChoices.APPLICATIONS:
+            if self.is_bound:
+                return applications.posted(self.data, self.add_prefix(name))
+            posted = applications.posted(self.initial, name)
+            return stored.get(question.code) if posted is None else posted
         if self.is_bound:
             if question.type == QuestionTypeChoices.MULTISELECT:
                 return self.data.getlist(self.add_prefix(name)) if hasattr(self.data, 'getlist') else \
@@ -159,6 +167,8 @@ class QuestionFieldsMixin:
                 # HTMX re-render: the rows come back in the query string as "<name>-<row>-<column>"
                 if rows := answers.rows_from(self.initial, name):
                     self.initial[name] = rows
+            if q.type == QuestionTypeChoices.APPLICATIONS:
+                self.initial[name] = raw[q.code]
             if name not in self.initial:
                 self.initial[name] = answers.initial_value(q, stored.get(q.code))
             sections.setdefault(q.section, []).append(name)
@@ -423,6 +433,42 @@ class ChoiceListItemFilterForm(NetBoxModelFilterSetForm):
     tag = TagFilterField(model)
 
 
+class ApplicationInstallationFilterForm(NetBoxModelFilterSetForm):
+    model = ApplicationInstallation
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+        FieldSet('application_id', 'virtual_machine_id', name=_('Attributes')),
+    )
+    application_id = DynamicModelMultipleChoiceField(label=_('Application'), queryset=Application.objects.all(),
+                                                     required=False)
+    virtual_machine_id = DynamicModelMultipleChoiceField(label=_('Virtual machine'), required=False,
+                                                         queryset=VirtualMachine.objects.all())
+    tag = TagFilterField(model)
+
+
+class SupplierFilterForm(NetBoxModelFilterSetForm):
+    model = Supplier
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+    )
+    tag = TagFilterField(model)
+
+
+class ApplicationFilterForm(NetBoxModelFilterSetForm):
+    model = Application
+    fieldsets = (
+        FieldSet('q', 'filter_id', 'tag'),
+        FieldSet('tenant_id', 'is_active', 'support_end__lte', name=_('Attributes')),
+    )
+    tenant_id = DynamicModelMultipleChoiceField(label=_('Tenant'), queryset=Tenant.objects.all(), required=False,
+                                                null_option='None', context=TENANT_CONTEXT)
+    is_active = forms.NullBooleanField(
+        label=_('Active'), required=False, widget=forms.Select(choices=BOOLEAN_WITH_BLANK_CHOICES)
+    )
+    support_end__lte = forms.DateField(label=_('Support ends by'), required=False, widget=DatePicker())
+    tag = TagFilterField(model)
+
+
 class TemplateQuestionFilterForm(NetBoxModelFilterSetForm):
     model = TemplateQuestion
     fieldsets = (
@@ -519,6 +565,61 @@ class ChoiceListItemForm(NetBoxModelForm):
     class Meta:
         model = ChoiceListItem
         fields = ('choice_list', 'value', 'comment', 'is_active', 'position', 'tags')
+
+
+class SupplierForm(NetBoxModelForm):
+    fieldsets = (FieldSet('name', 'description', 'tags', name=_('Supplier')),)
+
+    class Meta:
+        model = Supplier
+        fields = ('name', 'description', 'comments', 'tags')
+
+    comments = CommentField()
+
+
+class ApplicationForm(NetBoxModelForm):
+    """The supplier comes from the table in use (see applications.supplier_model)."""
+    supplier = DynamicModelChoiceField(label=_('Supplier'), queryset=Supplier.objects.none(), required=False)
+    tenant = DynamicModelChoiceField(
+        label=_('Tenant'), queryset=Tenant.objects.all(), required=False, context=TENANT_CONTEXT,
+        help_text=_('Only for an application dedicated to one tenant: it is offered only for its requests'))
+    comments = CommentField()
+
+    fieldsets = (
+        FieldSet('name', 'description', 'supplier', 'tenant', 'is_active', 'tags', name=_('Application')),
+        FieldSet('support_channel', 'support_end', 'update_channel', 'internal_contact', name=_('Support')),
+    )
+
+    class Meta:
+        model = Application
+        fields = ('name', 'description', 'tenant', 'is_active', 'support_channel', 'support_end', 'update_channel',
+                  'internal_contact', 'comments', 'tags')
+        widgets = {'support_end': DatePicker()}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        model = applications.supplier_model()
+        self.fields['supplier'] = DynamicModelChoiceField(
+            label=_('Supplier'), queryset=model.objects.all(), required=False, quick_add=True)
+        if isinstance(self.instance.supplier, model):
+            self.initial.setdefault('supplier', self.instance.supplier_id)
+
+    def _post_clean(self):
+        if 'supplier' in self.cleaned_data:
+            self.instance.supplier = self.cleaned_data['supplier']
+        super()._post_clean()
+
+
+class ApplicationInstallationForm(NetBoxModelForm):
+    application = DynamicModelChoiceField(label=_('Application'), queryset=Application.objects.all())
+    virtual_machine = DynamicModelChoiceField(label=_('Virtual machine'), queryset=VirtualMachine.objects.all(),
+                                              selector=True)
+
+    fieldsets = (FieldSet('application', 'virtual_machine', 'tags', name=_('Application installation')),)
+
+    class Meta:
+        model = ApplicationInstallation
+        fields = ('application', 'virtual_machine', 'tags')
 
 
 class TemplateQuestionForm(NetBoxModelForm):
@@ -643,6 +744,68 @@ class ChoiceListItemBulkEditForm(NetBoxModelBulkEditForm):
     is_active = forms.NullBooleanField(label=_('Active'), required=False, widget=BulkEditNullBooleanSelect)
     fieldsets = (FieldSet('comment', 'is_active'),)
     nullable_fields = ('comment',)
+
+
+class SupplierImportForm(NetBoxModelImportForm):
+
+    class Meta:
+        model = Supplier
+        fields = ('name', 'description', 'comments', 'tags')
+
+
+class SupplierBulkEditForm(NetBoxModelBulkEditForm):
+    model = Supplier
+    description = forms.CharField(label=_('Description'), max_length=200, required=False)
+    fieldsets = (FieldSet('description'),)
+    nullable_fields = ('description',)
+
+
+class ApplicationImportForm(NetBoxModelImportForm):
+    supplier = CSVModelChoiceField(label=_('Supplier'), queryset=Supplier.objects.none(), to_field_name='name',
+                                   required=False)
+    tenant = CSVModelChoiceField(label=_('Tenant'), queryset=Tenant.objects.all(), to_field_name='name',
+                                 required=False)
+
+    class Meta:
+        model = Application
+        fields = ('name', 'description', 'tenant', 'is_active', 'support_channel', 'support_end', 'update_channel',
+                  'internal_contact', 'comments', 'tags')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['supplier'].queryset = applications.supplier_model().objects.all()
+
+    def _post_clean(self):
+        if 'supplier' in self.cleaned_data and (self.cleaned_data['supplier'] or not self.instance.pk):
+            self.instance.supplier = self.cleaned_data['supplier']
+        super()._post_clean()
+
+
+class ApplicationInstallationImportForm(NetBoxModelImportForm):
+    application = CSVModelChoiceField(label=_('Application'), queryset=Application.objects.all(),
+                                      to_field_name='name')
+    virtual_machine = CSVModelChoiceField(label=_('Virtual machine'), queryset=VirtualMachine.objects.all(),
+                                          to_field_name='name')
+
+    class Meta:
+        model = ApplicationInstallation
+        fields = ('application', 'virtual_machine', 'tags')
+
+
+class ApplicationBulkEditForm(NetBoxModelBulkEditForm):
+    model = Application
+    description = forms.CharField(label=_('Description'), max_length=200, required=False)
+    tenant = DynamicModelChoiceField(label=_('Tenant'), queryset=Tenant.objects.all(), required=False,
+                                     context=TENANT_CONTEXT)
+    support_channel = forms.CharField(label=_('Support channel'), max_length=200, required=False)
+    support_end = forms.DateField(label=_('Support end date'), required=False, widget=DatePicker())
+    update_channel = forms.CharField(label=_('Update channel'), max_length=200, required=False)
+    internal_contact = forms.CharField(label=_('Internal contact'), max_length=200, required=False)
+    is_active = forms.NullBooleanField(label=_('Active'), required=False, widget=BulkEditNullBooleanSelect)
+    fieldsets = (FieldSet('description', 'tenant', 'is_active', 'support_channel', 'support_end', 'update_channel',
+                          'internal_contact'),)
+    nullable_fields = ('description', 'tenant', 'support_channel', 'support_end', 'update_channel',
+                       'internal_contact')
 
 
 class TemplateQuestionImportForm(PositionImportMixin, NetBoxModelImportForm):

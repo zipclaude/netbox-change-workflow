@@ -18,7 +18,7 @@ Every role also gets "view" on the plugin's other models (templates, questions,
 checklists, approvals, lists, linked objects). Unless --no-lookups is given, one more
 permission "Change workflow – lookups" gives every role group "view" on the NetBox
 objects offered by the request form selectors (tenants, sites, clusters, VLANs,
-prefixes, users, virtual machines, branches): NetBox selectors only list what the user
+prefixes, users, virtual machines, branches, netbox-lifecycle vendors): NetBox selectors only list what the user
 can see. Groups that do not exist are created.
 """
 from django.core.management.base import BaseCommand
@@ -32,7 +32,8 @@ from netbox_change_workflow import roles
 PREFIX = 'Change workflow – '
 APP = 'netbox_change_workflow'
 READ_MODELS = ('changetemplate', 'templatequestion', 'checklisttemplateitem', 'checklistitem', 'approval',
-               'choicelist', 'choicelistitem', 'changeobject', 'evidencevalidator')
+               'choicelist', 'choicelistitem', 'changeobject', 'evidencevalidator',
+               'application', 'applicationinstallation', 'supplier')
 ROLE_PERMISSIONS = {
     roles.REQUESTER: {'change': ['view', 'add', 'change']},
     roles.APPROVER: {'change': ['view', 'approve']},
@@ -41,7 +42,7 @@ ROLE_PERMISSIONS = {
 }
 LOOKUPS = (('tenancy', 'tenant'), ('dcim', 'site'), ('virtualization', 'cluster'), ('ipam', 'vlan'),
            ('ipam', 'prefix'), ('users', 'user'), ('virtualization', 'virtualmachine'),
-           ('netbox_branching', 'branch'))
+           ('netbox_branching', 'branch'), ('netbox_lifecycle', 'vendor'))
 
 
 class DryRun(Exception):

@@ -5,6 +5,8 @@ import strawberry
 import strawberry_django
 
 from .types import (
+    ApplicationInstallationType,
+    ApplicationType,
     ApprovalType,
     ChangeObjectType,
     ChangeTemplateType,
@@ -14,6 +16,7 @@ from .types import (
     ChoiceListItemType,
     ChoiceListType,
     EvidenceValidatorType,
+    SupplierType,
     TemplateQuestionType,
 )
 
@@ -49,3 +52,12 @@ class ChangeWorkflowQuery:
 
     template_question: TemplateQuestionType = strawberry_django.field()
     template_question_list: list[TemplateQuestionType] = strawberry_django.field()
+
+    application: ApplicationType = strawberry_django.field()
+    application_list: list[ApplicationType] = strawberry_django.field()
+
+    supplier: SupplierType = strawberry_django.field()
+    supplier_list: list[SupplierType] = strawberry_django.field()
+
+    application_installation: ApplicationInstallationType = strawberry_django.field()
+    application_installation_list: list[ApplicationInstallationType] = strawberry_django.field()
