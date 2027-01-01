@@ -32,7 +32,9 @@ File format:
       "items": [
         {"code": "1.1", "phase": "1. Intake", "title": "...", "instructions": "...",
          "performer": "executor", "evidence_required": false, "evidence_hint": "...", "na_when": "...",
-         "evidence_validator": "hostname"},
+         "evidence_validator": "hostname",
+         "requirement": "mandatory|optional|disabled", "binding": "none|hard|soft|deferrable",
+         "depends_on": "1.2, R1"},
         ...
       ]
     }

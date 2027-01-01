@@ -43,6 +43,13 @@
       {% trans "The next phases are blocked: reject the change, or correct that item if it was marked by mistake." %}
     </div>
   {% endif %}
+  {% if deferred_items %}
+    <div class="alert alert-warning" role="alert">
+      <i class="mdi mdi-clock-outline"></i>
+      {% trans "Deferred items, to complete before the verification" %}:
+      {% for i in deferred_items %}<strong>{{ i.code }} {{ i.title }}</strong>{% if i.deferred_until %} ({{ i.deferred_until|isodate }}){% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}.
+    </div>
+  {% endif %}
   {% if transitions %}
     <div class="row mb-3">
       <div class="col col-12">
@@ -55,7 +62,7 @@
                 <div class="col-md-6">
                   <label class="form-label" for="wf-comment">{% trans "Comment" %}</label>
                   <textarea class="form-control" id="wf-comment" name="comment" rows="2"
-                            placeholder="{% trans 'Required to reject, send back or cancel' %}"></textarea>
+                            placeholder="{% trans 'Required to reject, suspend, send back or cancel' %}"></textarea>
                 </div>
                 {% for t in transitions %}{% if t.name == 'close' %}
                   <div class="col-md-2">
@@ -122,18 +129,24 @@
               {% endif %}
               {% if branch_merged %}
                 <div class="small text-muted mt-1">{% trans "Merged" %} {{ branch.merged_time|isodatetime }}{% if branch.merged_by %} · {{ branch.merged_by }}{% endif %}</div>
-              {% elif object.status != 'executing' %}
-                <div class="small text-muted mt-1">{% trans "It can be merged only while the change is being executed." %}</div>
+              {% elif object.status != 'executing' and object.status != 'suspended' %}
+                <div class="small text-muted mt-1">{% trans "It can be merged only while the change is being executed or is suspended." %}</div>
               {% endif %}
             {% elif object.branch_name %}
               {{ object.branch_name }} <span class="text-muted">({% trans "deleted" %})</span>
             {% else %}
               <span class="text-muted">{% trans "None" %}</span>
             {% endif %}
+            {% if object.merged_branches %}
+              <div class="small text-muted mt-1">{% trans "Merged before" %}: {% for b in object.merged_branches %}{{ b.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+            {% endif %}
+            {% if can_add_branch and branch_merged %}
+              <div class="small text-muted mt-2">{% trans "For the rest of the work, add a further branch:" %}</div>
+            {% endif %}
             {% if can_manage_branch %}
               <form method="post" action="{% url 'plugins:netbox_change_workflow:change_branch' pk=object.pk %}" class="mt-2">
                 {% csrf_token %}
-                {% if not branch %}
+                {% if can_add_branch %}
                   <div class="input-group input-group-sm">
                     <button type="submit" name="action" value="create" class="btn btn-primary">
                       <i class="mdi mdi-source-branch-plus"></i> {% trans "Create branch" %}

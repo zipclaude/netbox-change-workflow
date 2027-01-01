@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Dutch\n"
@@ -39,8 +39,8 @@ msgstr "Kolom {name}: het type moet text, integer, select of disk zijn."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
 "Kolom {name}: een disk-kolom heeft \"source\" nodig, de code van een vraag "
 "van het type virtuele machine."
@@ -119,11 +119,11 @@ msgstr "Uit de aanvraag ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
 msgstr ""
-"De branch hoort bij {change}, die de status \"{status}\" heeft: deze kan "
-"alleen worden samengevoegd terwijl de change wordt uitgevoerd."
+"De branch hoort bij {change}, met status \"{status}\": hij kan alleen worden "
+"samengevoegd terwijl de change wordt uitgevoerd of is opgeschort."
 
 msgid "Request and approval"
 msgstr "Aanvraag en goedkeuring"
@@ -206,6 +206,12 @@ msgstr "Rol"
 msgid "Objects"
 msgstr "Objecten"
 
+msgid "Deferred until"
+msgstr "Uitgesteld tot"
+
+msgid "depends on"
+msgstr "hangt af van"
+
 msgid "Checklist"
 msgstr "Checklist"
 
@@ -228,9 +234,8 @@ msgid "verifier"
 msgstr "controleur"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
 "Vink het resultaat van elk punt aan, noteer het bewijs (of waarom het niet "
 "van toepassing is) en paraaf. Punten die al online zijn vastgelegd, staan "
@@ -320,6 +325,9 @@ msgstr "Afgewezen"
 msgid "Executing"
 msgstr "In uitvoering"
 
+msgid "Suspended"
+msgstr "Opgeschort"
+
 msgid "Verifying"
 msgstr "In verificatie"
 
@@ -335,11 +343,35 @@ msgstr "Geslaagd"
 msgid "Failed (rolled back)"
 msgstr "Mislukt (teruggedraaid)"
 
+msgid "Mandatory"
+msgstr "Verplicht"
+
+msgid "Optional"
+msgstr "Optioneel"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Not binding"
+msgstr "Niet bindend"
+
+msgid "Binding (hard)"
+msgstr "Bindend (hard)"
+
+msgid "Binding (soft)"
+msgstr "Bindend (zacht)"
+
+msgid "Deferrable"
+msgstr "Uitstelbaar"
+
 msgid "To do"
 msgstr "Te doen"
 
 msgid "Not applicable"
 msgstr "Niet van toepassing"
+
+msgid "Deferred"
+msgstr "Uitgesteld"
 
 msgctxt "urgency"
 msgid "Low"
@@ -470,8 +502,14 @@ msgstr "Patroon waaraan het bewijs moet voldoen (Changes → Bewijsvalidators)"
 msgid "Template"
 msgstr "Sjabloon"
 
+msgid "Rules"
+msgstr "Regels"
+
 msgid "Execution"
 msgstr "Uitvoering"
+
+msgid "(needed before the verification)"
+msgstr "(nodig vóór de verificatie)"
 
 msgid "Change"
 msgstr "Change"
@@ -540,6 +578,12 @@ msgstr "Antwoord"
 msgid "Position"
 msgstr "Positie"
 
+msgid "Requirement"
+msgstr "Verplichting"
+
+msgid "Effect on the next items"
+msgstr "Effect op de volgende items"
+
 msgid "Phase"
 msgstr "Fase"
 
@@ -586,8 +630,8 @@ msgid "title template"
 msgstr "titelsjabloon"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Titel die uit de antwoorden wordt gegenereerd als het veld leeg is, bijv. "
 "\"Nieuwe VM – {A2} – {B3|short} ({C1|short})\"; \"|short\" behoudt de tekst "
@@ -648,8 +692,37 @@ msgid ""
 "Condition on the request answers that makes the item not applicable (e.g. "
 "\"E1 = No\")"
 msgstr ""
-"Voorwaarde op de antwoorden van de aanvraag die het item niet van toepassing"
-" maakt (bijv. \"E1 = Nee\")"
+"Voorwaarde op de antwoorden van de aanvraag die het item niet van toepassing "
+"maakt (bijv. \"E1 = Nee\")"
+
+msgid "requirement"
+msgstr "verplichting"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"Verplichte items moeten vóór de verificatie voltooid zijn; optionele mogen "
+"open blijven; uitgeschakelde worden niet naar nieuwe changes gekopieerd"
+
+msgid "effect on the next items"
+msgstr "effect op de volgende items"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"Hard: de volgende items wachten tot het gedaan is. Zacht: tot het gedaan is "
+"of met reden als niet van toepassing is gemarkeerd. Uitstelbaar: het kan met "
+"reden worden uitgesteld en niets wacht erop"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr ""
+"Codes van items die voltooid, of vragen die beantwoord moeten zijn vóór dit "
+"item (bijv. \"3.1, R1\")"
 
 msgid "performed by"
 msgstr "uitgevoerd door"
@@ -673,6 +746,13 @@ msgid ""
 msgstr ""
 "Onbekende bewijsvalidator \"{name}\": definieer hem onder Changes → "
 "Bewijsvalidators."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "De volgende items kunnen niet op een optioneel item wachten."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "Geen eerder item en geen vraag: {codes}"
 
 msgid "status"
 msgstr "status"
@@ -722,6 +802,9 @@ msgstr "branch"
 msgid "branch name"
 msgstr "branchnaam"
 
+msgid "merged branches"
+msgstr "samengevoegde branches"
+
 msgid "change"
 msgstr "change"
 
@@ -743,8 +826,11 @@ msgstr "gedaan op"
 msgid "evidence"
 msgstr "bewijs"
 
-msgid "reason for N/A"
-msgstr "reden voor n.v.t."
+msgid "reason for N/A or deferral"
+msgstr "reden voor n.v.t. of uitstel"
+
+msgid "deferred until"
+msgstr "uitgesteld tot"
 
 msgid "automatic N/A"
 msgstr "automatisch n.v.t."
@@ -848,8 +934,8 @@ msgstr "Waar de waarde vandaan komt, of opmerkingen"
 
 msgid "Inactive values are no longer offered; existing answers keep them"
 msgstr ""
-"Inactieve waarden worden niet meer aangeboden; bestaande antwoorden behouden"
-" ze"
+"Inactieve waarden worden niet meer aangeboden; bestaande antwoorden behouden "
+"ze"
 
 msgid "choice list item"
 msgstr "keuzelijstitem"
@@ -874,7 +960,8 @@ msgstr ""
 "\"actions\" die de waarden koppelt aan add, extend, shrink of remove."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
-msgstr "Een tabel met schijfwijzigingen heeft de kolommen \"disk\" en \"gb\" nodig."
+msgstr ""
+"Een tabel met schijfwijzigingen heeft de kolommen \"disk\" en \"gb\" nodig."
 
 msgid "section"
 msgstr "sectie"
@@ -904,23 +991,23 @@ msgid "object filter"
 msgstr "objectfilter"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
 msgstr ""
-"Voor NetBox-objecten: alleen die overeenkomen met het antwoord op een andere"
-" vraag, bijv. \"tenant_id=A2\" (meerdere gescheiden door komma's)"
+"Voor NetBox-objecten: alleen die overeenkomen met het antwoord op een andere "
+"vraag, bijv. \"tenant_id=A2\" (meerdere gescheiden door komma's)"
 
 msgid "table definition"
 msgstr "tabeldefinitie"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"Voor \"tabel\"-vragen: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" of \"choices\", \"required\", \"suffix\", "
+"Voor \"tabel\"-vragen: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" of \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -949,8 +1036,8 @@ msgid ""
 "The requester answers in the request; the executor records the choices made "
 "while executing"
 msgstr ""
-"De aanvrager antwoordt in de aanvraag; de uitvoerder legt de keuzes vast die"
-" tijdens de uitvoering zijn gemaakt"
+"De aanvrager antwoordt in de aanvraag; de uitvoerder legt de keuzes vast die "
+"tijdens de uitvoering zijn gemaakt"
 
 msgid "template question"
 msgstr "sjabloonvraag"
@@ -982,8 +1069,7 @@ msgstr "Een vraag van de uitvoerder kan geen veld van de change invullen."
 
 msgid "A requester question cannot depend on an executor question."
 msgstr ""
-"Een vraag van de aanvrager kan niet afhangen van een vraag van de "
-"uitvoerder."
+"Een vraag van de aanvrager kan niet afhangen van een vraag van de uitvoerder."
 
 msgid "Changes"
 msgstr "Changes"
@@ -1036,6 +1122,9 @@ msgstr "Change geannuleerd"
 msgid "Change reopened"
 msgstr "Change heropend"
 
+msgid "Change suspended"
+msgstr "Change opgeschort"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Alleen als %(condition)s"
@@ -1068,8 +1157,7 @@ msgstr "Change-aanvraagformulier"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
 "Vul in op het scherm, of druk af en vul met de hand in. Verplichte "
 "antwoorden zijn gemarkeerd met *. De aanvraag wordt daarna in NetBox "
@@ -1092,8 +1180,8 @@ msgid "Form generated on %(date)s"
 msgstr "Formulier gegenereerd op %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
 msgstr ""
 "Deze tekst lijkt een inloggegeven te bevatten: noteer alleen een verwijzing "
 "naar het item in de wachtwoordkluis, nooit het geheim zelf."
@@ -1138,14 +1226,18 @@ msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
 msgstr ""
-"De volgende fasen zijn geblokkeerd: wijs de change af, of corrigeer dat punt"
-" als het per vergissing is gemarkeerd."
+"De volgende fasen zijn geblokkeerd: wijs de change af, of corrigeer dat punt "
+"als het per vergissing is gemarkeerd."
+
+msgid "Deferred items, to complete before the verification"
+msgstr "Uitgestelde items, te voltooien vóór de verificatie"
 
 msgid "Workflow"
 msgstr "Workflow"
 
-msgid "Required to reject, send back or cancel"
-msgstr "Verplicht om af te wijzen, terug te sturen of te annuleren"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr ""
+"Verplicht om af te wijzen, op te schorten, terug te sturen of te annuleren"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1159,11 +1251,20 @@ msgstr "activeer de branch via de branchkiezer om erin te werken"
 msgid "Merged"
 msgstr "Samengevoegd"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "Kan alleen worden samengevoegd terwijl de change wordt uitgevoerd."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr ""
+"Hij kan alleen worden samengevoegd terwijl de change wordt uitgevoerd of is "
+"opgeschort."
 
 msgid "None"
 msgstr "Geen"
+
+msgid "Merged before"
+msgstr "Eerder samengevoegd"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "Voeg voor de rest van het werk nog een branch toe:"
 
 msgid "Create branch"
 msgstr "Branch aanmaken"
@@ -1259,8 +1360,7 @@ msgstr ""
 "Maakt of werkt een sjabloon bij met de aanvraagvragen, keuzelijsten en "
 "checklist uit een JSON-specificatie (het formaat van de opdracht "
 "<code>import_change_template</code>). Vragen en items worden op code "
-"gekoppeld; bestaande changes houden hun eigen kopie en worden niet "
-"gewijzigd."
+"gekoppeld; bestaande changes houden hun eigen kopie en worden niet gewijzigd."
 
 msgid "Cancel"
 msgstr "Annuleren"
@@ -1277,6 +1377,9 @@ msgstr "Checklistsjabloonitem"
 msgid "Not applicable when"
 msgstr "Niet van toepassing als"
 
+msgid "Depends on"
+msgstr "Hangt af van"
+
 msgid "Instructions"
 msgstr "Instructies"
 
@@ -1291,22 +1394,34 @@ msgstr "Geldige voorbeelden"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Ook gedefinieerd in de pluginconfiguratie (PLUGINS_CONFIG): %(names)s. Maak "
-"ze hier aan met dezelfde naam om ze op deze pagina te beheren; daarna kan de"
-" configuratie worden opgeschoond."
+"ze hier aan met dezelfde naam om ze op deze pagina te beheren; daarna kan de "
+"configuratie worden opgeschoond."
 
 msgid "N/A when"
 msgstr "N.v.t. als"
 
+msgid "To complete first"
+msgstr "Eerst te voltooien"
+
+msgid "Reason"
+msgstr "Reden"
+
 msgid "automatic"
 msgstr "automatisch"
 
+msgid "Reason for N/A or deferral"
+msgstr "Reden voor n.v.t. of uitstel"
+
 msgid "Reason for N/A"
 msgstr "Reden voor n.v.t."
+
+msgid "Defer"
+msgstr "Uitstellen"
 
 msgid "Reset"
 msgstr "Heropenen"
@@ -1380,8 +1495,7 @@ msgstr "Toegepast in de branch: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Niets toe te passen: de branch heeft de aangevraagde resources al."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Schijven kunnen door een uitvoerder worden aangemaakt terwijl de change "
 "wordt uitgevoerd."
@@ -1405,8 +1519,7 @@ msgstr ""
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
 msgstr ""
-"Schijven aangemaakt uit de aanvraag in branch \"{branch}\" voor {vm}: "
-"{disks}"
+"Schijven aangemaakt uit de aanvraag in branch \"{branch}\" voor {vm}: {disks}"
 
 #, python-brace-format
 msgid "The VM already has {count} vCPU."
@@ -1490,8 +1603,7 @@ msgstr ""
 "wordt uitgevoerd."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
+"The change needs a branch that is ready: the resources are changed inside it."
 msgstr ""
 "De change heeft een gereedstaande branch nodig: de resources worden daarin "
 "gewijzigd."
@@ -1526,6 +1638,14 @@ msgstr "{disk} verwijderd"
 #, python-brace-format
 msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "De VM heeft geen schijf \"{disk}\" in de branch."
+
+#, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\" is sinds de aanvraag gewijzigd ({before} GB, nu {now} GB): stel "
+"de grootte handmatig in de branch in."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1576,6 +1696,12 @@ msgstr "Goedkeuren (achteraf)"
 
 msgid "Start"
 msgstr "Starten"
+
+msgid "Suspend"
+msgstr "Opschorten"
+
+msgid "Resume"
+msgstr "Hervatten"
 
 msgid "Send to verification"
 msgstr "Ter verificatie sturen"
@@ -1653,12 +1779,25 @@ msgstr "Je kunt dit checklistitem op dit moment niet bijwerken."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
 "Checklistpunt mislukt in een eerdere fase: {items}. De volgende fasen zijn "
-"geblokkeerd: wijs de change af, of corrigeer dat punt als het per vergissing"
-" is gemarkeerd."
+"geblokkeerd: wijs de change af, of corrigeer dat punt als het per vergissing "
+"is gemarkeerd."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "Eerst te voltooien: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "Dit item kan niet worden uitgesteld."
+
+msgid "A reason is required to defer this item."
+msgstr "Een reden is vereist om dit item uit te stellen."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr ""
+"Dit item is bindend: het kan niet als niet van toepassing worden gemarkeerd."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Bewijs is verplicht om dit item als gedaan te markeren."
@@ -1680,6 +1819,11 @@ msgstr "Branch ontkoppeld: {name}"
 msgid "This change already has a branch."
 msgstr "Deze change heeft al een branch."
 
+msgid "A further branch can be added only while the change is being executed."
+msgstr ""
+"Een volgende branch kan alleen worden toegevoegd terwijl de change wordt "
+"uitgevoerd."
+
 #, python-brace-format
 msgid "Branch created: {name}"
 msgstr "Branch aangemaakt: {name}"
@@ -1699,4 +1843,5 @@ msgstr "Onbekende branchactie."
 
 #, python-brace-format
 msgid "Branch \"{name}\" merged: {count} objects linked to the change."
-msgstr "Branch \"{name}\" samengevoegd: {count} objecten aan de change gekoppeld."
+msgstr ""
+"Branch \"{name}\" samengevoegd: {count} objecten aan de change gekoppeld."

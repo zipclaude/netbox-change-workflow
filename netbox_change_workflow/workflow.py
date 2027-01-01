@@ -20,9 +20,10 @@ from extras.choices import JournalEntryKindChoices
 from extras.models import JournalEntry
 
 from . import secret_filter, validators
-from .branching import BRANCH_MERGED, Branch, get_branch, main_schema
+from .branching import BRANCH_MERGED, Branch, change_of_branch, get_branch, main_schema
 from .choices import (
     ApprovalDecisionChoices,
+    BindingChoices,
     ChangeOutcomeChoices,
     PerformerChoices,
     QuestionFilledByChoices,
@@ -83,15 +84,18 @@ TRANSITIONS = {t.name: t for t in (
     Transition('approve', _('Approve'), S.APPROVED, 'approve', (S.REQUESTED,), 'green',
                types=(T.NORMAL,)),
     # Any stage after the request can be stopped at once, with the reason only.
-    Transition('reject', _('Reject'), S.REJECTED, 'approve', (S.REQUESTED, S.APPROVED, S.EXECUTING, S.VERIFYING),
-               'red', comment_required=True, actions=_reject_actions),
+    Transition('reject', _('Reject'), S.REJECTED, 'approve',
+               (S.REQUESTED, S.APPROVED, S.EXECUTING, S.SUSPENDED, S.VERIFYING), 'red', comment_required=True, actions=_reject_actions),
     # Emergency changes start at once and are approved afterwards, before closure.
     Transition('approve_late', _('Approve (retroactive)'), None, 'approve',
-               (S.REQUESTED, S.EXECUTING, S.VERIFYING), 'green', types=(T.EMERGENCY,)),
+               (S.REQUESTED, S.EXECUTING, S.SUSPENDED, S.VERIFYING), 'green', types=(T.EMERGENCY,)),
     Transition('start', _('Start'), S.EXECUTING, 'execute', (S.APPROVED,), 'orange',
                types=(T.NORMAL,)),
     Transition('start_preauthorized', _('Start'), S.EXECUTING, 'execute', (S.REQUESTED,), 'orange',
                types=(T.STANDARD, T.EMERGENCY)),
+    # Work done in stages: what is done can be merged, the rest waits.
+    Transition('suspend', _('Suspend'), S.SUSPENDED, 'execute', (S.EXECUTING,), 'yellow', comment_required=True),
+    Transition('resume', _('Resume'), S.EXECUTING, 'execute', (S.SUSPENDED,), 'orange'),
     Transition('to_verification', _('Send to verification'), S.VERIFYING, 'execute', (S.EXECUTING,), 'purple'),
     Transition('send_back', _('Send back'), S.EXECUTING, 'verify', (S.VERIFYING,), 'yellow',
                comment_required=True),
@@ -137,7 +141,7 @@ def _guard_approve_late(change, user, data):
 def _guard_to_verification(change, user, data):
     problems = []
     for item in change.checklist.filter(performer=PerformerChoices.EXECUTOR):
-        if not item.is_complete:
+        if item.is_open:
             problems.append(f'{item.code} {item.title}')
     if problems:
         raise ValidationError(
@@ -147,8 +151,8 @@ def _guard_to_verification(change, user, data):
     if missing := missing_execution_data(change):
         raise ValidationError(_('Execution data missing: {questions}').format(
             questions='; '.join(f'{q.code} {q.label}' for q in missing)))
-    if change.branch_pk:
-        branch = get_branch(change.branch_pk)
+    for pk in filter(None, [change.branch_pk, *(b['id'] for b in change.merged_branches)]):
+        branch = get_branch(pk)
         if branch is not None and branch.status not in BRANCH_MERGED:
             raise ValidationError(_('The branch "{name}" has not been merged yet.').format(name=branch.name))
     for item in change.checklist.filter(status=I.DONE).exclude(evidence_validator=''):
@@ -175,7 +179,7 @@ def _guard_close(change, user, data):
     _guard_verifier(change, user, data)
     pending = [
         f'{i.code} {i.title}' for i in change.checklist.filter(performer=PerformerChoices.VERIFIER)
-        if not i.is_complete
+        if i.is_open
     ]
     if pending:
         raise ValidationError(
@@ -297,22 +301,48 @@ def failures_by_item(items):
     """
     {item pk: failed items of earlier phases} for the checklist `items` (in checklist order).
     A failed check stops the following phases, not its own: within a phase the items can be
-    done in any order. Phases are ordered by their first item.
+    done in any order. Phases are ordered by their first item. Optional and deferrable items stop
+    nothing.
     """
     rank, result = {}, {}
     for item in items:
         rank.setdefault(item.phase, len(rank))
     for item in items:
-        result[item.pk] = [f for f in items if f.status == I.FAILED and rank[f.phase] < rank[item.phase]]
+        result[item.pk] = [f for f in items if f.status == I.FAILED and f.is_open
+                           and f.binding != BindingChoices.DEFERRABLE and rank[f.phase] < rank[item.phase]]
     return result
 
 
-def blocking_failures(item):
-    """Failed items of the phases before the item's: they block it (see failures_by_item)."""
-    return failures_by_item(list(item.change.checklist.all())).get(item.pk, [])
+def locks_by_item(change, items):
+    """
+    {item pk: [labels of what it waits for]} for the checklist `items` (in checklist order):
+    earlier binding items of the same performer still open, and the items and questions named by
+    "depends on". Codes that the change does not have (disabled items, removed questions) and
+    questions hidden by the answers do not count.
+    """
+    by_code = {i.code: i for i in items}
+    questions = {}
+    if any(i.depends_on for i in items):
+        from .answers import EMPTY, visible
+        answers = change.answers or {}
+        questions = {q.code: q for q in visible(list(change.template.questions.all()), answers)
+                     if answers.get(q.code) in EMPTY}
+    result, binding = {}, {}
+    for item in items:
+        waiting = list(binding.setdefault(item.performer, []))
+        for code in item.dependencies:
+            needed = by_code.get(code)
+            if needed is not None and not needed.is_complete and needed not in waiting:
+                waiting.append(needed)
+            elif needed is None and code in questions:
+                waiting.append(questions[code])
+        result[item.pk] = [str(w) for w in waiting]
+        if item.is_open and item.binding in BindingChoices.LOCKING:
+            binding[item.performer].append(item)
+    return result
 
 
-def update_checklist_item(item, user, status, evidence='', na_reason=''):
+def update_checklist_item(item, user, status, evidence='', na_reason='', deferred_until=None):
     """Set the state of a checklist item. Raises PermissionDenied or ValidationError."""
     if status not in I.values():
         raise ValidationError(_('Invalid status.'))
@@ -323,10 +353,21 @@ def update_checklist_item(item, user, status, evidence='', na_reason=''):
         item = ChecklistItem.objects.select_for_update().select_related('change').get(pk=item.pk)
         if not can_update_item(item, user):
             raise PermissionDenied(_('This checklist item cannot be updated now by you.'))
-        if failed := blocking_failures(item):
+        items = list(item.change.checklist.all())
+        if failed := failures_by_item(items)[item.pk]:
             raise ValidationError(_(
                 'Checklist item failed in an earlier phase: {items}. The next phases are blocked: reject the '
                 'change, or correct that item if it was marked by mistake.').format(items='; '.join(f'{i.code} {i.title}' for i in failed)))
+        # what waits cannot be carried out yet; it can still be set aside (not applicable, deferred)
+        if status in (I.DONE, I.FAILED) and (waiting := locks_by_item(item.change, items)[item.pk]):
+            raise ValidationError(_('To complete first: {items}.').format(items='; '.join(waiting)))
+        if status == I.DEFERRED:
+            if item.binding != BindingChoices.DEFERRABLE:
+                raise ValidationError(_('This item cannot be deferred.'))
+            if not na_reason:
+                raise ValidationError(_('A reason is required to defer this item.'))
+        if status == I.NOT_APPLICABLE and item.binding == BindingChoices.HARD:
+            raise ValidationError(_('This item is binding: it cannot be marked as not applicable.'))
         if status == I.DONE and item.evidence_required and not evidence:
             raise ValidationError(_('Evidence is required to mark this item as done.'))
         if status == I.DONE:
@@ -345,7 +386,8 @@ def update_checklist_item(item, user, status, evidence='', na_reason=''):
         item.snapshot()
         item.status = status
         item.evidence = evidence if status == I.DONE else item.evidence
-        item.na_reason = na_reason if status == I.NOT_APPLICABLE else ''
+        item.na_reason = na_reason if status in (I.NOT_APPLICABLE, I.DEFERRED) else ''
+        item.deferred_until = deferred_until if status == I.DEFERRED else None
         item.auto_na = False
         if status == I.TODO:
             item.done_by = None
@@ -361,7 +403,8 @@ def update_checklist_item(item, user, status, evidence='', na_reason=''):
 # ---------------------------------------------------------------- branch (netbox-branching)
 
 # A branch can be attached while the change is prepared, approved or executed; merging it is
-# allowed only while the change is executing (preaction check in branching.py).
+# allowed while the change is executing or suspended (preaction check in branching.py). Once it is
+# merged, a further one can follow for the rest of the work.
 BRANCH_STATES = (S.DRAFT, S.REQUESTED, S.APPROVED, S.EXECUTING)
 
 
@@ -373,9 +416,11 @@ def can_manage_branch(change, user):
     return has_action(user, action, change)
 
 
-def branch_slug(change):
+def branch_slug(change, number=1):
+    """ "chg-000012-new-vm"; the following branches of the change are "chg-000012-2-new-vm"… """
     words = re.sub(r'[^a-z0-9]+', '-', change.title.lower()).strip('-')
-    return f'chg-{change.pk:06d}-{words}'[:100].rstrip('-')
+    prefix = f'chg-{change.pk:06d}' + (f'-{number}' if number > 1 else '')
+    return f'{prefix}-{words}'[:100].rstrip('-')
 
 
 def set_branch(change, user, action, branch=None):
@@ -385,16 +430,19 @@ def set_branch(change, user, action, branch=None):
         if not can_manage_branch(change, user):
             raise PermissionDenied(_('You cannot change the branch of this change now.'))
         current = get_branch(change.branch_pk)
+        change.snapshot()
         if action == 'unlink':
             if current is not None and current.status in BRANCH_MERGED:
                 raise ValidationError(_('A merged branch cannot be unlinked.'))
             name, change.branch_pk, change.branch_name = change.branch_name, None, ''
             text = _('Branch unlinked: {name}').format(name=name)
         else:
-            if current is not None:
+            if current is not None and current.status not in BRANCH_MERGED:
                 raise ValidationError(_('This change already has a branch.'))
+            if current is not None and change.status != S.EXECUTING:
+                raise ValidationError(_('A further branch can be added only while the change is being executed.'))
             if action == 'create':
-                branch = Branch(name=branch_slug(change), owner=user,
+                branch = Branch(name=branch_slug(change, len(change.merged_branches) + 2 if change.branch_pk else 1), owner=user,
                                 description=f'{change.number} {change.title}'[:200])
                 branch.full_clean()
                 branch.save()  # provisioning runs as a background job
@@ -402,13 +450,15 @@ def set_branch(change, user, action, branch=None):
             elif action == 'link' and branch is not None:
                 if branch.status in BRANCH_MERGED:
                     raise ValidationError(_('The branch has already been merged.'))
-                if Change.objects.filter(branch_pk=branch.pk).exclude(pk=change.pk).exists():
+                if change_of_branch(branch.pk) not in (None, change):
                     raise ValidationError(_('The branch belongs to another change.'))
                 text = _('Branch linked: {name}').format(name=branch.name)
             else:
                 raise ValidationError(_('Unknown branch action.'))
+            if change.branch_pk:  # merged (and possibly deleted since)
+                change.merged_branches = [*change.merged_branches,
+                                          {'id': change.branch_pk, 'name': change.branch_name}]
             change.branch_pk, change.branch_name = branch.pk, branch.name
-        change.snapshot()
         change.save()
         _journal(change, user, text)
         return change

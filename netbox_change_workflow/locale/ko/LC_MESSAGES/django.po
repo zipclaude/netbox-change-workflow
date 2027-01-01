@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Korean\n"
@@ -39,8 +39,8 @@ msgstr "열 {name}: 유형은 text, integer, select 또는 disk여야 합니다.
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr "열 {name}: disk 열에는 \"source\"(가상 머신 질문의 코드)가 필요합니다."
 
 #, python-brace-format
@@ -115,9 +115,11 @@ msgstr "요청에서 ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
-msgstr "이 브랜치는 {change}(\"{status}\")에 속해 있습니다. 변경이 실행 중일 때만 병합할 수 있습니다."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
+msgstr ""
+"이 브랜치는 \"{status}\" 상태인 {change}에 속합니다. 변경이 실행 중이거나 일"
+"시 중단된 동안에만 병합할 수 있습니다."
 
 msgid "Request and approval"
 msgstr "요청 및 승인"
@@ -200,6 +202,12 @@ msgstr "역할"
 msgid "Objects"
 msgstr "객체"
 
+msgid "Deferred until"
+msgstr "연기 기한"
+
+msgid "depends on"
+msgstr "의존 대상"
+
 msgid "Checklist"
 msgstr "체크리스트"
 
@@ -222,12 +230,11 @@ msgid "verifier"
 msgstr "검증자"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
-"각 항목의 결과에 표시하고 증적(또는 해당 없음 사유)을 적은 뒤 이니셜을 기입하세요. 온라인에 이미 기록된 항목은 결과와 함께 인쇄되어"
-" 있습니다."
+"각 항목의 결과에 표시하고 증적(또는 해당 없음 사유)을 적은 뒤 이니셜을 기입하"
+"세요. 온라인에 이미 기록된 항목은 결과와 함께 인쇄되어 있습니다."
 
 msgid "Done"
 msgstr "완료"
@@ -253,7 +260,9 @@ msgstr "실행 데이터"
 msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
-msgstr "실행 중에 기록할 답변입니다. 이미 기록된 답변은 인쇄되어 있습니다. 나중에 온라인 변경에 옮겨 적으세요."
+msgstr ""
+"실행 중에 기록할 답변입니다. 이미 기록된 답변은 인쇄되어 있습니다. 나중에 온"
+"라인 변경에 옮겨 적으세요."
 
 msgid "User"
 msgstr "사용자"
@@ -311,6 +320,9 @@ msgstr "거부됨"
 msgid "Executing"
 msgstr "실행 중"
 
+msgid "Suspended"
+msgstr "일시 중단됨"
+
 msgid "Verifying"
 msgstr "검증 중"
 
@@ -326,11 +338,35 @@ msgstr "성공"
 msgid "Failed (rolled back)"
 msgstr "실패 (롤백됨)"
 
+msgid "Mandatory"
+msgstr "필수"
+
+msgid "Optional"
+msgstr "선택"
+
+msgid "Disabled"
+msgstr "비활성화됨"
+
+msgid "Not binding"
+msgstr "구속 없음"
+
+msgid "Binding (hard)"
+msgstr "구속 (하드)"
+
+msgid "Binding (soft)"
+msgstr "구속 (소프트)"
+
+msgid "Deferrable"
+msgstr "연기 가능"
+
 msgid "To do"
 msgstr "할 일"
 
 msgid "Not applicable"
 msgstr "해당 없음"
+
+msgid "Deferred"
+msgstr "연기됨"
 
 msgctxt "urgency"
 msgid "Low"
@@ -461,8 +497,14 @@ msgstr "증적이 일치해야 하는 패턴(Changes → 증적 검증기)"
 msgid "Template"
 msgstr "템플릿"
 
+msgid "Rules"
+msgstr "규칙"
+
 msgid "Execution"
 msgstr "실행"
+
+msgid "(needed before the verification)"
+msgstr "(검증 전에 필요)"
 
 msgid "Change"
 msgstr "변경"
@@ -531,6 +573,12 @@ msgstr "답변"
 msgid "Position"
 msgstr "위치"
 
+msgid "Requirement"
+msgstr "필수 여부"
+
+msgid "Effect on the next items"
+msgstr "다음 항목에 미치는 영향"
+
 msgid "Phase"
 msgstr "단계"
 
@@ -577,11 +625,11 @@ msgid "title template"
 msgstr "제목 템플릿"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"비워 두면 답변에서 생성되는 제목입니다. 예: \"새 VM – {A2} – {B3|short} ({C1|short})\"; "
-"\"|short\"는 \" – \" 앞의 텍스트만 유지합니다"
+"비워 두면 답변에서 생성되는 제목입니다. 예: \"새 VM – {A2} – {B3|short} ({C1|"
+"short})\"; \"|short\"는 \" – \" 앞의 텍스트만 유지합니다"
 
 msgid "default impact analysis"
 msgstr "기본 영향 분석"
@@ -639,6 +687,33 @@ msgid ""
 "\"E1 = No\")"
 msgstr "항목을 해당 없음으로 만드는 요청 답변에 대한 조건 (예: \"E1 = No\")"
 
+msgid "requirement"
+msgstr "필수 여부"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"필수 항목은 검증 전에 완료해야 합니다. 선택 항목은 완료하지 않아도 됩니다. 비"
+"활성화된 항목은 새 변경에 복사되지 않습니다"
+
+msgid "effect on the next items"
+msgstr "다음 항목에 미치는 영향"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"하드: 완료될 때까지 다음 항목이 대기합니다. 소프트: 완료되거나 사유와 함께 해"
+"당 없음으로 표시될 때까지 대기합니다. 연기 가능: 사유와 함께 연기할 수 있으"
+"며 다른 항목이 기다리지 않습니다"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr "이 항목 전에 완료할 항목 또는 답변할 질문의 코드 (예: \"3.1, R1\")"
+
 msgid "performed by"
 msgstr "수행자"
 
@@ -658,7 +733,15 @@ msgstr "체크리스트 템플릿 항목"
 msgid ""
 "Unknown evidence validator \"{name}\": define it under Changes → Evidence "
 "validators."
-msgstr "알 수 없는 증적 검증기 \"{name}\": Changes → 증적 검증기에서 정의하세요."
+msgstr ""
+"알 수 없는 증적 검증기 \"{name}\": Changes → 증적 검증기에서 정의하세요."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "다음 항목은 선택 항목을 기다릴 수 없습니다."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "이전 항목이나 질문이 아닙니다: {codes}"
 
 msgid "status"
 msgstr "상태"
@@ -708,6 +791,9 @@ msgstr "브랜치"
 msgid "branch name"
 msgstr "브랜치 이름"
 
+msgid "merged branches"
+msgstr "병합된 브랜치"
+
 msgid "change"
 msgstr "변경"
 
@@ -729,8 +815,11 @@ msgstr "수행 시각"
 msgid "evidence"
 msgstr "증적"
 
-msgid "reason for N/A"
-msgstr "해당 없음 사유"
+msgid "reason for N/A or deferral"
+msgstr "해당 없음 또는 연기 사유"
+
+msgid "deferred until"
+msgstr "연기 기한"
 
 msgid "automatic N/A"
 msgstr "자동 해당 없음"
@@ -852,8 +941,8 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"디스크 변경 표에는 \"action\" 열과 그 값을 add, extend, shrink 또는 remove에 매핑하는 "
-"\"actions\"가 필요합니다."
+"디스크 변경 표에는 \"action\" 열과 그 값을 add, extend, shrink 또는 remove에 "
+"매핑하는 \"actions\"가 필요합니다."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "디스크 변경 표에는 \"disk\"와 \"gb\" 열이 필요합니다."
@@ -884,21 +973,23 @@ msgid "object filter"
 msgstr "개체 필터"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
-msgstr "NetBox 개체용: 다른 질문의 답변과 일치하는 개체만, 예: \"tenant_id=A2\"(여러 개는 쉼표로 구분)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
+msgstr ""
+"NetBox 개체용: 다른 질문의 답변과 일치하는 개체만, 예: \"tenant_id=A2\"(여러 "
+"개는 쉼표로 구분)"
 
 msgid "table definition"
 msgstr "테이블 정의"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"\"table\" 질문의 경우: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" 또는 \"choices\", \"required\", \"suffix\", "
+"\"table\" 질문의 경우: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" 또는 \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -950,8 +1041,8 @@ msgid ""
 "Condition not understood: use \"CODE = value\", \"CODE ≠ value\", \"CODE "
 "empty\" or \"CODE not empty\"."
 msgstr ""
-"조건을 이해할 수 없습니다. \"CODE = 값\", \"CODE ≠ 값\", \"CODE empty\"(비어 있음) 또는 \"CODE "
-"not empty\"(비어 있지 않음)를 사용하세요."
+"조건을 이해할 수 없습니다. \"CODE = 값\", \"CODE ≠ 값\", \"CODE empty\"(비어 "
+"있음) 또는 \"CODE not empty\"(비어 있지 않음)를 사용하세요."
 
 msgid "An executor question cannot fill a field of the change."
 msgstr "실행자 질문은 변경의 필드를 채울 수 없습니다."
@@ -1010,6 +1101,9 @@ msgstr "변경 취소됨"
 msgid "Change reopened"
 msgstr "변경이 다시 열림"
 
+msgid "Change suspended"
+msgstr "변경 일시 중단됨"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "%(condition)s인 경우에만"
@@ -1042,11 +1136,10 @@ msgstr "변경 요청서"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
-"화면에서 입력하거나 인쇄해서 손으로 작성하세요. 필수 답변은 *로 표시되어 있습니다. 요청은 이후 NetBox에 입력되며, 그곳에서 "
-"답변이 검사됩니다."
+"화면에서 입력하거나 인쇄해서 손으로 작성하세요. 필수 답변은 *로 표시되어 있습"
+"니다. 요청은 이후 NetBox에 입력되며, 그곳에서 답변이 검사됩니다."
 
 msgid "Title"
 msgstr "제목"
@@ -1065,9 +1158,11 @@ msgid "Form generated on %(date)s"
 msgstr "양식 생성일 %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
-msgstr "이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정보 자체가 아니라 비밀번호 보관소 항목에 대한 참조만 작성하세요."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
+msgstr ""
+"이 텍스트에 자격 증명이 포함된 것 같습니다. 비밀 정보 자체가 아니라 비밀번호 "
+"보관소 항목에 대한 참조만 작성하세요."
 
 msgid "Items"
 msgstr "항목"
@@ -1108,13 +1203,18 @@ msgstr "체크리스트 항목 실패"
 msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
-msgstr "다음 단계가 차단되었습니다. 변경을 반려하거나, 잘못 표시했다면 해당 항목을 수정하세요."
+msgstr ""
+"다음 단계가 차단되었습니다. 변경을 반려하거나, 잘못 표시했다면 해당 항목을 수"
+"정하세요."
+
+msgid "Deferred items, to complete before the verification"
+msgstr "연기된 항목, 검증 전에 완료해야 함"
 
 msgid "Workflow"
 msgstr "워크플로"
 
-msgid "Required to reject, send back or cancel"
-msgstr "거부, 반려 또는 취소 시 필수"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr "거부, 일시 중단, 반려 또는 취소 시 필수"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1127,11 +1227,18 @@ msgstr "브랜치에서 작업하려면 브랜치 선택기에서 브랜치를 �
 msgid "Merged"
 msgstr "병합됨"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "변경이 실행 중일 때만 병합할 수 있습니다."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr "변경이 실행 중이거나 일시 중단된 동안에만 병합할 수 있습니다."
 
 msgid "None"
 msgstr "없음"
+
+msgid "Merged before"
+msgstr "이전에 병합됨"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "나머지 작업을 위해 브랜치를 추가하세요:"
 
 msgid "Create branch"
 msgstr "브랜치 생성"
@@ -1190,7 +1297,9 @@ msgstr "체크리스트 항목 없음"
 msgid ""
 "The choices made while executing the change. Required answers are checked "
 "when the change is sent to verification."
-msgstr "변경을 실행하는 동안 내린 선택입니다. 필수 답변은 변경을 검증 요청할 때 확인됩니다."
+msgstr ""
+"변경을 실행하는 동안 내린 선택입니다. 필수 답변은 변경을 검증 요청할 때 확인"
+"됩니다."
 
 msgid "Blank request form to fill in on screen or by hand"
 msgstr "화면이나 손으로 작성하는 빈 요청서"
@@ -1219,8 +1328,9 @@ msgid ""
 "<code>import_change_template</code> command). Questions and items are "
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
-"JSON 명세(<code>import_change_template</code> 명령의 형식)에서 요청 질문, 선택 목록, 체크리스트를 "
-"포함한 템플릿을 생성하거나 업데이트합니다. 질문과 항목은 코드로 일치시키며, 기존 변경은 자체 사본을 유지하고 영향을 받지 않습니다."
+"JSON 명세(<code>import_change_template</code> 명령의 형식)에서 요청 질문, 선"
+"택 목록, 체크리스트를 포함한 템플릿을 생성하거나 업데이트합니다. 질문과 항목"
+"은 코드로 일치시키며, 기존 변경은 자체 사본을 유지하고 영향을 받지 않습니다."
 
 msgid "Cancel"
 msgstr "취소"
@@ -1237,6 +1347,9 @@ msgstr "체크리스트 템플릿 항목"
 msgid "Not applicable when"
 msgstr "해당 없음 조건"
 
+msgid "Depends on"
+msgstr "의존 대상"
+
 msgid "Instructions"
 msgstr "지침"
 
@@ -1251,21 +1364,34 @@ msgstr "유효한 예"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"플러그인 설정(PLUGINS_CONFIG)에도 정의되어 있습니다: %(names)s. 이 페이지에서 관리하려면 같은 이름으로 여기에 "
-"만드세요. 그런 다음 설정을 정리할 수 있습니다."
+"플러그인 설정(PLUGINS_CONFIG)에도 정의되어 있습니다: %(names)s. 이 페이지에"
+"서 관리하려면 같은 이름으로 여기에 만드세요. 그런 다음 설정을 정리할 수 있습"
+"니다."
 
 msgid "N/A when"
 msgstr "해당 없음 조건"
 
+msgid "To complete first"
+msgstr "먼저 완료할 항목"
+
+msgid "Reason"
+msgstr "사유"
+
 msgid "automatic"
 msgstr "자동"
 
+msgid "Reason for N/A or deferral"
+msgstr "해당 없음 또는 연기 사유"
+
 msgid "Reason for N/A"
 msgstr "해당 없음 사유"
+
+msgid "Defer"
+msgstr "연기"
 
 msgid "Reset"
 msgstr "다시 열기"
@@ -1289,12 +1415,16 @@ msgstr "파일에서 가져오기"
 msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
-msgstr "템플릿을 가져오려면 템플릿, 그 항목과 질문, 선택 목록과 그 값에 대한 추가 및 변경 권한이 필요합니다."
+msgstr ""
+"템플릿을 가져오려면 템플릿, 그 항목과 질문, 선택 목록과 그 값에 대한 추가 및 "
+"변경 권한이 필요합니다."
 
 msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
-msgstr "파일에 증적 검증기가 정의되어 있습니다. 가져오려면 추가 및 변경 권한이 필요합니다."
+msgstr ""
+"파일에 증적 검증기가 정의되어 있습니다. 가져오려면 추가 및 변경 권한이 필요합"
+"니다."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1313,7 +1443,8 @@ msgstr "요청자 그룹만 변경을 생성할 수 있습니다."
 msgid ""
 "Execution data can be recorded only while the change is being executed, by "
 "whoever may execute it."
-msgstr "실행 데이터는 변경이 실행 중일 때 실행 권한이 있는 사람만 기록할 수 있습니다."
+msgstr ""
+"실행 데이터는 변경이 실행 중일 때 실행 권한이 있는 사람만 기록할 수 있습니다."
 
 msgid "Change updated."
 msgstr "변경이 업데이트되었습니다."
@@ -1332,13 +1463,13 @@ msgstr "브랜치에 적용됨: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "적용할 항목이 없습니다. 브랜치에 이미 요청된 리소스가 있습니다."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr "디스크는 변경이 실행 중일 때 실행자가 생성할 수 있습니다."
 
 msgid ""
 "The change needs a branch that is ready: the disks are created inside it."
-msgstr "변경에 준비된 브랜치가 필요합니다. 디스크는 해당 브랜치 안에 생성됩니다."
+msgstr ""
+"변경에 준비된 브랜치가 필요합니다. 디스크는 해당 브랜치 안에 생성됩니다."
 
 msgid "The request has no disks."
 msgstr "요청에 디스크가 없습니다."
@@ -1351,7 +1482,8 @@ msgstr "이 VM의 가상 디스크를 생성할 권한이 없습니다."
 
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
-msgstr "브랜치 \"{branch}\"에서 요청을 바탕으로 {vm}의 디스크를 생성함: {disks}"
+msgstr ""
+"브랜치 \"{branch}\"에서 요청을 바탕으로 {vm}의 디스크를 생성함: {disks}"
 
 #, python-brace-format
 msgid "The VM already has {count} vCPU."
@@ -1433,8 +1565,7 @@ msgid ""
 msgstr "리소스는 변경이 실행되는 동안 실행자가 적용할 수 있습니다."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
+"The change needs a branch that is ready: the resources are changed inside it."
 msgstr "변경에는 준비된 브랜치가 필요합니다. 리소스는 그 안에서 변경됩니다."
 
 #, python-brace-format
@@ -1467,6 +1598,14 @@ msgstr "{disk} 제거됨"
 #, python-brace-format
 msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "브랜치의 VM에 \"{disk}\" 디스크가 없습니다."
+
+#, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\"이(가) 요청 이후 변경되었습니다({before} GB, 현재 {now} GB). 브랜치"
+"에서 크기를 직접 설정하세요."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1516,6 +1655,12 @@ msgstr "승인 (사후)"
 
 msgid "Start"
 msgstr "시작"
+
+msgid "Suspend"
+msgstr "일시 중단"
+
+msgid "Resume"
+msgstr "재개"
 
 msgid "Send to verification"
 msgstr "검증 요청"
@@ -1592,11 +1737,23 @@ msgstr "지금은 이 체크리스트 항목을 업데이트할 수 없습니다
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
-"이전 단계의 체크리스트 항목 실패: {items}. 다음 단계가 차단되었습니다. 변경을 반려하거나, 잘못 표시했다면 해당 항목을 "
-"수정하세요."
+"이전 단계의 체크리스트 항목 실패: {items}. 다음 단계가 차단되었습니다. 변경"
+"을 반려하거나, 잘못 표시했다면 해당 항목을 수정하세요."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "먼저 완료할 항목: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "이 항목은 연기할 수 없습니다."
+
+msgid "A reason is required to defer this item."
+msgstr "이 항목을 연기하려면 사유가 필요합니다."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr "이 항목은 구속력이 있어 해당 없음으로 표시할 수 없습니다."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "이 항목을 완료로 표시하려면 증적이 필요합니다."
@@ -1616,6 +1773,9 @@ msgstr "브랜치 연결 해제됨: {name}"
 
 msgid "This change already has a branch."
 msgstr "이 변경에는 이미 브랜치가 있습니다."
+
+msgid "A further branch can be added only while the change is being executed."
+msgstr "브랜치는 변경이 실행 중인 동안에만 추가할 수 있습니다."
 
 #, python-brace-format
 msgid "Branch created: {name}"

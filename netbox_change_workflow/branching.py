@@ -76,25 +76,34 @@ def get_branch(pk):
     return Branch.objects.filter(pk=pk).first()
 
 
-def _merge_guard(branch):
-    """A branch linked to a change may be merged only while the change is being executed."""
-    from .choices import ChangeStatusChoices
+def change_of_branch(pk):
+    """The change that owns a branch, as its current one or as one merged earlier."""
+    from django.db.models import Q
+
     from .models import Change
+    return Change.objects.filter(Q(branch_pk=pk) | Q(merged_branches__contains=[{'id': pk}])).first()
+
+
+def _merge_guard(branch):
+    """
+    A branch linked to a change may be merged while the change is being executed or is suspended,
+    whatever the state of the checklist: NetBox must show what has been done so far.
+    """
+    from .choices import ChangeStatusChoices as S
     with main_schema():
-        change = Change.objects.filter(branch_pk=branch.pk).first()
-    if change is not None and change.status != ChangeStatusChoices.EXECUTING:
+        change = change_of_branch(branch.pk)
+    if change is not None and change.status not in (S.EXECUTING, S.SUSPENDED):
         from django.utils.translation import gettext as _
         return BranchActionIndicator(False, _(
             'The branch belongs to {change}, which is "{status}": it can be merged only while the change is being '
-            'executed.').format(change=change.number, status=change.get_status_display()))
+            'executed or is suspended.').format(change=change.number, status=change.get_status_display()))
     return BranchActionIndicator(True)
 
 
 def _on_merge(sender, branch, user=None, **kwargs):
-    from .models import Change
     from .workflow import link_branch_objects
     with main_schema():
-        change = Change.objects.filter(branch_pk=branch.pk).first()
+        change = change_of_branch(branch.pk)
         if change is not None:
             link_branch_objects(change, branch, user)
 

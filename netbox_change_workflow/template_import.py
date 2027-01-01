@@ -13,11 +13,13 @@ from django.db import transaction
 
 from .branching import main_schema
 from .choices import (
+    BindingChoices,
     ChangeTypeChoices,
     PerformerChoices,
     QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
+    RequirementChoices,
 )
 from .conditions import referenced_code
 from .models import (
@@ -32,7 +34,7 @@ from .models import (
 TEMPLATE_FIELDS = ('change_type', 'description', 'title_template', 'default_impact_analysis',
                    'default_implementation_plan', 'default_rollback_plan')
 ITEM_FIELDS = ('phase', 'title', 'instructions', 'performer', 'evidence_required', 'evidence_hint',
-               'evidence_validator', 'na_when')
+               'evidence_validator', 'na_when', 'requirement', 'binding', 'depends_on')
 QUESTION_FIELDS = ('section', 'label', 'help_text', 'filled_by', 'type', 'required', 'default', 'condition', 'target',
                    'table', 'object_filter')
 
@@ -106,6 +108,9 @@ class TemplateImporter:
                 raise TemplateImportError(f'Item {i["code"]}: "phase" and "title" are required.')
             if i.get('performer', PerformerChoices.EXECUTOR) not in PerformerChoices.values():
                 raise TemplateImportError(f'Item {i["code"]}: invalid performer {i.get("performer")}')
+            for key, allowed in (('requirement', RequirementChoices), ('binding', BindingChoices)):
+                if key in i and i[key] not in allowed.values():
+                    raise TemplateImportError(f'Item {i["code"]}: invalid {key} {i[key]}')
             unknown = set(i) - set(ITEM_FIELDS) - {'code'}
             if unknown:
                 raise TemplateImportError(f'Item {i["code"]}: unknown fields {sorted(unknown)}')
@@ -113,6 +118,13 @@ class TemplateImporter:
         codes = [q.get('code') for q in spec.get('questions', [])]
         if not all(codes) or len(codes) != len(set(codes)):
             raise TemplateImportError('Every question needs a unique "code".')
+        known = set(codes)
+        for i in spec['items']:  # "depends on": earlier items or questions
+            wrong = [c.strip() for c in i.get('depends_on', '').split(',') if c.strip() and c.strip() not in known]
+            if wrong:
+                raise TemplateImportError(f'Item {i["code"]}: depends on {", ".join(wrong)}, '
+                                          'not an earlier item or a question')
+            known.add(i['code'])
         executor_codes = {q.get('code') for q in spec.get('questions', [])
                           if q.get('filled_by') == QuestionFilledByChoices.EXECUTOR}
         for q in spec.get('questions', []):

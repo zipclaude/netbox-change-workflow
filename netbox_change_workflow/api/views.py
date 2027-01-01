@@ -133,7 +133,10 @@ class ChecklistItemViewSet(MainSchemaMixin, WorkflowActionsMixin, NetBoxReadOnly
 
     @action(detail=True, methods=['post'], url_path='set-status', permission_classes=[WorkflowActionPermission])
     def set_status(self, request, pk=None):
-        """Set the item state: {"status": "done|na|failed|todo", "evidence": "...", "na_reason": "..."}."""
+        """
+        Set the item state: {"status": "done|na|failed|deferred|todo", "evidence": "...",
+        "na_reason": "...", "deferred_until": "YYYY-MM-DD"}.
+        """
         item = self.get_object()
         data = serializers.ChecklistItemUpdateSerializer(data=request.data)
         data.is_valid(raise_exception=True)

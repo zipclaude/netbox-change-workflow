@@ -14,6 +14,7 @@ from netbox.models import NetBoxModel
 
 from .choices import (
     ApprovalDecisionChoices,
+    BindingChoices,
     ChangeObjectRoleChoices,
     ChangeOutcomeChoices,
     ChangeStatusChoices,
@@ -26,6 +27,7 @@ from .choices import (
     QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
+    RequirementChoices,
 )
 
 __all__ = (
@@ -114,6 +116,29 @@ class ChecklistItemFields(models.Model):
         blank=True,
         help_text=_('Condition on the request answers that makes the item not applicable (e.g. "E1 = No")'),
     )
+    requirement = models.CharField(
+        verbose_name=_('requirement'),
+        max_length=20,
+        choices=RequirementChoices,
+        default=RequirementChoices.MANDATORY,
+        help_text=_('Mandatory items must be completed before the verification; optional ones can be left undone; '
+                    'disabled ones are not copied to new changes'),
+    )
+    binding = models.CharField(
+        verbose_name=_('effect on the next items'),
+        max_length=20,
+        choices=BindingChoices,
+        default=BindingChoices.NONE,
+        help_text=_('Hard: the next items wait until it is done. Soft: until it is done or marked as not '
+                    'applicable, with a reason. Deferrable: it can be postponed, with a reason, and nothing waits '
+                    'for it'),
+    )
+    depends_on = models.CharField(
+        verbose_name=_('depends on'),
+        max_length=200,
+        blank=True,
+        help_text=_('Codes of items to complete, or of questions to answer, before this item (e.g. "3.1, R1")'),
+    )
     performer = models.CharField(
         verbose_name=_('performed by'),
         max_length=20,
@@ -124,11 +149,22 @@ class ChecklistItemFields(models.Model):
 
     COPY_FIELDS = (
         'phase', 'code', 'title', 'instructions', 'evidence_required', 'evidence_hint', 'evidence_validator',
-        'na_when', 'performer', 'position',
+        'na_when', 'requirement', 'binding', 'depends_on', 'performer', 'position',
     )
 
     class Meta:
         abstract = True
+
+    def get_requirement_color(self):
+        return RequirementChoices.colors.get(self.requirement)
+
+    def get_binding_color(self):
+        return BindingChoices.colors.get(self.binding)
+
+    @property
+    def dependencies(self):
+        """Codes named by "depends on"."""
+        return [code.strip() for code in self.depends_on.split(',') if code.strip()]
 
 
 class ChecklistTemplateItem(ChecklistItemFields, NetBoxModel):
@@ -155,6 +191,16 @@ class ChecklistTemplateItem(ChecklistItemFields, NetBoxModel):
                 raise ValidationError({'evidence_validator': _(
                     'Unknown evidence validator "{name}": define it under Changes → Evidence validators.').format(
                     name=self.evidence_validator)})
+        if self.requirement == RequirementChoices.OPTIONAL and self.binding in BindingChoices.LOCKING:
+            raise ValidationError({'binding': _('The next items cannot wait for an optional item.')})
+        if self.depends_on and self.template_id:
+            earlier = set(ChecklistTemplateItem.objects.filter(
+                template=self.template_id, position__lte=self.position).exclude(pk=self.pk)
+                .values_list('code', flat=True))
+            earlier |= set(self.template.questions.values_list('code', flat=True))
+            if unknown := [code for code in self.dependencies if code == self.code or code not in earlier]:
+                raise ValidationError({'depends_on': _('Not an earlier item or a question: {codes}').format(
+                    codes=', '.join(unknown))})
 
     def __str__(self):
         return f'{self.code} {self.title}'
@@ -238,6 +284,8 @@ class Change(NetBoxModel):
     branch_pk = models.PositiveBigIntegerField(verbose_name=_('branch'), blank=True, null=True, unique=True,
                                                editable=False)
     branch_name = models.CharField(verbose_name=_('branch name'), max_length=100, blank=True, editable=False)
+    # branches already merged when a further one was attached, oldest first: [{"id": ..., "name": ...}]
+    merged_branches = models.JSONField(verbose_name=_('merged branches'), default=list, blank=True, editable=False)
     comments = models.TextField(verbose_name=_('comments'), blank=True)
 
     TEXT_FIELDS = ('title', 'description', 'impact_analysis', 'implementation_plan', 'rollback_plan', 'comments')
@@ -334,7 +382,7 @@ class Change(NetBoxModel):
         """Copy the template checklist: later template edits must not alter this change."""
         ChecklistItem.objects.bulk_create([
             ChecklistItem(change=self, **{f: getattr(t, f) for f in ChecklistItemFields.COPY_FIELDS})
-            for t in self.template.items.all()
+            for t in self.template.items.exclude(requirement=RequirementChoices.DISABLED)
         ])
 
 
@@ -361,7 +409,8 @@ class ChecklistItem(ChecklistItemFields, NetBoxModel):
     )
     done_at = models.DateTimeField(verbose_name=_('done at'), blank=True, null=True)
     evidence = models.TextField(verbose_name=_('evidence'), blank=True)
-    na_reason = models.CharField(verbose_name=_('reason for N/A'), max_length=200, blank=True)
+    na_reason = models.CharField(verbose_name=_('reason for N/A or deferral'), max_length=200, blank=True)
+    deferred_until = models.DateField(verbose_name=_('deferred until'), blank=True, null=True)
     auto_na = models.BooleanField(
         verbose_name=_('automatic N/A'),
         default=False,
@@ -386,6 +435,11 @@ class ChecklistItem(ChecklistItemFields, NetBoxModel):
     @property
     def is_complete(self):
         return self.status in ChecklistItemStatusChoices.COMPLETE
+
+    @property
+    def is_open(self):
+        """Still to be completed before the change can go on to verification or closure."""
+        return not self.is_complete and self.requirement == RequirementChoices.MANDATORY
 
 
 class Approval(NetBoxModel):

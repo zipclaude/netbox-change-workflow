@@ -41,12 +41,16 @@ class ChecklistTemplateItemTable(NetBoxTable):
     code = tables.Column(verbose_name=_('Code'))
     title = tables.Column(linkify=True, verbose_name=_('Title'))
     performer = columns.ChoiceFieldColumn(verbose_name=_('Performed by'))
+    requirement = columns.ChoiceFieldColumn(verbose_name=_('Requirement'))
+    binding = columns.ChoiceFieldColumn(verbose_name=_('Effect on the next items'))
     evidence_required = columns.BooleanColumn(verbose_name=_('Evidence'))
 
     class Meta(NetBoxTable.Meta):
         model = ChecklistTemplateItem
-        fields = ('pk', 'id', 'template', 'position', 'phase', 'code', 'title', 'performer', 'evidence_required')
-        default_columns = ('position', 'phase', 'code', 'title', 'performer', 'evidence_required')
+        fields = ('pk', 'id', 'template', 'position', 'phase', 'code', 'title', 'performer', 'requirement', 'binding',
+                  'depends_on', 'evidence_required')
+        default_columns = ('position', 'phase', 'code', 'title', 'performer', 'requirement', 'binding',
+                           'evidence_required')
 
 
 class ChangeTable(NetBoxTable):

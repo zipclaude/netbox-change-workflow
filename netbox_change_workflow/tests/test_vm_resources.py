@@ -210,14 +210,14 @@ class ApplyTests(VMResourcesBase):
         patches = (
             mock.patch.object(vm_resources, 'check_allowed', return_value=branch),
             mock.patch.object(vm_resources.branching, 'activate_branch', lambda b: contextlib.nullcontext()),
-            mock.patch.object(vm_resources, '_created_in_branch', side_effect=self.created_in_branch),
+            mock.patch.object(vm_resources, '_created_by_change', side_effect=self.created_in_branch),
         )
         self.added = 0
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
 
-    def created_in_branch(self, branch, vm):
+    def created_in_branch(self, change, branch, vm):
         return self.added
 
     def test_apply_and_repeat(self):

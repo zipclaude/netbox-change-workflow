@@ -6,8 +6,8 @@ execution and four-eyes verification, all inside NetBox and linked to the object
 they touch.
 
 Optional integration with [netbox-branching](https://github.com/netboxlabs/netbox-branching):
-a change can own a branch, the branch can be merged only while the change is being
-executed, and the objects created or modified in it are linked to the change at merge.
+a change can own branches, merged only while the change is being executed or is
+suspended, and the objects created or modified in it are linked to the change at merge.
 
 ## Features
 
@@ -24,9 +24,13 @@ executed, and the objects created or modified in it are linked to the change at 
   types and conditions; required ones are checked before verification.
 - **Checklist**: each change copies the checklist of its template. Items are done
   (with evidence, optionally validated by a regular expression), not applicable
-  (with a reason, or automatically from the answers) or failed.
+  (with a reason, or automatically from the answers), deferred or failed. Each item is
+  mandatory, optional or disabled; it can hold back the next ones (hard or soft), be
+  deferrable, and depend on other items or on answers.
+- **Work in stages**: what is done can be merged at any time, the rest is deferred or the
+  change suspended; a further branch follows for the remaining work.
 - **Workflow**: `draft → requested → approved → executing → verifying → closed`,
-  plus `rejected` and `cancelled`. Emergency changes are approved retroactively.
+  plus `suspended` (from executing and back), `rejected` and `cancelled`. Emergency changes are approved retroactively.
   Whoever executed checklist items cannot verify the change (four-eyes principle).
   A change can be rejected at any stage after the request, with the reason only: by
   approvers, and by whoever works on the stage in progress (executors while it is approved
@@ -62,7 +66,7 @@ executed, and the objects created or modified in it are linked to the change at 
 
 | NetBox version | Plugin version |
 |----------------|----------------|
-| 4.7.x          | 0.3.x – 0.7.x  |
+| 4.7.x          | 0.3.x – 0.8.x  |
 
 Python 3.12 or later. Besides NetBox, the plugin needs reportlab (pure Python, installed
 by pip with the plugin) for the PDF request form; netbox-branching (1.2 or later) is
@@ -198,6 +202,7 @@ asks what is needed (e.g. "Antivirus: yes"); the executor records how it was don
   **Edit** button while the change is executing, by whoever may execute it;
 - use the same types, choice lists and conditions; a condition may refer to any
   earlier question, but a requester question cannot depend on an executor question;
+- can be recorded a few at a time, as the work goes on;
 - block **Send to verification** while a required one (visible for the current
   answers) has no answer; checklist items can become not applicable from them;
 - cannot fill change fields; they are stored with the other answers, shown read-only
@@ -206,16 +211,59 @@ asks what is needed (e.g. "Antivirus: yes"); the executor records how it was don
 The REST API returns all the answers; through `answers` it accepts only the
 requester's, until approval, and keeps the executor's unchanged.
 
+### Checklist item rules; work in stages
+
+Three independent settings of a checklist template item say how strict it is. The
+defaults are those of earlier releases.
+
+**Requirement**: must it be completed before the change goes to verification?
+
+| Value | Meaning |
+|-------|---------|
+| `mandatory` (default) | done, or not applicable |
+| `optional` | can be left undone |
+| `disabled` | kept in the template, not copied to new changes |
+
+**Effect on the next items** (`binding`), while the item is still open:
+
+| Value | Items after it | How to go on |
+|-------|----------------|--------------|
+| `none` (default) | free; if it fails, the next phases are blocked | |
+| `hard` | wait | only by doing it (or if the answers make it not applicable) |
+| `soft` | wait | by doing it, or by marking it not applicable with a reason |
+| `deferrable` | always free, even if it fails | it can be **deferred**, with a reason and optionally a date |
+
+**Depends on**: codes of earlier items to complete, or of questions to answer, before this
+one (e.g. `3.1, R1`). Disabled items and questions hidden by the answers do not count.
+
+An item that waits cannot be marked done or failed; the page says what it waits for. It can
+still be marked not applicable or, if deferrable, deferred. For example, when a disk is
+extended, a `soft` backup item makes the extension wait, but can be skipped with the reason
+"no data on the VM". When a VM is created, monitoring and backup are `deferrable`, and the
+restore test depends on the backup.
+
+A deferred item is still to be done: it does not stop the merge of the branch, but the
+change cannot go to verification. So the work can be done in stages:
+
+1. do the items that can be done now and defer the others;
+2. merge the branch: NetBox matches what exists;
+3. **Suspend** the change, with the reason (its checklist is frozen, its branch can still be
+   merged), or leave it executing;
+4. **Resume** it, create a further branch for the rest (the panel lists the ones merged
+   before), complete the deferred items, merge and send to verification.
+
 ### netbox-branching
 
 Plugin models are never branched: changes, checklists and their journal always live
-in main. A change can have one branch, created from the change page (named
+in main. A change has one open branch at a time, created from the change page (named
 `chg-NNNNNN-<title>`) or linked while drafting, so the approver can review the exact
 changes. Then:
 
-- the branch can be **merged only while the change is executing** (the merge button
-  explains why it is refused otherwise);
-- the change cannot be sent to verification until its branch is merged;
+- the branch can be **merged only while the change is executing or suspended**, whatever
+  the state of the checklist (the merge button explains why it is refused otherwise);
+- once it is merged, a further branch can be added while the change is executing
+  (`chg-NNNNNN-2-<title>`…);
+- the change cannot be sent to verification until all its branches are merged;
 - at merge, the objects created, modified or removed in the branch are linked to
   the change automatically, with a journal entry.
 
@@ -244,6 +292,9 @@ VM question) and `gb` (size after the change), plus optionally `type`, `connecti
 `mount` and `description` as for new VMs; `"actions"` maps the labels of the action
 column to `add`, `extend`, `shrink` and `remove`. See `examples/vm-resources.json`.
 
+With `"extend_by": true` in the table, `gb` of an extend row is the **space to add**
+instead of the new size, which is computed from the size at the request.
+
 - When the VM is chosen, the form shows its current resources and offers its disks;
   the answer keeps them ("at the request"), so approver and verifier see the starting
   point even after the VM changed.
@@ -256,7 +307,7 @@ column to `add`, `extend`, `shrink` and `remove`. See `examples/vm-resources.jso
   after and an executor can **Apply in the branch**: vCPUs and memory are set, disks
   resized or deleted, new disks created as the next "Hard disk N" with the custom
   fields of `virtual_disk_fields`. NetBox object permissions apply. Applying again
-  changes nothing (disks added in the branch are counted), so the branch can be
+  changes nothing (disks added in the branches of the change are counted), so the branch can be
   reviewed and fixed by hand before the merge.
 
 GB are converted with NetBox's `RAM_BASE_UNIT` and `DISK_BASE_UNIT` (1000 by default;
@@ -292,7 +343,7 @@ comment field of the Workflow panel. Who may reject:
 | Stage | Who |
 |-------|-----|
 | Requested | approvers; for standard and emergency changes (no prior approval) also executors |
-| Approved, Executing | approvers and executors |
+| Approved, Executing, Suspended | approvers and executors |
 | Verifying | approvers and verifiers |
 
 A rejection at the request is recorded as an approval decision; later ones are recorded
@@ -300,7 +351,7 @@ in the journal. Requester, assignee and whoever executed checklist items are not
 A rejected change is final. Anything already done in the infrastructure or merged from
 the branch is not undone: describe it in the reason, or open a new change to roll it back.
 
-A checklist item marked **Failed** blocks the following phases: their items can no longer
+A checklist item marked **Failed** (unless optional or deferrable) blocks the following phases: their items can no longer
 be updated (so the change cannot go to verification, or be closed), while the other items
 of the same phase can still be done, in any order. The change page shows which item
 failed. The failed item itself can still be corrected if it was marked by mistake;
@@ -389,9 +440,11 @@ items. Workflow actions on a change:
 
 - `POST changes/{id}/transition/` `{"transition": "submit", "comment": "…"}`; transitions:
   `submit`, `approve`, `reject`, `approve_late` (emergency), `start`, `start_preauthorized`
-  (standard and emergency), `to_verification`, `send_back`, `close` (with `outcome` and
+  (standard and emergency), `suspend`, `resume`, `to_verification`, `send_back`, `close` (with `outcome` and
   `closure_summary`), `cancel`, `reopen`
 - `POST changes/{id}/branch/` `{"action": "create" | "link" | "unlink", "branch": <id>}`
+- `POST checklist-items/{id}/set-status/` `{"status": "done|na|failed|deferred|todo", "evidence": "…",
+  "na_reason": "…", "deferred_until": "YYYY-MM-DD"}` (`na_reason` also gives the reason of a deferral)
 - `POST changes/{id}/create-disks/` `{"virtual_machine": <id in the branch>}`
 
 ### GraphQL API

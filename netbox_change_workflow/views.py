@@ -5,6 +5,7 @@ from collections import OrderedDict
 
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.forms import DateField
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -17,6 +18,7 @@ from utilities.views import register_model_view
 from . import answers, branching, filtersets, forms, tables, vm_disks, vm_resources, workflow
 from .branching import MainSchemaMixin
 from .choices import (
+    BindingChoices,
     ChangeOutcomeChoices,
     ChecklistItemStatusChoices,
     PerformerChoices,
@@ -24,6 +26,7 @@ from .choices import (
     QuestionTypeChoices,
 )
 from .choices import ChangeStatusChoices as ChangeStatus
+from .choices import ChecklistItemStatusChoices as I
 from .models import (
     Change,
     ChangeObject,
@@ -242,10 +245,13 @@ class ChangeListView(MainSchemaMixin, generic.ObjectListView):
 def checklist_context(change, user):
     phases = OrderedDict()
     items = list(change.checklist.select_related('done_by'))
-    failed = [i for i in items if i.status == ChecklistItemStatusChoices.FAILED]
+    failed = [i for i in items if i.status == I.FAILED and i.is_open and i.binding != BindingChoices.DEFERRABLE]
     blocked = workflow.failures_by_item(items)
+    locks = workflow.locks_by_item(change, items)
     for item in items:
         item.can_update = workflow.can_update_item(item, user) and not blocked[item.pk]
+        # what an open item waits for, while its stage is in progress or still to come
+        item.waiting = locks[item.pk] if item.status in (I.TODO, I.DEFERRED) and not change.is_final else []
         phases.setdefault(item.phase, []).append(item)
     complete = sum(1 for i in items if i.is_complete)
     return {
@@ -253,7 +259,9 @@ def checklist_context(change, user):
         'failed_items': [f for f in failed if (change.status, f.performer) in (
             (ChangeStatus.EXECUTING, PerformerChoices.EXECUTOR), (ChangeStatus.VERIFYING, PerformerChoices.VERIFIER))],
         'phases': phases,
-        'checklist_total': len(items),
+        'deferred_items': [i for i in items if i.status == I.DEFERRED] if not change.is_final else [],
+        # optional items count once they are done
+        'checklist_total': sum(1 for i in items if i.is_complete or i.is_open),
         'checklist_complete': complete,
         'item_status_choices': ChecklistItemStatusChoices,
     }
@@ -271,7 +279,10 @@ def branch_context(change, user):
     }
     if branch is not None and branch.ready:
         context['branch_pending'] = branch.get_unmerged_changes().count()
-    if context['can_manage_branch'] and branch is None:
+    # once the branch is merged, a further one can be attached for the rest of the work
+    context['can_add_branch'] = context['can_manage_branch'] and (
+        branch is None or (context['branch_merged'] and change.status == ChangeStatus.EXECUTING))
+    if context['can_add_branch']:
         linked = Change.objects.exclude(branch_pk=None).values_list('branch_pk', flat=True)
         context['available_branches'] = branching.Branch.objects.exclude(
             status__in=branching.BRANCH_MERGED).exclude(pk__in=linked).order_by('name')
@@ -467,6 +478,16 @@ class ChangeTransitionView(MainSchemaMixin, View):
 class ChecklistItemUpdateView(MainSchemaMixin, View):
     """POST only: update one checklist item. Returns the item partial for HTMX requests."""
 
+    @staticmethod
+    def _locks(change):
+        items = list(change.checklist.all())
+        blocked, waiting = workflow.failures_by_item(items), workflow.locks_by_item(change, items)
+        return {i.pk: (bool(blocked[i.pk]), waiting[i.pk]) for i in items}
+
+    @staticmethod
+    def _date(value):
+        return DateField(required=False).clean(value)
+
     def post(self, request, pk):
         item = get_object_or_404(
             ChecklistItem.objects.select_related('change').filter(
@@ -475,6 +496,7 @@ class ChecklistItemUpdateView(MainSchemaMixin, View):
             pk=pk,
         )
         error = None
+        before = self._locks(item.change)
         try:
             item = workflow.update_checklist_item(
                 item,
@@ -482,14 +504,19 @@ class ChecklistItemUpdateView(MainSchemaMixin, View):
                 status=request.POST.get('status', ''),
                 evidence=request.POST.get('evidence', ''),
                 na_reason=request.POST.get('na_reason', ''),
+                deferred_until=self._date(request.POST.get('deferred_until')),
             )
         except (PermissionDenied, ValidationError) as exc:
             error = _error_text(exc)
 
         if request.htmx:
-            item.refresh_from_db()
-            item.can_update = workflow.can_update_item(item, request.user)
-            context = checklist_context(item.change, request.user)
+            # the other items whose locks changed are refreshed too (out-of-band swaps)
+            change = Change.objects.get(pk=item.change_id)
+            context = checklist_context(change, request.user)
+            shown = {i.pk: i for items in context['phases'].values() for i in items}
+            after = self._locks(change)
+            item = shown.pop(item.pk)
+            context['changed_items'] = [i for pk, i in shown.items() if before.get(pk) != after.get(pk)]
             return render(request, 'netbox_change_workflow/inc/checklist_item.html', {
                 **context,
                 'item': item,

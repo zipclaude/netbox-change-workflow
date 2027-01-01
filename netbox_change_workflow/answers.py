@@ -505,6 +505,8 @@ def validate(template, data, stored=None, filled_by=F.REQUESTER):
         field = build_field(q, stored.get(q.code), context)
         if isinstance(field, DynamicModelChoiceField):
             field = forms.ModelChoiceField(queryset=field.queryset, required=q.required)
+        if filled_by == F.EXECUTOR:  # recorded a bit at a time: the required ones are checked at the verification
+            field.required = False
         try:
             empty = [] if q.type in (Q.MULTISELECT, Q.TABLE) else ''
             value = field.clean(raw if raw is not None else empty)
@@ -571,9 +573,9 @@ def apply_auto_na(change):
     from .models import ChecklistItem
     for item in change.checklist.exclude(na_when=''):
         result = evaluate(item.na_when, change.answers)
-        if result is True and item.status == I.TODO:
+        if result is True and item.status in (I.TODO, I.DEFERRED):
             ChecklistItem.objects.filter(pk=item.pk).update(
-                status=I.NOT_APPLICABLE, auto_na=True, done_by=None, done_at=None,
+                status=I.NOT_APPLICABLE, auto_na=True, done_by=None, done_at=None, deferred_until=None,
                 na_reason=_('From the request ({condition})').format(condition=item.na_when)[:200],
             )
         elif result is False and item.auto_na:

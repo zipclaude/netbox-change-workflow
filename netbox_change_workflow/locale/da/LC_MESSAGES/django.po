@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Danish\n"
@@ -39,11 +39,11 @@ msgstr "Kolonne {name}: typen skal være text, integer, select eller disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
-"Kolonne {name}: en disk-kolonne kræver \"source\", koden for et spørgsmål om"
-" en virtuel maskine."
+"Kolonne {name}: en disk-kolonne kræver \"source\", koden for et spørgsmål om "
+"en virtuel maskine."
 
 #, python-brace-format
 msgid "Column {name}: \"{key}\" must map other columns to lists of values."
@@ -118,11 +118,11 @@ msgstr "Fra anmodningen ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
 msgstr ""
-"Branchen tilhører {change}, som har status \"{status}\": den kan kun "
-"flettes, mens ændringen udføres."
+"Branchen tilhører {change}, som er \"{status}\": den kan kun flettes, mens "
+"ændringen udføres eller er sat på pause."
 
 msgid "Request and approval"
 msgstr "Anmodning og godkendelse"
@@ -205,6 +205,12 @@ msgstr "Rolle"
 msgid "Objects"
 msgstr "Objekter"
 
+msgid "Deferred until"
+msgstr "Udskudt til"
+
+msgid "depends on"
+msgstr "afhænger af"
+
 msgid "Checklist"
 msgstr "Tjekliste"
 
@@ -227,13 +233,12 @@ msgid "verifier"
 msgstr "kontrollant"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
-"Afkryds resultatet for hvert punkt, skriv beviset (eller hvorfor det ikke er"
-" relevant) og sæt initialer. Punkter, der allerede er registreret online, er"
-" udskrevet med deres resultat."
+"Afkryds resultatet for hvert punkt, skriv beviset (eller hvorfor det ikke er "
+"relevant) og sæt initialer. Punkter, der allerede er registreret online, er "
+"udskrevet med deres resultat."
 
 msgid "Done"
 msgstr "Udført"
@@ -260,8 +265,8 @@ msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
 msgstr ""
-"Svar, der skal noteres under udførelsen; allerede registrerede er udskrevet."
-" Overfør dem bagefter til den online change."
+"Svar, der skal noteres under udførelsen; allerede registrerede er udskrevet. "
+"Overfør dem bagefter til den online change."
 
 msgid "User"
 msgstr "Bruger"
@@ -319,6 +324,9 @@ msgstr "Afvist"
 msgid "Executing"
 msgstr "Udføres"
 
+msgid "Suspended"
+msgstr "Sat på pause"
+
 msgid "Verifying"
 msgstr "Verificeres"
 
@@ -334,11 +342,35 @@ msgstr "Gennemført"
 msgid "Failed (rolled back)"
 msgstr "Mislykket (rullet tilbage)"
 
+msgid "Mandatory"
+msgstr "Obligatorisk"
+
+msgid "Optional"
+msgstr "Valgfri"
+
+msgid "Disabled"
+msgstr "Deaktiveret"
+
+msgid "Not binding"
+msgstr "Ikke bindende"
+
+msgid "Binding (hard)"
+msgstr "Bindende (hård)"
+
+msgid "Binding (soft)"
+msgstr "Bindende (blød)"
+
+msgid "Deferrable"
+msgstr "Kan udskydes"
+
 msgid "To do"
 msgstr "Skal gøres"
 
 msgid "Not applicable"
 msgstr "Ikke relevant"
+
+msgid "Deferred"
+msgstr "Udskudt"
 
 msgctxt "urgency"
 msgid "Low"
@@ -469,8 +501,14 @@ msgstr "Mønster, som beviset skal matche (Changes → Bevisvalidatorer)"
 msgid "Template"
 msgstr "Skabelon"
 
+msgid "Rules"
+msgstr "Regler"
+
 msgid "Execution"
 msgstr "Udførelse"
+
+msgid "(needed before the verification)"
+msgstr "(kræves før verificeringen)"
 
 msgid "Change"
 msgstr "Ændring"
@@ -539,6 +577,12 @@ msgstr "Svar"
 msgid "Position"
 msgstr "Position"
 
+msgid "Requirement"
+msgstr "Krav"
+
+msgid "Effect on the next items"
+msgstr "Virkning på de næste punkter"
+
 msgid "Phase"
 msgstr "Fase"
 
@@ -585,8 +629,8 @@ msgid "title template"
 msgstr "titelskabelon"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Titel, der genereres ud fra svarene, hvis feltet er tomt, f.eks. \"Ny VM – "
 "{A2} – {B3|short} ({C1|short})\"; \"|short\" beholder teksten før \" – \""
@@ -649,6 +693,35 @@ msgstr ""
 "Betingelse på anmodningens svar, der gør punktet ikke relevant (f.eks. \"E1 "
 "= Nej\")"
 
+msgid "requirement"
+msgstr "krav"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"Obligatoriske punkter skal være færdige før verificeringen; valgfrie kan "
+"forblive åbne; deaktiverede kopieres ikke til nye ændringer"
+
+msgid "effect on the next items"
+msgstr "virkning på de næste punkter"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"Hård: de næste punkter venter, til det er udført. Blød: til det er udført "
+"eller markeret som ikke relevant med en begrundelse. Kan udskydes: det kan "
+"udsættes med en begrundelse, og intet venter på det"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr ""
+"Koder på punkter, der skal færdiggøres, eller spørgsmål, der skal besvares, "
+"før dette punkt (f.eks. \"3.1, R1\")"
+
 msgid "performed by"
 msgstr "udføres af"
 
@@ -671,6 +744,13 @@ msgid ""
 msgstr ""
 "Ukendt bevisvalidator \"{name}\": definer den under Changes → "
 "Bevisvalidatorer."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "De næste punkter kan ikke vente på et valgfrit punkt."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "Hverken et tidligere punkt eller et spørgsmål: {codes}"
 
 msgid "status"
 msgstr "status"
@@ -720,6 +800,9 @@ msgstr "branch"
 msgid "branch name"
 msgstr "branchnavn"
 
+msgid "merged branches"
+msgstr "flettede branches"
+
 msgid "change"
 msgstr "ændring"
 
@@ -741,8 +824,11 @@ msgstr "udført den"
 msgid "evidence"
 msgstr "bevis"
 
-msgid "reason for N/A"
-msgstr "årsag til N/A"
+msgid "reason for N/A or deferral"
+msgstr "begrundelse for ikke relevant eller udskydelse"
+
+msgid "deferred until"
+msgstr "udskudt til"
 
 msgid "automatic N/A"
 msgstr "automatisk N/A"
@@ -843,8 +929,7 @@ msgid "Where the value comes from, or notes"
 msgstr "Hvor værdien kommer fra, eller noter"
 
 msgid "Inactive values are no longer offered; existing answers keep them"
-msgstr ""
-"Inaktive værdier tilbydes ikke længere; eksisterende svar beholder dem"
+msgstr "Inaktive værdier tilbydes ikke længere; eksisterende svar beholder dem"
 
 msgid "choice list item"
 msgstr "valglistepunkt"
@@ -899,8 +984,8 @@ msgid "object filter"
 msgstr "objektfilter"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "For NetBox-objekter: kun dem, der passer til svaret på et andet spørgsmål, "
 "f.eks. \"tenant_id=A2\" (flere adskilt af kommaer)"
@@ -909,13 +994,13 @@ msgid "table definition"
 msgstr "tabeldefinition"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
-"For \"tabel\"-spørgsmål: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" eller \"choices\", \"required\", \"suffix\", "
+"For \"tabel\"-spørgsmål: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" eller \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 
@@ -1030,6 +1115,9 @@ msgstr "Ændring annulleret"
 msgid "Change reopened"
 msgstr "Change genåbnet"
 
+msgid "Change suspended"
+msgstr "Ændring sat på pause"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Kun hvis %(condition)s"
@@ -1062,8 +1150,7 @@ msgstr "Change-anmodningsformular"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
 "Udfyld på skærmen, eller udskriv og udfyld i hånden. Obligatoriske svar er "
 "markeret med *. Anmodningen indtastes derefter i NetBox, som kontrollerer "
@@ -1086,8 +1173,8 @@ msgid "Form generated on %(date)s"
 msgstr "Formular genereret %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
 msgstr ""
 "Denne tekst ser ud til at indeholde en adgangsoplysning: skriv kun en "
 "henvisning til posten i adgangskodeboksen, aldrig selve hemmeligheden."
@@ -1135,11 +1222,14 @@ msgstr ""
 "De følgende faser er blokeret: afvis changen, eller ret punktet, hvis det "
 "blev markeret ved en fejl."
 
+msgid "Deferred items, to complete before the verification"
+msgstr "Udskudte punkter, der skal færdiggøres før verificeringen"
+
 msgid "Workflow"
 msgstr "Workflow"
 
-msgid "Required to reject, send back or cancel"
-msgstr "Påkrævet for at afvise, sende tilbage eller annullere"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr "Kræves for at afvise, sætte på pause, sende tilbage eller annullere"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1153,11 +1243,18 @@ msgstr "aktivér branchen i branchvælgeren for at arbejde i den"
 msgid "Merged"
 msgstr "Flettet"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "Den kan kun flettes, mens ændringen udføres."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr "Den kan kun flettes, mens ændringen udføres eller er sat på pause."
 
 msgid "None"
 msgstr "Ingen"
+
+msgid "Merged before"
+msgstr "Tidligere flettet"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "Tilføj endnu en branch til resten af arbejdet:"
 
 msgid "Create branch"
 msgstr "Opret branch"
@@ -1196,8 +1293,7 @@ msgid "Apply in the branch"
 msgstr "Anvend i branchen"
 
 msgid "Applying again changes nothing; check the branch before merging it."
-msgstr ""
-"At anvende igen ændrer intet; kontrollér branchen, før du fletter den."
+msgstr "At anvende igen ændrer intet; kontrollér branchen, før du fletter den."
 
 msgid "Link object"
 msgstr "Tilknyt objekt"
@@ -1269,6 +1365,9 @@ msgstr "Tjeklisteskabelonpunkt"
 msgid "Not applicable when"
 msgstr "Ikke relevant når"
 
+msgid "Depends on"
+msgstr "Afhænger af"
+
 msgid "Instructions"
 msgstr "Instruktioner"
 
@@ -1283,8 +1382,8 @@ msgstr "Gyldige eksempler"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Også defineret i pluginkonfigurationen (PLUGINS_CONFIG): %(names)s. Opret "
@@ -1294,11 +1393,23 @@ msgstr ""
 msgid "N/A when"
 msgstr "N/A når"
 
+msgid "To complete first"
+msgstr "Skal færdiggøres først"
+
+msgid "Reason"
+msgstr "Begrundelse"
+
 msgid "automatic"
 msgstr "automatisk"
 
+msgid "Reason for N/A or deferral"
+msgstr "Begrundelse for ikke relevant eller udskydelse"
+
 msgid "Reason for N/A"
 msgstr "Årsag til N/A"
+
+msgid "Defer"
+msgstr "Udskyd"
 
 msgid "Reset"
 msgstr "Genåbn"
@@ -1330,8 +1441,8 @@ msgid ""
 "The file defines evidence validators: importing it requires permission to "
 "add and change them."
 msgstr ""
-"Filen definerer bevisvalidatorer: import kræver tilladelse til at tilføje og"
-" ændre dem."
+"Filen definerer bevisvalidatorer: import kræver tilladelse til at tilføje og "
+"ændre dem."
 
 #, python-brace-format
 msgid "Template \"{name}\" imported."
@@ -1359,8 +1470,7 @@ msgstr "Ændring opdateret."
 
 msgid "Objects of a change in a final state cannot be unlinked."
 msgstr ""
-"Tilknytningen af objekter til en ændring med endelig status kan ikke "
-"fjernes."
+"Tilknytningen af objekter til en ændring med endelig status kan ikke fjernes."
 
 #, python-brace-format
 msgid "Disks created: {created}; already present: {skipped}."
@@ -1373,8 +1483,7 @@ msgstr "Anvendt i branchen: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Intet at anvende: branchen har allerede de ønskede ressourcer."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Diske kan oprettes af en udfører, mens ændringen udføres."
 
 msgid ""
@@ -1392,7 +1501,8 @@ msgstr "Du har ikke tilladelse til at oprette virtuelle diske til denne VM."
 
 #, python-brace-format
 msgid "Disks created from the request in branch \"{branch}\" for {vm}: {disks}"
-msgstr "Diske oprettet ud fra anmodningen i branch \"{branch}\" til {vm}: {disks}"
+msgstr ""
+"Diske oprettet ud fra anmodningen i branch \"{branch}\" til {vm}: {disks}"
 
 #, python-brace-format
 msgid "The VM already has {count} vCPU."
@@ -1474,8 +1584,7 @@ msgid ""
 msgstr "Ressourcerne kan anvendes af en udfører, mens ændringen udføres."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
+"The change needs a branch that is ready: the resources are changed inside it."
 msgstr "Ændringen kræver en klar branch: ressourcerne ændres i den."
 
 #, python-brace-format
@@ -1510,6 +1619,14 @@ msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "VM'en har ingen disk \"{disk}\" i branchen."
 
 #, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\" er ændret siden anmodningen ({before} GB, nu {now} GB): angiv "
+"størrelsen manuelt i branchen."
+
+#, python-brace-format
 msgid "{disk}: {gb} GB"
 msgstr "{disk}: {gb} GB"
 
@@ -1523,8 +1640,7 @@ msgid "My changes"
 msgstr "Mine ændringer"
 
 msgid "Changes to approve, assigned to me, to verify, and stalled ones"
-msgstr ""
-"Ændringer til godkendelse, tildelt mig, til verifikation og gået i stå"
+msgstr "Ændringer til godkendelse, tildelt mig, til verifikation og gået i stå"
 
 msgid "Stalled after (days)"
 msgstr "Gået i stå efter (dage)"
@@ -1558,6 +1674,12 @@ msgstr "Godkend (med tilbagevirkende kraft)"
 
 msgid "Start"
 msgstr "Start"
+
+msgid "Suspend"
+msgstr "Sæt på pause"
+
+msgid "Resume"
+msgstr "Genoptag"
 
 msgid "Send to verification"
 msgstr "Send til verifikation"
@@ -1634,12 +1756,24 @@ msgstr "Du kan ikke opdatere dette tjeklistepunkt lige nu."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
 "Tjeklistepunkt mislykkedes i en tidligere fase: {items}. De følgende faser "
-"er blokeret: afvis changen, eller ret punktet, hvis det blev markeret ved en"
-" fejl."
+"er blokeret: afvis changen, eller ret punktet, hvis det blev markeret ved en "
+"fejl."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "Skal færdiggøres først: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "Dette punkt kan ikke udskydes."
+
+msgid "A reason is required to defer this item."
+msgstr "Der kræves en begrundelse for at udskyde dette punkt."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr "Dette punkt er bindende: det kan ikke markeres som ikke relevant."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Bevis er påkrævet for at markere dette punkt som udført."
@@ -1659,6 +1793,9 @@ msgstr "Branch ikke længere tilknyttet: {name}"
 
 msgid "This change already has a branch."
 msgstr "Denne ændring har allerede en branch."
+
+msgid "A further branch can be added only while the change is being executed."
+msgstr "Endnu en branch kan kun tilføjes, mens ændringen udføres."
 
 #, python-brace-format
 msgid "Branch created: {name}"

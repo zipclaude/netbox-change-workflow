@@ -12,7 +12,10 @@ add / extend / shrink / remove in "actions").
 The request is checked against the resources of the VM saved with the answer; while the
 change is executing an executor applies it inside the change's branch. Applying again
 changes nothing: totals are set, sizes are set, removed disks are already gone and the
-disks added in the branch are counted.
+disks added in the branches of the change are counted.
+
+With "extend_by": true in the table, "gb" of an extend row is the space to add, not the new
+size: the new size is computed from the size saved with the answer.
 """
 import re
 
@@ -42,6 +45,11 @@ def _disk_rows(question, answers):
     actions = (question.table or {}).get('actions') or {}
     labels = A.table_row_labels(question.table or {}, len(rows))
     return [(label, actions.get(str(row.get('action', ''))), row) for label, row in zip(labels, rows)]
+
+
+def _extends_by(question, action):
+    """The row asks for additional space, not for a new size."""
+    return action == D.EXTEND and bool((question.table or {}).get('extend_by'))
 
 
 def _gb_to_mb(gb, base):
@@ -103,7 +111,7 @@ def _disk_errors(question, answers, sizes):
                 messages.append(_('{row}: a removed disk has no new size.').format(row=label))
         elif gb in A.EMPTY:
             messages.append(_('{row}: the new size is required.').format(row=label))
-        elif action == D.EXTEND and _gb_to_mb(gb, base) <= now:
+        elif action == D.EXTEND and not _extends_by(question, action) and _gb_to_mb(gb, base) <= now:
             messages.append(_('{row}: {gb} GB is not larger than the current {now} GB.').format(
                 row=label, gb=gb, now=A.to_gb(now, base)))
         elif action == D.SHRINK and _gb_to_mb(gb, base) >= now:
@@ -136,6 +144,11 @@ def summary(change):
                 lines.append(_('New disk: {gb} GB').format(gb=row.get('gb')) + _extra(row))
             elif action == D.REMOVE:
                 lines.append(_('Remove {disk} ({now} GB)').format(disk=row.get('disk'), now=now))
+            elif _extends_by(q, action):
+                after = A.to_gb((sizes.get(row.get('disk')) or 0) + _gb_to_mb(row.get('gb') or 0, A.disk_base()),
+                                A.disk_base())
+                lines.append(_('{disk}: {now} → {gb} GB').format(disk=row.get('disk'), now=now, gb=after)
+                             + f' (+{row.get("gb")} GB)')
             else:
                 lines.append(_('{disk}: {now} → {gb} GB').format(disk=row.get('disk'), now=now, gb=row.get('gb')))
     return {'vm': vm, 'before': A.resources_text(res), 'lines': lines}
@@ -166,15 +179,18 @@ def _next_disk_name(names):
     return f'Hard disk {max(numbers, default=0) + 1}'
 
 
-def _created_in_branch(branch, vm):
-    """Disks of the VM created in the branch (not merged yet)."""
+def _created_by_change(change, branch, vm):
+    """Disks of the VM created in the branch (not merged yet) or in the branches of the change merged before."""
     from django.contrib.contenttypes.models import ContentType
 
     from core.choices import ObjectChangeActionChoices
-    created = branch.get_unmerged_changes().filter(
-        changed_object_type=ContentType.objects.get_for_model(VirtualDisk),
-        action=ObjectChangeActionChoices.ACTION_CREATE).values_list('changed_object_id', flat=True)
-    return vm.virtualdisks.filter(pk__in=list(created)).count()
+    earlier = [branching.get_branch(b['id']) for b in change.merged_branches]
+    created = set()
+    for changes in [branch.get_unmerged_changes(), *(b.get_merged_changes() for b in earlier if b is not None)]:
+        created |= set(changes.filter(
+            changed_object_type=ContentType.objects.get_for_model(VirtualDisk),
+            action=ObjectChangeActionChoices.ACTION_CREATE).values_list('changed_object_id', flat=True))
+    return vm.virtualdisks.filter(pk__in=created).count()
 
 
 def _allowed(model, user, action, obj):
@@ -231,7 +247,10 @@ def _apply_disks(question, change, branch, vm, user, cfs, choice_value):
     done = []
     base = A.disk_base()
     disks = {d.name: d for d in vm.virtualdisks.all()}
-    already_added = _created_in_branch(branch, vm)
+    already_added = _created_by_change(change, branch, vm)
+    vm_q = resource_questions(change.template)[T.VIRTUAL_MACHINE]
+    sizes = {d['name']: d.get('size') or 0
+             for d in (change.answers[vm_q.code].get('resources') or {}).get('disks') or []}
     for _label, action, row in _disk_rows(question, change.answers):
         if action == D.ADD:
             if already_added:
@@ -266,13 +285,19 @@ def _apply_disks(question, change, branch, vm, user, cfs, choice_value):
         if disk is None:
             raise ValidationError(_('The VM has no disk "{disk}" in the branch.').format(disk=row.get('disk')))
         size = _gb_to_mb(row['gb'], base)
+        if _extends_by(question, action):
+            size += sizes.get(disk.name, 0)
+            if disk.size not in (size, sizes.get(disk.name)):
+                raise ValidationError(_('"{disk}" has changed since the request ({before} GB, now {now} GB): set its '
+                                        'size in the branch by hand.').format(
+                    disk=disk.name, before=A.to_gb(sizes.get(disk.name), base), now=A.to_gb(disk.size, base)))
         if disk.size != size:
             disk.snapshot()
             disk.size = size
             disk.full_clean()
             disk.save()
             _allowed(VirtualDisk, user, 'change', disk)
-            done.append(_('{disk}: {gb} GB').format(disk=disk.name, gb=row['gb']))
+            done.append(_('{disk}: {gb} GB').format(disk=disk.name, gb=A.to_gb(size, base)))
     return done
 
 

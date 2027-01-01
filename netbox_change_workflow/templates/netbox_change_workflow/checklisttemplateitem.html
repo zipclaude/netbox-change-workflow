@@ -17,6 +17,9 @@
           <tr><th scope="row">{% trans "Expected evidence" %}</th><td>{{ object.evidence_hint|placeholder }}</td></tr>
           <tr><th scope="row">{% trans "Evidence validator" %}</th><td>{{ object.evidence_validator|placeholder }}</td></tr>
           <tr><th scope="row">{% trans "Not applicable when" %}</th><td>{{ object.na_when|placeholder }}</td></tr>
+          <tr><th scope="row">{% trans "Requirement" %}</th><td>{% badge object.get_requirement_display bg_color=object.get_requirement_color %}</td></tr>
+          <tr><th scope="row">{% trans "Effect on the next items" %}</th><td>{% badge object.get_binding_display bg_color=object.get_binding_color %}</td></tr>
+          <tr><th scope="row">{% trans "Depends on" %}</th><td>{{ object.depends_on|placeholder }}</td></tr>
           <tr><th scope="row">{% trans "Position" %}</th><td>{{ object.position }}</td></tr>
         </table>
       </div>

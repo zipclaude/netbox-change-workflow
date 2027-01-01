@@ -15,6 +15,7 @@ from users.api.serializers_.users import UserSerializer
 from .. import answers as answer_logic
 from ..choices import (
     ApprovalDecisionChoices,
+    BindingChoices,
     ChangeObjectRoleChoices,
     ChangeOutcomeChoices,
     ChangeStatusChoices,
@@ -26,6 +27,7 @@ from ..choices import (
     QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
+    RequirementChoices,
 )
 from ..constants import LINKABLE_MODELS
 from ..models import (
@@ -56,11 +58,14 @@ class ChangeTemplateSerializer(NetBoxModelSerializer):
 class ChecklistTemplateItemSerializer(NetBoxModelSerializer):
     template = ChangeTemplateSerializer(nested=True)
     performer = ChoiceField(choices=PerformerChoices, required=False)
+    requirement = ChoiceField(choices=RequirementChoices, required=False)
+    binding = ChoiceField(choices=BindingChoices, required=False)
 
     class Meta:
         model = ChecklistTemplateItem
         fields = ('id', 'url', 'display_url', 'display', 'template', 'phase', 'code', 'title', 'instructions',
-                  'evidence_required', 'evidence_hint', 'evidence_validator', 'na_when', 'performer', 'position', 'tags',
+                  'evidence_required', 'evidence_hint', 'evidence_validator', 'na_when', 'requirement', 'binding',
+                  'depends_on', 'performer', 'position', 'tags',
                   'custom_fields',
                   'created', 'last_updated')
         brief_fields = ('id', 'url', 'display', 'code', 'title')
@@ -85,9 +90,9 @@ class ChangeSerializer(NetBoxModelSerializer):
         model = Change
         fields = ('id', 'url', 'display_url', 'display', 'number', 'template', 'change_type', 'title', 'status',
                   'requester', 'assignee', 'tenant', 'ticket', 'urgency', 'impact', 'priority', 'planned_start',
-                  'planned_end', 'answers', 'branch_pk', 'branch_name', 'description', 'impact_analysis', 'implementation_plan', 'rollback_plan', 'closure_summary', 'outcome', 'comments', 'tags',
+                  'planned_end', 'answers', 'branch_pk', 'branch_name', 'merged_branches', 'description', 'impact_analysis', 'implementation_plan', 'rollback_plan', 'closure_summary', 'outcome', 'comments', 'tags',
                   'custom_fields', 'created', 'last_updated')
-        read_only_fields = ('closure_summary', 'branch_pk', 'branch_name')
+        read_only_fields = ('closure_summary', 'branch_pk', 'branch_name', 'merged_branches')
         brief_fields = ('id', 'url', 'display', 'number', 'title', 'status')
 
     def validate(self, data):
@@ -132,13 +137,17 @@ class ChangeSerializer(NetBoxModelSerializer):
 class ChecklistItemSerializer(NetBoxModelSerializer):
     change = ChangeSerializer(nested=True, read_only=True)
     performer = ChoiceField(choices=PerformerChoices, read_only=True)
+    requirement = ChoiceField(choices=RequirementChoices, read_only=True)
+    binding = ChoiceField(choices=BindingChoices, read_only=True)
     status = ChoiceField(choices=ChecklistItemStatusChoices, read_only=True)
     done_by = UserSerializer(nested=True, read_only=True)
 
     class Meta:
         model = ChecklistItem
         fields = ('id', 'url', 'display', 'change', 'phase', 'code', 'title', 'instructions', 'evidence_required',
-                  'evidence_hint', 'evidence_validator', 'na_when', 'auto_na', 'performer', 'position', 'status', 'done_by', 'done_at', 'evidence', 'na_reason', 'created',
+                  'evidence_hint', 'evidence_validator', 'na_when', 'auto_na', 'requirement', 'binding',
+                  'depends_on', 'performer', 'position', 'status', 'done_by', 'done_at', 'evidence', 'na_reason',
+                  'deferred_until', 'created',
                   'last_updated')
         read_only_fields = fields
         brief_fields = ('id', 'url', 'display', 'code', 'title', 'status')
@@ -202,6 +211,7 @@ class ChecklistItemUpdateSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=ChecklistItemStatusChoices.values())
     evidence = serializers.CharField(required=False, allow_blank=True, default='')
     na_reason = serializers.CharField(required=False, allow_blank=True, default='')
+    deferred_until = serializers.DateField(required=False, allow_null=True, default=None)
 
 
 class EvidenceValidatorSerializer(NetBoxModelSerializer):

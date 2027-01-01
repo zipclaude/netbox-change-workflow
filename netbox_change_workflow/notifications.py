@@ -42,6 +42,7 @@ SENT_BACK = 'cw_sent_back'
 CLOSED = 'cw_closed'
 CANCELLED = 'cw_cancelled'
 REOPENED = 'cw_reopened'
+SUSPENDED = 'cw_suspended'
 
 EVENT_TYPES = (
     (APPROVAL_REQUESTED, _('Change awaiting approval'), EVENT_TYPE_KIND_INFO),
@@ -53,6 +54,7 @@ EVENT_TYPES = (
     (CLOSED, _('Change closed'), EVENT_TYPE_KIND_SUCCESS),
     (CANCELLED, _('Change cancelled'), EVENT_TYPE_KIND_WARNING),
     (REOPENED, _('Change reopened'), EVENT_TYPE_KIND_WARNING),
+    (SUSPENDED, _('Change suspended'), EVENT_TYPE_KIND_WARNING),
 )
 
 
@@ -135,6 +137,8 @@ def notify_transition(change, name, actor, executors=(), comment=''):
         notify(change, REJECTED, [*people, *executor_users], actor, comment)
     elif name == 'to_verification':
         notify(change, VERIFICATION_REQUESTED, [u for u in verifiers if u.pk not in executors], actor, comment)
+    elif name == 'suspend':
+        notify(change, SUSPENDED, [*people, *executor_users], actor, comment)
     elif name == 'send_back':
         notify(change, SENT_BACK, [change.assignee, *executor_users], actor, comment)
     elif name == 'close':

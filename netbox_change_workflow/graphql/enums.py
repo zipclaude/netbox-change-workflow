@@ -5,6 +5,7 @@ import strawberry
 
 from ..choices import (
     ApprovalDecisionChoices,
+    BindingChoices,
     ChangeObjectRoleChoices,
     ChangeOutcomeChoices,
     ChangeStatusChoices,
@@ -15,10 +16,12 @@ from ..choices import (
     QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
+    RequirementChoices,
 )
 
 __all__ = (
     'ApprovalDecisionEnum',
+    'BindingEnum',
     'ChangeObjectRoleEnum',
     'ChangeOutcomeEnum',
     'ChangeStatusEnum',
@@ -29,6 +32,7 @@ __all__ = (
     'QuestionFilledByEnum',
     'QuestionTargetEnum',
     'QuestionTypeEnum',
+    'RequirementEnum',
 )
 
 def _enum(choices, name, prefix):
@@ -37,6 +41,7 @@ def _enum(choices, name, prefix):
 
 
 ApprovalDecisionEnum = _enum(ApprovalDecisionChoices, 'ApprovalDecisionEnum', 'decision')
+BindingEnum = _enum(BindingChoices, 'BindingEnum', 'binding')
 ChangeObjectRoleEnum = _enum(ChangeObjectRoleChoices, 'ChangeObjectRoleEnum', 'role')
 ChangeOutcomeEnum = _enum(ChangeOutcomeChoices, 'ChangeOutcomeEnum', 'outcome')
 ChangeStatusEnum = _enum(ChangeStatusChoices, 'ChangeStatusEnum', 'status')
@@ -47,3 +52,4 @@ PerformerEnum = _enum(PerformerChoices, 'PerformerEnum', 'performer')
 QuestionFilledByEnum = _enum(QuestionFilledByChoices, 'QuestionFilledByEnum', 'filled_by')
 QuestionTargetEnum = _enum(QuestionTargetChoices, 'QuestionTargetEnum', 'target')
 QuestionTypeEnum = _enum(QuestionTypeChoices, 'QuestionTypeEnum', 'type')
+RequirementEnum = _enum(RequirementChoices, 'RequirementEnum', 'requirement')

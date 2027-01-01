@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Latvian\n"
@@ -14,7 +14,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
+"2);\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -39,8 +40,8 @@ msgstr "Kolonna {name}: tipam jābūt text, integer, select vai disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
 "Kolonna {name}: disk kolonnai nepieciešams \"source\" – virtuālās mašīnas "
 "jautājuma kods."
@@ -117,11 +118,11 @@ msgstr "No pieprasījuma ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
 msgstr ""
-"Atzars pieder izmaiņu pieprasījumam {change}, kura statuss ir \"{status}\": "
-"to var sapludināt tikai izmaiņu pieprasījuma izpildes laikā."
+"Zars pieder izmaiņai {change}, kuras statuss ir \"{status}\": to var "
+"sapludināt tikai tad, kad izmaiņa tiek izpildīta vai ir apturēta."
 
 msgid "Request and approval"
 msgstr "Pieprasījums un apstiprināšana"
@@ -204,6 +205,12 @@ msgstr "Loma"
 msgid "Objects"
 msgstr "Objekti"
 
+msgid "Deferred until"
+msgstr "Atlikts līdz"
+
+msgid "depends on"
+msgstr "atkarīgs no"
+
 msgid "Checklist"
 msgstr "Kontrolsaraksts"
 
@@ -226,9 +233,8 @@ msgid "verifier"
 msgstr "pārbaudītājs"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
 "Atzīmējiet katra punkta rezultātu, ierakstiet pierādījumu (vai kāpēc tas "
 "neattiecas) un parakstieties ar iniciāļiem. Tiešsaistē jau ierakstītie "
@@ -259,8 +265,8 @@ msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
 msgstr ""
-"Atbildes, kas jāpieraksta izpildes laikā; jau ierakstītās ir izdrukātas. Pēc"
-" tam pārnesiet tās tiešsaistes change."
+"Atbildes, kas jāpieraksta izpildes laikā; jau ierakstītās ir izdrukātas. Pēc "
+"tam pārnesiet tās tiešsaistes change."
 
 msgid "User"
 msgstr "Lietotājs"
@@ -318,6 +324,9 @@ msgstr "Noraidīts"
 msgid "Executing"
 msgstr "Izpildē"
 
+msgid "Suspended"
+msgstr "Apturēta"
+
 msgid "Verifying"
 msgstr "Pārbaudē"
 
@@ -333,11 +342,35 @@ msgstr "Veiksmīgs"
 msgid "Failed (rolled back)"
 msgstr "Neveiksmīgs (veikta atrite)"
 
+msgid "Mandatory"
+msgstr "Obligāts"
+
+msgid "Optional"
+msgstr "Neobligāts"
+
+msgid "Disabled"
+msgstr "Atspējots"
+
+msgid "Not binding"
+msgstr "Nav saistošs"
+
+msgid "Binding (hard)"
+msgstr "Saistošs (stingri)"
+
+msgid "Binding (soft)"
+msgstr "Saistošs (elastīgi)"
+
+msgid "Deferrable"
+msgstr "Atliekams"
+
 msgid "To do"
 msgstr "Jāizdara"
 
 msgid "Not applicable"
 msgstr "Nav attiecināms"
+
+msgid "Deferred"
+msgstr "Atlikts"
 
 msgctxt "urgency"
 msgid "Low"
@@ -463,14 +496,19 @@ msgid "Evidence validator"
 msgstr "Pierādījuma validators"
 
 msgid "Pattern the evidence must match (Changes → Evidence validators)"
-msgstr ""
-"Šablons, kam jāatbilst pierādījumam (Changes → Pierādījuma validatori)"
+msgstr "Šablons, kam jāatbilst pierādījumam (Changes → Pierādījuma validatori)"
 
 msgid "Template"
 msgstr "Veidne"
 
+msgid "Rules"
+msgstr "Noteikumi"
+
 msgid "Execution"
 msgstr "Izpilde"
+
+msgid "(needed before the verification)"
+msgstr "(nepieciešams pirms pārbaudes)"
 
 msgid "Change"
 msgstr "Izmaiņu pieprasījums"
@@ -539,6 +577,12 @@ msgstr "Atbilde"
 msgid "Position"
 msgstr "Pozīcija"
 
+msgid "Requirement"
+msgstr "Obligātums"
+
+msgid "Effect on the next items"
+msgstr "Ietekme uz nākamajiem punktiem"
+
 msgid "Phase"
 msgstr "Fāze"
 
@@ -585,8 +629,8 @@ msgid "title template"
 msgstr "nosaukuma veidne"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Nosaukums, kas tiek ģenerēts no atbildēm, ja atstāts tukšs, piem., \"Jauna "
 "VM – {A2} – {B3|short} ({C1|short})\"; \"|short\" saglabā tekstu pirms \" – "
@@ -650,6 +694,35 @@ msgstr ""
 "Nosacījums pieprasījuma atbildēm, kas padara vienumu neattiecināmu (piem., "
 "\"E1 = No\")"
 
+msgid "requirement"
+msgstr "obligātums"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"Obligātie punkti jāpabeidz pirms pārbaudes; neobligātie var palikt "
+"neizpildīti; atspējotie netiek kopēti jaunās izmaiņās"
+
+msgid "effect on the next items"
+msgstr "ietekme uz nākamajiem punktiem"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"Stingri: nākamie punkti gaida, līdz tas ir izpildīts. Elastīgi: līdz tas ir "
+"izpildīts vai ar pamatojumu atzīmēts kā neattiecināms. Atliekams: to var "
+"atlikt ar pamatojumu, un nekas uz to negaida"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr ""
+"Pabeidzamo punktu vai atbildamo jautājumu kodi pirms šī punkta (piem., "
+"\"3.1, R1\")"
+
 msgid "performed by"
 msgstr "izpilda"
 
@@ -672,6 +745,13 @@ msgid ""
 msgstr ""
 "Nezināms pierādījuma validators \"{name}\": definējiet to sadaļā Changes → "
 "Pierādījuma validatori."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "Nākamie punkti nevar gaidīt neobligātu punktu."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "Nav ne agrāks punkts, ne jautājums: {codes}"
 
 msgid "status"
 msgstr "statuss"
@@ -721,6 +801,9 @@ msgstr "atzars"
 msgid "branch name"
 msgstr "atzara nosaukums"
 
+msgid "merged branches"
+msgstr "sapludinātie zari"
+
 msgid "change"
 msgstr "izmaiņu pieprasījums"
 
@@ -742,8 +825,11 @@ msgstr "izpildes laiks"
 msgid "evidence"
 msgstr "pierādījums"
 
-msgid "reason for N/A"
-msgstr "N/A iemesls"
+msgid "reason for N/A or deferral"
+msgstr "neattiecināmības vai atlikšanas iemesls"
+
+msgid "deferred until"
+msgstr "atlikts līdz"
 
 msgid "automatic N/A"
 msgstr "automātisks N/A"
@@ -900,8 +986,8 @@ msgid "object filter"
 msgstr "objektu filtrs"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "NetBox objektiem: tikai tie, kas atbilst atbildei uz citu jautājumu, piem., "
 "\"tenant_id=A2\" (vairāki, atdalīti ar komatiem)"
@@ -910,8 +996,8 @@ msgid "table definition"
 msgstr "tabulas definīcija"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1030,6 +1116,9 @@ msgstr "Izmaiņu pieprasījums atcelts"
 msgid "Change reopened"
 msgstr "Change atkārtoti atvērta"
 
+msgid "Change suspended"
+msgstr "Izmaiņa apturēta"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Tikai ja %(condition)s"
@@ -1062,12 +1151,10 @@ msgstr "Change pieprasījuma veidlapa"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
 "Aizpildiet ekrānā vai izdrukājiet un aizpildiet ar roku. Obligātās atbildes "
-"ir atzīmētas ar *. Pēc tam pieprasījumu ievada NetBox, kas pārbauda "
-"atbildes."
+"ir atzīmētas ar *. Pēc tam pieprasījumu ievada NetBox, kas pārbauda atbildes."
 
 msgid "Title"
 msgstr "Nosaukums"
@@ -1086,8 +1173,8 @@ msgid "Form generated on %(date)s"
 msgstr "Veidlapa izveidota %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
 msgstr ""
 "Šķiet, ka šis teksts satur akreditācijas datus: norādiet tikai atsauci uz "
 "ierakstu glabātuvē, nekad pašu noslēpumu."
@@ -1132,14 +1219,17 @@ msgid ""
 "The next phases are blocked: reject the change, or correct that item if it "
 "was marked by mistake."
 msgstr ""
-"Nākamās fāzes ir bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas"
-" atzīmēts kļūdas pēc."
+"Nākamās fāzes ir bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas "
+"atzīmēts kļūdas pēc."
+
+msgid "Deferred items, to complete before the verification"
+msgstr "Atliktie punkti, kas jāpabeidz pirms pārbaudes"
 
 msgid "Workflow"
 msgstr "Darbplūsma"
 
-msgid "Required to reject, send back or cancel"
-msgstr "Nepieciešams, lai noraidītu, atgrieztu vai atceltu"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr "Obligāts, lai noraidītu, apturētu, nosūtītu atpakaļ vai atceltu"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1154,11 +1244,19 @@ msgstr "lai tajā strādātu, aktivizējiet atzaru atzaru atlasītājā"
 msgid "Merged"
 msgstr "Sapludināts"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "To var sapludināt tikai izmaiņu pieprasījuma izpildes laikā."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr ""
+"To var sapludināt tikai tad, kad izmaiņa tiek izpildīta vai ir apturēta."
 
 msgid "None"
 msgstr "Nav"
+
+msgid "Merged before"
+msgstr "Sapludināti iepriekš"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "Pārējam darbam pievienojiet vēl vienu zaru:"
 
 msgid "Create branch"
 msgstr "Izveidot atzaru"
@@ -1270,6 +1368,9 @@ msgstr "Kontrolsaraksta veidnes vienums"
 msgid "Not applicable when"
 msgstr "Nav attiecināms, ja"
 
+msgid "Depends on"
+msgstr "Atkarīgs no"
+
 msgid "Instructions"
 msgstr "Instrukcijas"
 
@@ -1284,22 +1385,34 @@ msgstr "Derīgi piemēri"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"Definēti arī spraudņa konfigurācijā (PLUGINS_CONFIG): %(names)s. Izveidojiet"
-" tos šeit ar to pašu nosaukumu, lai pārvaldītu šajā lapā; pēc tam "
+"Definēti arī spraudņa konfigurācijā (PLUGINS_CONFIG): %(names)s. Izveidojiet "
+"tos šeit ar to pašu nosaukumu, lai pārvaldītu šajā lapā; pēc tam "
 "konfigurāciju var sakopt."
 
 msgid "N/A when"
 msgstr "N/A, ja"
 
+msgid "To complete first"
+msgstr "Vispirms jāpabeidz"
+
+msgid "Reason"
+msgstr "Iemesls"
+
 msgid "automatic"
 msgstr "automātiski"
 
+msgid "Reason for N/A or deferral"
+msgstr "Neattiecināmības vai atlikšanas iemesls"
+
 msgid "Reason for N/A"
 msgstr "N/A iemesls"
+
+msgid "Defer"
+msgstr "Atlikt"
 
 msgid "Reset"
 msgstr "Atiestatīt"
@@ -1372,8 +1485,7 @@ msgstr "Lietots atzarā: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Nav ko lietot: atzarā jau ir pieprasītie resursi."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Diskus var izveidot izpildītājs izmaiņu pieprasījuma izpildes laikā."
 
 msgid ""
@@ -1475,8 +1587,7 @@ msgid ""
 msgstr "Resursus var lietot izpildītājs, kamēr izmaiņas tiek izpildītas."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
+"The change needs a branch that is ready: the resources are changed inside it."
 msgstr "Izmaiņām nepieciešams gatavs atzars: resursi tiek mainīti tajā."
 
 #, python-brace-format
@@ -1509,6 +1620,14 @@ msgstr "{disk} noņemts"
 #, python-brace-format
 msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "VM atzarā nav diska \"{disk}\"."
+
+#, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\" ir mainījies kopš pieprasījuma ({before} GB, tagad {now} GB): "
+"iestatiet tā izmēru zarā manuāli."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1560,6 +1679,12 @@ msgstr "Apstiprināt (ar atpakaļejošu datumu)"
 
 msgid "Start"
 msgstr "Sākt"
+
+msgid "Suspend"
+msgstr "Apturēt"
+
+msgid "Resume"
+msgstr "Atsākt"
 
 msgid "Send to verification"
 msgstr "Nodot pārbaudei"
@@ -1636,12 +1761,24 @@ msgstr "Jūs šobrīd nevarat atjaunināt šo kontrolsaraksta vienumu."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
-"Kontrolsaraksta punkts iepriekšējā fāzē neizdevās: {items}. Nākamās fāzes ir"
-" bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas atzīmēts kļūdas"
-" pēc."
+"Kontrolsaraksta punkts iepriekšējā fāzē neizdevās: {items}. Nākamās fāzes ir "
+"bloķētas: noraidiet change vai izlabojiet šo punktu, ja tas atzīmēts kļūdas "
+"pēc."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "Vispirms jāpabeidz: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "Šo punktu nevar atlikt."
+
+msgid "A reason is required to defer this item."
+msgstr "Lai atliktu šo punktu, nepieciešams iemesls."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr "Šis punkts ir saistošs: to nevar atzīmēt kā neattiecināmu."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Lai atzīmētu šo vienumu kā izdarītu, nepieciešams pierādījums."
@@ -1661,6 +1798,9 @@ msgstr "Atzars atsaistīts: {name}"
 
 msgid "This change already has a branch."
 msgstr "Šim izmaiņu pieprasījumam jau ir atzars."
+
+msgid "A further branch can be added only while the change is being executed."
+msgstr "Vēl vienu zaru var pievienot tikai tad, kad izmaiņa tiek izpildīta."
 
 #, python-brace-format
 msgid "Branch created: {name}"

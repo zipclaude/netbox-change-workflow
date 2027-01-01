@@ -25,6 +25,7 @@ class ChangeStatusChoices(ChoiceSet):
     APPROVED = 'approved'
     REJECTED = 'rejected'
     EXECUTING = 'executing'
+    SUSPENDED = 'suspended'
     VERIFYING = 'verifying'
     CLOSED = 'closed'
     CANCELLED = 'cancelled'
@@ -35,6 +36,7 @@ class ChangeStatusChoices(ChoiceSet):
         (APPROVED, _('Approved'), 'blue'),
         (REJECTED, _('Rejected'), 'red'),
         (EXECUTING, _('Executing'), 'orange'),
+        (SUSPENDED, _('Suspended'), 'yellow'),
         (VERIFYING, _('Verifying'), 'purple'),
         (CLOSED, _('Closed'), 'green'),
         (CANCELLED, _('Cancelled'), 'dark'),
@@ -64,6 +66,36 @@ class PerformerChoices(ChoiceSet):
     ]
 
 
+class RequirementChoices(ChoiceSet):
+    """Whether a checklist item must be completed before the change can be verified and closed."""
+    MANDATORY = 'mandatory'
+    OPTIONAL = 'optional'
+    DISABLED = 'disabled'
+
+    CHOICES = [
+        (MANDATORY, _('Mandatory'), 'blue'),
+        (OPTIONAL, _('Optional'), 'gray'),
+        (DISABLED, _('Disabled'), 'dark'),
+    ]
+
+
+class BindingChoices(ChoiceSet):
+    """What an item that is still open means for the items after it."""
+    NONE = 'none'
+    HARD = 'hard'
+    SOFT = 'soft'
+    DEFERRABLE = 'deferrable'
+
+    CHOICES = [
+        (NONE, _('Not binding'), 'gray'),
+        (HARD, _('Binding (hard)'), 'red'),
+        (SOFT, _('Binding (soft)'), 'orange'),
+        (DEFERRABLE, _('Deferrable'), 'cyan'),
+    ]
+
+    LOCKING = (HARD, SOFT)
+
+
 class QuestionFilledByChoices(ChoiceSet):
     """Who answers a template question: the requester in the request, the executor while executing."""
     REQUESTER = 'requester'
@@ -80,12 +112,14 @@ class ChecklistItemStatusChoices(ChoiceSet):
     DONE = 'done'
     NOT_APPLICABLE = 'na'
     FAILED = 'failed'
+    DEFERRED = 'deferred'
 
     CHOICES = [
         (TODO, _('To do'), 'gray'),
         (DONE, _('Done'), 'green'),
         (NOT_APPLICABLE, _('Not applicable'), 'blue'),
         (FAILED, _('Failed'), 'red'),
+        (DEFERRED, _('Deferred'), 'yellow'),
     ]
 
     COMPLETE = (DONE, NOT_APPLICABLE)

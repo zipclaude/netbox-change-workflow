@@ -51,7 +51,7 @@ class ChecklistTemplateItemFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = ChecklistTemplateItem
-        fields = ('id', 'phase', 'code', 'performer', 'evidence_required')
+        fields = ('id', 'phase', 'code', 'performer', 'requirement', 'binding', 'evidence_required')
 
     def search(self, queryset, name, value):
         if not value.strip():

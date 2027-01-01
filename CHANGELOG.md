@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2027-01-01
+
+### Added
+
+- Rules of the checklist items: **requirement** (mandatory, optional, disabled), **effect on
+  the next items** (none, hard, soft, deferrable) and **depends on** (earlier items or
+  questions). Available in the forms, bulk import and edit, REST, GraphQL and template files
+  (`requirement`, `binding`, `depends_on`). Existing items keep their behaviour.
+- Item status **deferred**, with a reason and an optional date: still to be completed before
+  the verification, but it stops neither the next items nor the merge.
+- Change status **suspended** (`suspend`, with a reason, and `resume`), with its notification.
+- A change can have further branches, one after the other: once a branch is merged a new one
+  can be created or linked for the rest of the work (`merged_branches` lists the earlier ones).
+- Disk changes table: `"extend_by": true` makes an extension ask for the space to add instead
+  of the new size.
+
+### Changed
+
+- The branch of a change can be merged while the change is suspended too.
+- Execution data can be saved incomplete; the required answers are still checked before the
+  verification.
+- "Apply in the branch" also counts the disks added by the branches merged earlier.
+- Migration 0009.
+
 ## [0.7.3] - 2026-12-17
 
 ### Changed

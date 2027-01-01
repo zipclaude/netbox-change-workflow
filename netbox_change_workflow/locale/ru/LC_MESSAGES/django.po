@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Russian\n"
@@ -14,7 +14,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -39,8 +41,8 @@ msgstr "Столбец {name}: тип должен быть text, integer, selec
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
 "Столбец {name}: для столбца disk нужен «source» — код вопроса о виртуальной "
 "машине."
@@ -118,11 +120,11 @@ msgstr "Из запроса ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
 msgstr ""
-"Ветка принадлежит {change} в статусе «{status}»: её можно слить, только пока"
-" изменение выполняется."
+"Ветка принадлежит {change} в статусе \"{status}\": её можно слить, только "
+"пока изменение выполняется или приостановлено."
 
 msgid "Request and approval"
 msgstr "Запрос и утверждение"
@@ -205,6 +207,12 @@ msgstr "Роль"
 msgid "Objects"
 msgstr "Объекты"
 
+msgid "Deferred until"
+msgstr "Отложено до"
+
+msgid "depends on"
+msgstr "зависит от"
+
 msgid "Checklist"
 msgstr "Чек-лист"
 
@@ -227,13 +235,12 @@ msgid "verifier"
 msgstr "проверяющий"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
 "Отметьте результат каждого пункта, запишите подтверждение (или почему он "
-"неприменим) и поставьте инициалы. Пункты, уже внесённые онлайн, напечатаны с"
-" результатом."
+"неприменим) и поставьте инициалы. Пункты, уже внесённые онлайн, напечатаны с "
+"результатом."
 
 msgid "Done"
 msgstr "Выполнено"
@@ -319,6 +326,9 @@ msgstr "Отклонено"
 msgid "Executing"
 msgstr "Выполняется"
 
+msgid "Suspended"
+msgstr "Приостановлено"
+
 msgid "Verifying"
 msgstr "Проверяется"
 
@@ -334,11 +344,35 @@ msgstr "Успешно"
 msgid "Failed (rolled back)"
 msgstr "Неудачно (выполнен откат)"
 
+msgid "Mandatory"
+msgstr "Обязательный"
+
+msgid "Optional"
+msgstr "Необязательный"
+
+msgid "Disabled"
+msgstr "Отключён"
+
+msgid "Not binding"
+msgstr "Не блокирующий"
+
+msgid "Binding (hard)"
+msgstr "Блокирующий (жёстко)"
+
+msgid "Binding (soft)"
+msgstr "Блокирующий (мягко)"
+
+msgid "Deferrable"
+msgstr "Можно отложить"
+
 msgid "To do"
 msgstr "К выполнению"
 
 msgid "Not applicable"
 msgstr "Неприменимо"
+
+msgid "Deferred"
+msgstr "Отложен"
 
 msgctxt "urgency"
 msgid "Low"
@@ -471,8 +505,14 @@ msgstr ""
 msgid "Template"
 msgstr "Шаблон"
 
+msgid "Rules"
+msgstr "Правила"
+
 msgid "Execution"
 msgstr "Выполнение"
+
+msgid "(needed before the verification)"
+msgstr "(нужно до проверки)"
 
 msgid "Change"
 msgstr "Изменение"
@@ -541,6 +581,12 @@ msgstr "Ответ"
 msgid "Position"
 msgstr "Позиция"
 
+msgid "Requirement"
+msgstr "Обязательность"
+
+msgid "Effect on the next items"
+msgstr "Влияние на следующие пункты"
+
 msgid "Phase"
 msgstr "Фаза"
 
@@ -587,8 +633,8 @@ msgid "title template"
 msgstr "шаблон заголовка"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Заголовок, формируемый из ответов, если поле пустое, напр. «Новая ВМ – {A2} "
 "– {B3|short} ({C1|short})»; «|short» оставляет текст до « – »"
@@ -650,6 +696,35 @@ msgid ""
 msgstr ""
 "Условие по ответам запроса, при котором пункт неприменим (напр. «E1 = No»)"
 
+msgid "requirement"
+msgstr "обязательность"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"Обязательные пункты нужно завершить до проверки; необязательные можно не "
+"выполнять; отключённые не копируются в новые изменения"
+
+msgid "effect on the next items"
+msgstr "влияние на следующие пункты"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"Жёстко: следующие пункты ждут, пока он не будет выполнен. Мягко: пока не "
+"будет выполнен или отмечен как неприменимый с указанием причины. Можно "
+"отложить: его можно отложить с указанием причины, и ничто его не ждёт"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr ""
+"Коды пунктов, которые нужно завершить, или вопросов, на которые нужно "
+"ответить до этого пункта (например, \"3.1, R1\")"
+
 msgid "performed by"
 msgstr "выполняет"
 
@@ -672,6 +747,13 @@ msgid ""
 msgstr ""
 "Неизвестный валидатор подтверждения «{name}»: задайте его в Changes → "
 "Валидаторы подтверждения."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "Следующие пункты не могут ждать необязательный пункт."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "Не является предыдущим пунктом или вопросом: {codes}"
 
 msgid "status"
 msgstr "статус"
@@ -721,6 +803,9 @@ msgstr "ветка"
 msgid "branch name"
 msgstr "имя ветки"
 
+msgid "merged branches"
+msgstr "слитые ветки"
+
 msgid "change"
 msgstr "изменение"
 
@@ -742,8 +827,11 @@ msgstr "выполнено в"
 msgid "evidence"
 msgstr "подтверждение"
 
-msgid "reason for N/A"
-msgstr "причина неприменимости"
+msgid "reason for N/A or deferral"
+msgstr "причина неприменимости или отсрочки"
+
+msgid "deferred until"
+msgstr "отложено до"
 
 msgid "automatic N/A"
 msgstr "автоматически неприменимо"
@@ -902,8 +990,8 @@ msgid "object filter"
 msgstr "фильтр объектов"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Для объектов NetBox: только соответствующие ответу на другой вопрос, напр. "
 "«tenant_id=A2» (несколько — через запятую)"
@@ -912,8 +1000,8 @@ msgid "table definition"
 msgstr "определение таблицы"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1032,6 +1120,9 @@ msgstr "Изменение отменено"
 msgid "Change reopened"
 msgstr "Change открыта повторно"
 
+msgid "Change suspended"
+msgstr "Изменение приостановлено"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Только если %(condition)s"
@@ -1064,8 +1155,7 @@ msgstr "Форма запроса на change"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
 "Заполните на экране или распечатайте и заполните от руки. Обязательные "
 "ответы отмечены *. Затем запрос вносится в NetBox, который проверяет ответы."
@@ -1087,8 +1177,8 @@ msgid "Form generated on %(date)s"
 msgstr "Форма создана %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
 msgstr ""
 "Похоже, этот текст содержит учётные данные: укажите только ссылку на запись "
 "в хранилище паролей, но никогда не сам секрет."
@@ -1136,11 +1226,14 @@ msgstr ""
 "Следующие этапы заблокированы: отклоните change или исправьте этот пункт, "
 "если он отмечен по ошибке."
 
+msgid "Deferred items, to complete before the verification"
+msgstr "Отложенные пункты, которые нужно завершить до проверки"
+
 msgid "Workflow"
 msgstr "Рабочий процесс"
 
-msgid "Required to reject, send back or cancel"
-msgstr "Обязателен для отклонения, возврата или отмены"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr "Обязательно для отклонения, приостановки, возврата или отмены"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1156,11 +1249,18 @@ msgstr "чтобы работать в ветке, активируйте её �
 msgid "Merged"
 msgstr "Слита"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "Её можно слить, только пока изменение выполняется."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr "Её можно слить, только пока изменение выполняется или приостановлено."
 
 msgid "None"
 msgstr "Нет"
+
+msgid "Merged before"
+msgstr "Слиты ранее"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "Для остальной работы добавьте ещё одну ветку:"
 
 msgid "Create branch"
 msgstr "Создать ветку"
@@ -1199,8 +1299,7 @@ msgid "Apply in the branch"
 msgstr "Применить в ветке"
 
 msgid "Applying again changes nothing; check the branch before merging it."
-msgstr ""
-"Повторное применение ничего не меняет; проверьте ветку перед слиянием."
+msgstr "Повторное применение ничего не меняет; проверьте ветку перед слиянием."
 
 msgid "Link object"
 msgstr "Привязать объект"
@@ -1252,9 +1351,9 @@ msgid ""
 "matched by code; existing changes keep their own copy and are not affected."
 msgstr ""
 "Создаёт или обновляет шаблон с вопросами заявки, списками значений и чек-"
-"листом по спецификации JSON (формат команды "
-"<code>import_change_template</code>). Вопросы и пункты сопоставляются по "
-"коду; существующие изменения сохраняют собственную копию и не затрагиваются."
+"листом по спецификации JSON (формат команды <code>import_change_template</"
+"code>). Вопросы и пункты сопоставляются по коду; существующие изменения "
+"сохраняют собственную копию и не затрагиваются."
 
 msgid "Cancel"
 msgstr "Отменить"
@@ -1271,6 +1370,9 @@ msgstr "Пункт шаблона чек-листа"
 msgid "Not applicable when"
 msgstr "Неприменимо, если"
 
+msgid "Depends on"
+msgstr "Зависит от"
+
 msgid "Instructions"
 msgstr "Инструкции"
 
@@ -1285,22 +1387,34 @@ msgstr "Допустимые примеры"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"Также заданы в конфигурации плагина (PLUGINS_CONFIG): %(names)s. Создайте их"
-" здесь с тем же именем, чтобы управлять ими на этой странице; затем "
+"Также заданы в конфигурации плагина (PLUGINS_CONFIG): %(names)s. Создайте их "
+"здесь с тем же именем, чтобы управлять ими на этой странице; затем "
 "конфигурацию можно очистить."
 
 msgid "N/A when"
 msgstr "Н/П, если"
 
+msgid "To complete first"
+msgstr "Сначала завершить"
+
+msgid "Reason"
+msgstr "Причина"
+
 msgid "automatic"
 msgstr "автоматически"
 
+msgid "Reason for N/A or deferral"
+msgstr "Причина неприменимости или отсрочки"
+
 msgid "Reason for N/A"
 msgstr "Причина неприменимости"
+
+msgid "Defer"
+msgstr "Отложить"
 
 msgid "Reset"
 msgstr "Сбросить"
@@ -1373,8 +1487,7 @@ msgstr "Применено в ветке: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Нечего применять: в ветке уже есть запрошенные ресурсы."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Диски может создавать исполнитель, пока изменение выполняется."
 
 msgid ""
@@ -1474,8 +1587,7 @@ msgid ""
 msgstr "Ресурсы применяет исполнитель во время выполнения изменения."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
+"The change needs a branch that is ready: the resources are changed inside it."
 msgstr "Изменению нужна готовая ветка: ресурсы изменяются в ней."
 
 #, python-brace-format
@@ -1508,6 +1620,14 @@ msgstr "{disk} удалён"
 #, python-brace-format
 msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "У ВМ нет диска «{disk}» в ветке."
+
+#, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\" изменился после запроса ({before} ГБ, сейчас {now} ГБ): задайте "
+"его размер в ветке вручную."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1557,6 +1677,12 @@ msgstr "Утвердить (задним числом)"
 
 msgid "Start"
 msgstr "Начать"
+
+msgid "Suspend"
+msgstr "Приостановить"
+
+msgid "Resume"
+msgstr "Возобновить"
 
 msgid "Send to verification"
 msgstr "Отправить на проверку"
@@ -1633,12 +1759,24 @@ msgstr "Сейчас вы не можете обновить этот пункт
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
 "Пункт чек-листа на предыдущем этапе не выполнен: {items}. Следующие этапы "
-"заблокированы: отклоните change или исправьте этот пункт, если он отмечен по"
-" ошибке."
+"заблокированы: отклоните change или исправьте этот пункт, если он отмечен по "
+"ошибке."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "Сначала завершить: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "Этот пункт нельзя отложить."
+
+msgid "A reason is required to defer this item."
+msgstr "Чтобы отложить этот пункт, нужна причина."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr "Этот пункт блокирующий: его нельзя отметить как неприменимый."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "Чтобы отметить пункт как выполненный, нужно подтверждение."
@@ -1658,6 +1796,9 @@ msgstr "Ветка отвязана: {name}"
 
 msgid "This change already has a branch."
 msgstr "У этого изменения уже есть ветка."
+
+msgid "A further branch can be added only while the change is being executed."
+msgstr "Ещё одну ветку можно добавить, только пока изменение выполняется."
 
 #, python-brace-format
 msgid "Branch created: {name}"

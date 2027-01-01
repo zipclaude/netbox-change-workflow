@@ -32,6 +32,7 @@ from virtualization.models import Cluster, VirtualMachine
 from . import answers, secret_filter, vm_resources
 from .answers import TENANT_CONTEXT
 from .choices import (
+    BindingChoices,
     ChangeObjectRoleChoices,
     ChangeStatusChoices,
     ChangeTypeChoices,
@@ -41,6 +42,7 @@ from .choices import (
     QuestionFilledByChoices,
     QuestionTargetChoices,
     QuestionTypeChoices,
+    RequirementChoices,
 )
 from .constants import LINKABLE_MODELS
 from .models import (
@@ -90,15 +92,16 @@ class ChecklistTemplateItemForm(ValidatorChoiceMixin, NetBoxModelForm):
 
     fieldsets = (
         FieldSet('template', 'phase', 'code', 'title', 'position', name=_('Item')),
-        FieldSet('instructions', 'performer', 'evidence_required', 'evidence_hint', 'evidence_validator', 'na_when',
-                 'tags', name=_('Execution')),
+        FieldSet('requirement', 'binding', 'depends_on', 'na_when', name=_('Rules')),
+        FieldSet('instructions', 'performer', 'evidence_required', 'evidence_hint', 'evidence_validator', 'tags',
+                 name=_('Execution')),
     )
 
     class Meta:
         model = ChecklistTemplateItem
         fields = (
             'template', 'phase', 'code', 'title', 'position', 'instructions', 'performer', 'evidence_required',
-            'evidence_hint', 'evidence_validator', 'na_when', 'tags',
+            'evidence_hint', 'evidence_validator', 'na_when', 'requirement', 'binding', 'depends_on', 'tags',
         )
 
     def __init__(self, *args, **kwargs):
@@ -145,6 +148,10 @@ class QuestionFieldsMixin:
         for q in answers.visible(questions, raw, filled_by):
             name = answers.field_name(q)
             field = answers.build_field(q, stored.get(q.code), raw)
+            if filled_by == QuestionFilledByChoices.EXECUTOR and q.required:
+                # recorded a bit at a time, as the work goes on: checked at the verification
+                field.required = False
+                field.help_text = ' '.join(str(x) for x in (field.help_text, _('(needed before the verification)')) if x)
             if q.code in controls:
                 field.widget.attrs.update(HTMX_RERENDER)
             self.fields[name] = field
@@ -564,11 +571,13 @@ class ChangeTemplateBulkEditForm(NetBoxModelBulkEditForm):
 class ChecklistTemplateItemImportForm(PositionImportMixin, NetBoxModelImportForm):
     template = CSVModelChoiceField(label=_('Template'), queryset=ChangeTemplate.objects.all(), to_field_name='name')
     performer = CSVChoiceField(label=_('Performer'), choices=PerformerChoices, required=False)
+    requirement = CSVChoiceField(label=_('Requirement'), choices=RequirementChoices, required=False)
+    binding = CSVChoiceField(label=_('Effect on the next items'), choices=BindingChoices, required=False)
 
     class Meta:
         model = ChecklistTemplateItem
         fields = ('template', 'position', 'phase', 'code', 'title', 'instructions', 'performer', 'evidence_required',
-                  'evidence_hint', 'evidence_validator', 'na_when', 'tags')
+                  'evidence_hint', 'evidence_validator', 'na_when', 'requirement', 'binding', 'depends_on', 'tags')
 
 
 class ChecklistTemplateItemBulkEditForm(NetBoxModelBulkEditForm):
@@ -578,8 +587,11 @@ class ChecklistTemplateItemBulkEditForm(NetBoxModelBulkEditForm):
     evidence_required = forms.NullBooleanField(
         label=_('Evidence required'), required=False, widget=BulkEditNullBooleanSelect
     )
-    fieldsets = (FieldSet('phase', 'performer', 'evidence_required'),)
-    nullable_fields = ('evidence_hint', 'evidence_validator', 'na_when')
+    requirement = forms.ChoiceField(label=_('Requirement'), choices=add_blank_choice(RequirementChoices), required=False)
+    binding = forms.ChoiceField(label=_('Effect on the next items'), choices=add_blank_choice(BindingChoices),
+                                required=False)
+    fieldsets = (FieldSet('phase', 'performer', 'evidence_required', 'requirement', 'binding'),)
+    nullable_fields = ('evidence_hint', 'evidence_validator', 'na_when', 'depends_on')
 
 
 class ChangeObjectBulkEditForm(NetBoxModelBulkEditForm):

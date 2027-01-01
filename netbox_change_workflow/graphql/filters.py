@@ -19,6 +19,7 @@ if TYPE_CHECKING:
 
     from .enums import (
         ApprovalDecisionEnum,
+        BindingEnum,
         ChangeObjectRoleEnum,
         ChangeOutcomeEnum,
         ChangeStatusEnum,
@@ -29,6 +30,7 @@ if TYPE_CHECKING:
         QuestionFilledByEnum,
         QuestionTargetEnum,
         QuestionTypeEnum,
+        RequirementEnum,
     )
 
 __all__ = (
@@ -65,6 +67,12 @@ class ChecklistTemplateItemFilter(NetBoxModelFilter):
     phase: StrFilterLookup | None = strawberry_django.filter_field()
     title: StrFilterLookup | None = strawberry_django.filter_field()
     performer: BaseFilterLookup[Annotated['PerformerEnum', strawberry.lazy(ENUMS)]] | None = (
+        strawberry_django.filter_field()
+    )
+    requirement: BaseFilterLookup[Annotated['RequirementEnum', strawberry.lazy(ENUMS)]] | None = (
+        strawberry_django.filter_field()
+    )
+    binding: BaseFilterLookup[Annotated['BindingEnum', strawberry.lazy(ENUMS)]] | None = (
         strawberry_django.filter_field()
     )
 
@@ -114,6 +122,12 @@ class ChecklistItemFilter(NetBoxModelFilter):
         strawberry_django.filter_field()
     )
     performer: BaseFilterLookup[Annotated['PerformerEnum', strawberry.lazy(ENUMS)]] | None = (
+        strawberry_django.filter_field()
+    )
+    requirement: BaseFilterLookup[Annotated['RequirementEnum', strawberry.lazy(ENUMS)]] | None = (
+        strawberry_django.filter_field()
+    )
+    binding: BaseFilterLookup[Annotated['BindingEnum', strawberry.lazy(ENUMS)]] | None = (
         strawberry_django.filter_field()
     )
     done_by: Annotated['UserFilter', strawberry.lazy('users.graphql.filters')] | None = (

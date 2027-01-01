@@ -20,7 +20,13 @@ from reportlab.lib.units import cm
 from reportlab.platypus import KeepTogether, Paragraph, Spacer
 
 from . import answers
-from .choices import ApprovalDecisionChoices, ChecklistItemStatusChoices, QuestionFilledByChoices
+from .choices import (
+    ApprovalDecisionChoices,
+    BindingChoices,
+    ChecklistItemStatusChoices,
+    QuestionFilledByChoices,
+    RequirementChoices,
+)
 from .conditions import evaluate, referenced_code
 from .pdf_base import (
     STYLES,
@@ -75,7 +81,8 @@ def _change_attributes(change):
         (_('Last updated'), timezone.localtime(change.last_updated).strftime('%Y-%m-%d %H:%M')),
     ]
     if change.branch_name:
-        pairs.insert(2, (_('Branch'), change.branch_name))
+        names = [*(b['name'] for b in change.merged_branches), change.branch_name]
+        pairs.insert(2, (_('Branch'), ', '.join(names)))
     return attributes([(str(label), str(value)) for label, value in pairs])
 
 
@@ -110,13 +117,30 @@ def _when(item):
 
 
 def _recorded(item):
-    return item.na_reason if item.status == ChecklistItemStatusChoices.NOT_APPLICABLE else item.evidence
+    if item.status == ChecklistItemStatusChoices.DEFERRED and item.deferred_until:
+        return f'{item.na_reason}\n{_("Deferred until")} {item.deferred_until.isoformat()}'
+    if item.status in (ChecklistItemStatusChoices.NOT_APPLICABLE, ChecklistItemStatusChoices.DEFERRED):
+        return item.na_reason
+    return item.evidence
+
+
+def _rules(item):
+    """ "Optional · Binding · depends on 3.1" for the worksheet """
+    parts = []
+    if item.requirement != RequirementChoices.MANDATORY:
+        parts.append(str(item.get_requirement_display()))
+    if item.binding != BindingChoices.NONE:
+        parts.append(str(item.get_binding_display()))
+    if item.depends_on:
+        parts.append(f'{_("depends on")} {item.depends_on}')
+    return ' · '.join(parts)
 
 
 def _checklist_full(change):
     items = list(change.checklist.select_related('done_by'))
     done = sum(1 for i in items if i.is_complete)
-    story = [_h2(f'{_("Checklist")} ({done}/{len(items)})')]
+    total = sum(1 for i in items if i.is_complete or i.is_open)
+    story = [_h2(f'{_("Checklist")} ({done}/{total})')]
     phases = {}
     for item in items:
         phases.setdefault(item.phase, []).append(item)
@@ -150,12 +174,14 @@ def _checklist_worksheet(change):
             name = f'item.{_field_code(item.code)}'
             title = [Paragraph(t(item.title) + (f' <i>({t(_("verifier"))})</i>' if item.performer == 'verifier'
                                                 else ''), STYLES['cell'])]
+            if rules := _rules(item):
+                title.append(Paragraph(t(rules), STYLES['note']))
             if item.instructions:
                 title += markdown(item.instructions, 'cell')
             if item.evidence_hint:
                 title.append(Paragraph(f'{t(_("Expected evidence"))}: {t(item.evidence_hint)}' +
                                        (' *' if item.evidence_required else ''), STYLES['note']))
-            if item.status == ChecklistItemStatusChoices.TODO:
+            if item.status in (ChecklistItemStatusChoices.TODO, ChecklistItemStatusChoices.DEFERRED):
                 data.append([item.code, title,
                              ChoiceGroup(f'{name}.outcome', [str(label) for _v, label in outcomes],
                                          values=[v for v, _label in outcomes]),

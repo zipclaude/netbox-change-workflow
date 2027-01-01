@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Czech\n"
@@ -14,7 +14,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
+"<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -39,8 +40,8 @@ msgstr "Sloupec {name}: typ musí být text, integer, select nebo disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
 "Sloupec {name}: sloupec disk vyžaduje „source“, kód otázky typu virtuální "
 "stroj."
@@ -117,11 +118,11 @@ msgstr "Z požadavku ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
 msgstr ""
-"Větev patří ke změně {change}, která je ve stavu „{status}“: lze ji sloučit "
-"pouze během realizace změny."
+"Větev patří ke změně {change}, která je ve stavu \"{status}\": sloučit ji "
+"lze, jen když se změna provádí nebo je pozastavena."
 
 msgid "Request and approval"
 msgstr "Žádost a schválení"
@@ -204,6 +205,12 @@ msgstr "Role"
 msgid "Objects"
 msgstr "Objekty"
 
+msgid "Deferred until"
+msgstr "Odloženo do"
+
+msgid "depends on"
+msgstr "závisí na"
+
 msgid "Checklist"
 msgstr "Kontrolní seznam"
 
@@ -226,12 +233,11 @@ msgid "verifier"
 msgstr "ověřovatel"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
-"Zaškrtněte výsledek každé položky, zapište doklad (nebo proč se neuplatní) a"
-" parafujte. Položky již zaznamenané online jsou vytištěny s výsledkem."
+"Zaškrtněte výsledek každé položky, zapište doklad (nebo proč se neuplatní) a "
+"parafujte. Položky již zaznamenané online jsou vytištěny s výsledkem."
 
 msgid "Done"
 msgstr "Hotovo"
@@ -317,6 +323,9 @@ msgstr "Zamítnuto"
 msgid "Executing"
 msgstr "Probíhá realizace"
 
+msgid "Suspended"
+msgstr "Pozastaveno"
+
 msgid "Verifying"
 msgstr "Ověřování"
 
@@ -332,11 +341,35 @@ msgstr "Úspěch"
 msgid "Failed (rolled back)"
 msgstr "Neúspěch (vráceno zpět)"
 
+msgid "Mandatory"
+msgstr "Povinné"
+
+msgid "Optional"
+msgstr "Volitelné"
+
+msgid "Disabled"
+msgstr "Vypnuto"
+
+msgid "Not binding"
+msgstr "Nezávazné"
+
+msgid "Binding (hard)"
+msgstr "Závazné (pevně)"
+
+msgid "Binding (soft)"
+msgstr "Závazné (volně)"
+
+msgid "Deferrable"
+msgstr "Odložitelné"
+
 msgid "To do"
 msgstr "K provedení"
 
 msgid "Not applicable"
 msgstr "Nevztahuje se"
+
+msgid "Deferred"
+msgstr "Odloženo"
 
 msgctxt "urgency"
 msgid "Low"
@@ -467,8 +500,14 @@ msgstr "Vzor, kterému musí doklad odpovídat (Changes → Validátory dokladu)
 msgid "Template"
 msgstr "Šablona"
 
+msgid "Rules"
+msgstr "Pravidla"
+
 msgid "Execution"
 msgstr "Realizace"
+
+msgid "(needed before the verification)"
+msgstr "(potřebné před ověřením)"
 
 msgid "Change"
 msgstr "Změna"
@@ -537,6 +576,12 @@ msgstr "Odpověď"
 msgid "Position"
 msgstr "Pozice"
 
+msgid "Requirement"
+msgstr "Povinnost"
+
+msgid "Effect on the next items"
+msgstr "Vliv na další položky"
+
 msgid "Phase"
 msgstr "Fáze"
 
@@ -583,11 +628,11 @@ msgid "title template"
 msgstr "šablona názvu"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
-"Název vygenerovaný z odpovědí, pokud zůstane prázdný, např. \"Nový VM – {A2}"
-" – {B3|short} ({C1|short})\"; \"|short\" ponechá text před \" – \""
+"Název vygenerovaný z odpovědí, pokud zůstane prázdný, např. \"Nový VM – {A2} "
+"– {B3|short} ({C1|short})\"; \"|short\" ponechá text před \" – \""
 
 msgid "default impact analysis"
 msgstr "výchozí analýza dopadu"
@@ -647,6 +692,35 @@ msgstr ""
 "Podmínka na odpovědi požadavku, při jejímž splnění se položka nevztahuje "
 "(např. \"E1 = No\")"
 
+msgid "requirement"
+msgstr "povinnost"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"Povinné položky musí být dokončeny před ověřením; volitelné mohou zůstat "
+"nesplněné; vypnuté se do nových změn nekopírují"
+
+msgid "effect on the next items"
+msgstr "vliv na další položky"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"Pevně: další položky čekají, dokud není hotová. Volně: dokud není hotová "
+"nebo s odůvodněním označená jako nepoužitelná. Odložitelné: lze ji s "
+"odůvodněním odložit a nic na ni nečeká"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr ""
+"Kódy položek, které je třeba dokončit, nebo otázek, které je třeba "
+"zodpovědět před touto položkou (např. \"3.1, R1\")"
+
 msgid "performed by"
 msgstr "provádí"
 
@@ -669,6 +743,13 @@ msgid ""
 msgstr ""
 "Neznámý validátor dokladu „{name}“: definujte ho v Changes → Validátory "
 "dokladu."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "Další položky nemohou čekat na volitelnou položku."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "Není dřívější položka ani otázka: {codes}"
 
 msgid "status"
 msgstr "stav"
@@ -718,6 +799,9 @@ msgstr "větev"
 msgid "branch name"
 msgstr "název větve"
 
+msgid "merged branches"
+msgstr "sloučené větve"
+
 msgid "change"
 msgstr "změna"
 
@@ -739,8 +823,11 @@ msgstr "provedeno"
 msgid "evidence"
 msgstr "doklad"
 
-msgid "reason for N/A"
-msgstr "důvod pro N/A"
+msgid "reason for N/A or deferral"
+msgstr "důvod nepoužitelnosti nebo odložení"
+
+msgid "deferred until"
+msgstr "odloženo do"
 
 msgid "automatic N/A"
 msgstr "automaticky N/A"
@@ -863,8 +950,8 @@ msgid ""
 "A disk changes table needs an \"action\" column and \"actions\" mapping its "
 "values to add, extend, shrink or remove."
 msgstr ""
-"Tabulka změn disků vyžaduje sloupec „action“ a „actions“, které přiřadí jeho"
-" hodnoty k add, extend, shrink nebo remove."
+"Tabulka změn disků vyžaduje sloupec „action“ a „actions“, které přiřadí jeho "
+"hodnoty k add, extend, shrink nebo remove."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
 msgstr "Tabulka změn disků vyžaduje sloupce „disk“ a „gb“."
@@ -896,8 +983,8 @@ msgid "object filter"
 msgstr "filtr objektů"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Pro objekty NetBoxu: jen ty, které odpovídají odpovědi na jinou otázku, "
 "např. „tenant_id=A2“ (více oddělených čárkami)"
@@ -906,8 +993,8 @@ msgid "table definition"
 msgstr "definice tabulky"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1026,6 +1113,9 @@ msgstr "Změna zrušena"
 msgid "Change reopened"
 msgstr "Change znovu otevřena"
 
+msgid "Change suspended"
+msgstr "Změna pozastavena"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Pouze pokud %(condition)s"
@@ -1058,11 +1148,10 @@ msgstr "Formulář žádosti o change"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
-"Vyplňte na obrazovce, nebo vytiskněte a vyplňte ručně. Povinné odpovědi jsou"
-" označeny *. Žádost se pak zadá do NetBoxu, který odpovědi zkontroluje."
+"Vyplňte na obrazovce, nebo vytiskněte a vyplňte ručně. Povinné odpovědi jsou "
+"označeny *. Žádost se pak zadá do NetBoxu, který odpovědi zkontroluje."
 
 msgid "Title"
 msgstr "Název"
@@ -1081,11 +1170,11 @@ msgid "Form generated on %(date)s"
 msgstr "Formulář vytvořen %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
 msgstr ""
-"Tento text zřejmě obsahuje přihlašovací údaj: uveďte pouze odkaz na záznam v"
-" trezoru, nikdy samotné tajemství."
+"Tento text zřejmě obsahuje přihlašovací údaj: uveďte pouze odkaz na záznam v "
+"trezoru, nikdy samotné tajemství."
 
 msgid "Items"
 msgstr "Položky"
@@ -1130,11 +1219,14 @@ msgstr ""
 "Další fáze jsou zablokované: zamítněte change, nebo opravte tu položku, "
 "pokud byla označena omylem."
 
+msgid "Deferred items, to complete before the verification"
+msgstr "Odložené položky, které je třeba dokončit před ověřením"
+
 msgid "Workflow"
 msgstr "Pracovní postup"
 
-msgid "Required to reject, send back or cancel"
-msgstr "Povinné pro zamítnutí, vrácení nebo zrušení"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr "Povinné pro zamítnutí, pozastavení, vrácení nebo zrušení"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1150,11 +1242,18 @@ msgstr "pro práci ve větvi ji aktivujte ve výběru větví"
 msgid "Merged"
 msgstr "Sloučeno"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "Lze ji sloučit pouze během realizace změny."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr "Sloučit ji lze, jen když se změna provádí nebo je pozastavena."
 
 msgid "None"
 msgstr "Žádná"
+
+msgid "Merged before"
+msgstr "Dříve sloučené"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "Pro zbytek práce přidejte další větev:"
 
 msgid "Create branch"
 msgstr "Vytvořit větev"
@@ -1246,8 +1345,8 @@ msgid ""
 msgstr ""
 "Vytvoří nebo aktualizuje šablonu s otázkami požadavku, seznamy voleb a "
 "kontrolním seznamem podle specifikace JSON (formát příkazu "
-"<code>import_change_template</code>). Otázky a položky se párují podle kódu;"
-" existující změny si ponechávají vlastní kopii a nemění se."
+"<code>import_change_template</code>). Otázky a položky se párují podle kódu; "
+"existující změny si ponechávají vlastní kopii a nemění se."
 
 msgid "Cancel"
 msgstr "Zrušit"
@@ -1264,6 +1363,9 @@ msgstr "Položka šablony kontrolního seznamu"
 msgid "Not applicable when"
 msgstr "Nevztahuje se, když"
 
+msgid "Depends on"
+msgstr "Závisí na"
+
 msgid "Instructions"
 msgstr "Instrukce"
 
@@ -1278,8 +1380,8 @@ msgstr "Platné příklady"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
 "Definovány také v konfiguraci pluginu (PLUGINS_CONFIG): %(names)s. Vytvořte "
@@ -1289,11 +1391,23 @@ msgstr ""
 msgid "N/A when"
 msgstr "N/A, když"
 
+msgid "To complete first"
+msgstr "Nejprve dokončit"
+
+msgid "Reason"
+msgstr "Důvod"
+
 msgid "automatic"
 msgstr "automaticky"
 
+msgid "Reason for N/A or deferral"
+msgstr "Důvod nepoužitelnosti nebo odložení"
+
 msgid "Reason for N/A"
 msgstr "Důvod pro N/A"
+
+msgid "Defer"
+msgstr "Odložit"
 
 msgid "Reset"
 msgstr "Obnovit"
@@ -1318,8 +1432,8 @@ msgid ""
 "Importing a template requires permission to add and change templates, their "
 "items and questions, choice lists and their values."
 msgstr ""
-"Import šablony vyžaduje oprávnění přidávat a měnit šablony, jejich položky a"
-" otázky, seznamy voleb a jejich hodnoty."
+"Import šablony vyžaduje oprávnění přidávat a měnit šablony, jejich položky a "
+"otázky, seznamy voleb a jejich hodnoty."
 
 msgid ""
 "The file defines evidence validators: importing it requires permission to "
@@ -1366,8 +1480,7 @@ msgstr "Použito ve větvi: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Není co použít: větev už má požadované prostředky."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr "Disky může vytvořit realizátor během realizace změny."
 
 msgid ""
@@ -1467,8 +1580,7 @@ msgid ""
 msgstr "Prostředky může použít realizátor, když se změna provádí."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
+"The change needs a branch that is ready: the resources are changed inside it."
 msgstr "Změna potřebuje připravenou větev: prostředky se mění v ní."
 
 #, python-brace-format
@@ -1501,6 +1613,14 @@ msgstr "{disk} odebrán"
 #, python-brace-format
 msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "VM nemá ve větvi disk „{disk}“."
+
+#, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\" se od podání požadavku změnil ({before} GB, nyní {now} GB): "
+"nastavte jeho velikost ve větvi ručně."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1550,6 +1670,12 @@ msgstr "Schválit (zpětně)"
 
 msgid "Start"
 msgstr "Zahájit"
+
+msgid "Suspend"
+msgstr "Pozastavit"
+
+msgid "Resume"
+msgstr "Pokračovat"
 
 msgid "Send to verification"
 msgstr "Odeslat k ověření"
@@ -1626,12 +1752,24 @@ msgstr "Tuto položku kontrolního seznamu nyní nemůžete aktualizovat."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
 "Položka kontrolního seznamu v dřívější fázi selhala: {items}. Další fáze "
 "jsou zablokované: zamítněte change, nebo opravte tu položku, pokud byla "
 "označena omylem."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "Nejprve dokončit: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "Tuto položku nelze odložit."
+
+msgid "A reason is required to defer this item."
+msgstr "K odložení této položky je nutný důvod."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr "Tato položka je závazná: nelze ji označit jako nepoužitelnou."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "K označení této položky jako hotové je vyžadován doklad."
@@ -1651,6 +1789,9 @@ msgstr "Větev odpojena: {name}"
 
 msgid "This change already has a branch."
 msgstr "Tato změna již má větev."
+
+msgid "A further branch can be added only while the change is being executed."
+msgstr "Další větev lze přidat, jen když se změna provádí."
 
 #, python-brace-format
 msgid "Branch created: {name}"

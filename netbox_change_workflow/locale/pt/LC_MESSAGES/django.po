@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: netbox-change-workflow\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:18+0000\n"
+"POT-Creation-Date: 2027-01-01 17:32+0000\n"
 "PO-Revision-Date: 2026-12-14 12:00+0000\n"
 "Last-Translator: netbox-change-workflow contributors\n"
 "Language-Team: Portuguese\n"
@@ -14,7 +14,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
 
 #, python-brace-format
 msgid "{count} vCPU"
@@ -39,8 +40,8 @@ msgstr "Coluna {name}: o tipo deve ser text, integer, select ou disk."
 
 #, python-brace-format
 msgid ""
-"Column {name}: a disk column needs \"source\", the code of a virtual machine"
-" question."
+"Column {name}: a disk column needs \"source\", the code of a virtual machine "
+"question."
 msgstr ""
 "Coluna {name}: uma coluna disk precisa de \"source\", o código de uma "
 "pergunta de máquina virtual."
@@ -118,11 +119,11 @@ msgstr "Da solicitação ({condition})"
 
 #, python-brace-format
 msgid ""
-"The branch belongs to {change}, which is \"{status}\": it can be merged only"
-" while the change is being executed."
+"The branch belongs to {change}, which is \"{status}\": it can be merged only "
+"while the change is being executed or is suspended."
 msgstr ""
 "O branch pertence a {change}, que está \"{status}\": só pode ser mesclado "
-"enquanto a mudança está em execução."
+"enquanto a mudança está em execução ou suspensa."
 
 msgid "Request and approval"
 msgstr "Solicitação e aprovação"
@@ -205,6 +206,12 @@ msgstr "Função"
 msgid "Objects"
 msgstr "Objetos"
 
+msgid "Deferred until"
+msgstr "Adiado até"
+
+msgid "depends on"
+msgstr "depende de"
+
 msgid "Checklist"
 msgstr "Checklist"
 
@@ -227,9 +234,8 @@ msgid "verifier"
 msgstr "verificador"
 
 msgid ""
-"Tick the outcome of each item, write the evidence (or why it does not apply)"
-" and initial it. Items already recorded online are printed with their "
-"outcome."
+"Tick the outcome of each item, write the evidence (or why it does not apply) "
+"and initial it. Items already recorded online are printed with their outcome."
 msgstr ""
 "Marque o resultado de cada item, escreva a evidência (ou por que não se "
 "aplica) e rubrique. Os itens já registrados online aparecem com o resultado."
@@ -259,8 +265,8 @@ msgid ""
 "Answers to record while executing; already recorded ones are printed. Copy "
 "them into the online change afterwards."
 msgstr ""
-"Respostas a anotar durante a execução; as já registradas aparecem impressas."
-" Depois copie-as para a change online."
+"Respostas a anotar durante a execução; as já registradas aparecem impressas. "
+"Depois copie-as para a change online."
 
 msgid "User"
 msgstr "Usuário"
@@ -318,6 +324,9 @@ msgstr "Rejeitada"
 msgid "Executing"
 msgstr "Em execução"
 
+msgid "Suspended"
+msgstr "Suspenso"
+
 msgid "Verifying"
 msgstr "Em verificação"
 
@@ -333,11 +342,35 @@ msgstr "Bem-sucedida"
 msgid "Failed (rolled back)"
 msgstr "Malsucedida (revertida)"
 
+msgid "Mandatory"
+msgstr "Obrigatório"
+
+msgid "Optional"
+msgstr "Opcional"
+
+msgid "Disabled"
+msgstr "Desativado"
+
+msgid "Not binding"
+msgstr "Não vinculativo"
+
+msgid "Binding (hard)"
+msgstr "Vinculativo (rígido)"
+
+msgid "Binding (soft)"
+msgstr "Vinculativo (flexível)"
+
+msgid "Deferrable"
+msgstr "Adiável"
+
 msgid "To do"
 msgstr "A fazer"
 
 msgid "Not applicable"
 msgstr "Não aplicável"
+
+msgid "Deferred"
+msgstr "Adiado"
 
 msgctxt "urgency"
 msgid "Low"
@@ -469,8 +502,14 @@ msgstr ""
 msgid "Template"
 msgstr "Modelo"
 
+msgid "Rules"
+msgstr "Regras"
+
 msgid "Execution"
 msgstr "Execução"
+
+msgid "(needed before the verification)"
+msgstr "(necessário antes da verificação)"
 
 msgid "Change"
 msgstr "Mudança"
@@ -539,6 +578,12 @@ msgstr "Resposta"
 msgid "Position"
 msgstr "Posição"
 
+msgid "Requirement"
+msgstr "Obrigatoriedade"
+
+msgid "Effect on the next items"
+msgstr "Efeito nos itens seguintes"
+
 msgid "Phase"
 msgstr "Fase"
 
@@ -585,8 +630,8 @@ msgid "title template"
 msgstr "modelo de título"
 
 msgid ""
-"Title generated from the answers when left empty, e.g. \"New VM – {A2} – "
-"{B3|short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
+"Title generated from the answers when left empty, e.g. \"New VM – {A2} – {B3|"
+"short} ({C1|short})\"; \"|short\" keeps the text before \" – \""
 msgstr ""
 "Título gerado a partir das respostas quando deixado vazio, ex.: \"Nova VM – "
 "{A2} – {B3|short} ({C1|short})\"; \"|short\" mantém o texto antes de \" – \""
@@ -649,6 +694,36 @@ msgstr ""
 "Condição sobre as respostas da solicitação que torna o item não aplicável "
 "(ex.: \"E1 = Não\")"
 
+msgid "requirement"
+msgstr "obrigatoriedade"
+
+msgid ""
+"Mandatory items must be completed before the verification; optional ones can "
+"be left undone; disabled ones are not copied to new changes"
+msgstr ""
+"Os itens obrigatórios devem ser concluídos antes da verificação; os "
+"opcionais podem ficar por fazer; os desativados não são copiados para novas "
+"mudanças"
+
+msgid "effect on the next items"
+msgstr "efeito nos itens seguintes"
+
+msgid ""
+"Hard: the next items wait until it is done. Soft: until it is done or marked "
+"as not applicable, with a reason. Deferrable: it can be postponed, with a "
+"reason, and nothing waits for it"
+msgstr ""
+"Rígido: os itens seguintes esperam que esteja feito. Flexível: que esteja "
+"feito ou marcado como não aplicável, com um motivo. Adiável: pode ser "
+"adiado, com um motivo, e nada espera por ele"
+
+msgid ""
+"Codes of items to complete, or of questions to answer, before this item "
+"(e.g. \"3.1, R1\")"
+msgstr ""
+"Códigos dos itens a concluir, ou das perguntas a responder, antes deste item "
+"(ex.: \"3.1, R1\")"
+
 msgid "performed by"
 msgstr "executado por"
 
@@ -671,6 +746,13 @@ msgid ""
 msgstr ""
 "Validador de evidência \"{name}\" desconhecido: defina-o em Changes → "
 "Validadores de evidência."
+
+msgid "The next items cannot wait for an optional item."
+msgstr "Os itens seguintes não podem esperar por um item opcional."
+
+#, python-brace-format
+msgid "Not an earlier item or a question: {codes}"
+msgstr "Não é um item anterior nem uma pergunta: {codes}"
 
 msgid "status"
 msgstr "status"
@@ -720,6 +802,9 @@ msgstr "branch"
 msgid "branch name"
 msgstr "nome do branch"
 
+msgid "merged branches"
+msgstr "branches mesclados"
+
 msgid "change"
 msgstr "mudança"
 
@@ -741,8 +826,11 @@ msgstr "feito em"
 msgid "evidence"
 msgstr "evidência"
 
-msgid "reason for N/A"
-msgstr "motivo de N/A"
+msgid "reason for N/A or deferral"
+msgstr "motivo de N/A ou do adiamento"
+
+msgid "deferred until"
+msgstr "adiado até"
 
 msgid "automatic N/A"
 msgstr "N/A automático"
@@ -870,7 +958,8 @@ msgstr ""
 "\"actions\" associando seus valores a add, extend, shrink ou remove."
 
 msgid "A disk changes table needs the columns \"disk\" and \"gb\"."
-msgstr "Uma tabela de alterações de discos precisa das colunas \"disk\" e \"gb\"."
+msgstr ""
+"Uma tabela de alterações de discos precisa das colunas \"disk\" e \"gb\"."
 
 msgid "section"
 msgstr "seção"
@@ -899,8 +988,8 @@ msgid "object filter"
 msgstr "filtro de objetos"
 
 msgid ""
-"For NetBox objects: only those matching the answer to another question, e.g."
-" \"tenant_id=A2\" (several separated by commas)"
+"For NetBox objects: only those matching the answer to another question, e.g. "
+"\"tenant_id=A2\" (several separated by commas)"
 msgstr ""
 "Para objetos do NetBox: apenas os que correspondem à resposta de outra "
 "pergunta, p. ex. \"tenant_id=A2\" (vários separados por vírgulas)"
@@ -909,8 +998,8 @@ msgid "table definition"
 msgstr "definição da tabela"
 
 msgid ""
-"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": "
-"text|integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
+"For \"table\" questions: {\"columns\": [{\"name\", \"label\", \"type\": text|"
+"integer|select, \"list\" or \"choices\", \"required\", \"suffix\", "
 "\"pattern\", \"pattern_message\"}], \"first_row\", \"row_label\", "
 "\"min_rows\", \"max_rows\"}"
 msgstr ""
@@ -1032,6 +1121,9 @@ msgstr "Mudança cancelada"
 msgid "Change reopened"
 msgstr "Change reaberta"
 
+msgid "Change suspended"
+msgstr "Mudança suspensa"
+
 #, python-format
 msgid "Only if %(condition)s"
 msgstr "Somente se %(condition)s"
@@ -1064,8 +1156,7 @@ msgstr "Formulário de solicitação de change"
 
 msgid ""
 "Fill in on screen or print and fill in by hand. Required answers are marked "
-"with *. The request is then entered in NetBox, where the answers are "
-"checked."
+"with *. The request is then entered in NetBox, where the answers are checked."
 msgstr ""
 "Preencha na tela, ou imprima e preencha à mão. As respostas obrigatórias "
 "estão marcadas com *. Depois a solicitação é registrada no NetBox, que "
@@ -1088,8 +1179,8 @@ msgid "Form generated on %(date)s"
 msgstr "Formulário gerado em %(date)s"
 
 msgid ""
-"This text looks like it contains a credential: write only a reference to the"
-" vault entry, never the secret."
+"This text looks like it contains a credential: write only a reference to the "
+"vault entry, never the secret."
 msgstr ""
 "Este texto parece conter uma credencial: escreva apenas uma referência à "
 "entrada do cofre de senhas, nunca o segredo."
@@ -1137,11 +1228,14 @@ msgstr ""
 "As fases seguintes estão bloqueadas: rejeite a change ou corrija esse item "
 "se foi marcado por engano."
 
+msgid "Deferred items, to complete before the verification"
+msgstr "Itens adiados, a concluir antes da verificação"
+
 msgid "Workflow"
 msgstr "Fluxo de trabalho"
 
-msgid "Required to reject, send back or cancel"
-msgstr "Obrigatório para rejeitar, devolver ou cancelar"
+msgid "Required to reject, suspend, send back or cancel"
+msgstr "Obrigatório para rejeitar, suspender, devolver ou cancelar"
 
 #, python-format
 msgid "%(counter)s change not merged yet"
@@ -1156,11 +1250,18 @@ msgstr "ative o branch no seletor de branches para trabalhar nele"
 msgid "Merged"
 msgstr "Mesclado"
 
-msgid "It can be merged only while the change is being executed."
-msgstr "Só pode ser mesclado enquanto a mudança está em execução."
+msgid ""
+"It can be merged only while the change is being executed or is suspended."
+msgstr "Só pode ser mesclado enquanto a mudança está em execução ou suspensa."
 
 msgid "None"
 msgstr "Nenhum"
+
+msgid "Merged before"
+msgstr "Mesclados antes"
+
+msgid "For the rest of the work, add a further branch:"
+msgstr "Para o resto do trabalho, adicione outro branch:"
 
 msgid "Create branch"
 msgstr "Criar branch"
@@ -1271,6 +1372,9 @@ msgstr "Item de modelo de checklist"
 msgid "Not applicable when"
 msgstr "Não aplicável quando"
 
+msgid "Depends on"
+msgstr "Depende de"
+
 msgid "Instructions"
 msgstr "Instruções"
 
@@ -1285,22 +1389,34 @@ msgstr "Exemplos válidos"
 
 #, python-format
 msgid ""
-"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create"
-" them here with the same name to manage them from this page; the "
+"Also defined in the plugin configuration (PLUGINS_CONFIG): %(names)s. Create "
+"them here with the same name to manage them from this page; the "
 "configuration can then be cleaned up."
 msgstr ""
-"Também definidos na configuração do plugin (PLUGINS_CONFIG): %(names)s. "
-"Crie-os aqui com o mesmo nome para gerenciá-los nesta página; depois a "
+"Também definidos na configuração do plugin (PLUGINS_CONFIG): %(names)s. Crie-"
+"os aqui com o mesmo nome para gerenciá-los nesta página; depois a "
 "configuração pode ser limpa."
 
 msgid "N/A when"
 msgstr "N/A quando"
 
+msgid "To complete first"
+msgstr "Concluir primeiro"
+
+msgid "Reason"
+msgstr "Motivo"
+
 msgid "automatic"
 msgstr "automático"
 
+msgid "Reason for N/A or deferral"
+msgstr "Motivo de N/A ou do adiamento"
+
 msgid "Reason for N/A"
 msgstr "Motivo de N/A"
+
+msgid "Defer"
+msgstr "Adiar"
 
 msgid "Reset"
 msgstr "Reabrir"
@@ -1373,8 +1489,7 @@ msgstr "Aplicado no branch: {done}."
 msgid "Nothing to apply: the branch already has the requested resources."
 msgstr "Nada a aplicar: o branch já tem os recursos solicitados."
 
-msgid ""
-"Disks can be created by an executor while the change is being executed."
+msgid "Disks can be created by an executor while the change is being executed."
 msgstr ""
 "Os discos podem ser criados por um executor enquanto a mudança está em "
 "execução."
@@ -1480,10 +1595,8 @@ msgstr ""
 "execução."
 
 msgid ""
-"The change needs a branch that is ready: the resources are changed inside "
-"it."
-msgstr ""
-"A mudança precisa de um branch pronto: os recursos são alterados nele."
+"The change needs a branch that is ready: the resources are changed inside it."
+msgstr "A mudança precisa de um branch pronto: os recursos são alterados nele."
 
 #, python-brace-format
 msgid "You are not allowed to change {object}."
@@ -1515,6 +1628,14 @@ msgstr "{disk} removido"
 #, python-brace-format
 msgid "The VM has no disk \"{disk}\" in the branch."
 msgstr "A VM não tem o disco \"{disk}\" no branch."
+
+#, python-brace-format
+msgid ""
+"\"{disk}\" has changed since the request ({before} GB, now {now} GB): set "
+"its size in the branch by hand."
+msgstr ""
+"\"{disk}\" mudou desde o pedido ({before} GB, agora {now} GB): defina o "
+"tamanho manualmente no branch."
 
 #, python-brace-format
 msgid "{disk}: {gb} GB"
@@ -1564,6 +1685,12 @@ msgstr "Aprovar (retroativamente)"
 
 msgid "Start"
 msgstr "Iniciar"
+
+msgid "Suspend"
+msgstr "Suspender"
+
+msgid "Resume"
+msgstr "Retomar"
 
 msgid "Send to verification"
 msgstr "Enviar para verificação"
@@ -1640,12 +1767,24 @@ msgstr "Você não pode atualizar este item do checklist agora."
 #, python-brace-format
 msgid ""
 "Checklist item failed in an earlier phase: {items}. The next phases are "
-"blocked: reject the change, or correct that item if it was marked by "
-"mistake."
+"blocked: reject the change, or correct that item if it was marked by mistake."
 msgstr ""
 "Item da checklist com falha numa fase anterior: {items}. As fases seguintes "
 "estão bloqueadas: rejeite a change ou corrija esse item se foi marcado por "
 "engano."
+
+#, python-brace-format
+msgid "To complete first: {items}."
+msgstr "Concluir primeiro: {items}."
+
+msgid "This item cannot be deferred."
+msgstr "Este item não pode ser adiado."
+
+msgid "A reason is required to defer this item."
+msgstr "É necessário um motivo para adiar este item."
+
+msgid "This item is binding: it cannot be marked as not applicable."
+msgstr "Este item é vinculativo: não pode ser marcado como não aplicável."
 
 msgid "Evidence is required to mark this item as done."
 msgstr "É necessária uma evidência para marcar este item como feito."
@@ -1665,6 +1804,10 @@ msgstr "Branch desvinculado: {name}"
 
 msgid "This change already has a branch."
 msgstr "Esta mudança já tem um branch."
+
+msgid "A further branch can be added only while the change is being executed."
+msgstr ""
+"Só é possível adicionar outro branch enquanto a mudança está em execução."
 
 #, python-brace-format
 msgid "Branch created: {name}"
